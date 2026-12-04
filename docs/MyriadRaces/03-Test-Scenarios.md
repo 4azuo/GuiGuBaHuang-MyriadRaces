@@ -21,7 +21,7 @@ Automatic scenario code: `3849553033/ModProject/ModCode/ModMain/AutoTest/Scenari
 
 **Test data**: use a dedicated copy of a save (mid game, in or near a town, a few NPCs around, some items in storage). The scenarios call mod functions on it (most changes are reverted, NPC exp is not).
 
-## Automatic scenarios (6)
+## Automatic scenarios (7)
 
 Field `replaces`: former manual ids now covered by the scenario.
 
@@ -33,3 +33,4 @@ Field `replaces`: former manual ids now covered by the scenario.
 | TG-02 | DocBridge | Dao of Creation is reached through its DocApi | Test save loaded (map screen), Dao of Creation enabled | 1. DocApi found, VERSION &gt;= DOC_API_REQUIRED_VERSION<br>2. IsReady is true | `Core/TG02_DaoOfCreation.cs` |
 | TG-03 | RaceEvent | Races of the NPCs and of the player, relations of the races | Test save loaded (map screen) | 1. Every living NPC has a race, the destiny of its race and no destiny of another race<br>2. Every NPC got LifePerRealm % of the lifespan of its realms (LifeGiven); a human's rate of intimacy and a devil's rate of hatred are raised<br>3. The 6 races are listed in one window; a race page shows the strengths and weaknesses of the race; nothing is chosen before the confirmation<br>4. The player is a demon beast with its destiny; a second choice changes nothing<br>5. 15 relations (one per pair of races), within -100..100 | `Unit/TG03_Races.cs` |
 | TG-04 | RaceEvent | Races over time: loads, a race changed, new NPCs, the lifespan floor, the options | Test save loaded (map screen), Dao of Creation 1.1.6+ (DocApi 3), Taoist with TaoistApi | 1. The same lifespan and rate of intimacy after two loads<br>2. Dragon: + the lifespan of the dragons for its realms, its destiny only, stun resistance 30 %, nullify, no human cooldowns; human again: the lifespan of before, no stun resistance, cooldowns 5<br>3. The NPC gets a race and its destiny<br>4. 30 months left: nothing taken (held); 90 months left: taken down to MinLifeLeft<br>5. No special stat at x0, twice at x2; a random race for the player without a window; the relations at their starting values | `Unit/TG04_RaceLifecycle.cs` |
+| TG-05 | RaceSocietyEvent | Races in the sects: closed sects, joining refused, tension, frictions | Test save loaded (map screen) | 1. The closed sects were drawn, each one takes the race of its master<br>2. The outsider may not join (the game's joining refused), the unit of the race may<br>3. A tension for the sects within 0..100<br>4. The quarrel noted; the loser of the duel wounded, nobody killed<br>5. The make-up, closed or open, the tension (no missing text) | `Unit/TG05_RaceSociety.cs` |

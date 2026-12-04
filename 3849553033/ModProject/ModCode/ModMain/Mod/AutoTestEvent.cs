@@ -33,6 +33,7 @@ namespace MOD_tzPClH.Mod
         {
             UITitleScreenEvent.NoIntro = true;
             RaceEvent.NoChoiceWindow = true;
+            RaceSocietyEvent.NoDrama = true;
             if (_bugSplat == null) _bugSplat = new MockBugSplatServer();
             CrashReportHelper.ServerUrlOverride = _bugSplat.BaseUrl;
         }

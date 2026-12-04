@@ -1,0 +1,22 @@
+[
+  {"id":-1300003000,"key":"mr_soc_opened","en":"{0} takes every race again.","ch":"{0}重新接纳所有种族。","tc":"{0}重新接納所有種族。","kr":"{0}이(가) 다시 모든 종족을 받아들인다."},
+  {"id":-1300003001,"key":"mr_soc_left","en":"{0} ({1}) left the sect.","ch":"{0}（{1}）离开了宗门。","tc":"{0}（{1}）離開了宗門。","kr":"{0}({1})이(가) 종문을 떠났다."},
+  {"id":-1300003002,"key":"mr_soc_quarrel","en":"{0} and {1} quarrelled over their races.","ch":"{0}与{1}因种族之事争吵。","tc":"{0}與{1}因種族之事爭吵。","kr":"{0}와(과) {1}이(가) 종족 문제로 다투었다."},
+  {"id":-1300003003,"key":"mr_soc_insult","en":"{0} insulted {1} for their race.","ch":"{0}因种族辱骂了{1}。","tc":"{0}因種族辱罵了{1}。","kr":"{0}이(가) 종족을 이유로 {1}을(를) 모욕했다."},
+  {"id":-1300003004,"key":"mr_soc_duel","en":"{0} beat {1} in a duel between races.","ch":"{0}在种族之争的决斗中击败了{1}。","tc":"{0}在種族之爭的決鬥中擊敗了{1}。","kr":"{0}이(가) 종족 간 결투에서 {1}을(를) 이겼다."},
+  {"id":-1300003005,"key":"mr_soc_death","en":"{0} killed {1} in a duel between races.","ch":"{0}在种族之争的决斗中杀死了{1}。","tc":"{0}在種族之爭的決鬥中殺死了{1}。","kr":"{0}이(가) 종족 간 결투에서 {1}을(를) 죽였다."},
+  {"id":-1300003006,"key":"mr_soc_infighting","en":"Infighting in the sect: the {0} against the {1}.","ch":"宗门内斗：{0}对{1}。","tc":"宗門內鬥：{0}對{1}。","kr":"종문 내분: {0} 대 {1}."},
+  {"id":-1300003007,"key":"mr_soc_ask","en":"The {0} and the {1} of the sect fight each other (tension {2}). What do you do?","ch":"宗门中的{0}与{1}相争（紧张度{2}）。你如何处置？","tc":"宗門中的{0}與{1}相爭（緊張度{2}）。你如何處置？","kr":"종문의 {0}와(과) {1}이(가) 서로 싸운다 (긴장도 {2}). 어떻게 하겠는가?"},
+  {"id":-1300003008,"key":"mr_soc_mediate","en":"Mediate ({0} spirit stones)","ch":"调解（{0}灵石）","tc":"調解（{0}靈石）","kr":"중재한다 (영석 {0})"},
+  {"id":-1300003009,"key":"mr_soc_side","en":"Side with the {0}","ch":"站在{0}一边","tc":"站在{0}一邊","kr":"{0}의 편을 든다"},
+  {"id":-1300003010,"key":"mr_soc_let","en":"Let it be","ch":"随它去","tc":"隨它去","kr":"내버려 둔다"},
+  {"id":-1300003011,"key":"mr_soc_poor","en":"Not enough spirit stones.","ch":"灵石不足。","tc":"靈石不足。","kr":"영석이 부족하다."},
+  {"id":-1300003012,"key":"mr_soc_mediated","en":"The sect calms down.","ch":"宗门平静了下来。","tc":"宗門平靜了下來。","kr":"종문이 진정되었다."},
+  {"id":-1300003013,"key":"mr_soc_sided","en":"You side with the {0}: the others will remember.","ch":"你站在{0}一边：其他人会记住的。","tc":"你站在{0}一邊：其他人會記住的。","kr":"{0}의 편을 들었다: 다른 이들은 이를 기억할 것이다."},
+  {"id":-1300003014,"key":"mr_soc_refused","en":"This sect takes only the {0}.","ch":"此宗门只收{0}。","tc":"此宗門只收{0}。","kr":"이 종문은 {0}만 받아들인다."},
+  {"id":-1300003015,"key":"mr_soc_line","en":"Races: {0}. {1}. Tension: {2}.","ch":"种族：{0}。{1}。紧张度：{2}。","tc":"種族：{0}。{1}。緊張度：{2}。","kr":"종족: {0}. {1}. 긴장도: {2}."},
+  {"id":-1300003016,"key":"mr_soc_open","en":"Open to every race","ch":"接纳所有种族","tc":"接納所有種族","kr":"모든 종족에게 열림"},
+  {"id":-1300003017,"key":"mr_soc_closed_to","en":"Only the {0}","ch":"只收{0}","tc":"只收{0}","kr":"{0}만"},
+  {"id":-1300003018,"key":"mr_soc_open_btn","en":"Open to every race","ch":"接纳所有种族","tc":"接納所有種族","kr":"모든 종족 받기"},
+  {"id":-1300003019,"key":"mr_soc_close_btn","en":"Take only the {0}","ch":"只收{0}","tc":"只收{0}","kr":"{0}만 받기"}
+]

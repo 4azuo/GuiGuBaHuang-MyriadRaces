@@ -25,8 +25,10 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   required mod (Workshop required items, title screen check). Balance of the special stats with the Taoist session (the
   bases of SCritChance and EvadeChance are small at low realms).
   To check in play: the balance of the stats, the share of the races among the NPCs.
-- Races in the towns and the sects ([00-Ideas.md](00-Ideas.md) 5.2, proposal to confirm): make-up, closed sects,
-  tension and infighting, prices of the towns; no world-wide race panel (decided 2026-12-04).
+- Races in the sects: done (`RaceSocietyEvent`, TG-05). Still to make ([00-Ideas.md](00-Ideas.md) 5.2): the duel of the player
+  (a real battle, yield or fight to the death, the units close to both sides react), the towns (prices and intimacy by
+  the race of the town lord); the duel power on ModLib BattlePowerHelper (2.4.0, with the contributors of Taoist and
+  Dao of Creation). No world-wide race panel (decided 2026-12-04).
 - Conflicts between races (events from the relations): v0.2.
 
 ## Later (ideas only, not before the basic mod is complete)

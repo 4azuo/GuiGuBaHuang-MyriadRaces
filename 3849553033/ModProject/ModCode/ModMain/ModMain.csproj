@@ -40,7 +40,10 @@
     <Compile Include="Helper\TaoistBridge.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
+    <Compile Include="Mod\RaceSocietyEvent.cs" />
+    <Compile Include="Mod\RaceSocietyPatches.cs" />
     <Compile Include="Object\RaceConfigs.cs" />
+    <Compile Include="Object\RaceSociety.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />
     <Compile Include="AutoTest\AutoTestHelper.cs" />
     <Compile Include="AutoTest\AutoTestScenarios.cs" />
@@ -51,6 +54,7 @@
     <Compile Include="AutoTest\Scenarios\Core\TG02_DaoOfCreation.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG03_Races.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG04_RaceLifecycle.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG05_RaceSociety.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

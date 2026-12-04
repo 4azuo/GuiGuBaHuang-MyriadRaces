@@ -1,0 +1,25 @@
+{
+	// the races in the sects (RaceSocietyEvent, Object/RaceSociety.cs; docs/MyriadRaces/00-Ideas.md 5.2)
+	"ClosedShare": 0.2,
+	"LeaveChance": 0.03,
+	// tension a month: + TensionGain x (-relation / 100) x 4 x shareA x shareB for each hostile pair of races
+	// (x MinorityWeight for a minority below MinorityShare), - TensionCalm x ... for each friendly pair, - TensionDecay
+	"TensionGain": 12,
+	"TensionCalm": 6,
+	"TensionDecay": 1.5,
+	"MinorityShare": 0.2,
+	"MinorityWeight": 1.5,
+	// tension a friction needs: quarrel, insult / theft, duel, infighting, death; chance a month = tension / 100 x FrictionRate
+	"Thresholds": [ 10, 30, 50, 70, 90 ],
+	"FrictionRate": 0.6,
+	"QuarrelIntim": 10,
+	"InsultIntim": 20,
+	"DuelFriendsIntim": 15,
+	"DuelWound": 0.3,
+	// the duel of two NPCs: battle power with the gear counted GearWeight; chance = pa^WinPower / (pa^WinPower + pb^WinPower)
+	"GearWeight": 0.2,
+	"WinPower": 2,
+	"AfterDeath": 0.4,
+	"MediateTension": 30,
+	"MediateCostPerMember": 200
+}

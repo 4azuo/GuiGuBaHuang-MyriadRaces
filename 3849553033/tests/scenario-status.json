@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-04T18:30:13",
+  "updatedAt": "2026-12-04T18:49:08",
   "counts": {
-    "OK": 5,
+    "OK": 6,
     "NG": 1,
     "SKIP": 0,
     "NOT RUN": 0,
@@ -38,8 +38,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T18:30:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
+      "lastRun": "2026-12-04T18:49:08",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-184527",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -65,8 +65,8 @@
       "feature": "ModMain",
       "title": "Myriad Races settings and events are loaded in the save",
       "result": "OK",
-      "lastRun": "2026-12-04T18:30:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
+      "lastRun": "2026-12-04T18:43:23",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-183910",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -98,8 +98,8 @@
       "feature": "RaceEvent",
       "title": "Races of the NPCs and of the player, relations of the races",
       "result": "OK",
-      "lastRun": "2026-12-04T18:30:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
+      "lastRun": "2026-12-04T18:43:23",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-183910",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -148,8 +148,8 @@
       "feature": "RaceEvent",
       "title": "Races over time: loads, a race changed, new NPCs, the lifespan floor, the options",
       "result": "OK",
-      "lastRun": "2026-12-04T18:30:13",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
+      "lastRun": "2026-12-04T18:43:23",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-183910",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -172,6 +172,32 @@
         "TG-04-17": "OK",
         "TG-04-18": "OK",
         "TG-04-19": "OK"
+      }
+    },
+    {
+      "id": "TG-05",
+      "kind": "auto",
+      "feature": "RaceSocietyEvent",
+      "title": "Races in the sects: closed sects, joining refused, tension, frictions",
+      "result": "OK",
+      "lastRun": "2026-12-04T18:49:08",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-184527",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-05-01": "OK",
+        "TG-05-02": "OK",
+        "TG-05-03": "OK",
+        "TG-05-04": "OK",
+        "TG-05-05": "OK",
+        "TG-05-06": "OK",
+        "TG-05-07": "OK",
+        "TG-05-08": "OK",
+        "TG-05-09": "OK",
+        "TG-05-10": "OK",
+        "TG-05-11": "OK",
+        "TG-05-12": "OK",
+        "TG-05-13": "OK"
       }
     }
   ]

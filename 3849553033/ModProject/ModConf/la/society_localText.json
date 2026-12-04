@@ -1,0 +1,102 @@
+[
+	{
+		"id": "-1300003000",
+		"key": "mr_soc_opened",
+		"en|ch|tc|kr": "{0} omnes gentes iterum accipit."
+	},
+	{
+		"id": "-1300003001",
+		"key": "mr_soc_left",
+		"en|ch|tc|kr": "{0} ({1}) sectam reliquit."
+	},
+	{
+		"id": "-1300003002",
+		"key": "mr_soc_quarrel",
+		"en|ch|tc|kr": "{0} et {1} de gentibus suis rixati sunt."
+	},
+	{
+		"id": "-1300003003",
+		"key": "mr_soc_insult",
+		"en|ch|tc|kr": "{0} {1} propter gentem contumelia affecit."
+	},
+	{
+		"id": "-1300003004",
+		"key": "mr_soc_duel",
+		"en|ch|tc|kr": "{0} {1} in certamine gentium vicit."
+	},
+	{
+		"id": "-1300003005",
+		"key": "mr_soc_death",
+		"en|ch|tc|kr": "{0} {1} in certamine gentium occidit."
+	},
+	{
+		"id": "-1300003006",
+		"key": "mr_soc_infighting",
+		"en|ch|tc|kr": "Discordia in secta: {0} contra {1}."
+	},
+	{
+		"id": "-1300003007",
+		"key": "mr_soc_ask",
+		"en|ch|tc|kr": "{0} et {1} sectae inter se pugnant (contentio {2}). Quid facis?"
+	},
+	{
+		"id": "-1300003008",
+		"key": "mr_soc_mediate",
+		"en|ch|tc|kr": "Componere ({0} lapides spiritales)"
+	},
+	{
+		"id": "-1300003009",
+		"key": "mr_soc_side",
+		"en|ch|tc|kr": "Partes {0} sequi"
+	},
+	{
+		"id": "-1300003010",
+		"key": "mr_soc_let",
+		"en|ch|tc|kr": "Sinere"
+	},
+	{
+		"id": "-1300003011",
+		"key": "mr_soc_poor",
+		"en|ch|tc|kr": "Lapides spiritales non sufficiunt."
+	},
+	{
+		"id": "-1300003012",
+		"key": "mr_soc_mediated",
+		"en|ch|tc|kr": "Secta quiescit."
+	},
+	{
+		"id": "-1300003013",
+		"key": "mr_soc_sided",
+		"en|ch|tc|kr": "Partes {0} secutus es: ceteri meminerint."
+	},
+	{
+		"id": "-1300003014",
+		"key": "mr_soc_refused",
+		"en|ch|tc|kr": "Haec secta solos {0} accipit."
+	},
+	{
+		"id": "-1300003015",
+		"key": "mr_soc_line",
+		"en|ch|tc|kr": "Gentes: {0}. {1}. Contentio: {2}."
+	},
+	{
+		"id": "-1300003016",
+		"key": "mr_soc_open",
+		"en|ch|tc|kr": "Omnibus gentibus aperta"
+	},
+	{
+		"id": "-1300003018",
+		"key": "mr_soc_open_btn",
+		"en|ch|tc|kr": "Omnibus gentibus aperta"
+	},
+	{
+		"id": "-1300003017",
+		"key": "mr_soc_closed_to",
+		"en|ch|tc|kr": "Soli {0}"
+	},
+	{
+		"id": "-1300003019",
+		"key": "mr_soc_close_btn",
+		"en|ch|tc|kr": "Solos {0} accipere"
+	}
+]

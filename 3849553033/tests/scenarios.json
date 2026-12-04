@@ -115,6 +115,28 @@
         "30 months left: nothing taken (held); 90 months left: taken down to MinLifeLeft",
         "No special stat at x0, twice at x2; a random race for the player without a window; the relations at their starting values"
       ]
+    },
+    {
+      "id": "TG-05",
+      "kind": "auto",
+      "feature": "RaceSocietyEvent",
+      "title": "Races in the sects: closed sects, joining refused, tension, frictions",
+      "description": "The races in the sects (00-Ideas 5.2). At the first load a share of the sects take only the race of their master. A unit of another race is refused when it joins one (UnitActionSchoolJoin.IsCreate). Every month the tension of each sect grows with the hostile races of its members and brings frictions: quarrels, insults, duels by battle power, infighting, rarely a death. The sect window of the player shows the races of its members, whether it is closed, its tension.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Look at the closed sects",
+        "A unit of another race joins a closed sect; one of its race",
+        "Six months of the sects",
+        "A quarrel and a duel between members of hostile races of the most mixed sect",
+        "The line of the sect window"
+      ],
+      "expected": [
+        "The closed sects were drawn, each one takes the race of its master",
+        "The outsider may not join (the game's joining refused), the unit of the race may",
+        "A tension for the sects within 0..100",
+        "The quarrel noted; the loser of the duel wounded, nobody killed",
+        "The make-up, closed or open, the tension (no missing text)"
+      ]
     }
   ]
 }

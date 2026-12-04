@@ -17,5 +17,6 @@ namespace MOD_tzPClH.Const
         public const string UI_TITLE_SCREEN_EVENT = "MR_UITitleScreenEvent";
         public const string AUTOTEST_EVENT = "MR_AutoTestEvent";
         public const string RACE_EVENT = "MR_RaceEvent";
+        public const string RACE_SOCIETY_EVENT = "MR_RaceSocietyEvent";
     }
 }
