@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:04:58",
+  "updatedAt": "2026-12-04T18:30:13",
   "counts": {
     "OK": 5,
     "NG": 1,
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Myriad Races button, ModLib and Dao of Creation are compatible",
       "result": "NG",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -29,7 +29,7 @@
         "TT-01-08": "OK",
         "TT-01-09": "OK",
         "TT-01-10": "NG",
-        "TT-01-11": "NG"
+        "TT-01-11": "OK"
       }
     },
     {
@@ -38,8 +38,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -65,8 +65,8 @@
       "feature": "ModMain",
       "title": "Myriad Races settings and events are loaded in the save",
       "result": "OK",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -82,8 +82,8 @@
       "feature": "DocBridge",
       "title": "Dao of Creation is reached through its DocApi",
       "result": "OK",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -98,8 +98,8 @@
       "feature": "RaceEvent",
       "title": "Races of the NPCs and of the player, relations of the races",
       "result": "OK",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -148,8 +148,8 @@
       "feature": "RaceEvent",
       "title": "Races over time: loads, a race changed, new NPCs, the lifespan floor, the options",
       "result": "OK",
-      "lastRun": "2026-12-04T17:04:58",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-170011",
+      "lastRun": "2026-12-04T18:30:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-182551",
       "tester": "autotest",
       "note": null,
       "checks": {

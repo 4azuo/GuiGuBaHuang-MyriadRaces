@@ -100,32 +100,45 @@ The only way to change what a race can do. Ideas:
    (with the bloodlines of 0.3).
 6. **World**: devouring members of a race lowers the relation of that race with the devourer's race; NPCs of that race
    know it (lower intimacy); NPCs devour too (Devils more often).
-### 5.2 Races in the towns and the sects (proposal, 2026-12-04)
+### 5.2 Races in the towns and the sects (decided 2026-12-04, `RaceSocietyEvent`)
 
 Asked by the user: races managed in the towns and the sects; friction between the races of a sect may turn into
-infighting; some sects take only one race. **No world-wide race panel** for the player.
+infighting; some sects take only one race. **No world-wide race panel** for the player. Answers of the user: closed
+sects ~20 % OK; NPC duels by battle power (a formula shared in ModLib: `BattlePowerHelper`, with what Taoist and Dao of
+Creation add); a duel of the player is a real battle where the loser may yield or fight to the death, the units close to
+both sides react; the player may close the sect they lead to one race.
 
-- **Make-up** (every month, `RaceSocietyEvent`): the races of the members of each sect and of the people of each town,
-  weighted by influence (as the relations); the ruling race = the race of the sect master / the town lord.
-- **Closed sects**: at the first load of a world a share of the sects (`ClosedShare`, ~20 %) take only the race of their
-  master. Their members of other races are not driven out at once: they leave little by little. An NPC of another race
-  never joins; the player is refused (a message), as for the other conditions of a sect. A closed sect may open again
-  when its master changes race (a new master).
-- **Tension of a sect** (0..100): from its members of different races, by the relation of their races (only below 0
-  counts), the influence of each side, the share of the minority (a small minority among a hostile majority is the
-  worst). It grows every month, slowly falls back without friction.
-- **Infighting** (tension above a threshold, a chance a month): an event between two members of hostile races, by the
-  tension: quarrel (their intimacy and the relation of the races down), duel (the weaker is wounded), a member leaves the
-  sect, rarely a death. A sect with the player: told in the log; the player of a post (elder, sect master) gets a drama
-  with choices - mediate (spirit stones / reputation, the tension down), take the side of a race (the tension of that
-  side down, members of the other may leave), let it be.
-- **Towns**: the relation between the race of the player and the ruling race of a town changes the prices of its shops
-  (about -10 % .. +20 %) and the attitude of its people (intimacy gained in that town); a town of a hostile race may
-  refuse some services. NPCs of a race hostile to a town drift away from it.
-- **What the player sees**: only where they are - the race make-up and the tension of their own sect (sect window) and
-  of the town they stand in (a line in the town window). Nothing of the whole world.
-- Questions: the shares and thresholds above; whether a duel is a real battle the player may watch or only an outcome;
-  whether the player as sect master may close / open the sect.
+- **Make-up** (every month): the races of the members of each sect (units of `data.school`), weighted by influence (as
+  the relations); the ruling race = the race of the sect master.
+- **Closed sects**: at the first load of a world `ClosedShare` (20 %) of the sects take only the race of their master
+  (saved). A unit of another race cannot join (Harmony postfix on `UnitActionSchoolJoin.IsCreate`: refused, the player
+  told why). Members of other races already in leave little by little (`LeaveChance` a month). A new master of another
+  race opens the sect again. **The player as sect master** closes / opens their sect (to their race or to any race) with
+  a button of the sect window.
+- **Tension of a sect** (0..100, saved): every month `+ Σ pairs of members of hostile races (relation < 0) x
+  |relation| / 100 x influence share x minority factor` (a small minority among a hostile majority counts most),
+  `- TensionDecay`; members of friendly races (relation > 0) lower it.
+- **Frictions** (every month, a chance by the tension, also below the threshold): two members of hostile races -
+  - tension ≥ 10: **a quarrel** (their intimacy -5..-15, the relation of their races counts it),
+  - tension ≥ 30: **an insult / a theft** (intimacy -20, the victim's friends dislike the other),
+  - tension ≥ 50: **a duel** (NPCs: the outcome by battle power - `BattlePowerHelper.WinChance`; the loser wounded:
+    HP / health down for some months, the friends and family of the loser dislike the winner),
+  - tension ≥ 70: **infighting** (several duels between the two sides, a member of the weaker side leaves the sect),
+  - tension ≥ 90: rarely **a death** in a duel, then the tension falls (the sect is shaken).
+- **The player in a sect with tension**: the events of their sect are in the log. Sect elder or master: a drama when a
+  duel / infighting happens - mediate (spirit stones and reputation by the size of the sect: tension -30), side with a
+  race (the tension of that side down, members of the other leave or hate the player), let it be.
+- **A duel of the player** (an NPC of a hostile race challenges them in their sect, or the player challenges one): a
+  real battle (`BattleHelper.StartRealDuel`), both kept alive (NotDie) until one falls below `YieldHp` (15 %):
+  - the NPC down: it yields or fights on by its character and its intimacy to the player; yielding, the player spares
+    it (intimacy up a little, the tension down) or kills it (the NotDie taken off; its friends, family, sect and race
+    hate the player);
+  - the player down: a window - yield (the NPC wins: reputation and intimacy of the NPC's friends lost a little) or fight
+    to the death (the NotDie taken off for both).
+- **Towns**: the relation between the race of the player and the race of the town lord changes the prices of its shops
+  (about -10 % .. +20 %) and the intimacy gained in that town.
+- **What the player sees**: only their own sect (its make-up, whether it is closed, its tension: a line in the sect
+  window) and the town they stand in. Nothing of the whole world.
 ## 6. Community website (phase 2)
 
 The website is a project of its own: **`GuiGuBaHuang-FPage`** (a sibling folder of this repository, its `docs/` holds

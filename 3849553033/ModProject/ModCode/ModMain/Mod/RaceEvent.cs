@@ -127,7 +127,8 @@ namespace MOD_tzPClH.Mod
             if (player != null && GetRaceId(player) == null && !NoChoiceWindow && !_asked)
             {
                 _asked = true;
-                ModDelayEvent.Instance.DelayEvent(this, () => AskPlayer(), 1500);
+                // once the map is quiet (not under a loading window nor another drama: a drama opened then is lost)
+                ModDelayEvent.Instance.WhenMapIdle(this, () => AskPlayer(), null, 1500);
             }
         }
 
