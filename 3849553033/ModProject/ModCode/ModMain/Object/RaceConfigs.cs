@@ -27,6 +27,9 @@ namespace MOD_tzPClH.Object
             public float IntimRate { get; set; }
             /// <summary>% of the unit's rate of hatred (UnitDynPropertyEnum.HateRate) added, or taken when negative.</summary>
             public float HateRate { get; set; }
+            /// <summary>Lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi.StatusNames:
+            /// Burn, Poison, Bleed, Chill, Freeze, Paralyze, Stun, ArmorBreak, Weaken, Knockback, Seal, Root, Blind; All).</summary>
+            public Dictionary<string, int> StatusResist { get; set; } = new Dictionary<string, int>();
         }
 
         /// <summary>

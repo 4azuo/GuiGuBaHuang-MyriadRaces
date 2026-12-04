@@ -23,7 +23,7 @@ First notes (2026-12-01). Everything here is a **proposal** and may change.
 
 - **ModLib** (required, as for Dao of Creation): the `GuiGuBaHuang-ModLib` submodule.
 - **Dao of Creation** (required): the race arts are made with its Dao Insight system (effects, kinds, patterns, statuses, flaws).
-  - Called through `MOD_rLvJjS.Helper.DocApi` (reflection, plain types). It has `IsReady`, `NpcForge`, `GiveCopy`, `BookName`, `IsForged`, `ArtsOf`, `GetEssence`, `AddEssence`.
+  - Called through `MOD_rLvJjS.Helper.DocApi` (reflection, plain types). It has `IsReady`, `NpcForge`, `GiveCopy`, `BookName`, `IsForged`, `ArtsOf`, `GetEssence`, `AddEssence`; version 2 (Dao of Creation 1.1.6): `StatusNames`, `SetStatusResist`, `GetStatusResist` (the resistances of the races).
   - Needed in DocApi (proposal): create a martial art **from a given design** (a `DOC1:` draft code or JSON) for a unit. Each race can then define its arts in a config.
   - Without Dao of Creation: a warning on the title screen (like the ModLib version warning).
 - **Taoist** (required, decided 2026-12-04): the races use its battle pipeline (layer C of section 4) through an API of Taoist; the reference mod for features, configs, texts and tests.
@@ -56,7 +56,7 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
   (`IntimRate` / `HateRate` % of the unit's own rate, a handler on the DynInt).
 - **C. Battle pipeline of Taoist** (needs a Taoist API, Taoist becomes a required mod): nullify, evasion, super crit,
   life steal, mana shield, block, cooldowns. Not made yet.
-- **D. Statuses of Dao of Creation** (needs DocApi 2: a resistance to the statuses of forged arts per unit). Not made yet.
+- **D. Statuses of Dao of Creation** (`StatusResist`, DocApi 2 `SetStatusResist`, Dao of Creation 1.1.6): a lasting resistance of the unit to some statuses of the forged arts, given again at each load.
 
 | Race | Strengths | Weaknesses | Lifespan / realm | NPCs |
 |---|---|---|---|---|

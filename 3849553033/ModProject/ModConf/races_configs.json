@@ -2,13 +2,14 @@
 	// the races (RaceEvent, Object/RaceConfigs.cs), in the order of the choice window; Destiny: race_roleCreateFeature.json
 	// LifePerRealm: % of the lifespan a realm gives (RoleGrade growAddLife) added (or taken) at each realm reached
 	// IntimRate / HateRate: % of the unit's own rate of intimacy / hatred added (or taken)
+	// StatusResist: lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi 2)
 	"Races": [
 		{ "Id": "human", "Destiny": 384955310, "NpcChance": 45, "LifePerRealm": 0, "IntimRate": 15, "HateRate": 0 },
-		{ "Id": "demon", "Destiny": 384955320, "NpcChance": 15, "LifePerRealm": 10, "IntimRate": 0, "HateRate": 0 },
+		{ "Id": "demon", "Destiny": 384955320, "NpcChance": 15, "LifePerRealm": 10, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Poison": 25, "Bleed": 25 } },
 		{ "Id": "devil", "Destiny": 384955330, "NpcChance": 12, "LifePerRealm": 0, "IntimRate": 0, "HateRate": 20 },
-		{ "Id": "spirit", "Destiny": 384955340, "NpcChance": 12, "LifePerRealm": 5, "IntimRate": 0, "HateRate": 0 },
-		{ "Id": "dragon", "Destiny": 384955350, "NpcChance": 5, "LifePerRealm": 30, "IntimRate": 0, "HateRate": 10 },
-		{ "Id": "ghost", "Destiny": 384955360, "NpcChance": 11, "LifePerRealm": -15, "IntimRate": 0, "HateRate": 0 }
+		{ "Id": "spirit", "Destiny": 384955340, "NpcChance": 12, "LifePerRealm": 5, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Chill": 20, "Freeze": 20, "Paralyze": 20 } },
+		{ "Id": "dragon", "Destiny": 384955350, "NpcChance": 5, "LifePerRealm": 30, "IntimRate": 0, "HateRate": 10, "StatusResist": { "Stun": 30, "Knockback": 30, "Root": 30 } },
+		{ "Id": "ghost", "Destiny": 384955360, "NpcChance": 11, "LifePerRealm": -15, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Poison": 50, "Bleed": 50 } }
 	],
 	// relations between the races (-100..100), counted every year from the intimacies of the units of two races
 	"Relations": {

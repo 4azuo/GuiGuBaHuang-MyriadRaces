@@ -1,6 +1,7 @@
 ﻿using ModLib.AutoTest;
 using ModLib.Enum;
 using ModLib.Helper;
+using MOD_tzPClH.Helper;
 using MOD_tzPClH.Mod;
 using MOD_tzPClH.Object;
 using System.Linq;
@@ -57,6 +58,13 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     var dragon = npcs.Where(x => RaceEvent.GetRaceId(x) == "dragon").OrderByDescending(x => x.GetGradeLvl()).FirstOrDefault();
                     if (dragon != null)
                         c.Info($"dragon {dragon.GetName()}, realm {dragon.GetGradeLvl()}: +{(RaceEvent.Instance.LifeGiven.TryGetValue(dragon.GetUnitId(), out var lg) ? lg : 0)} months, lifespan {dragon.GetProperty<int>(UnitPropertyEnum.Life) / 12} years");
+                    foreach (var race in RaceEvent.Conf.Races.Where(x => x.StatusResist != null && x.StatusResist.Count > 0))
+                    {
+                        var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race.Id);
+                        if (w == null) continue;
+                        var got = race.StatusResist.ToDictionary(s => s.Key, s => DocBridge.Call<int>("GetStatusResist", w.GetUnitId(), s.Key));
+                        c.Assert(race.StatusResist.All(s => got[s.Key] == s.Value), $"{race.Id} {w.GetName()}: resistances in Dao of Creation {string.Join(", ", got.Select(s => $"{s.Key} {s.Value}"))}");
+                    }
                     foreach (var (race, intim) in new[] { ("human", true), ("devil", false) })
                     {
                         var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race);

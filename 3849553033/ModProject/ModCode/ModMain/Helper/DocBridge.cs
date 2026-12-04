@@ -61,6 +61,21 @@ namespace MOD_tzPClH.Helper
         /// <summary>Dao Essence of a unit (0: not ready).</summary>
         public static float GetEssence(string unitId) => Call<float>("GetEssence", unitId);
 
+        private static MethodInfo _setResist;
+
+        /// <summary>A lasting resistance (0..100 %, 0 takes it off) of a unit to a status of the forged arts ("All": every
+        /// status; DocApi 2). Called for every unit at each load: the method is looked up once. False: not set.</summary>
+        public static bool SetStatusResist(string unitId, string status, int percent)
+        {
+            try
+            {
+                if (_setResist == null && ApiVersion >= 2)
+                    _setResist = Api.GetMethod("SetStatusResist", BindingFlags.Public | BindingFlags.Static);
+                return _setResist?.Invoke(null, new object[] { unitId, status, percent }) is bool b && b;
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-DocBridge.SetStatusResist: {ex.Message}"); return false; }
+        }
+
         /// <summary>The value of a public static property of DocApi (default: not found or failed).</summary>
         public static T Get<T>(string name)
         {

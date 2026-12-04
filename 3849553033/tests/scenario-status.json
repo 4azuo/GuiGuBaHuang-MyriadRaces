@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:57:21",
+  "updatedAt": "2026-12-04T13:24:00",
   "counts": {
     "OK": 4,
     "NG": 1,
@@ -14,8 +14,8 @@
       "feature": "UITitleScreenEvent",
       "title": "Title screen shows the Myriad Races button, ModLib and Dao of Creation are compatible",
       "result": "NG",
-      "lastRun": "2026-12-04T12:38:20",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-123401",
+      "lastRun": "2026-12-04T13:23:59",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131957",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -38,8 +38,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-04T12:57:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-125339",
+      "lastRun": "2026-12-04T13:23:59",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131957",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -65,8 +65,8 @@
       "feature": "ModMain",
       "title": "Myriad Races settings and events are loaded in the save",
       "result": "OK",
-      "lastRun": "2026-12-04T12:57:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-125339",
+      "lastRun": "2026-12-04T13:23:59",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131957",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -82,8 +82,8 @@
       "feature": "DocBridge",
       "title": "Dao of Creation is reached through its DocApi",
       "result": "OK",
-      "lastRun": "2026-12-04T12:57:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-125339",
+      "lastRun": "2026-12-04T13:23:59",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131957",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -98,8 +98,8 @@
       "feature": "RaceEvent",
       "title": "Races of the NPCs and of the player, relations of the races",
       "result": "OK",
-      "lastRun": "2026-12-04T12:57:21",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-125339",
+      "lastRun": "2026-12-04T13:23:59",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261204-131957",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -120,7 +120,11 @@
         "TG-03-15": "OK",
         "TG-03-16": "OK",
         "TG-03-17": "OK",
-        "TG-03-18": "OK"
+        "TG-03-18": "OK",
+        "TG-03-19": "OK",
+        "TG-03-20": "OK",
+        "TG-03-21": "OK",
+        "TG-03-22": "OK"
       }
     }
   ]

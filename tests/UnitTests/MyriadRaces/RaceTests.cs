@@ -79,6 +79,18 @@ namespace UnitTests.MyriadRaces
             Check.Eq(0, RaceConfigs.LifeBonus(null, byGrade, 5), "no race: nothing");
         }
 
+        [TestMethod, Description("StatusResist: names of the statuses of Dao of Creation (ForgeStatusEnum of the submodule) or All, 1..100 %")]
+        public void StatusResist_KnownStatuses()
+        {
+            var src = File.ReadAllText(TestSetup.Repo("GuiGuBaHuang-DaoOfCreation", "3844723387", "ModProject", "ModCode", "ModMain", "Enum", "ForgeStatusEnum.cs"));
+            var names = new HashSet<string>(System.Text.RegularExpressions.Regex.Matches(src, @"^\s*(\w+)\s*=\s*\d+", System.Text.RegularExpressions.RegexOptions.Multiline)
+                .Cast<System.Text.RegularExpressions.Match>().Select(m => m.Groups[1].Value).Where(x => x != "None")) { "All" };
+            Check.True(names.Contains("Poison") && names.Contains("Stun"), $"statuses read from Dao of Creation: {string.Join(", ", names)}");
+            var errors = Conf().Races.SelectMany(r => (r.StatusResist ?? new Dictionary<string, int>())
+                .Where(s => !names.Contains(s.Key) || s.Value < 1 || s.Value > 100).Select(s => $"{r.Id}: {s.Key} {s.Value}")).ToList();
+            Check.None(errors, "unknown statuses or values out of 1..100");
+        }
+
         [TestMethod, Description("Influence grows with the realm, the post in the sect and the reputation (capped)")]
         public void Influence_GrowsWithRealmPostReputation()
         {

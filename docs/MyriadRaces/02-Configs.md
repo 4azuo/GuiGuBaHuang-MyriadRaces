@@ -9,7 +9,7 @@ config types: `GuiGuBaHuang-ModLib/3385996759/SampleConfs`; a config of the game
 | `_EventOrderIndex.json` | order of every event (`MR_` cache ids; checked by the unit tests) |
 | `crash_reports.json` | error reports of ModLib (BugSplat database `myriadraces-ggbh`, name of the mod, log lines) |
 | `ui_localText.json` | texts of the title screen (`mr_ui_*`) |
-| `races_configs.json` | the races (`Object/RaceConfigs.cs`): id, destiny, chance for the NPCs (weights), `LifePerRealm` (% of the lifespan of each realm reached), `IntimRate` / `HateRate` (% of the unit's own rates); relations: prior of each pair (`a\|b`, -100..100), weight of the prior, influence of a unit ((1 + realm) ^ GradePower x factor of its sect post x reputation, capped) |
+| `races_configs.json` | the races (`Object/RaceConfigs.cs`): id, destiny, chance for the NPCs (weights), `LifePerRealm` (% of the lifespan of each realm reached), `IntimRate` / `HateRate` (% of the unit's own rates), `StatusResist` (status of the forged arts of Dao of Creation -> %, DocApi 2); relations: prior of each pair (`a\|b`, -100..100), weight of the prior, influence of a unit ((1 + realm) ^ GradePower x factor of its sect post x reputation, capped) |
 | `race_roleCreateFeature.json` | one destiny a race (ids `384955310`, `320`... `360`, group `384955300`, permanent) |
 | `race_roleEffect.json` | the stats of the races (ids `3849553x1`.. of their destiny: `<race destiny> + n`) |
 | `race_localText.json` | names, stats (tips), lore of the races, texts of the choice window (`mr_race_*`, ids `-1300001000`..`-1300001999`) |

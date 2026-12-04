@@ -1,4 +1,5 @@
 ﻿using MOD_tzPClH.Const;
+using MOD_tzPClH.Helper;
 using MOD_tzPClH.Object;
 using ModLib.Attributes;
 using ModLib.Enum;
@@ -38,6 +39,10 @@ namespace MOD_tzPClH.Mod
         /// <summary>Rates of intimacy (DynInt objects of the game) that carry the handlers of the race: once each, whatever loads
         /// the world (OnLoadNewGame and OnLoadGame both come for a new save).</summary>
         [JsonIgnore] private static readonly HashSet<IntPtr> _socialHooked = new HashSet<IntPtr>();
+
+        /// <summary>Units whose resistances to the statuses of Dao of Creation were given in this load (DocApi 2: not saved
+        /// there, given again at each load).</summary>
+        [JsonIgnore] private static readonly HashSet<string> _resistGiven = new HashSet<string>();
 
         /// <summary>races_configs.json (read at every world load).</summary>
         [JsonIgnore] public static RaceConfigs Conf { get; private set; } = new RaceConfigs();
@@ -82,6 +87,7 @@ namespace MOD_tzPClH.Mod
             Choosing = false;
             if (Conf.Races.Count == 0) return;
             _lifeByGrade = null;
+            _resistGiven.Clear();
             var n = 0;
             foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
             {
@@ -150,6 +156,13 @@ namespace MOD_tzPClH.Mod
         {
             var race = Conf.Get(raceId);
             if (Instance == null || wunit == null || race == null) return;
+            var before = GetRace(wunit);
+            if (before != null && before.Id != race.Id)
+            {
+                foreach (var s in before.StatusResist ?? new Dictionary<string, int>())
+                    DocBridge.SetStatusResist(wunit.GetUnitId(), s.Key, 0);
+                _resistGiven.Remove(wunit.GetUnitId());
+            }
             foreach (var other in Conf.Races)
                 if (other.Id != race.Id && wunit.GetLuck(other.Destiny) != null)
                     wunit.DelLuck(other.Destiny);
@@ -194,6 +207,9 @@ namespace MOD_tzPClH.Mod
                     wunit.AddProperty<int>(UnitPropertyEnum.Life, target - given);
                     Instance.LifeGiven[id] = target;
                 }
+                if (race.StatusResist != null && race.StatusResist.Count > 0 && _resistGiven.Add(id))
+                    foreach (var s in race.StatusResist)
+                        DocBridge.SetStatusResist(id, s.Key, s.Value);
                 var intim = wunit.GetDynProperty(UnitDynPropertyEnum.IntimRate);
                 if (_socialHooked.Add(intim.Pointer))
                 {
