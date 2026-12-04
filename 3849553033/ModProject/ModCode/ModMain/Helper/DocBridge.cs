@@ -61,17 +61,25 @@ namespace MOD_tzPClH.Helper
         /// <summary>Dao Essence of a unit (0: not ready).</summary>
         public static float GetEssence(string unitId) => Call<float>("GetEssence", unitId);
 
+        /// <summary>Source of the resistances of Myriad Races in Dao of Creation (DocApi 3: the sources do not overwrite each
+        /// other, e.g. a race and a constitution of Taoist).</summary>
+        public const string RESIST_SOURCE = "MyriadRaces.race";
+
         private static MethodInfo _setResist;
 
         /// <summary>A lasting resistance (0..100 %, 0 takes it off) of a unit to a status of the forged arts ("All": every
-        /// status; DocApi 2). Called for every unit at each load: the method is looked up once. False: not set.</summary>
+        /// status): DocApi 3 with the source of Myriad Races, DocApi 2 without one. Called for every unit at each load: the
+        /// method is looked up once (by its parameters: SetStatusResist has 2 overloads in DocApi 3). False: not set.</summary>
         public static bool SetStatusResist(string unitId, string status, int percent)
         {
             try
             {
                 if (_setResist == null && ApiVersion >= 2)
-                    _setResist = Api.GetMethod("SetStatusResist", BindingFlags.Public | BindingFlags.Static);
-                return _setResist?.Invoke(null, new object[] { unitId, status, percent }) is bool b && b;
+                    _setResist = Api.GetMethods(BindingFlags.Public | BindingFlags.Static)
+                        .Where(x => x.Name == "SetStatusResist").OrderByDescending(x => x.GetParameters().Length).FirstOrDefault();
+                if (_setResist == null) return false;
+                var args = _setResist.GetParameters().Length == 4 ? new object[] { RESIST_SOURCE, unitId, status, percent } : new object[] { unitId, status, percent };
+                return _setResist.Invoke(null, args) is bool b && b;
             }
             catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-DocBridge.SetStatusResist: {ex.Message}"); return false; }
         }

@@ -88,6 +88,9 @@ namespace MOD_tzPClH.Mod
             if (Conf.Races.Count == 0) return;
             _lifeByGrade = null;
             _resistGiven.Clear();
+            // the special stats of Taoist's battle pipeline: asked by Taoist when it computes them (again: replaced)
+            if (TaoistBridge.RegisterStatProvider(TAOIST_SOURCE, "mr_race", TaoistStatOf))
+                DebugHelper.WriteLine("MyriadRaces-Races: special stats given to Taoist (TaoistApi " + TaoistBridge.ApiVersion + ")");
             var n = 0;
             foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
             {
@@ -163,6 +166,7 @@ namespace MOD_tzPClH.Mod
                     DocBridge.SetStatusResist(wunit.GetUnitId(), s.Key, 0);
                 _resistGiven.Remove(wunit.GetUnitId());
             }
+            var changed = before?.Id != race.Id;
             foreach (var other in Conf.Races)
                 if (other.Id != race.Id && wunit.GetLuck(other.Destiny) != null)
                     wunit.DelLuck(other.Destiny);
@@ -170,6 +174,24 @@ namespace MOD_tzPClH.Mod
                 wunit.AddLuck(race.Destiny);
             Instance.Races[wunit.GetUnitId()] = race.Id;
             ApplyRace(wunit);
+            if (changed) TaoistBridge.InvalidateStats(wunit.GetUnitId());
+        }
+
+        // ------------------------------------------------------------------ special stats of Taoist
+
+        /// <summary>Source of the special stats of the races in Taoist (TaoistApi), shown there as the text mr_race.</summary>
+        public const string TAOIST_SOURCE = "MyriadRaces.race";
+
+        /// <summary>The provider of Taoist: the special stat of the race of a unit (RaceConfigs.TaoistStats; 0: none).</summary>
+        public static double TaoistStatOf(string unitId, string stat)
+        {
+            if (Instance == null || unitId == null || !Instance.Races.TryGetValue(unitId, out var raceId)) return 0d;
+            var race = Conf.Get(raceId);
+            if (race?.TaoistStats == null || !race.TaoistStats.TryGetValue(stat, out var s) || s == null) return 0d;
+            var grade = 0;
+            if (s.PerRealm != 0d)
+                try { grade = g.world?.unit?.GetUnit(unitId)?.GetGradeLvl() ?? 0; } catch { grade = 0; }
+            return RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, grade);
         }
 
         // ------------------------------------------------------------------ lifespan and social traits of the races

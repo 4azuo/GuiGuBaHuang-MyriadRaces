@@ -91,6 +91,23 @@ namespace UnitTests.MyriadRaces
             Check.None(errors, "unknown statuses or values out of 1..100");
         }
 
+        [TestMethod, Description("TaoistStats: names of the special stats of TaoistApi 1, values from the base of the stat (Flat, Base, Floor, Min)")]
+        public void TaoistStats_KnownStatsAndValues()
+        {
+            var names = new HashSet<string> { "Nullify", "EvadeChance", "EvadeChanceMax", "BlockChanceMax", "BlockDmg", "SCritChance", "SCritChanceMax",
+                "SCritDamage", "StealHp", "StealMp", "StealSp", "Manashield", "SkillCD", "ItemCD", "MinDamage", "SkillDamage", "RHp", "RMp", "RSp", "RDp", "SummonPower" };
+            var c = Conf();
+            Check.None(c.Races.SelectMany(r => (r.TaoistStats ?? new Dictionary<string, RaceConfigs.TaoistStat>()).Keys.Where(k => !names.Contains(k)).Select(k => $"{r.Id}: {k}")).ToList(), "unknown special stats of Taoist");
+            Check.True(c.Races.All(r => r.TaoistStats != null && r.TaoistStats.Count > 0), "every race has special stats of Taoist");
+            var nullify = c.Get("dragon").TaoistStats["Nullify"];
+            Check.Eq(1d, RaceConfigs.TaoistValue(nullify, 4), "dragon, realm 1 (base 4): floor(0.6) held at 1 charge");
+            Check.Eq(6d, RaceConfigs.TaoistValue(nullify, 40), "dragon, realm 10 (base 40): 6 charges");
+            Check.Eq(5d, RaceConfigs.TaoistValue(c.Get("human").TaoistStats["SkillCD"], 999), "human cooldowns: flat 5, whatever the base");
+            Check.Eq(-2.4d, RaceConfigs.TaoistValue(c.Get("demon").TaoistStats["EvadeChance"], 12), 1e-9, "a weakness: below 0, no minimum");
+            Check.Eq(1.5d, RaceConfigs.TaoistValue(c.Get("spirit").TaoistStats["RMp"], 1d, 10), 1e-9, "spirit MP regeneration: the base + 0.05 a realm");
+            Check.Eq(2d, RaceConfigs.TaoistValue(c.Get("ghost").TaoistStats["EvadeChance"], 0d), 1e-9, "ghost evasion with no wind basis: the flat 2 points");
+        }
+
         [TestMethod, Description("Influence grows with the realm, the post in the sect and the reputation (capped)")]
         public void Influence_GrowsWithRealmPostReputation()
         {

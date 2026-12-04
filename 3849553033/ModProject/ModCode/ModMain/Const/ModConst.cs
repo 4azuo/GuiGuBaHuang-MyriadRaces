@@ -11,7 +11,7 @@ namespace MOD_tzPClH.Const
         public const string MODLIB_REQUIRED_VERSION = "2.3.16";
         /// <summary>Lowest version of the DocApi of Dao of Creation this mod needs (warning on the title screen when
         /// Dao of Creation is missing or older).</summary>
-        public const int DOC_API_REQUIRED_VERSION = 2;
+        public const int DOC_API_REQUIRED_VERSION = 3;
 
         //Events
         public const string UI_TITLE_SCREEN_EVENT = "MR_UITitleScreenEvent";

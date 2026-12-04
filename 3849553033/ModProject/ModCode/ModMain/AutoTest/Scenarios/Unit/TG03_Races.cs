@@ -65,6 +65,15 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                         var got = race.StatusResist.ToDictionary(s => s.Key, s => DocBridge.Call<int>("GetStatusResist", w.GetUnitId(), s.Key));
                         c.Assert(race.StatusResist.All(s => got[s.Key] == s.Value), $"{race.Id} {w.GetName()}: resistances in Dao of Creation {string.Join(", ", got.Select(s => $"{s.Key} {s.Value}"))}");
                     }
+                    if (TaoistBridge.ApiVersion < 1) c.Info("Taoist without its TaoistApi: no special stats of the races");
+                    else foreach (var race in RaceEvent.Conf.Races)
+                    {
+                        var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race.Id);
+                        if (w == null) continue;
+                        var got = race.TaoistStats.ToDictionary(s => s.Key, s => TaoistBridge.GetStatBonus(w.GetUnitId(), s.Key));
+                        var want = race.TaoistStats.ToDictionary(s => s.Key, s => RaceConfigs.TaoistValue(s.Value, s.Value.Base != 0d ? TaoistBridge.GetStatBase(w.GetUnitId(), s.Key) : 0d, w.GetGradeLvl()));
+                        c.Assert(want.All(s => System.Math.Abs(got[s.Key] - s.Value) < 1e-6), $"{race.Id} {w.GetName()} (realm {w.GetGradeLvl()}): special stats in Taoist {string.Join(", ", got.Select(s => $"{s.Key} {s.Value:0.##}"))}");
+                    }
                     foreach (var (race, intim) in new[] { ("human", true), ("devil", false) })
                     {
                         var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race);
@@ -74,6 +83,23 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                         var pct = intim ? RaceEvent.Conf.Get(race).IntimRate : RaceEvent.Conf.Get(race).HateRate;
                         c.AssertEqual((int)System.Math.Round(d.baseValue * (1 + pct / 100d)), d.value, $"{race}: the rate of {(intim ? "intimacy" : "hatred")} raised once by {pct}%");
                     }
+                })
+                .Step("percent bases of a destiny", c =>
+                {
+                    // the bases in % of the race destiny (basWpAll_0_8): the blade basis of a demon beast with and without it
+                    var w = ModMain.Store.WUnits.Where(x => x != null && !x.isDie && !x.IsPlayer() && RaceEvent.GetRaceId(x) == "demon")
+                        .OrderByDescending(x => System.Math.Min(x.GetDynProperty(UnitDynPropertyEnum.BasisBlade).value, x.GetDynProperty(UnitDynPropertyEnum.BasisFire).value)).FirstOrDefault();
+                    if (w == null) { c.Info("no demon beast NPC"); return; }
+                    var destiny = RaceEvent.Conf.Get("demon").Destiny;
+                    var with = w.GetDynProperty(UnitDynPropertyEnum.BasisBlade).value;
+                    var spiritWith = w.GetDynProperty(UnitDynPropertyEnum.BasisFire).value;
+                    w.DelLuck(destiny);
+                    var without = w.GetDynProperty(UnitDynPropertyEnum.BasisBlade).value;
+                    var spiritWithout = w.GetDynProperty(UnitDynPropertyEnum.BasisFire).value;
+                    w.AddLuck(destiny);
+                    c.Info($"demon {w.GetName()}: blade basis {without} -> {with}, fire basis {spiritWithout} -> {spiritWith}");
+                    c.Assert(with > without && spiritWith < spiritWithout, "the race destiny raises the martial bases and lowers the spirit bases in %");
+                    c.Assert(w.GetLuck(destiny) != null, "the destiny given back");
                 })
                 .Step("ask the player", c =>
                 {

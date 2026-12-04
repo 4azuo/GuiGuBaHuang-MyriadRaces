@@ -37,6 +37,7 @@
     <Compile Include="Const\ModConst.cs" />
     <Compile Include="Object\ModStts.cs" />
     <Compile Include="Helper\DocBridge.cs" />
+    <Compile Include="Helper\TaoistBridge.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
     <Compile Include="Object\RaceConfigs.cs" />

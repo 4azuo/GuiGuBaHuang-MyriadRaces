@@ -54,9 +54,10 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
 - **B. Code of Myriad Races** (`RaceEvent.ApplyRace`): lifespan = `LifePerRealm` % of the lifespan each realm reached gives
   (RoleGrade `growAddLife`; given once, the difference at each new realm: `LifeGiven`); rates of intimacy / hatred
   (`IntimRate` / `HateRate` % of the unit's own rate, a handler on the DynInt).
-- **C. Battle pipeline of Taoist** (needs a Taoist API, Taoist becomes a required mod): nullify, evasion, super crit,
-  life steal, mana shield, block, cooldowns. Not made yet.
-- **D. Statuses of Dao of Creation** (`StatusResist`, DocApi 2 `SetStatusResist`, Dao of Creation 1.1.6): a lasting resistance of the unit to some statuses of the forged arts, given again at each load.
+- **C. Battle pipeline of Taoist** (`TaoistStats`, TaoistApi 1: a provider of the source `MyriadRaces.race`, values =
+  Flat + Base x the base of the stat, what a refine slot scales): nullify charges, evasion, block, super crit, life steal,
+  mana shield, regeneration, cooldowns; Taoist adds the sources and caps them. Taoist optional until TaoistApi is released.
+- **D. Statuses of Dao of Creation** (`StatusResist`, DocApi 3 `SetStatusResist` of the source `MyriadRaces.race`, Dao of Creation 1.1.6): a lasting resistance of the unit to some statuses of the forged arts, given again at each load.
 
 | Race | Strengths | Weaknesses | Lifespan / realm | NPCs |
 |---|---|---|---|---|

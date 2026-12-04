@@ -16,14 +16,14 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 ## Dao of Creation
 
 - DocApi: give a martial art **from a design** (a `DOC1:` code) to a unit: needed only for the in-game download of the
-  website library (the mod gives no race art). In the Dao of Creation repository first (`DocApi.VERSION` 3), then
+  website library (the mod gives no race art). In the Dao of Creation repository first (`DocApi.VERSION` 4), then
   `DOC_API_REQUIRED_VERSION` here.
 
 ## Phase 1 (mod)
 
-- Races: done (`RaceEvent`; layers A, B, D of [00-Ideas.md](00-Ideas.md) section 4). Layer C (battle pipeline of Taoist:
-  nullify, evasion, super crit, life steal, mana shield, block, cooldowns) waits for an API of Taoist (Taoist is busy with
-  other features); then Taoist becomes a required mod (Workshop required items, title screen check).
+- Races: done (`RaceEvent`; layers A to D of [00-Ideas.md](00-Ideas.md) section 4). When TaoistApi 1 is released: Taoist a
+  required mod (Workshop required items, title screen check). Balance of the special stats with the Taoist session (the
+  bases of SCritChance and EvadeChance are small at low realms).
   To check in play: the balance of the stats, the share of the races among the NPCs.
 - A race panel: the race of the player, the relations of the races (`RaceEvent.Relations`).
 - Conflicts between races (events from the relations): v0.2.

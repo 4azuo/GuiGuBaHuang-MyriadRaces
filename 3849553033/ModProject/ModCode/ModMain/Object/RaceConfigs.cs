@@ -30,6 +30,31 @@ namespace MOD_tzPClH.Object
             /// <summary>Lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi.StatusNames:
             /// Burn, Poison, Bleed, Chill, Freeze, Paralyze, Stun, ArmorBreak, Weaken, Knockback, Seal, Root, Blind; All).</summary>
             public Dictionary<string, int> StatusResist { get; set; } = new Dictionary<string, int>();
+            /// <summary>Special stats of the battle pipeline of Taoist (TaoistApi.StatNames: Nullify, EvadeChance, BlockChanceMax,
+            /// SCritChance, StealHp, Manashield, SkillCD...): a share of the base of the stat and / or a flat value.</summary>
+            public Dictionary<string, TaoistStat> TaoistStats { get; set; } = new Dictionary<string, TaoistStat>();
+        }
+
+        /// <summary>A special stat of Taoist given by a race: Flat + Base x the base of the stat for the unit
+        /// (TaoistApi.GetStatBase: what a refine slot scales) + PerRealm x the realm; Floor: rounded down (charges);
+        /// Min: at least this (when the value is above 0).</summary>
+        public class TaoistStat
+        {
+            public double Base { get; set; }
+            public double Flat { get; set; }
+            public double PerRealm { get; set; }
+            public bool Floor { get; set; }
+            public double Min { get; set; }
+        }
+
+        /// <summary>The value of a special stat of Taoist from its rule and the base of the stat for the unit.</summary>
+        public static double TaoistValue(TaoistStat s, double statBase, int grade = 0)
+        {
+            if (s == null) return 0d;
+            var v = s.Flat + s.Base * statBase + s.PerRealm * grade;
+            if (s.Floor) v = Math.Floor(v);
+            if (s.Min > 0d && (s.Base > 0d || s.Flat > 0d || s.PerRealm > 0d)) v = Math.Max(s.Min, v);
+            return v;
         }
 
         /// <summary>

@@ -1,18 +1,27 @@
 # Myriad Races (万族 / Vạn Tộc) — a mod for Gui Gu Ba Huang (鬼谷八荒 / Tale of Immortal)
 
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033)
+[![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 
-> Status: **early development** (v0.1.0: the project skeleton). The ideas are in [docs/MyriadRaces/00-Ideas.md](docs/MyriadRaces/00-Ideas.md).
+> Status: **early development** (v0.1.0). The features are listed in [docs/MyriadRaces/01-Features.md](docs/MyriadRaces/01-Features.md),
+> the ideas in [docs/MyriadRaces/00-Ideas.md](docs/MyriadRaces/00-Ideas.md).
 
-Myriad Races adds **races** to the world. Each race has its own martial arts (made with [Dao of Creation](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation)) and its own way to grow.
-Later, a **community website** will let players share their Dao of Creation arts and see statistics of the factions.
+Myriad Races adds **6 races** to the world: Human, Demon Beast, Devil, Spirit, Dragon, Ghost. Every cultivator has one,
+shown as a destiny: its strengths and weaknesses, the lifespan its realms give, resistances to the statuses of
+[Dao of Creation](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation), special battle stats with
+[Taoist](https://github.com/4azuo/GuiGuBaHuang-Taoist). You choose your race once, after entering the game; the
+relations between the races follow what their cultivators think of each other. Later, a **community website** will let
+players share their Dao of Creation arts.
+
+Myriad Races is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
 
 ## Requirements
 
-1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.3.12 or newer), at the **TOP of your mod list**.
-2. [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) (the race arts are built on it).
+1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.3.16 or newer), at the **TOP of your mod list**.
+2. [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) (v1.1.6 or newer: the resistances of the races).
 3. [Myriad Races](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033).
-
+4. Recommended: [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078) (with its TaoistApi: the special battle stats of the races).
 ## Repository
 
 | Folder | What |
