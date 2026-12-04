@@ -1,0 +1,127 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Las opciones se aplican en la próxima carga del mundo. Las razas ya asignadas se mantienen; las probabilidades cuentan para los PNJ nuevos."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Jugador"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Razas de los PNJ nuevos"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Fuerza de las razas"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Relaciones"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Elegir mi raza"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Activado: una ventana te deja elegir tu raza al entrar en el juego. Desactivado: recibes una raza al azar, como un PNJ."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Humanos"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Bestias demoníacas"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diablos"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Espíritus"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Dragones"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Fantasmas"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Peso de esta raza entre los PNJ nuevos (los pesos no tienen que sumar 100; 0: ninguno)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Rasgos de combate (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Multiplica las estadísticas de combate especiales que las razas obtienen mediante Taoist (evasión, bloqueo, supercrítico, robo de vida, escudo de maná, anulación...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Resistencias a estados (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Multiplica las resistencias de las razas a los estados de las artes forjadas (veneno, sangrado, frío, aturdimiento...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Longevidad de los reinos"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Multiplica la longevidad que las razas dan (o quitan) en cada reino."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Afecto y odio"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Multiplica cuánto más rápido las razas hacen amigos (humanos) o enemigos (diablos, dragones)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Inercia de las relaciones"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Peso de las relaciones iniciales de las razas frente a lo que sus cultivadores piensan unos de otros: cuanto más alto, más lento cambian las relaciones."
+	}
+]

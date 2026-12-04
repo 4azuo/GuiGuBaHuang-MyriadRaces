@@ -1,0 +1,127 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Optiones proxima mundi lectione valent. Gentes iam datae manent; casus novis NPC valent."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Lusor"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Gentes novorum NPC"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Robur gentium"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Necessitudines"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Gentem meam eligere"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Actum: post ingressum fenestra te gentem eligere sinit. Inactum: gentem fortuitam accipis, ut NPC."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Homines"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Bestiae daemoniacae"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diaboli"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Spiritus"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Dracones"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Umbrae"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Pondus huius gentis inter novos NPC (pondera summam 100 facere non debent; 0: nullus)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Proprietates pugnae (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Multiplicat proprias pugnae vires quas gentes per Taoist accipiunt (vitatio, obstructio, ictus summus, suctio vitae, scutum manae, irritatio...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Resistentiae statuum (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Multiplicat resistentias gentium contra status artium fabricatarum (venenum, sanguinis fluxus, frigus, stupor...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Aetas regnorum"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Multiplicat aetatem quam gentes in quoque regno dant (vel adimunt)."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Amicitia et odium"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Multiplicat quanto celerius gentes amicos (homines) vel hostes (diaboli, dracones) faciant."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Inertia necessitudinum"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Pondus necessitudinum initialium gentium contra id quod cultores inter se sentiunt: quo altius, eo tardius necessitudines mutantur."
+	}
+]

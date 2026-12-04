@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Mensch"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Rasse: Mensch. Einsicht +15, EXP +10%, Glück +10, Zuneigung wächst 15% schneller; Max. LP -5%, ANG -5%. Mit Taoist: Abklingzeiten -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Schwach im Körper, aber flink im Geist: Menschen erlernen jede Kunst und gehen jeden Dao."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Dämonenbestie"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Rasse: Dämonenbestie. Max. LP +20%, VER +15%, Kampfbasen +8%, Kampfresistenz +10%, LP-Regeneration +20%, Gift- und Blutungsresistenz 25%, Lebensspanne je Reich +10%; Einsicht -15, Geistbasen -8%, Max. MP -10%, Geistresistenz -10%. Mit Taoist: Blockchance und geblockter Schaden höher, Ausweichen niedriger."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Bestien, die das Qi von Himmel und Erde tranken: ein Körper aus Eisen, Menschengestalt erst mit dem Reich."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Teufel"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Rasse: Teufel. ANG +15%, Krit +15%, Krit-Schaden +20; VER -15%, Max. LP -10%, Hass wächst 20% schneller. Mit Taoist: Lebensraub, Superkrit-Chance; schwächerer Manaschild."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Teufel tauschen ihr eigenes Blut gegen Macht: Sie schlagen zuerst und am härtesten zu und bluten dafür."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Geist"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Rasse: Geist. Max. MP +25%, Geistbasen +10%, Geistresistenz +10%, MP-Regeneration +20%, Kälte-, Frost- und Lähmungsresistenz 20%, Lebensspanne je Reich +5%; Max. LP -15%, VER -10%, Kampfbasen -8%, Kampfresistenz -10%. Mit Taoist: Manaschild, MP-Regeneration; Blockchance niedriger."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Aus den Elementen geboren, beherrschen Geister Zauber mühelos, doch ihre Körper sind dünn wie Nebel."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Drache"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Rasse: Drache. ANG, VER, Max. LP +10%, Kampf- und Geistresistenz +15%, Krit-Resistenz +15%, Betäubungs-, Rückstoß- und Fesselresistenz 30%, Lebensspanne je Reich +30%; EXP -30%, Einsicht -10, Hass wächst 10% schneller. Mit Taoist: Seine Schuppen annullieren die ersten Treffer eines Kampfes."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Selten und stolz sind Drachen in allem stark, doch ihr langes Blut erklimmt die Reiche nur langsam."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Gespenst"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Rasse: Gespenst. Bewegungstempo +25%, Gift- und Blutungsresistenz 50%; Max. LP -10%, VER -10%, LP-Regeneration -20%, Geistresistenz -10%, Lebensspanne je Reich -15%. Mit Taoist: Ausweichen und seine Grenze, Superkrit-Schaden; geblockter Schaden niedriger."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Halb in der Welt der Toten bewegen sich Gespenster ungesehen und schlagen aus den Schatten zu, doch der Nahkampf zehrt sie auf."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Jedes Wesen unter dem Himmel gehört einer Rasse an, und sein Blut formt seinen Dao. Welches Blut fließt in dir?\n(Deine Rasse kann später nicht geändert werden.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Den Dao als {0} gehen"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Die anderen Rassen ansehen"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Das Blut der {0} erwacht in dir. Deine Rasse erscheint unter deinen Schicksalen."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Andere Rassen..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Rasse"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Weiter"
+	}
+]

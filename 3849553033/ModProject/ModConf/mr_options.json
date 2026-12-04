@@ -1,0 +1,123 @@
+{
+    "Title":  "mr_opt_title",
+    "Note":  "mr_opt_note",
+    "Options":  [
+                    {
+                        "Key":  "Races.AskPlayer",
+                        "Type":  "bool",
+                        "Label":  "mr_opt_ask",
+                        "Group":  "mr_opt_g_player",
+                        "Desc":  "mr_opt_ask_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceHuman",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_human",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceDemon",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_demon",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceDevil",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_devil",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceSpirit",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_spirit",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceDragon",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_dragon",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.ChanceGhost",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  100,
+                        "Step":  1,
+                        "Label":  "mr_opt_chance_ghost",
+                        "Group":  "mr_opt_g_npcs",
+                        "Desc":  "mr_opt_chance_desc"
+                    },
+                    {
+                        "Key":  "Races.StatScale",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  3,
+                        "Step":  0.1,
+                        "Label":  "mr_opt_stats",
+                        "Group":  "mr_opt_g_strength",
+                        "Desc":  "mr_opt_stats_desc"
+                    },
+                    {
+                        "Key":  "Races.ResistScale",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  2,
+                        "Step":  0.1,
+                        "Label":  "mr_opt_resist",
+                        "Group":  "mr_opt_g_strength",
+                        "Desc":  "mr_opt_resist_desc"
+                    },
+                    {
+                        "Key":  "Races.LifeScale",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  3,
+                        "Step":  0.1,
+                        "Label":  "mr_opt_life",
+                        "Group":  "mr_opt_g_strength",
+                        "Desc":  "mr_opt_life_desc"
+                    },
+                    {
+                        "Key":  "Races.SocialScale",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  3,
+                        "Step":  0.1,
+                        "Label":  "mr_opt_social",
+                        "Group":  "mr_opt_g_world",
+                        "Desc":  "mr_opt_social_desc"
+                    },
+                    {
+                        "Key":  "Races.RelationWeight",
+                        "Type":  "float",
+                        "Min":  0,
+                        "Max":  500,
+                        "Step":  10,
+                        "Label":  "mr_opt_relweight",
+                        "Group":  "mr_opt_g_world",
+                        "Desc":  "mr_opt_relweight_desc"
+                    }
+                ]
+}

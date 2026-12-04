@@ -1,0 +1,22 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Myriad Races {0} in ModLib {1} non sustinetur!\nQuaeso ModLib {2} vel recentius institue."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Monitio"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Quaeque gens suum Dao ambulat: vires, infirmitates, aetatem, amicos et hostes. Auxilium tuum novas gentes et situm communitatis affert."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Myriad Races {0} Dao of Creation requirit (eius API {2} vel recentius; inventum: {1})!\nQuaeso Dao of Creation in Steam Workshop subscribe et id activa."
+	}
+]

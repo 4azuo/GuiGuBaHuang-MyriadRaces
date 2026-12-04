@@ -1,0 +1,22 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Vạn Tộc {0} không được hỗ trợ trong ModLib {1}!\nHãy cài ModLib {2} trở lên."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Cảnh báo"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Mỗi tộc đi trên đạo riêng: điểm mạnh, điểm yếu, tuổi thọ, bạn và thù. Sự ủng hộ của bạn sẽ mang đến các tộc mới và trang web cộng đồng."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Vạn Tộc {0} cần Dao of Creation (API {2} trở lên; đang có: {1})!\nHãy đăng ký Dao of Creation trên Steam Workshop và bật nó."
+	}
+]

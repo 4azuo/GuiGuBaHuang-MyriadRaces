@@ -1,0 +1,127 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Les options s'appliquent au prochain chargement du monde. Les races déjà données restent ; les chances valent pour les nouveaux PNJ."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Joueur"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Races des nouveaux PNJ"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Force des races"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Relations"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Choisir ma race"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Activé : une fenêtre vous laisse choisir votre race en entrant dans le jeu. Désactivé : vous recevez une race au hasard, comme un PNJ."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Humains"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Bêtes démoniaques"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diables"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Esprits"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Dragons"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Fantômes"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Poids de cette race parmi les nouveaux PNJ (la somme n'a pas à faire 100 ; 0 : aucun)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Traits de combat (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Multiplie les statistiques de combat spéciales que les races reçoivent par Taoist (esquive, blocage, super critique, vol de vie, bouclier de mana, annulation...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Résistances aux états (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Multiplie les résistances des races aux états des arts forgés (poison, saignement, froid, étourdissement...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Longévité des royaumes"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Multiplie la longévité que les races donnent (ou retirent) à chaque royaume."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Affection et haine"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Multiplie la vitesse à laquelle les races se font des amis (humains) ou des ennemis (diables, dragons)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Inertie des relations"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Poids des relations de départ des races face à ce que leurs cultivateurs pensent les uns des autres : plus il est haut, plus les relations changent lentement."
+	}
+]

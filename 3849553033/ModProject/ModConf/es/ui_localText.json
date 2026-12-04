@@ -1,0 +1,22 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "¡Myriad Races {0} no es compatible con ModLib {1}!\nInstala ModLib {2} o superior."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Advertencia"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Cada raza recorre su propio Dao: sus fortalezas, sus debilidades, su longevidad, sus amigos y enemigos. Tu apoyo trae nuevas razas y el sitio web de la comunidad."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "¡Myriad Races {0} necesita Dao of Creation (su API {2} o superior; encontrada: {1})!\nSuscríbete a Dao of Creation en el Steam Workshop y actívalo."
+	}
+]

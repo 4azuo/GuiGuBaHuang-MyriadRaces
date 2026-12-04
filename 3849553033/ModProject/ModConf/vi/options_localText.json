@@ -1,0 +1,127 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Vạn Tộc"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Các tùy chọn áp dụng từ lần tải thế giới tiếp theo. Chủng tộc đã có sẽ giữ nguyên; tỉ lệ chỉ tính cho NPC mới."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Người chơi"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Chủng tộc của NPC mới"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Sức mạnh các tộc"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Quan hệ"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Tự chọn chủng tộc"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Bật: sau khi vào game, một cửa sổ cho bạn chọn chủng tộc. Tắt: bạn nhận một chủng tộc ngẫu nhiên như NPC."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Nhân tộc"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Yêu tộc"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Ma tộc"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Linh tộc"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Long tộc"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Quỷ tộc"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Trọng số của tộc này trong các NPC mới (tổng không cần bằng 100; 0: không có)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Đặc tính chiến đấu (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Nhân hệ số các chỉ số chiến đấu đặc biệt mà các tộc nhận qua Taoist (né, đỡ, siêu chí mạng, hút máu, khiên linh lực, vô hiệu...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Kháng trạng thái (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Nhân hệ số kháng của các tộc với trạng thái của võ học tự sáng tạo (độc, chảy máu, lạnh, choáng...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Tuổi thọ theo cảnh giới"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Nhân hệ số tuổi thọ mà các tộc cộng (hoặc trừ) ở mỗi cảnh giới."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Hảo cảm và thù hận"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Nhân hệ số tốc độ các tộc kết bạn (Nhân tộc) hoặc gây thù (Ma tộc, Long tộc)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Quán tính của quan hệ"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Trọng số của quan hệ ban đầu giữa các tộc so với cảm nhận của tu sĩ với nhau: càng cao, quan hệ thay đổi càng chậm."
+	}
+]

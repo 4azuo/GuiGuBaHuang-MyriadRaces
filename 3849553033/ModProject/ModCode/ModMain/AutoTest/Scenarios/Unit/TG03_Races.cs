@@ -52,9 +52,16 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     {
                         var want = RaceConfigs.LifeBonus(RaceEvent.GetRace(x), RaceEvent.LifeByGrade, x.GetGradeLvl());
                         var given = RaceEvent.Instance.LifeGiven.TryGetValue(x.GetUnitId(), out var v) ? v : 0;
-                        return want != given;
+                        // a race that takes lifespan stops at MinLifeLeft months left
+                        var left = x.GetProperty<int>(UnitPropertyEnum.Life) - x.GetProperty<int>(UnitPropertyEnum.Age);
+                        return want != given && !(given > want && left <= RaceEvent.Conf.MinLifeLeft);
                     }).Select(x => x.GetName()).ToList();
                     c.Assert(wrong.Count == 0, $"every NPC has the lifespan of its race and realm ({npcs.Count} NPCs; wrong: {string.Join(", ", wrong.Take(5))})");
+                    var ghosts = npcs.Where(x => RaceEvent.GetRaceId(x) == "ghost").ToList();
+                    var lefts = ghosts.Select(x => (x.GetProperty<int>(UnitPropertyEnum.Life) - x.GetProperty<int>(UnitPropertyEnum.Age)) / 12).OrderBy(x => x).ToList();
+                    c.Info($"ghosts: {ghosts.Count}, years left min {lefts.FirstOrDefault()} / median {(lefts.Count > 0 ? lefts[lefts.Count / 2] : 0)}; lifespan held at {RaceEvent.Conf.MinLifeLeft} months left since the load: {RaceEvent.LifeHeld}; by realm: "
+                        + string.Join(", ", ghosts.GroupBy(x => x.GetGradeLvl()).OrderBy(gr => gr.Key).Select(gr => $"{gr.Key}: {gr.Count()}")));
+                    c.Assert(ghosts.All(x => x.GetProperty<int>(UnitPropertyEnum.Life) - x.GetProperty<int>(UnitPropertyEnum.Age) > 0), "no ghost is left without lifespan by its race");
                     var dragon = npcs.Where(x => RaceEvent.GetRaceId(x) == "dragon").OrderByDescending(x => x.GetGradeLvl()).FirstOrDefault();
                     if (dragon != null)
                         c.Info($"dragon {dragon.GetName()}, realm {dragon.GetGradeLvl()}: +{(RaceEvent.Instance.LifeGiven.TryGetValue(dragon.GetUnitId(), out var lg) ? lg : 0)} months, lifespan {dragon.GetProperty<int>(UnitPropertyEnum.Life) / 12} years");
@@ -62,17 +69,22 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     {
                         var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race.Id);
                         if (w == null) continue;
-                        var got = race.StatusResist.ToDictionary(s => s.Key, s => DocBridge.Call<int>("GetStatusResist", w.GetUnitId(), s.Key));
-                        c.Assert(race.StatusResist.All(s => got[s.Key] == s.Value), $"{race.Id} {w.GetName()}: resistances in Dao of Creation {string.Join(", ", got.Select(s => $"{s.Key} {s.Value}"))}");
+                        var got = race.StatusResist.ToDictionary(s => s.Key, s => DocBridge.Call<int>("GetStatusResist", DocBridge.RESIST_SOURCE, w.GetUnitId(), s.Key));
+                        c.Assert(race.StatusResist.All(s => got[s.Key] == s.Value), $"{race.Id} {w.GetName()}: resistances of the race (its source) in Dao of Creation {string.Join(", ", got.Select(s => $"{s.Key} {s.Value}"))}");
                     }
                     if (TaoistBridge.ApiVersion < 1) c.Info("Taoist without its TaoistApi: no special stats of the races");
                     else foreach (var race in RaceEvent.Conf.Races)
                     {
                         var w = npcs.FirstOrDefault(x => RaceEvent.GetRaceId(x) == race.Id);
                         if (w == null) continue;
-                        var got = race.TaoistStats.ToDictionary(s => s.Key, s => TaoistBridge.GetStatBonus(w.GetUnitId(), s.Key));
+                        // the part of the race: Taoist adds its own sources (constitutions, body refining...) to GetStatBonus
+                        var got = race.TaoistStats.ToDictionary(s => s.Key, s => RaceEvent.TaoistStatOf(w.GetUnitId(), s.Key));
+                        var total = race.TaoistStats.ToDictionary(s => s.Key, s => TaoistBridge.GetStatBonus(w.GetUnitId(), s.Key));
                         var want = race.TaoistStats.ToDictionary(s => s.Key, s => RaceConfigs.TaoistValue(s.Value, s.Value.Base != 0d ? TaoistBridge.GetStatBase(w.GetUnitId(), s.Key) : 0d, w.GetGradeLvl()));
-                        c.Assert(want.All(s => System.Math.Abs(got[s.Key] - s.Value) < 1e-6), $"{race.Id} {w.GetName()} (realm {w.GetGradeLvl()}): special stats in Taoist {string.Join(", ", got.Select(s => $"{s.Key} {s.Value:0.##}"))}");
+                        c.Assert(want.All(s => System.Math.Abs(got[s.Key] - s.Value) < 1e-6), $"{race.Id} {w.GetName()} (realm {w.GetGradeLvl()}): special stats of the race {string.Join(", ", got.Select(s => $"{s.Key} {s.Value:0.##}"))}; every source in Taoist: {string.Join(", ", total.Select(s => $"{s.Key} {s.Value:0.##}"))}");
+                        var inTaoist = race.TaoistStats.ToDictionary(s => s.Key, s => TaoistBridge.GetStatBonus(RaceEvent.TAOIST_SOURCE, w.GetUnitId(), s.Key));
+                        if (inTaoist.Values.Any(x => x == null)) c.Info("Taoist without GetStatBonus(source, ...): the part of the races not read back");
+                        else c.Assert(got.All(s => System.Math.Abs(inTaoist[s.Key].Value - s.Value) < 1e-6), $"{race.Id}: Taoist counts the values of the race (source {RaceEvent.TAOIST_SOURCE})");
                     }
                     foreach (var (race, intim) in new[] { ("human", true), ("devil", false) })
                     {

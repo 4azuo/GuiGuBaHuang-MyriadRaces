@@ -50,6 +50,7 @@
     <Compile Include="AutoTest\Scenarios\Core\TG01_ModMain.cs" />
     <Compile Include="AutoTest\Scenarios\Core\TG02_DaoOfCreation.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG03_Races.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG04_RaceLifecycle.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

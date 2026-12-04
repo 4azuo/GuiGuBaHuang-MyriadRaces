@@ -4,6 +4,8 @@
 	// IntimRate / HateRate: % of the unit's own rate of intimacy / hatred added (or taken)
 	// StatusResist: lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi 3, source MyriadRaces.race)
 	// TaoistStats: special stats of Taoist (TaoistApi 1): Flat + Base x the base of the stat (what a refine slot scales) + PerRealm x the realm; Floor, Min
+	// a race that takes lifespan leaves a unit at least this many months to live
+	"MinLifeLeft": 60,
 	"Races": [
 		{ "Id": "human", "Destiny": 384955310, "NpcChance": 45, "LifePerRealm": 0, "IntimRate": 15, "HateRate": 0,
 			"TaoistStats": { "SkillCD": { "Flat": 5 }, "ItemCD": { "Flat": 5 } } },

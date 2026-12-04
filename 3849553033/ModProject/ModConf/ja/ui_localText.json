@@ -1,0 +1,22 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "万族 {0} は ModLib {1} に対応していません！\nModLib {2} 以上をインストールしてください。"
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "警告"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "万族はそれぞれの道を歩む：長所、短所、寿命、友と敵。あなたの支援が新たな種族とコミュニティサイトをもたらします。"
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "万族 {0} には Dao of Creation が必要です（API {2} 以上；検出：{1}）！\nSteam Workshop で Dao of Creation を購読して有効にしてください。"
+	}
+]

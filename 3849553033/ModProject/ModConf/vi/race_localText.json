@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Nhân tộc"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Chủng tộc: Nhân tộc. Ngộ tính +15, tu vi +10%, khí vận +10, hảo cảm tăng nhanh hơn 15%; sinh lực tối đa -5%, công -5%. Với Taoist: hồi chiêu -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Thân yếu nhưng trí nhanh, Nhân tộc học được mọi võ học và đi được mọi đạo."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Yêu tộc"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Chủng tộc: Yêu tộc. Sinh lực tối đa +20%, thủ +15%, gốc võ +8%, kháng võ +10%, hồi sinh lực +20%, kháng độc và chảy máu 25%, tuổi thọ mỗi cảnh giới +10%; ngộ tính -15, gốc linh -8%, linh lực tối đa -10%, kháng linh -10%. Với Taoist: tăng tỉ lệ đỡ và sát thương đỡ, giảm né."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Dã thú hấp thụ linh khí trời đất: thân cứng như sắt, chỉ hóa hình người khi cảnh giới đủ cao."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Ma tộc"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Chủng tộc: Ma tộc. Công +15%, chí mạng +15%, sát thương chí mạng +20; thủ -15%, sinh lực tối đa -10%, thù hận tăng nhanh hơn 20%. Với Taoist: hút máu, tỉ lệ siêu chí mạng; khiên linh lực yếu hơn."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Ma tộc đổi máu lấy sức mạnh: ra tay trước và mạnh nhất, rồi đổ máu vì điều đó."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Linh tộc"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Chủng tộc: Linh tộc. Linh lực tối đa +25%, gốc linh +10%, kháng linh +10%, hồi linh lực +20%, kháng lạnh, đóng băng và tê liệt 20%, tuổi thọ mỗi cảnh giới +5%; sinh lực tối đa -15%, thủ -10%, gốc võ -8%, kháng võ -10%. Với Taoist: khiên linh lực, hồi linh lực; giảm tỉ lệ đỡ."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Sinh ra từ ngũ hành, Linh tộc điều khiển pháp thuật dễ dàng, nhưng thân thể mỏng như sương."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Long tộc"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Chủng tộc: Long tộc. Công, thủ, sinh lực tối đa +10%, kháng võ và kháng linh +15%, kháng chí mạng +15%, kháng choáng, đẩy lùi và trói 30%, tuổi thọ mỗi cảnh giới +30%; tu vi -30%, ngộ tính -10, thù hận tăng nhanh hơn 10%. Với Taoist: vảy rồng vô hiệu những đòn đầu tiên của trận đấu."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Hiếm và kiêu ngạo, Long tộc mạnh về mọi mặt, nhưng huyết mạch lâu dài khiến việc vượt cảnh giới chậm chạp."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Quỷ tộc"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Chủng tộc: Quỷ tộc. Tốc độ di chuyển +25%, kháng độc và chảy máu 50%; sinh lực tối đa -10%, thủ -10%, hồi sinh lực -20%, kháng linh -10%, tuổi thọ mỗi cảnh giới -15%. Với Taoist: né và giới hạn né, sát thương siêu chí mạng; giảm sát thương đỡ."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Nửa thân ở cõi chết, Quỷ tộc di chuyển vô hình và tấn công từ bóng tối, nhưng cận chiến sẽ bào mòn họ."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Mọi sinh linh dưới trời đều thuộc về một tộc, và huyết mạch định nên đạo của nó. Trong ngươi chảy dòng máu nào?\n(Chủng tộc không thể thay đổi về sau.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Bước trên đạo với thân phận {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Xem các tộc khác"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Huyết mạch {0} thức tỉnh trong ngươi. Chủng tộc của ngươi hiện trong mệnh cách."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Các tộc khác..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Chủng tộc"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Tiếp tục"
+	}
+]

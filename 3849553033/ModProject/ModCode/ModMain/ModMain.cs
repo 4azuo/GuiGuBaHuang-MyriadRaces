@@ -33,10 +33,23 @@ namespace MOD_tzPClH
         /// <summary>World lists (units, towns, schools): the store of the mod when set, else the one of ModLib.</summary>
         public static ModLib.Object.ParameterStore Store => ModObj?.ParameterStore ?? ModLib.Mod.ModMaster.ModObj?.ParameterStore;
 
-        /// <summary>mod_configs.json; again at every world load.</summary>
+        /// <summary>
+        /// mod_configs.json, then the options the player chose (ModConf/mr_options.json: Taoist S&amp;M Configs, or the values
+        /// file of the global cache folder: ModOptionsHelper.ValuesFilePath). Again at every world load: the options may have
+        /// been changed on the title screen.
+        /// </summary>
         public void LoadSettings(string modId)
         {
             ModSettings = JsonConvert.DeserializeObject<ModStts>(ConfHelper.ReadConfData(modId, "mod_configs.json")) ?? new ModStts();
+            try { DebugHelper.WriteLine($"MyriadRaces-Options: {ApplyOptions(modId)}"); }
+            catch (System.Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Options: not applied ({ex.GetType().Name}: {ex.Message})"); }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private string ApplyOptions(string modId)
+        {
+            var values = ModOptionsHelper.Load(modId, ModSettings);
+            return $"{values.Count} ({ModOptionsHelper.ValuesFilePath(modId)})";
         }
 
         public override void OnLoadGame()

@@ -85,6 +85,10 @@ namespace MOD_tzPClH.Object
             public float ReputationScale { get; set; } = 2500f;
         }
 
+        /// <summary>A race that takes lifespan (LifePerRealm below 0) leaves a unit at least this many months to live (it never
+        /// ends a life at once; the unit then dies of old age as usual).</summary>
+        public int MinLifeLeft { get; set; } = 60;
+
         /// <summary>The races, in the order of the choice window.</summary>
         public List<Race> Races { get; set; } = new List<Race>();
         /// <summary>The relations between the races.</summary>

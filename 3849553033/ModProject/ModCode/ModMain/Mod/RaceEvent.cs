@@ -59,7 +59,19 @@ namespace MOD_tzPClH.Mod
         private bool _asked;
 
         /// <summary>Reads races_configs.json of the mod (an empty config when missing or broken: no race at all).</summary>
-        public static RaceConfigs LoadConf(string modId) => ConfHelper.ReadConfJson(modId, RaceConfigs.FILE, new RaceConfigs()) ?? new RaceConfigs();
+        public static RaceConfigs LoadConf(string modId)
+        {
+            var conf = ConfHelper.ReadConfJson(modId, RaceConfigs.FILE, new RaceConfigs()) ?? new RaceConfigs();
+            // the options of the player (S&M Configs): the chances of the NPCs, the inertia of the relations
+            var opt = Options;
+            foreach (var r in conf.Races)
+                r.NpcChance = Math.Max(0f, opt.ChanceOf(r.Id) ?? r.NpcChance);
+            if (conf.Relations != null) conf.Relations.PriorWeight = Math.Max(0f, opt.RelationWeight);
+            return conf;
+        }
+
+        /// <summary>The options of the races (mod_configs.json + the player's options).</summary>
+        public static ModStts._Races Options => ModMain.ModObj?.ModSettings?.Races ?? new ModStts._Races();
 
         public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
         {
@@ -81,13 +93,16 @@ namespace MOD_tzPClH.Mod
             Prepare();
         }
 
-        private void Prepare()
+        /// <summary>A world loaded: options and races read again, every unit without a race gets one, the races applied, the
+        /// relations counted once, the player asked (or given a random race). Public: the autotests load it again.</summary>
+        public void Prepare()
         {
             Conf = LoadConf(ModId);
             Choosing = false;
             if (Conf.Races.Count == 0) return;
             _lifeByGrade = null;
             _resistGiven.Clear();
+            LifeHeld = 0;
             // the special stats of Taoist's battle pipeline: asked by Taoist when it computes them (again: replaced)
             if (TaoistBridge.RegisterStatProvider(TAOIST_SOURCE, "mr_race", TaoistStatOf))
                 DebugHelper.WriteLine("MyriadRaces-Races: special stats given to Taoist (TaoistApi " + TaoistBridge.ApiVersion + ")");
@@ -100,8 +115,15 @@ namespace MOD_tzPClH.Mod
             }
             ApplyRace(g.world?.playerUnit);
             if (n > 0) DebugHelper.WriteLine($"MyriadRaces-Races: {n} units got a race ({Races.Count} known)");
+            if (LifeHeld > 0) DebugHelper.WriteLine($"MyriadRaces-Races: {LifeHeld} units: the lifespan taken by their race held at {Conf.MinLifeLeft} months left");
             if (RelationsYear < 0) CountRelations();
             var player = g.world?.playerUnit;
+            if (player != null && GetRaceId(player) == null && !Options.AskPlayer)
+            {
+                // no choice window (option): a random race, as an NPC
+                var race = Conf.Pick(Rnd.NextDouble());
+                if (race != null) { SetRace(player, race.Id); DebugHelper.WriteLine($"MyriadRaces-Races: the player got {race.Id} (no choice window)"); }
+            }
             if (player != null && GetRaceId(player) == null && !NoChoiceWindow && !_asked)
             {
                 _asked = true;
@@ -191,12 +213,15 @@ namespace MOD_tzPClH.Mod
             var grade = 0;
             if (s.PerRealm != 0d)
                 try { grade = g.world?.unit?.GetUnit(unitId)?.GetGradeLvl() ?? 0; } catch { grade = 0; }
-            return RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, grade);
+            return RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, grade) * Math.Max(0f, Options.StatScale);
         }
 
         // ------------------------------------------------------------------ lifespan and social traits of the races
 
         private static int[] _lifeByGrade;
+
+        /// <summary>Units whose lifespan taken by their race was held at MinLifeLeft months left (counted since the load).</summary>
+        public static int LifeHeld { get; private set; }
 
         /// <summary>Lifespan (months) each realm gives (RoleGrade growAddLife of its first phase; index = realm 1..10).</summary>
         public static int[] LifeByGrade
@@ -222,16 +247,27 @@ namespace MOD_tzPClH.Mod
             try
             {
                 var id = wunit.GetUnitId();
-                var target = RaceConfigs.LifeBonus(race, LifeByGrade, wunit.GetGradeLvl());
+                var target = (int)Math.Round(RaceConfigs.LifeBonus(race, LifeByGrade, wunit.GetGradeLvl()) * Math.Max(0f, Options.LifeScale));
                 var given = Instance.LifeGiven.TryGetValue(id, out var gv) ? gv : 0;
                 if (target != given)
                 {
-                    wunit.AddProperty<int>(UnitPropertyEnum.Life, target - given);
-                    Instance.LifeGiven[id] = target;
+                    var delta = target - given;
+                    if (delta < 0)
+                    {
+                        // a race that takes lifespan never ends a life at once: at most down to MinLifeLeft months left
+                        var left = wunit.GetProperty<int>(UnitPropertyEnum.Life) - wunit.GetProperty<int>(UnitPropertyEnum.Age);
+                        var canTake = Math.Max(0, left - Conf.MinLifeLeft);
+                        if (-delta > canTake) { delta = -canTake; LifeHeld++; }
+                    }
+                    if (delta != 0)
+                    {
+                        wunit.AddProperty<int>(UnitPropertyEnum.Life, delta);
+                        Instance.LifeGiven[id] = given + delta;
+                    }
                 }
                 if (race.StatusResist != null && race.StatusResist.Count > 0 && _resistGiven.Add(id))
                     foreach (var s in race.StatusResist)
-                        DocBridge.SetStatusResist(id, s.Key, s.Value);
+                        DocBridge.SetStatusResist(id, s.Key, Math.Max(0, Math.Min(100, (int)Math.Round(s.Value * Math.Max(0f, Options.ResistScale)))));
                 var intim = wunit.GetDynProperty(UnitDynPropertyEnum.IntimRate);
                 if (_socialHooked.Add(intim.Pointer))
                 {
@@ -251,7 +287,7 @@ namespace MOD_tzPClH.Mod
                 var race = GetRace(wunit);
                 if (race == null) return 0;
                 var pct = intim ? race.IntimRate : race.HateRate;
-                return pct == 0f ? 0 : (int)Math.Round(rate.baseValue * pct / 100d);
+                return pct == 0f ? 0 : (int)Math.Round(rate.baseValue * pct * Math.Max(0f, Options.SocialScale) / 100d);
             }
             catch (Exception ex) { DebugHelper.WriteLine(ex); return 0; }
         }

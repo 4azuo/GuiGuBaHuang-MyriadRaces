@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Homo"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Gens: Homo. Perspicacia +15, EXP +10%, Fortuna +10, amicitia 15% celerius crescit; PV max -5%, IMP -5%. Cum Taoist: morae -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Corpore infirmi sed mente celeres, homines omnem artem discunt et omnem Dao ambulant."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Bestia daemoniaca"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Gens: Bestia daemoniaca. PV max +20%, DEF +15%, fundamenta bellica +8%, RES bellica +10%, PV refectio +20%, RES veneni et sanguinis fluxus 25%, aetas cuiusque regni +10%; Perspicacia -15, fundamenta spiritalia -8%, MP max -10%, RES spiritalis -10%. Cum Taoist: obstructionis casus et damnum maiora, vitatio minor."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Bestiae quae qi caeli et terrae biberunt: corpus ferreum, forma humana tantum cum regno."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Diabolus"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Gens: Diabolus. IMP +15%, Ictus gravis +15%, Damnum gravis +20; DEF -15%, PV max -10%, odium 20% celerius crescit. Cum Taoist: suctio vitae, casus ictus summi; scutum manae minus."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Diaboli sanguinem suum pro potentia permutant: primi et fortissimi feriunt, et propterea sanguinem fundunt."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Spiritus"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Gens: Spiritus. MP max +25%, fundamenta spiritalia +10%, RES spiritalis +10%, MP refectio +20%, RES frigoris, gelu et paralysis 20%, aetas cuiusque regni +5%; PV max -15%, DEF -10%, fundamenta bellica -8%, RES bellica -10%. Cum Taoist: scutum manae, MP refectio; obstructionis casus minor."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Ex elementis nati, spiritus incantamenta facile regunt, sed corpora eorum tenuia sunt ut nebula."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Draco"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Gens: Draco. IMP, DEF, PV max +10%, RES bellica et spiritalis +15%, RES ictus gravis +15%, RES stuporis, repulsionis et vinculorum 30%, aetas cuiusque regni +30%; EXP -30%, Perspicacia -10, odium 10% celerius crescit. Cum Taoist: squamae primos ictus pugnae irritos faciunt."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Rari et superbi, dracones omnibus rebus fortes sunt, sed longus eorum sanguis regna tarde ascendit."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Umbra"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Gens: Umbra. Celeritas +25%, RES veneni et sanguinis fluxus 50%; PV max -10%, DEF -10%, PV refectio -20%, RES spiritalis -10%, aetas cuiusque regni -15%. Cum Taoist: vitatio eiusque finis, damnum ictus summi; damnum obstructum minus."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Dimidio in mundo mortuorum, umbrae invisae moventur et ex tenebris feriunt, sed pugna comminus eas consumit."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Omne sub caelo ens gentem habet, et sanguis eius Dao fingit. Quis sanguis in te fluit?\n(Gens tua postea mutari non potest.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Dao ambulare ut {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Alias gentes videre"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Sanguis gentis {0} in te expergiscitur. Gens tua inter fata tua apparet."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Aliae gentes..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Gens"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Pergere"
+	}
+]

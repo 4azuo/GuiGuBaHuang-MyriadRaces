@@ -29,18 +29,13 @@ Steps (each one can be run alone from `scripts/setup/`):
    ```
 4. Edit `repositoryPath` / `steamWorkshopPath` in `scripts/settings.json` and `3849553033/scripts/settings.json`
    (or `GuiGuBaHuang-ModLib\scripts\setup\02-configure-settings.ps1`).
-5. Build ModLib once (as in the Taoist and Dao of Creation repositories): `GuiGuBaHuang-ModLib\3385996759\scripts\build-project.ps1`.
-   It fills `GuiGuBaHuang-ModLib/3385996759/debug/Mod_flQrxq` (`ModConf`, `ModImg`...: git-ignored), the folder a deploy copies
-   to the Workshop folder as the dependency of the mod; without it the deployed ModLib has no configs (its dialogues are missing).
-   Then `git -C GuiGuBaHuang-ModLib checkout -- 3385996759/debug/Mod_flQrxq/ModCode/dll` (keep the committed DLLs). Again after a
-   submodule update.
-6. Build: `powershell -NoProfile -ExecutionPolicy Bypass -File .\3849553033\scripts\build-project.ps1`.
+5. Build: `powershell -NoProfile -ExecutionPolicy Bypass -File .\3849553033\scripts\build-project.ps1`.
 
 ## Submodules
 
 | Submodule / folder | Used for |
 |---|---|
-| `GuiGuBaHuang-ModLib` | ModLib: its build `3385996759/debug/Mod_flQrxq/ModCode/dll/` (`ModLib.dll`, `Newtonsoft.Json.dll`) referenced by the mod, `3385996759/SampleConfs` (config templates, read by the unit tests), docs (`docs/guide/`, `docs/ModConf/`), the shared scripts and tools. ModLib is built here once (step 5) only for its deploy folder |
+| `GuiGuBaHuang-ModLib` | ModLib: its build `3385996759/debug/Mod_flQrxq/ModCode/dll/` (`ModLib.dll`, `Newtonsoft.Json.dll`) referenced by the mod, `3385996759/SampleConfs` (config templates, read by the unit tests), docs (`docs/guide/`, `docs/ModConf/`), the shared scripts and tools. ModLib itself is not built here (a deploy takes its `ModConf` / `ModImg` from `ModProject`, ModLib 4e28322) |
 | `GuiGuBaHuang-DaoOfCreation` | Dao of Creation (read only): the source of its API `DocApi` (checked by the unit tests); the mod in the game comes from the Steam Workshop (`3844723387`) |
 | `GuiGuBaHuang-Taoist` | Taoist (read only): the example mod (features, configs, texts, autotest scenarios) |
 | `3849553033/CodeArtifacts` | third-party DLLs of ModLib (Git LFS), copied into `debug/Mod_tzPClH` by the build |

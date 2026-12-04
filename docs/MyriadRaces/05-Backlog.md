@@ -25,7 +25,8 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   required mod (Workshop required items, title screen check). Balance of the special stats with the Taoist session (the
   bases of SCritChance and EvadeChance are small at low realms).
   To check in play: the balance of the stats, the share of the races among the NPCs.
-- A race panel: the race of the player, the relations of the races (`RaceEvent.Relations`).
+- Races in the towns and the sects ([00-Ideas.md](00-Ideas.md) 5.2, proposal to confirm): make-up, closed sects,
+  tension and infighting, prices of the towns; no world-wide race panel (decided 2026-12-04).
 - Conflicts between races (events from the relations): v0.2.
 
 ## Later (ideas only, not before the basic mod is complete)

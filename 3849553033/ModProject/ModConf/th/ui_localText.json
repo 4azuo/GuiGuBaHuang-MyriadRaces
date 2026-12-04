@@ -1,0 +1,22 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Myriad Races {0} ไม่รองรับใน ModLib {1}!\nโปรดติดตั้ง ModLib {2} ขึ้นไป"
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "คำเตือน"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "แต่ละเผ่าเดินบนเต๋าของตน: จุดแข็ง จุดอ่อน อายุขัย มิตรและศัตรู การสนับสนุนของคุณจะนำเผ่าใหม่และเว็บไซต์ชุมชนมาให้"
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Myriad Races {0} ต้องการ Dao of Creation (API {2} ขึ้นไป; พบ: {1})!\nโปรดสมัครรับ Dao of Creation ใน Steam Workshop และเปิดใช้งาน"
+	}
+]

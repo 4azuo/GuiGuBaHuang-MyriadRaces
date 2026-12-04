@@ -1,0 +1,202 @@
+[
+	{
+		"id": -1300002000,
+		"key": "mr_opt_title",
+		"en": "Myriad Races",
+		"ch": "万族",
+		"tc": "萬族",
+		"kr": "만족"
+	},
+	{
+		"id": -1300002001,
+		"key": "mr_opt_note",
+		"en": "The options apply at the next world load. Races already given keep their race; the chances count for new NPCs.",
+		"ch": "选项在下次载入世界时生效。已有种族不会改变；概率只影响新的NPC。",
+		"tc": "選項在下次載入世界時生效。已有種族不會改變；機率只影響新的NPC。",
+		"kr": "옵션은 다음 세계 불러오기부터 적용된다. 이미 정해진 종족은 바뀌지 않으며, 확률은 새 NPC에만 적용된다."
+	},
+	{
+		"id": -1300002002,
+		"key": "mr_opt_g_player",
+		"en": "Player",
+		"ch": "玩家",
+		"tc": "玩家",
+		"kr": "플레이어"
+	},
+	{
+		"id": -1300002003,
+		"key": "mr_opt_g_npcs",
+		"en": "Races of the new NPCs",
+		"ch": "新NPC的种族",
+		"tc": "新NPC的種族",
+		"kr": "새 NPC의 종족"
+	},
+	{
+		"id": -1300002004,
+		"key": "mr_opt_g_strength",
+		"en": "Strength of the races",
+		"ch": "种族强度",
+		"tc": "種族強度",
+		"kr": "종족의 강도"
+	},
+	{
+		"id": -1300002005,
+		"key": "mr_opt_g_world",
+		"en": "Relations",
+		"ch": "种族关系",
+		"tc": "種族關係",
+		"kr": "종족 관계"
+	},
+	{
+		"id": -1300002006,
+		"key": "mr_opt_ask",
+		"en": "Choose my race",
+		"ch": "自选种族",
+		"tc": "自選種族",
+		"kr": "종족 직접 선택"
+	},
+	{
+		"id": -1300002007,
+		"key": "mr_opt_ask_desc",
+		"en": "On: a window lets you choose your race after entering the game. Off: you get a random race, as an NPC.",
+		"ch": "开：进入游戏后弹窗选择种族。关：像NPC一样随机获得种族。",
+		"tc": "開：進入遊戲後彈窗選擇種族。關：像NPC一樣隨機獲得種族。",
+		"kr": "켜기: 게임에 들어간 뒤 창에서 종족을 고른다. 끄기: NPC처럼 무작위 종족을 받는다."
+	},
+	{
+		"id": -1300002008,
+		"key": "mr_opt_chance_human",
+		"en": "Humans",
+		"ch": "人族",
+		"tc": "人族",
+		"kr": "인족"
+	},
+	{
+		"id": -1300002009,
+		"key": "mr_opt_chance_demon",
+		"en": "Demon Beasts",
+		"ch": "妖族",
+		"tc": "妖族",
+		"kr": "요족"
+	},
+	{
+		"id": -1300002010,
+		"key": "mr_opt_chance_devil",
+		"en": "Devils",
+		"ch": "魔族",
+		"tc": "魔族",
+		"kr": "마족"
+	},
+	{
+		"id": -1300002011,
+		"key": "mr_opt_chance_spirit",
+		"en": "Spirits",
+		"ch": "灵族",
+		"tc": "靈族",
+		"kr": "영족"
+	},
+	{
+		"id": -1300002012,
+		"key": "mr_opt_chance_dragon",
+		"en": "Dragons",
+		"ch": "龙族",
+		"tc": "龍族",
+		"kr": "용족"
+	},
+	{
+		"id": -1300002013,
+		"key": "mr_opt_chance_ghost",
+		"en": "Ghosts",
+		"ch": "鬼族",
+		"tc": "鬼族",
+		"kr": "귀신족"
+	},
+	{
+		"id": -1300002014,
+		"key": "mr_opt_chance_desc",
+		"en": "Weight of this race among the new NPCs (the weights need not add up to 100; 0: none).",
+		"ch": "该种族在新NPC中的权重（总和不必为100；0：没有）。",
+		"tc": "該種族在新NPC中的權重（總和不必為100；0：沒有）。",
+		"kr": "새 NPC 중 이 종족의 가중치 (합이 100일 필요 없음; 0: 없음)."
+	},
+	{
+		"id": -1300002015,
+		"key": "mr_opt_stats",
+		"en": "Battle traits (Taoist)",
+		"ch": "战斗特性（Taoist）",
+		"tc": "戰鬥特性（Taoist）",
+		"kr": "전투 특성 (Taoist)"
+	},
+	{
+		"id": -1300002016,
+		"key": "mr_opt_stats_desc",
+		"en": "Multiplies the special battle stats the races give through Taoist (evasion, block, super crit, life steal, mana shield, nullify...).",
+		"ch": "倍率：种族通过Taoist获得的特殊战斗属性（闪避、格挡、超级暴击、吸血、灵力护盾、抵消……）。",
+		"tc": "倍率：種族通過Taoist獲得的特殊戰鬥屬性（閃避、格擋、超級暴擊、吸血、靈力護盾、抵消……）。",
+		"kr": "종족이 Taoist를 통해 얻는 특수 전투 능력치(회피, 막기, 초치명, 흡혈, 영력 보호막, 무효화...)의 배율."
+	},
+	{
+		"id": -1300002017,
+		"key": "mr_opt_resist",
+		"en": "Status resistances (Dao of Creation)",
+		"ch": "状态抗性（Dao of Creation）",
+		"tc": "狀態抗性（Dao of Creation）",
+		"kr": "상태 저항 (Dao of Creation)"
+	},
+	{
+		"id": -1300002018,
+		"key": "mr_opt_resist_desc",
+		"en": "Multiplies the resistances of the races to the statuses of the forged arts (poison, bleed, chill, stun...).",
+		"ch": "倍率：种族对自创功法状态（中毒、流血、寒冷、眩晕……）的抗性。",
+		"tc": "倍率：種族對自創功法狀態（中毒、流血、寒冷、眩暈……）的抗性。",
+		"kr": "자작 공법의 상태(중독, 출혈, 냉기, 기절...)에 대한 종족 저항의 배율."
+	},
+	{
+		"id": -1300002019,
+		"key": "mr_opt_life",
+		"en": "Lifespan of the realms",
+		"ch": "境界寿元",
+		"tc": "境界壽元",
+		"kr": "경지 수명"
+	},
+	{
+		"id": -1300002020,
+		"key": "mr_opt_life_desc",
+		"en": "Multiplies the lifespan the races give (or take) at each realm.",
+		"ch": "倍率：种族在每个境界增加（或减少）的寿元。",
+		"tc": "倍率：種族在每個境界增加（或減少）的壽元。",
+		"kr": "종족이 경지마다 더하는(또는 빼는) 수명의 배율."
+	},
+	{
+		"id": -1300002021,
+		"key": "mr_opt_social",
+		"en": "Intimacy and hatred",
+		"ch": "好感与仇恨",
+		"tc": "好感與仇恨",
+		"kr": "호감과 원한"
+	},
+	{
+		"id": -1300002022,
+		"key": "mr_opt_social_desc",
+		"en": "Multiplies how much faster the races make friends (humans) or enemies (devils, dragons).",
+		"ch": "倍率：种族结交朋友（人族）或树敌（魔族、龙族）的速度。",
+		"tc": "倍率：種族結交朋友（人族）或樹敵（魔族、龍族）的速度。",
+		"kr": "종족이 친구(인족)나 적(마족, 용족)을 만드는 속도의 배율."
+	},
+	{
+		"id": -1300002023,
+		"key": "mr_opt_relweight",
+		"en": "Inertia of the relations",
+		"ch": "关系惯性",
+		"tc": "關係慣性",
+		"kr": "관계의 관성"
+	},
+	{
+		"id": -1300002024,
+		"key": "mr_opt_relweight_desc",
+		"en": "Weight of the starting relations of the races against what their cultivators think of each other: higher, the relations move slower.",
+		"ch": "种族初始关系相对于修士之间好感的权重：越高，关系变化越慢。",
+		"tc": "種族初始關係相對於修士之間好感的權重：越高，關係變化越慢。",
+		"kr": "수사들 사이의 호감에 대한 종족 초기 관계의 가중치: 높을수록 관계가 천천히 변한다."
+	}
+]

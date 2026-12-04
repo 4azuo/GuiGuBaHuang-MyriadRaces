@@ -1,5 +1,19 @@
 {
 	"BaseConfigs": {
 		"VerboseLog": false
+	},
+	"Races": {
+		"AskPlayer": true,
+		"ChanceHuman": 45,
+		"ChanceDemon": 15,
+		"ChanceDevil": 12,
+		"ChanceSpirit": 12,
+		"ChanceDragon": 5,
+		"ChanceGhost": 11,
+		"StatScale": 1.0,
+		"ResistScale": 1.0,
+		"LifeScale": 1.0,
+		"SocialScale": 1.0,
+		"RelationWeight": 50
 	}
 }

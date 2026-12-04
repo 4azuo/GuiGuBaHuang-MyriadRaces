@@ -100,6 +100,32 @@ The only way to change what a race can do. Ideas:
    (with the bloodlines of 0.3).
 6. **World**: devouring members of a race lowers the relation of that race with the devourer's race; NPCs of that race
    know it (lower intimacy); NPCs devour too (Devils more often).
+### 5.2 Races in the towns and the sects (proposal, 2026-12-04)
+
+Asked by the user: races managed in the towns and the sects; friction between the races of a sect may turn into
+infighting; some sects take only one race. **No world-wide race panel** for the player.
+
+- **Make-up** (every month, `RaceSocietyEvent`): the races of the members of each sect and of the people of each town,
+  weighted by influence (as the relations); the ruling race = the race of the sect master / the town lord.
+- **Closed sects**: at the first load of a world a share of the sects (`ClosedShare`, ~20 %) take only the race of their
+  master. Their members of other races are not driven out at once: they leave little by little. An NPC of another race
+  never joins; the player is refused (a message), as for the other conditions of a sect. A closed sect may open again
+  when its master changes race (a new master).
+- **Tension of a sect** (0..100): from its members of different races, by the relation of their races (only below 0
+  counts), the influence of each side, the share of the minority (a small minority among a hostile majority is the
+  worst). It grows every month, slowly falls back without friction.
+- **Infighting** (tension above a threshold, a chance a month): an event between two members of hostile races, by the
+  tension: quarrel (their intimacy and the relation of the races down), duel (the weaker is wounded), a member leaves the
+  sect, rarely a death. A sect with the player: told in the log; the player of a post (elder, sect master) gets a drama
+  with choices - mediate (spirit stones / reputation, the tension down), take the side of a race (the tension of that
+  side down, members of the other may leave), let it be.
+- **Towns**: the relation between the race of the player and the ruling race of a town changes the prices of its shops
+  (about -10 % .. +20 %) and the attitude of its people (intimacy gained in that town); a town of a hostile race may
+  refuse some services. NPCs of a race hostile to a town drift away from it.
+- **What the player sees**: only where they are - the race make-up and the tension of their own sect (sect window) and
+  of the town they stand in (a line in the town window). Nothing of the whole world.
+- Questions: the shares and thresholds above; whether a duel is a real battle the player may watch or only an outcome;
+  whether the player as sect master may close / open the sect.
 ## 6. Community website (phase 2)
 
 The website is a project of its own: **`GuiGuBaHuang-FPage`** (a sibling folder of this repository, its `docs/` holds

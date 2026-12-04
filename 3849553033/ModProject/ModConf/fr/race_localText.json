@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Humain"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Race : Humain. Perspicacité +15, EXP +10 %, Chance +10, l'affection croît 15 % plus vite ; PV max -5 %, ATQ -5 %. Avec Taoist : temps de recharge -5 %."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Frêles de corps mais vifs d'esprit, les humains apprennent tout art et suivent tout Dao."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Bête démoniaque"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Race : Bête démoniaque. PV max +20 %, DÉF +15 %, bases martiales +8 %, RÉS martiale +10 %, régénération des PV +20 %, RÉS au poison et au saignement 25 %, longévité de chaque royaume +10 % ; Perspicacité -15, bases spirituelles -8 %, PM max -10 %, RÉS spirituelle -10 %. Avec Taoist : chance et dégâts de blocage accrus, esquive réduite."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Des bêtes qui ont bu le qi du ciel et de la terre : un corps de fer, une forme humaine seulement avec le royaume."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Diable"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Race : Diable. ATQ +15 %, Critique +15 %, Dégâts critiques +20 ; DÉF -15 %, PV max -10 %, la haine croît 20 % plus vite. Avec Taoist : vol de vie, chance de super critique ; un bouclier de mana plus faible."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Les diables échangent leur propre sang contre la puissance : ils frappent les premiers et le plus fort, et en saignent."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Esprit"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Race : Esprit. PM max +25 %, bases spirituelles +10 %, RÉS spirituelle +10 %, régénération des PM +20 %, RÉS au froid, au gel et à la paralysie 20 %, longévité de chaque royaume +5 % ; PV max -15 %, DÉF -10 %, bases martiales -8 %, RÉS martiale -10 %. Avec Taoist : bouclier de mana, régénération des PM ; chance de blocage réduite."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Nés des éléments, les esprits maîtrisent les sorts sans peine, mais leurs corps sont minces comme la brume."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Dragon"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Race : Dragon. ATQ, DÉF, PV max +10 %, RÉS martiale et spirituelle +15 %, RÉS critique +15 %, RÉS à l'étourdissement, au recul et à l'entrave 30 %, longévité de chaque royaume +30 % ; EXP -30 %, Perspicacité -10, la haine croît 10 % plus vite. Avec Taoist : ses écailles annulent les premiers coups d'un combat."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Rares et fiers, les dragons sont forts en tout, mais leur long sang gravit les royaumes lentement."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Fantôme"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Race : Fantôme. Vitesse +25 %, RÉS au poison et au saignement 50 % ; PV max -10 %, DÉF -10 %, régénération des PV -20 %, RÉS spirituelle -10 %, longévité de chaque royaume -15 %. Avec Taoist : esquive et sa limite, dégâts de super critique ; dégâts bloqués réduits."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "À moitié dans le monde des morts, les fantômes se déplacent sans être vus et frappent depuis les ombres, mais le corps à corps les use."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Chaque être sous le ciel appartient à une race, et son sang façonne son Dao. Quel sang coule en vous ?\n(Votre race ne pourra plus être changée.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Suivre le Dao en tant que {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Voir les autres races"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Le sang des {0} s'éveille en vous. Votre race apparaît parmi vos destins."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Autres races..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Race"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Continuer"
+	}
+]

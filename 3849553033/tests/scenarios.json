@@ -92,6 +92,29 @@
         "The player is a demon beast with its destiny; a second choice changes nothing",
         "15 relations (one per pair of races), within -100..100"
       ]
+    },
+    {
+      "id": "TG-04",
+      "kind": "auto",
+      "feature": "RaceEvent",
+      "title": "Races over time: loads, a race changed, new NPCs, the lifespan floor, the options",
+      "description": "What happens to a race over time. A world loaded again gives nothing twice (lifespan, rates of intimacy). A unit given another race gets the difference of lifespan and the resistances and special stats of the new race, and loses those of the old one. An NPC never seen gets a race at the month. A race that takes lifespan (ghosts) stops at MinLifeLeft months left. The options of S&M Configs: the scale of the special stats, no choice window, the inertia of the relations. Every unit and option is put back.",
+      "preconditions": "Test save loaded (map screen), Dao of Creation 1.1.6+ (DocApi 3), Taoist with TaoistApi",
+      "steps": [
+        "Load the races twice",
+        "Make a human NPC of realm 3+ a dragon, then a human again",
+        "Take the race of an NPC away, run its month",
+        "A ghost NPC of realm 3+ with 30 months left, then 90 months left, nothing taken before",
+        "StatScale 0 and 2; AskPlayer off with a player without race, a load; RelationWeight huge, the relations counted",
+        "Give everything back"
+      ],
+      "expected": [
+        "The same lifespan and rate of intimacy after two loads",
+        "Dragon: + the lifespan of the dragons for its realms, its destiny only, stun resistance 30 %, nullify, no human cooldowns; human again: the lifespan of before, no stun resistance, cooldowns 5",
+        "The NPC gets a race and its destiny",
+        "30 months left: nothing taken (held); 90 months left: taken down to MinLifeLeft",
+        "No special stat at x0, twice at x2; a random race for the player without a window; the relations at their starting values"
+      ]
     }
   ]
 }

@@ -71,11 +71,19 @@ namespace MOD_tzPClH.Helper
         /// <summary>The sum of every source of a special stat of a unit (uncapped).</summary>
         public static double GetStatBonus(string unitId, string stat) => Call<double>("GetStatBonus", unitId, stat);
 
+        /// <summary>The part of one source of a special stat of a unit (its set values and its provider, uncapped); null: a
+        /// Taoist without this overload.</summary>
+        public static double? GetStatBonus(string source, string unitId, string stat)
+        {
+            if (Find("GetStatBonus", 3) == null) return null;
+            return Call<double>("GetStatBonus", source, unitId, stat);
+        }
+
         /// <summary>Drops the cached values of a unit in Taoist (after its race is set).</summary>
         public static void InvalidateStats(string unitId) => Call<object>("InvalidateStats", unitId);
 
         private static MethodInfo Find(string name, int args) =>
-            Api?.GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == name && x.GetParameters().Length == args);
+            ApiVersion < 1 ? null : Api?.GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == name && x.GetParameters().Length == args);
 
         /// <summary>Calls a public static method of TaoistApi by name and argument count (default: not found or failed).</summary>
         public static T Call<T>(string name, params object[] args)
