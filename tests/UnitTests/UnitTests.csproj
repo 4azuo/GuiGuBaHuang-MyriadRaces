@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unit tests of the Myriad Races code that does not need the running game (pure helpers, formulas, configs).
+    Shared setup (framework, MSTest, game assemblies, TestSetup/Check): GuiGuBaHuang-ModLib\tests\UnitTests.props.
+    Here: the references to the build output and the Myriad Races tests (MyriadRaces\, KnownIssues.cs).
+    Build Myriad Races first (Release; ModLib.dll: the build committed in the submodule); run: GuiGuBaHuang-ModLib\scripts\run-unittests.ps1
+  -->
+
+  <Import Project="..\..\GuiGuBaHuang-ModLib\tests\UnitTests.props" />
+
+  <ItemGroup>
+    <!-- code under test (build output of the mods) -->
+    <Reference Include="ModLib">
+      <HintPath>$(RepoRoot)\GuiGuBaHuang-ModLib\3385996759\debug\Mod_flQrxq\ModCode\dll\ModLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MOD_tzPClH">
+      <HintPath>$(RepoRoot)\3849553033\debug\Mod_tzPClH\ModCode\dll\MOD_tzPClH.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(RepoRoot)\GuiGuBaHuang-ModLib\3385996759\debug\Mod_flQrxq\ModCode\dll\Newtonsoft.Json.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

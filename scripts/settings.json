@@ -1,0 +1,13 @@
+{
+    "projects": [
+        "3849553033"
+    ],
+    "dependencies": [
+        "GuiGuBaHuang-ModLib/3385996759"
+    ],
+    "modProject": "3849553033",
+    "modName": "Myriad Races",
+    "modId": "tzPClH",
+    "steamWorkshopPath": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1468810",
+    "repositoryPath": "C:\\GitHub\\GuiGuBaHuang-MyriadRaces"
+}

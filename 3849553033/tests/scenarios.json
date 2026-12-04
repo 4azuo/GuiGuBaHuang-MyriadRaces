@@ -1,0 +1,97 @@
+{
+  "$comment": "Test scenarios of Myriad Races (3849553033) ModMain/Mod. kind: auto = run by AutoTestEvent (TT title, TP pre-test, TG game, TB code-started battles, TX time-changing, TZ ends the character), watch = run automatically while the tester plays a battle (-WatchBattles), manual = steps for a human tester. Auto/watch ids must match AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs. promo: pictures taken by GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1 for the Steam Workshop (ModProject/SteamImg/promo-<promoVersion>). exclusive: changes the global settings of the mods (run-autotest-parallel.ps1 runs it alone, after the others). Docs: docs/MyriadRaces/03-Test-Scenarios.md",
+  "scenarios": [
+    {
+      "id": "TT-01",
+      "kind": "auto",
+      "feature": "UITitleScreenEvent",
+      "title": "Title screen shows the Myriad Races button, ModLib and Dao of Creation are compatible",
+      "description": "Smoke test of the mod installation. On the title screen Myriad Races adds its version button. If it is missing the mod did not load; if ModLib is older than the version the mod needs, or Dao of Creation is missing, a warning would appear.",
+      "preconditions": "Game started with ModLib, Dao of Creation and Myriad Races enabled",
+      "steps": [
+        "Open the title screen",
+        "Close the popups of the title screen",
+        "Open the description window of the mod"
+      ],
+      "expected": [
+        "Button 'Myriad Races <version>' exists",
+        "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)",
+        "No 'needs Dao of Creation' warning (DocApi >= DOC_API_REQUIRED_VERSION)",
+        "The description window does not open by itself during an autotest; opened, it shows the description of the Steam Workshop page"
+      ]
+    },
+    {
+      "id": "TP-01",
+      "kind": "auto",
+      "feature": "Pre-test (new character)",
+      "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
+      "description": "Pre-test: creates a new character for the run in a free save slot (never over an existing save), difficulty Common (TP01_NewCharacter.DIFFICULTY_NAME) and Sparse NPCs (faster world creation). Every other scenario then runs on it, from the same starting state on every run; the created save is removed by the restore after the run. Skipped with -Save / -ExistingSave / -ManualLoad (existing save).",
+      "preconditions": "Title screen, a free save slot",
+      "steps": [
+        "Open the save list, find a free slot",
+        "Difficulty Common, amount of NPCs Sparse; character creation: 3 destinies, OK",
+        "Wait for the world (intro dramas / first battle are dismissed)"
+      ],
+      "expected": [
+        "New save loaded on the map",
+        "Grade 1, difficulty Common",
+        "Save index of ModLib: save folder -> player id"
+      ]
+    },
+    {
+      "id": "TG-01",
+      "kind": "auto",
+      "feature": "ModMain",
+      "title": "Myriad Races settings and events are loaded in the save",
+      "description": "First check after the save is loaded: Myriad Races read its settings file (mod_configs.json) and created its feature objects (events). If this fails, the other TG scenarios are meaningless.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Load the save"
+      ],
+      "expected": [
+        "mod_configs.json deserialized",
+        "Events of the save loaded (ModMain, MR_AutoTestEvent); the title screen event unloaded"
+      ]
+    },
+    {
+      "id": "TG-02",
+      "kind": "auto",
+      "feature": "DocBridge",
+      "title": "Dao of Creation is reached through its DocApi",
+      "description": "Myriad Races uses Dao of Creation (a required mod) only through its public API (MOD_rLvJjS.Helper.DocApi, by reflection: Helper/DocBridge). This checks that the API is found, recent enough and ready in the save.",
+      "preconditions": "Test save loaded (map screen), Dao of Creation enabled",
+      "steps": [
+        "Load the save",
+        "Find DocApi, read its version, IsReady, the player's Dao Essence and forged arts"
+      ],
+      "expected": [
+        "DocApi found, VERSION >= DOC_API_REQUIRED_VERSION",
+        "IsReady is true"
+      ]
+    },
+    {
+      "id": "TG-03",
+      "kind": "auto",
+      "feature": "RaceEvent",
+      "title": "Races of the NPCs and of the player, relations of the races",
+      "description": "Every unit has one of the 6 races (races_configs.json), shown and applied by a destiny of the game. NPCs get a random race when first seen; the player chooses once in a window after entering the game and the race never changes. Every year the relations of the races are counted from the intimacies between units of two races, weighted by their influence.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Check the races and destinies of the NPCs",
+        "Check the lifespan the races gave for the realms, the rates of intimacy / hatred",
+        "Take the race of the player away (test) and open the choice window",
+        "Open the page of the dragons, go back to the list, open the page of the demon beasts, choose it",
+        "Try to choose another race",
+        "Count the relations of the races",
+        "Give the player its race of before"
+      ],
+      "expected": [
+        "Every living NPC has a race, the destiny of its race and no destiny of another race",
+        "Every NPC got LifePerRealm % of the lifespan of its realms (LifeGiven); a human's rate of intimacy and a devil's rate of hatred are raised",
+        "The 6 races are listed in one window; a race page shows the strengths and weaknesses of the race; nothing is chosen before the confirmation",
+        "The player is a demon beast with its destiny; a second choice changes nothing",
+        "15 relations (one per pair of races), within -100..100"
+      ]
+    }
+  ]
+}

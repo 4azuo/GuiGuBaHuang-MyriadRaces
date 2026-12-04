@@ -1,0 +1,47 @@
+[
+	{ "__name": "Human: insight +15", "id": "384955311", "effectType": "1", "value": "talent_1_15" },
+	{ "__name": "Human: EXP +10%", "id": "384955312", "effectType": "1", "value": "expGrow_0_10" },
+	{ "__name": "Human: luck +10", "id": "384955313", "effectType": "1", "value": "luck_1_10" },
+	{ "__name": "Human: max HP -5%", "id": "384955314", "effectType": "1", "value": "hpMax_0_-5" },
+	{ "__name": "Human: attack -5%", "id": "384955315", "effectType": "1", "value": "atk_0_-5" },
+
+	{ "__name": "Demon: max HP +25%", "id": "384955321", "effectType": "1", "value": "hpMax_0_25" },
+	{ "__name": "Demon: defense +15%", "id": "384955322", "effectType": "1", "value": "def_0_15" },
+	{ "__name": "Demon: martial bases +10", "id": "384955323", "effectType": "1", "value": "basWpAll_1_10" },
+	{ "__name": "Demon: martial RES +10%", "id": "384955324", "effectType": "1", "value": "pfr_0_10" },
+	{ "__name": "Demon: insight -15", "id": "384955325", "effectType": "1", "value": "talent_1_-15" },
+	{ "__name": "Demon: spirit bases -10", "id": "384955326", "effectType": "1", "value": "basMgAll_1_-10" },
+	{ "__name": "Demon: max MP -10%", "id": "384955327", "effectType": "1", "value": "mpMax_0_-10" },
+	{ "__name": "Demon: spiritual RES -10%", "id": "384955328", "effectType": "1", "value": "mfr_0_-10" },
+	{ "__name": "Demon: HP recovery +20%", "id": "384955329", "effectType": "1", "value": "hpRes_0_20" },
+
+	{ "__name": "Devil: attack +20%", "id": "384955331", "effectType": "1", "value": "atk_0_20" },
+	{ "__name": "Devil: crit +15%", "id": "384955332", "effectType": "1", "value": "crit_0_15" },
+	{ "__name": "Devil: defense -15%", "id": "384955333", "effectType": "1", "value": "def_0_-15" },
+	{ "__name": "Devil: max HP -10%", "id": "384955334", "effectType": "1", "value": "hpMax_0_-10" },
+	{ "__name": "Devil: crit DMG +20", "id": "384955335", "effectType": "1", "value": "critV_1_20" },
+
+	{ "__name": "Spirit: max MP +25%", "id": "384955341", "effectType": "1", "value": "mpMax_0_25" },
+	{ "__name": "Spirit: spirit bases +15", "id": "384955342", "effectType": "1", "value": "basMgAll_1_15" },
+	{ "__name": "Spirit: max HP -15%", "id": "384955343", "effectType": "1", "value": "hpMax_0_-15" },
+	{ "__name": "Spirit: martial bases -10", "id": "384955344", "effectType": "1", "value": "basWpAll_1_-10" },
+	{ "__name": "Spirit: defense -10%", "id": "384955345", "effectType": "1", "value": "def_0_-10" },
+	{ "__name": "Spirit: spiritual RES +10%", "id": "384955346", "effectType": "1", "value": "mfr_0_10" },
+	{ "__name": "Spirit: martial RES -10%", "id": "384955347", "effectType": "1", "value": "pfr_0_-10" },
+	{ "__name": "Spirit: MP recovery +20%", "id": "384955348", "effectType": "1", "value": "mpRes_0_20" },
+
+	{ "__name": "Dragon: attack +10%", "id": "384955351", "effectType": "1", "value": "atk_0_10" },
+	{ "__name": "Dragon: defense +10%", "id": "384955352", "effectType": "1", "value": "def_0_10" },
+	{ "__name": "Dragon: max HP +10%", "id": "384955353", "effectType": "1", "value": "hpMax_0_10" },
+	{ "__name": "Dragon: martial RES +15%", "id": "384955354", "effectType": "1", "value": "pfr_0_15" },
+	{ "__name": "Dragon: EXP -30%", "id": "384955355", "effectType": "1", "value": "expGrow_0_-30" },
+	{ "__name": "Dragon: insight -10", "id": "384955356", "effectType": "1", "value": "talent_1_-10" },
+	{ "__name": "Dragon: spiritual RES +15%", "id": "384955357", "effectType": "1", "value": "mfr_0_15" },
+	{ "__name": "Dragon: crit RES +15%", "id": "384955358", "effectType": "1", "value": "guard_0_15" },
+
+	{ "__name": "Ghost: move speed +25%", "id": "384955361", "effectType": "1", "value": "msp_0_25" },
+	{ "__name": "Ghost: max HP -10%", "id": "384955365", "effectType": "1", "value": "hpMax_0_-10" },
+	{ "__name": "Ghost: defense -10%", "id": "384955366", "effectType": "1", "value": "def_0_-10" },
+	{ "__name": "Ghost: HP recovery -20%", "id": "384955367", "effectType": "1", "value": "hpRes_0_-20" },
+	{ "__name": "Ghost: spiritual RES -10%", "id": "384955368", "effectType": "1", "value": "mfr_0_-10" }
+]

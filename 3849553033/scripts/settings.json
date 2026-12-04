@@ -1,0 +1,12 @@
+{
+    "projectId": "3849553033",
+    "modName": "Mod_tzPClH",
+    "releaseName": "MyriadRaces",
+    "releaseRequires": "ModLib",
+    "versionFile": "ModProject/ModCode/ModMain/Const/ModConst.cs",
+    "versionPattern": "MYRIAD_RACES_VERSION\\s*=\\s*\"([^\"]+)\"",
+    "steamWorkshopPath": "C:\\Program Files (x86)\\Steam\\steamapps\\workshop\\content\\1468810",
+    "repositoryPath": "C:\\GitHub\\GuiGuBaHuang-MyriadRaces",
+    "autoBuildDebounceSeconds": 60,
+    "rapidChangeDebounceSeconds": 3
+}

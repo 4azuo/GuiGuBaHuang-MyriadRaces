@@ -1,0 +1,34 @@
+# Myriad Races - Test scenarios
+
+Source of truth: `3849553033/tests/scenarios.json` (this page is generated from it: `python scripts/game/export-scenarios-doc.py`).
+Latest OK/NG result of every id: `3849553033/tests/scenario-status.json` (updated by `run-autotest.ps1`, manual results with `set-scenario-status.ps1`; view: `logs/test-viewer/index.html`, tab Scenario status).
+
+## Ids
+
+| Prefix | Kind | Executed by |
+|---|---|---|
+| `TT-nn` | auto, title screen | `AutoTestEvent` before the save is loaded |
+| `TP-nn` | auto, pre-test | creates the new character used by the run (Common, Sparse NPCs); skipped with an existing save |
+| `TG-nn` | auto, in game | `AutoTestEvent` after the save is loaded |
+| `TB-01/02` | watch, battle | `AutoTestEvent` while you play battles (`-WatchBattles`) |
+| `TB-03+` | auto, battle | `AutoTestEvent` starts the battle by code, hits/kills units, ends it and goes back to the map |
+| `TX-nn` | auto, time-changing | `AutoTestEvent` last (skip time, currency reform, rebirth); the save is restored after the run |
+| `TZ-nn` | auto, very last | ends the character (one-life); the save is restored after the run |
+| `TR-nn` | tool | promotion pictures (`run-promo.ps1`), only when asked by id |
+
+Each automatic check also gets an id `<scenario id>-<nn>` (e.g. `TG-04-02`) in `results.json`, the report and the status file, so a NG can be traced to the exact assertion.
+Automatic scenario code: `3849553033/ModProject/ModCode/ModMain/AutoTest/Scenarios/<Group>/<Id>_<Feature>.cs` (one file per id).
+
+**Test data**: use a dedicated copy of a save (mid game, in or near a town, a few NPCs around, some items in storage). The scenarios call mod functions on it (most changes are reverted, NPC exp is not).
+
+## Automatic scenarios (5)
+
+Field `replaces`: former manual ids now covered by the scenario.
+
+| Id | Feature | Title | Preconditions | Expected | Code |
+|---|---|---|---|---|---|
+| TT-01 | UITitleScreenEvent | Title screen shows the Myriad Races button, ModLib and Dao of Creation are compatible | Game started with ModLib, Dao of Creation and Myriad Races enabled | 1. Button 'Myriad Races &lt;version&gt;' exists<br>2. No 'not supported in ModLib' warning (ModLib &gt;= MODLIB_REQUIRED_VERSION)<br>3. No 'needs Dao of Creation' warning (DocApi &gt;= DOC_API_REQUIRED_VERSION)<br>4. The description window does not open by itself during an autotest; opened, it shows the description of the Steam Workshop page | `Title/TT01_TitleScreen.cs` |
+| TP-01 | Pre-test (new character) | Create a new character (Common, Sparse NPCs, intro dismissed) | Title screen, a free save slot | 1. New save loaded on the map<br>2. Grade 1, difficulty Common<br>3. Save index of ModLib: save folder -&gt; player id | `Title/TP01_NewCharacter.cs` |
+| TG-01 | ModMain | Myriad Races settings and events are loaded in the save | Test save loaded (map screen) | 1. mod_configs.json deserialized<br>2. Events of the save loaded (ModMain, MR_AutoTestEvent); the title screen event unloaded | `Core/TG01_ModMain.cs` |
+| TG-02 | DocBridge | Dao of Creation is reached through its DocApi | Test save loaded (map screen), Dao of Creation enabled | 1. DocApi found, VERSION &gt;= DOC_API_REQUIRED_VERSION<br>2. IsReady is true | `Core/TG02_DaoOfCreation.cs` |
+| TG-03 | RaceEvent | Races of the NPCs and of the player, relations of the races | Test save loaded (map screen) | 1. Every living NPC has a race, the destiny of its race and no destiny of another race<br>2. Every NPC got LifePerRealm % of the lifespan of its realms (LifeGiven); a human's rate of intimacy and a devil's rate of hatred are raised<br>3. The 6 races are listed in one window; a race page shows the strengths and weaknesses of the race; nothing is chosen before the confirmation<br>4. The player is a demon beast with its destiny; a second choice changes nothing<br>5. 15 relations (one per pair of races), within -100..100 | `Unit/TG03_Races.cs` |

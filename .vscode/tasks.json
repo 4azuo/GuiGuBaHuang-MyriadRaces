@@ -1,0 +1,459 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
+    "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+    },
+    "inputs": [
+        {
+            "id": "project",
+            "type": "pickString",
+            "description": "Select project",
+            "options": [
+                { "label": "3849553033 - Myriad Races", "value": "3849553033" }
+            ],
+            "default": "3849553033"
+        },
+        {
+            "id": "folder",
+            "type": "pickString",
+            "description": "Folder to open",
+            "options": [
+                {
+                    "label": "Game install folder",
+                    "value": "game"
+                },
+                {
+                    "label": "Game: MelonLoader",
+                    "value": "melonloader"
+                },
+                {
+                    "label": "Game: MelonLoader logs",
+                    "value": "melon-logs"
+                },
+                {
+                    "label": "Steam Workshop (all subscribed mods)",
+                    "value": "workshop"
+                },
+                {
+                    "label": "Steam Workshop: 3385996759 - ModLib",
+                    "value": "workshop-3385996759"
+                },
+                {
+                    "label": "Steam Workshop: 3849553033 - Myriad Races",
+                    "value": "workshop-3849553033"
+                },
+                {
+                    "label": "Steam Workshop: 3161035078 - Taoist",
+                    "value": "workshop-3161035078"
+                },
+                {
+                    "label": "Build output: 3385996759 - ModLib (debug/)",
+                    "value": "debug-3385996759"
+                },
+                {
+                    "label": "Build output: 3849553033 - Myriad Races (debug/)",
+                    "value": "debug-3849553033"
+                },
+                {
+                    "label": "Build output: 3161035078 - Taoist (debug/)",
+                    "value": "debug-3161035078"
+                },
+                {
+                    "label": "Mod data: 3385996759 - ModLib (logs, settings, options, saves)",
+                    "value": "data-3385996759"
+                },
+                {
+                    "label": "Mod data: 3849553033 - Myriad Races (logs, settings, options, saves)",
+                    "value": "data-3849553033"
+                },
+                {
+                    "label": "Mod data: 3161035078 - Taoist (logs, settings, options, saves)",
+                    "value": "data-3161035078"
+                },
+                {
+                    "label": "Game data (Player.log, LocalLow)",
+                    "value": "game-data"
+                },
+                {
+                    "label": "Data of every mod (LocalLow\\...\\mod)",
+                    "value": "mod-logs"
+                },
+                {
+                    "label": "Game run logs (run-game.ps1 output)",
+                    "value": "game-runs"
+                },
+                {
+                    "label": "Autotest evidence (logs/autotest)",
+                    "value": "autotest"
+                }
+            ],
+            "default": "workshop"
+        },
+        {
+            "id": "autotestSave",
+            "type": "promptString",
+            "description": "Save to load for the autotest (name or folder). Empty = the pre-test TP-01 creates a new character (removed after the run)",
+            "default": ""
+        },
+        {
+            "id": "autotestScenario",
+            "type": "promptString",
+            "description": "Scenario ids, comma separated (e.g. TT-01,TG-01)",
+            "default": "TG-01"
+        },
+        {
+            "id": "gameRunDuration",
+            "type": "promptString",
+            "description": "Stop after N seconds (0 = until the game is closed)",
+            "default": "0"
+        }
+    ],
+    "tasks": [
+        // ===== All projects (scripts/) =====
+        {
+            "label": "All: Rebuild & Deploy",
+            "detail": "Rebuild every project in scripts/settings.json and copy all to Steam Workshop",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/rebuild-and-deploy-all.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": "$msCompile",
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "All: Copy to Steam",
+            "detail": "Copy all projects to Steam Workshop folder",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/copy-both-to-steam.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "All: Copy from Steam",
+            "detail": "Copy all projects from Steam Workshop folder back to the repository",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/copy-both-from-steam.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "All: Compress Mods",
+            "detail": "Compress debug/Mod_xxxxx of every project to .rar (WinRAR)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/compress-mods.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+
+        // ===== Release (tag -> CI .github/workflows/release.yml: zip debug/<mod>, GitHub Release, Nexus Mods) =====
+        {
+            "label": "Release: Tag MyriadRaces",
+            "detail": "Tag MyriadRaces-<MYRIAD_RACES_VERSION> on HEAD and push it: the CI zips debug/Mod_tzPClH and publishes the release",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "presentation": { "focus": true },
+            "problemMatcher": []
+        },
+                {
+            "label": "Release: Package Zips (local)",
+            "detail": "Zip debug/Mod_tzPClH into dist/ like the CI (no tag, nothing published)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/package-release.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+
+        // ===== Single project (<ProjectId>/scripts/) =====
+        {
+            "label": "Project: Build",
+            "detail": "dotnet build (Release) + copy ModConf/ModImg/SteamImg to debug/",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/build-project.ps1"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "Project: Clean",
+            "detail": "dotnet clean (Release)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/clean-project.ps1"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Project: Rebuild",
+            "detail": "Clean + Build",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/rebuild-project.ps1"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "Project: Rebuild & Deploy",
+            "detail": "Clean + Build + Copy to Steam Workshop",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/rebuild-and-deploy.ps1"],
+            "problemMatcher": "$msCompile",
+            "group": "build"
+        },
+        {
+            "label": "Project: Copy to Steam",
+            "detail": "Copy project folder to Steam Workshop",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/copy-to-steam.ps1"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Project: Copy from Steam",
+            "detail": "Copy project folder from Steam Workshop back to the repository",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/copy-from-steam.ps1"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Project: Compress",
+            "detail": "Compress debug/Mod_xxxxx to .rar (WinRAR)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/compress.ps1"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Project: Start Auto Build",
+            "detail": "Watch ModCode/ModConf/ModImg and rebuild & deploy on change (Python + watchdog). Errors -> scripts/auto-built-errors.log",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/${input:project}/scripts/start-auto-build.ps1"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+
+        // ===== Game (scripts/game/) =====
+        {
+            "label": "Game: Run & Watch Logs",
+            "detail": "Start the game through Steam and follow Player.log, MelonLoader and ModLib logs live (saved to logs/game-runs/)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-Duration", "${input:gameRunDuration}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Game: Run until Mods Loaded",
+            "detail": "Start the game, wait until MelonLoader finished loading code mods (max 10 min), then close it",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-UntilModLoaded", "-StopGame", "-Duration", "600"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Game: Watch Logs (attach)",
+            "detail": "Game already running: follow only the new log lines",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-Attach"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Open: Folder...",
+            "detail": "Open a game / Workshop / build output / log folder in Explorer",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/open-folder.ps1", "-RepoRoot", "${workspaceFolder}", "${input:folder}"],
+            "problemMatcher": [],
+            "presentation": { "reveal": "silent" }
+        },
+
+        // ===== Tests (scripts/, scripts/game/) - results: logs/test-viewer/index.html, newest 10 runs kept =====
+        {
+            "label": "Test: Unit Tests",
+            "detail": "Build + run tests/UnitTests (no game), update the test viewer",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-unittests.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": "$msCompile",
+            "group": "test",
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: Unit Tests (incl. Known Issues)",
+            "detail": "Also run the KnownIssue tests reproducing the open bugs of docs/Known-Issues.md (they fail until fixed)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-unittests.ps1", "-RepoRoot", "${workspaceFolder}", "-IncludeKnownIssues"],
+            "problemMatcher": "$msCompile",
+            "group": "test",
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: Autotest",
+            "detail": "Deploy Myriad Races, start the game, load the save, run all scenarios with screenshots (saves restored after)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1", "-Deploy", "-Timeout", "2700", "-Save", "${input:autotestSave}"],
+            "problemMatcher": [],
+            "group": "test",
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: Promotion Pictures (SteamImg)",
+            "detail": "Deploy, run only the scenarios with promo pictures (no check panels, 1600x900) and copy them to 3849553033/ModProject/SteamImg",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1", "-Deploy", "-Save", "${input:autotestSave}"],
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: Open Promo Viewer",
+            "detail": "SteamImg pictures with their captions, the takes of every promotion run (logs/promo-viewer/index.html)",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/promo-viewer/update-data.py", "--open"],
+            "problemMatcher": [],
+            "presentation": { "reveal": "silent" }
+        },
+        {
+            "label": "Marketing: Render Video",
+            "detail": "Remotion video from SteamImg and the promo clips (marketing/video-1.0.0): out/dao-of-creation-promo.mp4",
+            "type": "shell",
+            "command": "npm install --no-audit --no-fund && npm run render",
+            "options": { "cwd": "${workspaceFolder}/marketing/video-1.0.0" },
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Marketing: Video Studio",
+            "detail": "Remotion studio (preview / edit the marketing video) - stop it with the terminal",
+            "type": "shell",
+            "command": "npm install --no-audit --no-fund && npm run studio",
+            "options": { "cwd": "${workspaceFolder}/marketing/video-1.0.0" },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated" }
+        },
+        {
+            "label": "Test: Autotest (selected scenarios)",
+            "detail": "Run only the given scenario ids (no deploy)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1", "-Save", "${input:autotestSave}", "-Scenario", "${input:autotestScenario}"],
+            "problemMatcher": [],
+            "group": "test",
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: All (Unit + Autotest)",
+            "detail": "Unit tests, then deploy + autotest in the game, then open the test viewer",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/run-all-tests.ps1", "-RepoRoot", "${workspaceFolder}", "-Deploy", "-Save", "${input:autotestSave}"],
+            "problemMatcher": [],
+            "group": { "kind": "test", "isDefault": true },
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Test: Open Test Viewer",
+            "detail": "Regenerate logs/test-viewer/data/runs.js and open logs/test-viewer/index.html in the default browser",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/test-viewer/update-data.ps1", "-RepoRoot", "${workspaceFolder}", "-Open"],
+            "problemMatcher": [],
+            "presentation": { "reveal": "silent" }
+        },
+        {
+            "label": "Test: Open Test Viewer (server)",
+            "detail": "Test viewer with saving (Pin / Unpin a run): local server http://localhost:8765/logs/test-viewer/ - stop it with the terminal; run 'Test: Open Test Viewer' first for fresh data",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/effect-viewer-server.py", "--open", "--page", "test-viewer"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Test: Open Effect Viewer",
+            "detail": "Effect viewer with saving (your own assessment: user-* fields of GuiGuBaHuang-ModLib/docs/Effects/*/index.json): local server http://localhost:8765/GuiGuBaHuang-ModLib/effect-viewer/ - stop it with the terminal",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/effect-viewer-server.py", "--open"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+
+        // ===== Repository =====
+        {
+            "label": "Repo: Update",
+            "detail": "git pull + update submodules (fails if there are local changes)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/update-repo.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Repo: Update (Force)",
+            "detail": "Auto-stash local changes, git pull + update submodules, then restore stash",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/update-repo.ps1", "-RepoRoot", "${workspaceFolder}", "-Force"],
+            "problemMatcher": []
+        },
+
+        // ===== Setup (scripts/setup/) =====
+        {
+            "label": "Setup: Configure Settings",
+            "detail": "Detect repo/Steam/game paths and write them into all settings.json files (asks to confirm each value)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/02-configure-settings.ps1", "-RepoPath", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup: Verify Environment",
+            "detail": "Check tools, submodules, settings paths, game + MelonLoader and .csproj references (read-only)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/04-verify-environment.ps1", "-RepoPath", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup: Nexus Mods (CI)",
+            "detail": "Set the GitHub secret NEXUSMODS_API_KEY and variables NEXUS_MYRIADRACES_FILE_ID / _URL used by the release CI of this repository (needs gh)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1", "-RepoPath", "${workspaceFolder}"],
+            "presentation": { "focus": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup: Get Submodules",
+            "detail": "Check out GuiGuBaHuang-ModLib and pull the Git LFS DLLs (skips clone when the repo already exists)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/setup/01-clone-repository.ps1", "-RepoPath", "${workspaceFolder}", "-NoExplorer", "-SkipStar"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup: Install Dependencies (Admin)",
+            "detail": "Install missing tools (.NET 4.7.2 DevPack, .NET 9 SDK, Git, Python, GitHub CLI, Notepad++, 7-Zip) via Chocolatey. VS Code must run as Administrator",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/00-install-dependencies.ps1"],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+# Myriad Races - Configs
+
+Files of `3849553033/ModProject/ModConf/` (copied into `debug/Mod_tzPClH/ModConf/` by the build). Templates of the game
+config types: `GuiGuBaHuang-ModLib/3385996759/SampleConfs`; a config of the game is named `<feature>_<original>.json`.
+
+| File | What |
+|---|---|
+| `mod_configs.json` | settings of the mod (= `Object/ModStts.cs`; sections and keys checked by the unit tests) |
+| `_EventOrderIndex.json` | order of every event (`MR_` cache ids; checked by the unit tests) |
+| `crash_reports.json` | error reports of ModLib (BugSplat database `myriadraces-ggbh`, name of the mod, log lines) |
+| `ui_localText.json` | texts of the title screen (`mr_ui_*`) |
+| `races_configs.json` | the races (`Object/RaceConfigs.cs`): id, destiny, chance for the NPCs (weights), `LifePerRealm` (% of the lifespan of each realm reached), `IntimRate` / `HateRate` (% of the unit's own rates); relations: prior of each pair (`a\|b`, -100..100), weight of the prior, influence of a unit ((1 + realm) ^ GradePower x factor of its sect post x reputation, capped) |
+| `race_roleCreateFeature.json` | one destiny a race (ids `384955310`, `320`... `360`, group `384955300`, permanent) |
+| `race_roleEffect.json` | the stats of the races (ids `3849553x1`.. of their destiny: `<race destiny> + n`) |
+| `race_localText.json` | names, stats (tips), lore of the races, texts of the choice window (`mr_race_*`, ids `-1300001000`..`-1300001999`) |
+
+## Ids and prefixes
+
+| What | Value |
+|---|---|
+| soleID / namespace | `tzPClH` / `MOD_tzPClH` |
+| Event cache ids | `MR_<Name>` |
+| LocalText | keys `mr_<feature>_<name>`, ids `-1300000000` and down, a block of 1000 per file (`ui_localText.json`: `-1300000000`..`-1300000999`) |
+| Game config ids (destinies, effects, items...) | `384955300`.. (`3849553033` without its last digits; Dao of Creation: `384472301`..) |
+| Ids of the other mods (do not use) | Dao of Creation: localText `-1200000000` and down, items `384472301`..; Taoist: localText `500030000`..; ModLib: localText `999990000`.. |

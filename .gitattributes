@@ -1,0 +1,16 @@
+*.png !text !filter !merge !diff
+*.wav !text !filter !merge !diff
+**/SteamImg/**/*.png filter=lfs diff=lfs merge=lfs -text
+**/SteamImg/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+**/SteamImg/**/*.webp filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.wav filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.png filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+marketing/video/public/**/*.webp filter=lfs diff=lfs merge=lfs -text
+marketing/**/public/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+# DLLs (game / library references, build output of the mods): Git LFS
+**/ModCode/ModMain/dll/*.dll filter=lfs diff=lfs merge=lfs -text
+**/CodeArtifacts/*.dll filter=lfs diff=lfs merge=lfs -text
+**/debug/*/ModCode/dll/*.dll filter=lfs diff=lfs merge=lfs -text

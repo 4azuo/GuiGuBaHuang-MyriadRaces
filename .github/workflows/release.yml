@@ -1,0 +1,63 @@
+# Package of Myriad Races: runs only on a release tag, made by the VS Code task "Release: Tag MyriadRaces"
+# (GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1, version read from the source code):
+#   MyriadRaces-<ver> -> MyriadRaces-<ver>.zip
+# The zip is the folder 3849553033/debug/Mod_tzPClH (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
+# the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
+# ModLib is not part of this package: players get it from the Steam Workshop (3385996759).
+# Then a GitHub Release of the tag (release notes as its body), and a new file version on Nexus Mods when set up
+# (VS Code task "Setup: Nexus Mods (CI)", GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1).
+name: Release
+
+on:
+  push:
+    tags:
+      - "MyriadRaces-*"
+
+permissions:
+  contents: write    # create the GitHub Release of the tag
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true          # SteamImg pictures and DLLs (Git LFS) are part of debug/<mod>
+          submodules: true   # shared scripts of GuiGuBaHuang-ModLib (release, build-project)
+
+      - name: Zip debug/<mod>
+        id: pkg
+        shell: pwsh
+        env:
+          NEXUS_MYRIADRACES_URL: ${{ vars.NEXUS_MYRIADRACES_URL }}
+        run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
+
+      - name: GitHub Release (zip + release notes)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Re-run of the same tag: replace the zip of the existing Release
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+            gh release edit "$TAG" --notes-file dist/release-notes.md
+          else
+            gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file dist/release-notes.md --verify-tag
+          fi
+
+      - name: Nexus Mods - Myriad Races
+        if: steps.pkg.outputs.myriadraces_zip != '' && vars.NEXUS_MYRIADRACES_FILE_ID != ''
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars.NEXUS_MYRIADRACES_FILE_ID }}
+          filename: dist/${{ steps.pkg.outputs.myriadraces_zip }}
+          version: ${{ steps.pkg.outputs.myriadraces_version }}
+          display_name: Myriad Races ${{ steps.pkg.outputs.myriadraces_version }}
+          description: "Myriad Races ${{ steps.pkg.outputs.myriadraces_version }} (needs ModLib): ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}"
+          archive_existing_version: "true"
+          update_mod_version: "true"

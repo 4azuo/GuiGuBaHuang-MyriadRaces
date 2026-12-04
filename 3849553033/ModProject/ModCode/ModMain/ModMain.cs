@@ -1,0 +1,65 @@
+using MOD_tzPClH.Const;
+using MOD_tzPClH.Object;
+using ModLib.Attributes;
+using ModLib.Helper;
+using ModLib.Mod;
+using Newtonsoft.Json;
+
+namespace MOD_tzPClH
+{
+    /// <summary>
+    /// Myriad Races entry class (ModChild, CacheId tzPClH). Event order comes from _EventOrderIndex.json.
+    /// </summary>
+    [ModOrder("_EventOrderIndex.json")]
+    [Cache("tzPClH", CacheType = CacheAttribute.CType.Global, OrderIndex = 0)]
+    public class ModMain : ModChild
+    {
+        /// <summary>The "Support" button of the title screen (ModLib SupportHelper, 2.3.07+; an older ModLib ignores them):
+        /// the page, its QR code (ModImg) and the name of the mod in its window.</summary>
+        public const string SUPPORT_URL = "https://ko-fi.com/fouru";
+        public const string SUPPORT_QR = "fouru-kofi-qr.png";
+        public const string SUPPORT_NAME = "Myriad Races";
+        public const string SUPPORT_INFO = "mr_ui_support_info";
+
+        /// <summary>Settings of ModConf/mod_configs.json.</summary>
+        public ModStts ModSettings { get; private set; }
+
+        /// <summary>The loaded entry object (null before OnLoadClass).</summary>
+        public static ModMain ModObj { get; private set; }
+
+        /// <summary>Harmony patches of Myriad Races, made once.</summary>
+        public static HarmonyLib.Harmony Harmony { get; private set; }
+
+        /// <summary>World lists (units, towns, schools): the store of the mod when set, else the one of ModLib.</summary>
+        public static ModLib.Object.ParameterStore Store => ModObj?.ParameterStore ?? ModLib.Mod.ModMaster.ModObj?.ParameterStore;
+
+        /// <summary>mod_configs.json; again at every world load.</summary>
+        public void LoadSettings(string modId)
+        {
+            ModSettings = JsonConvert.DeserializeObject<ModStts>(ConfHelper.ReadConfData(modId, "mod_configs.json")) ?? new ModStts();
+        }
+
+        public override void OnLoadGame()
+        {
+            base.OnLoadGame();
+            LoadSettings(ModId);
+        }
+
+        public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
+        {
+            base.OnLoadClass(isNew, modId, attr);
+            ModObj = this;
+            DebugHelper.WriteLine($"MyriadRaces-Version: {ModConst.MYRIAD_RACES_VERSION}");
+            LoadSettings(modId);
+            //version of the error reports of the mod
+            CrashReportHelper.SetModVersion(modId, ModConst.MYRIAD_RACES_VERSION);
+            //patches of the mod (ModLib patches only its own assembly)
+            if (Harmony == null)
+            {
+                Harmony = new HarmonyLib.Harmony("MyriadRaces." + modId);
+                Harmony.PatchAll(typeof(ModMain).Assembly);
+                DebugHelper.WriteLine($"MyriadRaces-Patches: {string.Join(", ", Harmony.GetPatchedMethods())}");
+            }
+        }
+    }
+}

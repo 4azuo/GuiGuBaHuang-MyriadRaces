@@ -1,0 +1,334 @@
+﻿using MOD_tzPClH.Const;
+using MOD_tzPClH.Object;
+using ModLib.Attributes;
+using ModLib.Enum;
+using ModLib.Helper;
+using ModLib.Mod;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace MOD_tzPClH.Mod
+{
+    /// <summary>
+    /// The races (ModConf/races_configs.json): every unit has one, shown and applied by a destiny of the game
+    /// (race_roleCreateFeature.json, its stats in race_roleEffect.json). NPCs get a random race (NpcChance) when they are
+    /// first seen (every unit of an older save at its first load); the player chooses once in a window after entering the
+    /// game, and the race is never changed. Every year the relations between the races are counted from the intimacies of
+    /// the units of two races, weighted by their influence (realm, post in their sect, reputation).
+    /// </summary>
+    [Cache(ModConst.RACE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
+    public class RaceEvent : ModEvent
+    {
+        public static RaceEvent Instance { get; set; }
+
+        /// <summary>Race id of every unit seen (unit id -> race id).</summary>
+        public Dictionary<string, string> Races { get; set; } = new Dictionary<string, string>();
+
+        /// <summary>Relations of the races ("a|b" -> -100..100), counted every year (RaceConfigs.CountRelations).</summary>
+        public Dictionary<string, float> Relations { get; set; } = new Dictionary<string, float>();
+
+        /// <summary>Game year of the last count of the relations (-1: never).</summary>
+        public int RelationsYear { get; set; } = -1;
+
+        /// <summary>Lifespan (months) the race has given every unit so far (unit id -> months; negative: taken).</summary>
+        public Dictionary<string, int> LifeGiven { get; set; } = new Dictionary<string, int>();
+
+        /// <summary>Rates of intimacy (DynInt objects of the game) that carry the handlers of the race: once each, whatever loads
+        /// the world (OnLoadNewGame and OnLoadGame both come for a new save).</summary>
+        [JsonIgnore] private static readonly HashSet<IntPtr> _socialHooked = new HashSet<IntPtr>();
+
+        /// <summary>races_configs.json (read at every world load).</summary>
+        [JsonIgnore] public static RaceConfigs Conf { get; private set; } = new RaceConfigs();
+
+        /// <summary>No choice window by itself (an autotest run: the scenarios open it on purpose).</summary>
+        public static bool NoChoiceWindow { get; set; }
+
+        /// <summary>The choice window is open or queued (not twice).</summary>
+        [JsonIgnore] public static bool Choosing { get; private set; }
+
+        private static readonly Random Rnd = new Random();
+
+        /// <summary>The choice window was asked for in this load (OnLoadNewGame and OnLoadGame may both come).</summary>
+        private bool _asked;
+
+        /// <summary>Reads races_configs.json of the mod (an empty config when missing or broken: no race at all).</summary>
+        public static RaceConfigs LoadConf(string modId) => ConfHelper.ReadConfJson(modId, RaceConfigs.FILE, new RaceConfigs()) ?? new RaceConfigs();
+
+        public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
+        {
+            base.OnLoadClass(isNew, modId, attr);
+            Conf = LoadConf(modId);
+        }
+
+        /// <summary>A new save: the same as a loaded one (NPCs get their races, the player is asked).</summary>
+        public override void OnLoadNewGame()
+        {
+            base.OnLoadNewGame();
+            Prepare();
+        }
+
+        /// <summary>A save loaded: every unit without a race gets one, the player is asked when it has none.</summary>
+        public override void OnLoadGame()
+        {
+            base.OnLoadGame();
+            Prepare();
+        }
+
+        private void Prepare()
+        {
+            Conf = LoadConf(ModId);
+            Choosing = false;
+            if (Conf.Races.Count == 0) return;
+            _lifeByGrade = null;
+            var n = 0;
+            foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
+            {
+                if (w == null) continue;
+                if (!w.IsPlayer() && Ensure(w)) n++;
+                ApplyRace(w);
+            }
+            ApplyRace(g.world?.playerUnit);
+            if (n > 0) DebugHelper.WriteLine($"MyriadRaces-Races: {n} units got a race ({Races.Count} known)");
+            if (RelationsYear < 0) CountRelations();
+            var player = g.world?.playerUnit;
+            if (player != null && GetRaceId(player) == null && !NoChoiceWindow && !_asked)
+            {
+                _asked = true;
+                ModDelayEvent.Instance.DelayEvent(this, () => AskPlayer(), 1500);
+            }
+        }
+
+        /// <summary>An NPC seen for the first time gets its race.</summary>
+        public override void OnMonthlyForEachWUnit(WorldUnitBase wunit)
+        {
+            base.OnMonthlyForEachWUnit(wunit);
+            if (wunit == null || wunit.isDie) return;
+            if (!wunit.IsPlayer()) Ensure(wunit);
+            ApplyRace(wunit);
+        }
+
+        /// <summary>The player too (a realm reached during the month).</summary>
+        public override void OnMonthly()
+        {
+            base.OnMonthly();
+            ApplyRace(g.world?.playerUnit);
+        }
+
+        /// <summary>The relations of the races, once a year.</summary>
+        public override void OnYearly()
+        {
+            base.OnYearly();
+            CountRelations();
+        }
+
+        // ------------------------------------------------------------------ races of the units
+
+        /// <summary>Race id of a unit (null: none yet).</summary>
+        public static string GetRaceId(WorldUnitBase wunit)
+        {
+            if (wunit == null || Instance == null) return null;
+            return Instance.Races.TryGetValue(wunit.GetUnitId(), out var id) ? id : null;
+        }
+
+        /// <summary>Race of a unit (null: none yet).</summary>
+        public static RaceConfigs.Race GetRace(WorldUnitBase wunit) => Conf.Get(GetRaceId(wunit));
+
+        /// <summary>Gives a race to a unit that has none (by the chances of the NPCs). True when one was given.</summary>
+        public static bool Ensure(WorldUnitBase wunit)
+        {
+            if (Instance == null || wunit == null || Conf.Races.Count == 0 || Instance.Races.ContainsKey(wunit.GetUnitId())) return false;
+            var race = Conf.Pick(Rnd.NextDouble());
+            if (race == null) return false;
+            SetRace(wunit, race.Id);
+            return true;
+        }
+
+        /// <summary>Sets the race of a unit: its destiny added, the destinies of the other races removed.</summary>
+        public static void SetRace(WorldUnitBase wunit, string raceId)
+        {
+            var race = Conf.Get(raceId);
+            if (Instance == null || wunit == null || race == null) return;
+            foreach (var other in Conf.Races)
+                if (other.Id != race.Id && wunit.GetLuck(other.Destiny) != null)
+                    wunit.DelLuck(other.Destiny);
+            if (wunit.GetLuck(race.Destiny) == null)
+                wunit.AddLuck(race.Destiny);
+            Instance.Races[wunit.GetUnitId()] = race.Id;
+            ApplyRace(wunit);
+        }
+
+        // ------------------------------------------------------------------ lifespan and social traits of the races
+
+        private static int[] _lifeByGrade;
+
+        /// <summary>Lifespan (months) each realm gives (RoleGrade growAddLife of its first phase; index = realm 1..10).</summary>
+        public static int[] LifeByGrade
+        {
+            get
+            {
+                if (_lifeByGrade != null) return _lifeByGrade;
+                var rs = new int[12];
+                foreach (var x in g.conf.roleGrade._allConfList.ToArray())
+                    if (x != null && x.grade > 0 && x.grade < rs.Length && x.phase == 1)
+                        rs[x.grade] = Math.Max(rs[x.grade], x.growAddLife);
+                return _lifeByGrade = rs;
+            }
+        }
+
+        /// <summary>The parts of a race that are not in its destiny: the lifespan of the realms reached (given once, the
+        /// difference when the realm or the race changes) and the handlers of the rates of intimacy / hatred.</summary>
+        public static void ApplyRace(WorldUnitBase wunit)
+        {
+            if (Instance == null || wunit == null || wunit.isDie) return;
+            var race = GetRace(wunit);
+            if (race == null) return;
+            try
+            {
+                var id = wunit.GetUnitId();
+                var target = RaceConfigs.LifeBonus(race, LifeByGrade, wunit.GetGradeLvl());
+                var given = Instance.LifeGiven.TryGetValue(id, out var gv) ? gv : 0;
+                if (target != given)
+                {
+                    wunit.AddProperty<int>(UnitPropertyEnum.Life, target - given);
+                    Instance.LifeGiven[id] = target;
+                }
+                var intim = wunit.GetDynProperty(UnitDynPropertyEnum.IntimRate);
+                if (_socialHooked.Add(intim.Pointer))
+                {
+                    intim.AddValue((DynInt.DynObjectAddHandler)(() => SocialBonus(wunit, intim, true)));
+                    var hate = wunit.GetDynProperty(UnitDynPropertyEnum.HateRate);
+                    hate.AddValue((DynInt.DynObjectAddHandler)(() => SocialBonus(wunit, hate, false)));
+                }
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Races: race of {wunit.GetUnitId()}: {ex.Message}"); }
+        }
+
+        /// <summary>The race's share of the unit's own rate of intimacy / hatred (its base value).</summary>
+        private static int SocialBonus(WorldUnitBase wunit, DynInt rate, bool intim)
+        {
+            try
+            {
+                var race = GetRace(wunit);
+                if (race == null) return 0;
+                var pct = intim ? race.IntimRate : race.HateRate;
+                return pct == 0f ? 0 : (int)Math.Round(rate.baseValue * pct / 100d);
+            }
+            catch (Exception ex) { DebugHelper.WriteLine(ex); return 0; }
+        }
+
+        /// <summary>Name of a race in the language of the game.</summary>
+        public static string RaceName(string raceId) => GameTool.LS(RaceText(raceId));
+
+        /// <summary>Key of a text of a race: mr_race_&lt;id&gt; (name), with a suffix: _tips (its stats), _lore.</summary>
+        public static string RaceText(string raceId, string suffix = "") => "mr_race_" + raceId + suffix;
+
+        // ------------------------------------------------------------------ choice of the player
+
+        /// <summary>Races on one page of the choice window: with "other races" when there are more, at most 9 options (the
+        /// dialogues of ModLib: 1 to 9 options).</summary>
+        public const int RACES_A_PAGE = 8;
+
+        /// <summary>Pages of the choice window.</summary>
+        public static int Pages => Math.Max(1, (Conf.Races.Count + RACES_A_PAGE - 1) / RACES_A_PAGE);
+
+        /// <summary>The choice window of the player: a page of races (and "other races" to the next page), then the page of
+        /// the race picked (choose / back to its page).</summary>
+        public static void AskPlayer(int page = 0)
+        {
+            if (Conf.Races.Count == 0 || GetRaceId(g.world?.playerUnit) != null) { Choosing = false; return; }
+            Choosing = true;
+            page = ((page % Pages) + Pages) % Pages;
+            var first = page * RACES_A_PAGE;
+            var races = Conf.Races.Skip(first).Take(RACES_A_PAGE).ToList();
+            var options = races.Select(x => RaceName(x.Id)).ToList();
+            if (Pages > 1) options.Add(GameTool.LS("mr_race_more"));
+            DramaHelper.OpenDrama1(GameTool.LS("mr_race_choose_text"), options, x =>
+            {
+                var i = x.id % 10;
+                if (i < races.Count) ShowRace(first + i);
+                else AskPlayer(page + 1);
+            });
+        }
+
+        /// <summary>The page of a race in the choice window (index in Conf.Races).</summary>
+        public static void ShowRace(int index)
+        {
+            index = Math.Max(0, Math.Min(Conf.Races.Count - 1, index));
+            var race = Conf.Races[index];
+            var text = LocalTextHelper.LSF("mr_race_detail", RaceName(race.Id), GameTool.LS(RaceText(race.Id, "_lore")), GameTool.LS(RaceText(race.Id, "_tips")));
+            DramaHelper.OpenDrama1(text, new List<string> { LocalTextHelper.LSF("mr_race_confirm", RaceName(race.Id)), GameTool.LS("mr_race_back") },
+                x =>
+                {
+                    if (x.id % 10 == 0) Choose(race.Id);
+                    else AskPlayer(index / RACES_A_PAGE);
+                });
+        }
+
+        /// <summary>The player takes a race (once).</summary>
+        public static void Choose(string raceId)
+        {
+            var player = g.world?.playerUnit;
+            if (player == null || GetRaceId(player) != null) { Choosing = false; return; }
+            SetRace(player, raceId);
+            Choosing = false;
+            DebugHelper.WriteLine($"MyriadRaces-Races: the player chose {raceId}");
+            DramaHelper.OpenDrama1(LocalTextHelper.LSF("mr_race_chosen", RaceName(raceId)), new List<string> { GameTool.LS("mr_race_ok") }, null);
+        }
+
+        // ------------------------------------------------------------------ relations of the races
+
+        /// <summary>Post of a unit in its sect (SchoolPostType name; null without a sect).</summary>
+        public static string PostOf(WorldUnitBase wunit)
+        {
+            var school = wunit?.data?.school;
+            if (school == null) return null;
+            return school.buildData.GetPostType(wunit.GetUnitId()).ToString();
+        }
+
+        /// <summary>Influence of a unit: realm, post in its sect, reputation (RaceConfigs.Influence).</summary>
+        public static double InfluenceOf(WorldUnitBase wunit) =>
+            Conf.Influence(wunit.GetGradeLvl(), PostOf(wunit), wunit.GetDynProperty(UnitDynPropertyEnum.Reputation).value);
+
+        /// <summary>Counts the relations of the races from the intimacies of the living units (stored intimacy of a unit to another;
+        /// the intimacies within one race make the baseline of the world, RaceConfigs.CountRelations).</summary>
+        public void CountRelations()
+        {
+            if (Conf.Races.Count == 0) return;
+            var units = new Dictionary<string, (WorldUnitBase W, string Race, double Influence)>();
+            var all = (ModMain.Store?.WUnits ?? new WorldUnitBase[0]).ToList();
+            var player = g.world?.playerUnit;
+            if (player != null && !all.Contains(player)) all.Add(player);
+            foreach (var w in all)
+            {
+                if (w == null || w.isDie) continue;
+                var race = GetRaceId(w);
+                if (race == null) continue;
+                try { units[w.GetUnitId()] = (w, race, InfluenceOf(w)); }
+                catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Relations: influence of {w.GetUnitId()}: {ex.Message}"); }
+            }
+            var samples = new List<(string, string, double, double, double)>();
+            foreach (var u in units.Values)
+            {
+                var d = u.W.data?.unitData?.relationData?.intimToUnit;
+                if (d == null) continue;
+                foreach (var kv in d)
+                    if (units.TryGetValue(kv.Key, out var o))
+                        samples.Add((u.Race, o.Race, kv.Value, u.Influence, o.Influence));
+            }
+            Relations = Conf.CountRelations(samples);
+            RelationsYear = GameHelper.GetGameYear();
+            DebugHelper.WriteLine($"MyriadRaces-Relations: year {RelationsYear}, {units.Count} units, {samples.Count} intimacies: "
+                + string.Join(", ", Relations.Select(x => $"{x.Key} {x.Value}")));
+        }
+
+        /// <summary>Relation of two races (-100..100; the prior before the first count; 100 for one race).</summary>
+        public static float RelationOf(string a, string b)
+        {
+            if (a == b) return 100f;
+            if (Instance != null && Instance.Relations.TryGetValue(RaceConfigs.PairKey(a, b), out var v)) return v;
+            return Conf.PriorOf(a, b);
+        }
+    }
+}

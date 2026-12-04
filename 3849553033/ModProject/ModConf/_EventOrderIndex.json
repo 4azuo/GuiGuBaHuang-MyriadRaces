@@ -1,0 +1,10 @@
+{
+	//common
+	"MR_UITitleScreenEvent": 1000,
+
+	//races
+	"MR_RaceEvent": 2000,
+
+	//tools (loaded only while an autotest request exists)
+	"MR_AutoTestEvent": 9000
+}
