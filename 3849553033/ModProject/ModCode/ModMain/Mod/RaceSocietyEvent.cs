@@ -228,17 +228,14 @@ namespace MOD_tzPClH.Mod
             AskPlayer(schoolId, members, kind, a, b);
         }
 
-        /// <summary>The battle power of a unit (ATK x3 + DEF x10 + HP + MP x3 + SP x5 + its artifacts, as Taoist) and its gear part.</summary>
+        /// <summary>The battle power of a unit (ModLib BattlePowerHelper: the game's stats, its artifacts, what Taoist and Dao
+        /// of Creation add) and its gear part (the equipped artifacts).</summary>
         public static (double Power, double Gear) BattlePower(WorldUnitBase w)
         {
             if (w == null) return (0d, 0d);
-            var gear = w.GetEquippedArtifacts().Sum(x => Math.Pow(2, x.propsInfoBase.grade) * 10000d + Math.Pow(2, x.propsInfoBase.level) * 2000d);
-            var power = w.GetDynProperty(UnitDynPropertyEnum.Attack).value * 3d + w.GetDynProperty(UnitDynPropertyEnum.Defense).value * 10d
-                + w.GetDynProperty(UnitDynPropertyEnum.HpMax).value + w.GetDynProperty(UnitDynPropertyEnum.MpMax).value * 3d
-                + w.GetDynProperty(UnitDynPropertyEnum.SpMax).value * 5d + gear;
-            return (power, gear);
+            var gear = w.GetEquippedArtifacts().Sum(x => BattlePowerHelper.Artifact(x.propsInfoBase.grade, x.propsInfoBase.level));
+            return (BattlePowerHelper.Of(w), gear);
         }
-
         /// <summary>A duel of two NPCs: the winner by battle power (the fighters more than their gear); the loser wounded (or
         /// killed); the friends of the loser dislike the winner.</summary>
         public WorldUnitBase Duel(string schoolId, WorldUnitBase a, WorldUnitBase b, bool toDeath)

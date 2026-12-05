@@ -18,7 +18,7 @@ Myriad Races is **free for everyone** and open source (MIT). Support the work on
 
 ## Requirements
 
-1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.3.16 or newer), at the **TOP of your mod list**.
+1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.4.0 or newer), at the **TOP of your mod list**.
 2. [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) (v1.1.6 or newer: the resistances of the races).
 3. [Myriad Races](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033).
 4. Recommended: [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078) (with its TaoistApi: the special battle stats of the races).
