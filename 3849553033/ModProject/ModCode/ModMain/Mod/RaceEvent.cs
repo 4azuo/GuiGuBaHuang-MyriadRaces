@@ -106,6 +106,9 @@ namespace MOD_tzPClH.Mod
             // the special stats of Taoist's battle pipeline: asked by Taoist when it computes them (again: replaced)
             if (TaoistBridge.RegisterStatProvider(TAOIST_SOURCE, "mr_race", TaoistStatOf))
                 DebugHelper.WriteLine("MyriadRaces-Races: special stats given to Taoist (TaoistApi " + TaoistBridge.ApiVersion + ")");
+            // the births of Taoist (TaoistApi 2): the gestation by the race of the mother, a grown child of a parent's race
+            if (TaoistBridge.RegisterBirthProvider(TAOIST_SOURCE, BirthOf) && TaoistBridge.RegisterChildCallback(TAOIST_SOURCE, OnChildGrown))
+                DebugHelper.WriteLine("MyriadRaces-Races: births by race given to Taoist");
             var n = 0;
             foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
             {
@@ -215,6 +218,33 @@ namespace MOD_tzPClH.Mod
             if (s.PerRealm != 0d)
                 try { grade = g.world?.unit?.GetUnit(unitId)?.GetGradeLvl() ?? 0; } catch { grade = 0; }
             return RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, grade) * Math.Max(0f, Options.StatScale);
+        }
+
+        // ------------------------------------------------------------------ births of Taoist
+
+        /// <summary>The birth provider of Taoist: the gestation of the race of the mother (RaceConfigs.BirthOf).</summary>
+        public static double[] BirthOf(string fatherId, string motherId)
+        {
+            if (Instance == null || motherId == null || !Instance.Races.TryGetValue(motherId, out var raceId)) return null;
+            return RaceConfigs.BirthOf(Conf.Get(raceId));
+        }
+
+        /// <summary>A child of Taoist's families grown up into an NPC: the race of a parent (RaceConfigs.ChildRace), else one as
+        /// any NPC. The races of dead parents stay in Races; "ancestorN_..." parents have none.</summary>
+        public static void OnChildGrown(string childId, string fatherId, string motherId)
+        {
+            try
+            {
+                if (Instance == null || childId == null) return;
+                var child = g.world?.unit?.GetUnit(childId);
+                if (child == null) return;
+                string RaceOf(string id) => id != null && Instance.Races.TryGetValue(id, out var r) ? r : null;
+                var race = RaceConfigs.ChildRace(RaceOf(fatherId), RaceOf(motherId), Rnd.NextDouble());
+                if (race == null) { Ensure(child); return; }
+                SetRace(child, race);
+                DebugHelper.WriteLine($"MyriadRaces-Races: {childId} grown up, {race} as a parent");
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Races.OnChildGrown: {ex.Message}"); }
         }
 
         // ------------------------------------------------------------------ lifespan and social traits of the races

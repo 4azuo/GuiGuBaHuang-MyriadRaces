@@ -27,6 +27,8 @@ namespace MOD_tzPClH.Object
             public float IntimRate { get; set; }
             /// <summary>% of the unit's rate of hatred (UnitDynPropertyEnum.HateRate) added, or taken when negative.</summary>
             public float HateRate { get; set; }
+            /// <summary>Months a mother of this race carries a child (the births of Taoist, TaoistApi 2; 0: Taoist's own).</summary>
+            public int Gestation { get; set; }
             /// <summary>Lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi.StatusNames:
             /// Burn, Poison, Bleed, Chill, Freeze, Paralyze, Stun, ArmorBreak, Weaken, Knockback, Seal, Root, Blind; All).</summary>
             public Dictionary<string, int> StatusResist { get; set; } = new Dictionary<string, int>();
@@ -67,6 +69,23 @@ namespace MOD_tzPClH.Object
             var sum = 0d;
             for (var g = 1; g <= grade && g < lifeByGrade.Length; g++) sum += lifeByGrade[g];
             return (int)Math.Round(sum * race.LifePerRealm / 100d);
+        }
+
+        /// <summary>The birth rules of Taoist (TaoistApi.RegisterBirthProvider) for a mother of a race: { chance multiplier,
+        /// gestation months, twin multiplier }, 0 = unchanged; only the gestation is set (cut to 1..120).</summary>
+        public static double[] BirthOf(Race mother)
+        {
+            var months = mother == null || mother.Gestation <= 0 ? 0 : Math.Max(1, Math.Min(120, mother.Gestation));
+            return new double[] { 0d, months, 0d };
+        }
+
+        /// <summary>The race of a child from the races of its parents (null: unknown) and a draw r in [0, 1): the race of a
+        /// parent, half and half when they differ; null when neither is known (the child then gets a race as any NPC).</summary>
+        public static string ChildRace(string fatherRace, string motherRace, double r)
+        {
+            if (fatherRace == null) return motherRace;
+            if (motherRace == null) return fatherRace;
+            return r < 0.5d ? motherRace : fatherRace;
         }
 
         /// <summary>How the relations between the races are counted (RaceRelations).</summary>

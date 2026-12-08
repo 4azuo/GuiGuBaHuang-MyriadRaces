@@ -4,20 +4,21 @@
 	// IntimRate / HateRate: % of the unit's own rate of intimacy / hatred added (or taken)
 	// StatusResist: lasting resistances (%) to the statuses of the forged arts of Dao of Creation (DocApi 3, source MyriadRaces.race)
 	// TaoistStats: special stats of Taoist (TaoistApi 1): Flat + Base x the base of the stat (what a refine slot scales) + PerRealm x the realm; Floor, Min
+	// Gestation: months a mother of the race carries a child (births of Taoist, TaoistApi 2; 0: Taoist's own, 10; 1..120)
 	// a race that takes lifespan leaves a unit at least this many months to live
 	"MinLifeLeft": 60,
 	"Races": [
-		{ "Id": "human", "Destiny": 384955310, "NpcChance": 45, "LifePerRealm": 0, "IntimRate": 15, "HateRate": 0,
+		{ "Id": "human", "Destiny": 384955310, "NpcChance": 45, "LifePerRealm": 0, "IntimRate": 15, "HateRate": 0, "Gestation": 10,
 			"TaoistStats": { "SkillCD": { "Flat": 5 }, "ItemCD": { "Flat": 5 } } },
-		{ "Id": "demon", "Destiny": 384955320, "NpcChance": 15, "LifePerRealm": 10, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Poison": 25, "Bleed": 25 },
+		{ "Id": "demon", "Destiny": 384955320, "NpcChance": 15, "LifePerRealm": 10, "IntimRate": 0, "HateRate": 0, "Gestation": 7, "StatusResist": { "Poison": 25, "Bleed": 25 },
 			"TaoistStats": { "BlockChanceMax": { "Base": 0.3 }, "BlockDmg": { "Base": 0.3 }, "EvadeChance": { "Base": -0.2 } } },
-		{ "Id": "devil", "Destiny": 384955330, "NpcChance": 12, "LifePerRealm": 0, "IntimRate": 0, "HateRate": 20,
+		{ "Id": "devil", "Destiny": 384955330, "NpcChance": 12, "LifePerRealm": 0, "IntimRate": 0, "HateRate": 20, "Gestation": 9,
 			"TaoistStats": { "StealHp": { "Base": 0.5 }, "SCritChance": { "Flat": 2, "Base": 0.3 }, "Manashield": { "Base": -0.1 } } },
-		{ "Id": "spirit", "Destiny": 384955340, "NpcChance": 12, "LifePerRealm": 5, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Chill": 20, "Freeze": 20, "Paralyze": 20 },
+		{ "Id": "spirit", "Destiny": 384955340, "NpcChance": 12, "LifePerRealm": 5, "IntimRate": 0, "HateRate": 0, "Gestation": 14, "StatusResist": { "Chill": 20, "Freeze": 20, "Paralyze": 20 },
 			"TaoistStats": { "Manashield": { "Base": 0.25 }, "RMp": { "Base": 1.0, "PerRealm": 0.05 }, "BlockChanceMax": { "Base": -0.2 } } },
-		{ "Id": "dragon", "Destiny": 384955350, "NpcChance": 5, "LifePerRealm": 30, "IntimRate": 0, "HateRate": 10, "StatusResist": { "Stun": 30, "Knockback": 30, "Root": 30 },
+		{ "Id": "dragon", "Destiny": 384955350, "NpcChance": 5, "LifePerRealm": 30, "IntimRate": 0, "HateRate": 10, "Gestation": 36, "StatusResist": { "Stun": 30, "Knockback": 30, "Root": 30 },
 			"TaoistStats": { "Nullify": { "Base": 0.15, "Floor": true, "Min": 1 } } },
-		{ "Id": "ghost", "Destiny": 384955360, "NpcChance": 11, "LifePerRealm": -15, "IntimRate": 0, "HateRate": 0, "StatusResist": { "Poison": 50, "Bleed": 50 },
+		{ "Id": "ghost", "Destiny": 384955360, "NpcChance": 11, "LifePerRealm": -15, "IntimRate": 0, "HateRate": 0, "Gestation": 6, "StatusResist": { "Poison": 50, "Bleed": 50 },
 			"TaoistStats": { "EvadeChance": { "Flat": 2, "Base": 0.3 }, "EvadeChanceMax": { "Base": 0.4 }, "SCritDamage": { "Base": 0.3 }, "BlockDmg": { "Base": -0.2 } } }
 	],
 	// relations between the races (-100..100), counted every year from the intimacies of the units of two races

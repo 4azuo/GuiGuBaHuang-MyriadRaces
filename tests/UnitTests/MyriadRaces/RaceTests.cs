@@ -108,6 +108,26 @@ namespace UnitTests.MyriadRaces
             Check.Eq(2d, RaceConfigs.TaoistValue(c.Get("ghost").TaoistStats["EvadeChance"], 0d), 1e-9, "ghost evasion with no wind basis: the flat 2 points");
         }
 
+        [TestMethod, Description("Births (TaoistApi 2): a gestation of 1..120 months for every race, only the gestation set; a child of a parent's race")]
+        public void Births_GestationAndChildRace()
+        {
+            var c = Conf();
+            foreach (var r in c.Races)
+            {
+                Check.True(r.Gestation >= 1 && r.Gestation <= 120, $"{r.Id}: gestation {r.Gestation} in 1..120");
+                var b = RaceConfigs.BirthOf(r);
+                Check.True(b.Length == 3 && b[0] == 0d && b[2] == 0d && b[1] == r.Gestation, $"{r.Id}: chance and twins unchanged, gestation {b[1]}");
+            }
+            Check.True(c.Get("dragon").Gestation > c.Get("human").Gestation && c.Get("ghost").Gestation < c.Get("human").Gestation, "dragons carry longer, ghosts shorter than humans");
+            Check.Eq(120d, RaceConfigs.BirthOf(new RaceConfigs.Race { Gestation = 500 })[1], "cut to 120");
+            Check.Eq(0d, RaceConfigs.BirthOf(null)[1], "no race: unchanged");
+            Check.Eq("dragon", RaceConfigs.ChildRace(null, "dragon", 0.9d), "one parent known: its race");
+            Check.Eq("ghost", RaceConfigs.ChildRace("ghost", null, 0.1d), "the father only");
+            Check.Eq<string>(null, RaceConfigs.ChildRace(null, null, 0.5d), "none known: null (a race as any NPC)");
+            Check.Eq("human", RaceConfigs.ChildRace("devil", "human", 0.2d), "mixed: the mother below 0.5");
+            Check.Eq("devil", RaceConfigs.ChildRace("devil", "human", 0.7d), "mixed: the father above");
+        }
+
         [TestMethod, Description("Influence grows with the realm, the post in the sect and the reputation (capped)")]
         public void Influence_GrowsWithRealmPostReputation()
         {

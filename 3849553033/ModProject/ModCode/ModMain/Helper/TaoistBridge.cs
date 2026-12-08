@@ -8,7 +8,8 @@ namespace MOD_tzPClH.Helper
     /// <summary>
     /// Access to Taoist (Workshop 3161035078) through its public API by reflection: type "MOD_nE7UL2.Helper.TaoistApi",
     /// public static members, plain types (VERSION 1: StatNames, StatUnit, StatCap, RegisterStatProvider, SetStatBonus,
-    /// GetStatBonus, GetStatBase, GetStat, InvalidateStats). The races give the special stats of Taoist's battle pipeline
+    /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
+    /// PregnantUntil). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>
@@ -81,6 +82,19 @@ namespace MOD_tzPClH.Helper
 
         /// <summary>Drops the cached values of a unit in Taoist (after its race is set).</summary>
         public static void InvalidateStats(string unitId) => Call<object>("InvalidateStats", unitId);
+
+        /// <summary>A birth provider of a source (TaoistApi 2): (father id, mother id) -> { chance multiplier, gestation months,
+        /// twin multiplier }, 0 = unchanged; null removes it. False: no TaoistApi 2.</summary>
+        public static bool RegisterBirthProvider(string source, Func<string, string, double[]> provider) =>
+            ApiVersion >= 2 && Call<bool>("RegisterBirthProvider", source, provider);
+
+        /// <summary>A callback of a source (TaoistApi 2): a child of Taoist's families grown up into an NPC (child id, father id,
+        /// mother id; a parent may be dead or "ancestorN_..."). False: no TaoistApi 2.</summary>
+        public static bool RegisterChildCallback(string source, Action<string, string, string> callback) =>
+            ApiVersion >= 2 && Call<bool>("RegisterChildCallback", source, callback);
+
+        /// <summary>The month a mother gives birth (TaoistApi 2), -1 when she is not pregnant or without the API.</summary>
+        public static int PregnantUntil(string motherId) => ApiVersion >= 2 ? Call<int?>("PregnantUntil", motherId) ?? -1 : -1;
 
         private static MethodInfo Find(string name, int args) =>
             ApiVersion < 1 ? null : Api?.GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == name && x.GetParameters().Length == args);
