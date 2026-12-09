@@ -21,7 +21,7 @@ namespace MOD_tzPClH.Mod
     /// The player sees only their own sect (a line and a button in the sect window).
     /// </summary>
     [Cache(ModConst.RACE_SOCIETY_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
-    public class RaceSocietyEvent : ModEvent
+    public partial class RaceSocietyEvent : ModEvent
     {
         public static RaceSocietyEvent Instance { get; set; }
 
@@ -54,6 +54,8 @@ namespace MOD_tzPClH.Mod
         {
             base.OnLoadGame();
             Conf = LoadConf(ModId);
+            ResetDuel();
+            RegisterTowns();
             if (!Initialized) DrawClosedSects();
         }
 
@@ -155,7 +157,7 @@ namespace MOD_tzPClH.Mod
                         if (Rnd.NextDouble() < Conf.LeaveChance) Leave(m, id);
                 // tension and frictions
                 var t = Tension.TryGetValue(id, out var v) ? v : 0f;
-                t = RaceSociety.NextTension(t, Conf.TensionDelta(members.Select(m => (RaceEvent.GetRaceId(m), RaceEvent.InfluenceOf(m))), RaceEvent.RelationOf));
+                t = Conf.MonthTension(t, Conf.TensionDelta(members.Select(m => (RaceEvent.GetRaceId(m), RaceEvent.InfluenceOf(m))), RaceEvent.RelationOf));
                 Tension[id] = t;
                 if (Rnd.NextDouble() < Conf.FrictionChance(t))
                     Friction(id, members, Conf.FrictionOf(t, Rnd.NextDouble()));
@@ -192,7 +194,10 @@ namespace MOD_tzPClH.Mod
         public void Friction(string schoolId, List<WorldUnitBase> members, RaceSociety.Friction kind)
         {
             if (kind == RaceSociety.Friction.None) return;
-            var (a, b) = HostilePair(members.Where(m => !m.IsPlayer()).ToList());
+            // a duel in the player's sect may be a challenge to the player (RaceSocietyEvent.Duel)
+            if (kind == RaceSociety.Friction.Duel && TryChallenge(schoolId, members)) return;
+            // the master of the sect never dies in a duel of its members
+            var (a, b) = HostilePair(members.Where(m => !m.IsPlayer() && (kind != RaceSociety.Friction.Death || PostOf(m) != SchoolPostType.SchoolMain)).ToList());
             if (a == null) return;
             switch (kind)
             {
@@ -216,7 +221,9 @@ namespace MOD_tzPClH.Mod
                         var (x, y) = HostilePair(members.Where(m => !m.IsPlayer() && !m.isDie).ToList());
                         if (x != null) Duel(schoolId, x, y, false);
                     }
-                    var weaker = members.Where(m => !m.IsPlayer() && !m.isDie && PostOf(m) != SchoolPostType.SchoolMain)
+                    // a member of the weaker of the two sides in the fight (not of a race outside it) leaves
+                    var sides = new[] { RaceEvent.GetRaceId(a), RaceEvent.GetRaceId(b) };
+                    var weaker = members.Where(m => !m.IsPlayer() && !m.isDie && PostOf(m) != SchoolPostType.SchoolMain && sides.Contains(RaceEvent.GetRaceId(m)))
                         .GroupBy(RaceEvent.GetRaceId).OrderBy(gr => gr.Sum(m => RaceEvent.InfluenceOf(m))).FirstOrDefault();
                     var leaver = weaker?.OrderBy(_ => Rnd.Next()).FirstOrDefault();
                     if (leaver != null) Leave(leaver, schoolId);
@@ -255,18 +262,20 @@ namespace MOD_tzPClH.Mod
             }
             else
             {
+                // wounded, never killed: at least 1 health left
                 var max = loser.GetDynProperty(UnitDynPropertyEnum.HealthMax).value;
-                loser.AddProperty<int>(UnitPropertyEnum.Health, -(int)Math.Round(max * Conf.DuelWound));
+                var wound = Math.Min((int)Math.Round(max * Conf.DuelWound), loser.GetProperty<int>(UnitPropertyEnum.Health) - 1);
+                if (wound > 0) loser.AddProperty<int>(UnitPropertyEnum.Health, -wound);
                 Note(schoolId, "mr_soc_duel", winner.GetName(), loser.GetName());
             }
             return winner;
         }
 
-        private static void Intim(WorldUnitBase from, WorldUnitBase to, int value) =>
+        internal static void Intim(WorldUnitBase from, WorldUnitBase to, int value) =>
             from.data.unitData.relationData.AddIntim(to.GetUnitId(), value);
 
         /// <summary>The units close to <paramref name="of"/> (intimacy 50+) change their intimacy to <paramref name="other"/> (at most 10).</summary>
-        private static void Friends(WorldUnitBase of, WorldUnitBase other, int value)
+        internal static void Friends(WorldUnitBase of, WorldUnitBase other, int value)
         {
             var n = 0;
             foreach (var kv in of.data.unitData.relationData.intimToUnit)
@@ -280,7 +289,7 @@ namespace MOD_tzPClH.Mod
         }
 
         /// <summary>An event of a sect: in the log; shown to the player when it is their sect.</summary>
-        private static void Note(string schoolId, string key, params object[] args)
+        internal static void Note(string schoolId, string key, params object[] args)
         {
             var text = LocalTextHelper.LSF(key, args);
             LastEvents.Add(text);
@@ -332,13 +341,16 @@ namespace MOD_tzPClH.Mod
             return true;
         }
 
-        /// <summary>The player sides with a race: the tension down, the members of the other hostile races dislike the player, some leave.</summary>
+        /// <summary>The player sides with a race: the tension down, its members like the player more, the members of the races
+        /// hostile to it dislike the player, some leave.</summary>
         public void Side(string schoolId, string race)
         {
             var p = g.world.playerUnit;
             Tension[schoolId] = RaceSociety.NextTension(Tension.TryGetValue(schoolId, out var t) ? t : 0f, -Conf.MediateTension / 2f);
             if (!Sects().TryGetValue(schoolId, out var members)) return;
-            foreach (var m in members.Where(m => !m.IsPlayer() && RaceEvent.GetRaceId(m) != race && RaceEvent.RelationOf(RaceEvent.GetRaceId(m), race) < 0f))
+            foreach (var m in members.Where(m => !m.IsPlayer() && RaceEvent.GetRaceId(m) == race))
+                Intim(m, p, Conf.QuarrelIntim);
+            foreach (var m in members.Where(m => !m.IsPlayer() && RaceEvent.GetRaceId(m) != race && RaceEvent.RelationOf(RaceEvent.GetRaceId(m), race) < 0f).ToList())
             {
                 Intim(m, p, -Conf.QuarrelIntim);
                 if (Rnd.NextDouble() < Conf.LeaveChance * 3f && PostOf(m) != SchoolPostType.SchoolMain) Leave(m, schoolId);
@@ -360,6 +372,13 @@ namespace MOD_tzPClH.Mod
             var ui = new UICover<UISchool>(uiSchool);
             {
                 ui.AddText(5, 50, SectLine(mine.schoolNameID)).Format(null, 15).Align(UnityEngine.TextAnchor.MiddleLeft);
+                // a duel with a member of a race hostile to the player's (RaceSocietyEvent.Duel)
+                if (Phase == DuelPhase.None && Rivals(Sects().TryGetValue(mine.schoolNameID, out var ms) ? ms : new List<WorldUnitBase>()).Count > 0)
+                    ui.AddButton(5, 140, () =>
+                    {
+                        g.ui.CloseUI(UIType.School);
+                        ChooseRival();
+                    }, GameTool.LS("mr_duel_challenge_btn")).Size(240, 40);
                 if (PostOf(p) == SchoolPostType.SchoolMain)
                 {
                     var closed = ClosedRace(mine.schoolNameID) != null;

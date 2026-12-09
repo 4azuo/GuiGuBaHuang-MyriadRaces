@@ -30,5 +30,13 @@
 		"ch": "Myriad Races {0} 需要 Dao of Creation（其 API {2} 或更高；当前：{1}）！\n请在 Steam 创意工坊订阅并启用 Dao of Creation。",
 		"tc": "Myriad Races {0} 需要 Dao of Creation（其 API {2} 或更高；目前：{1}）！\n請在 Steam 工作坊訂閱並啟用 Dao of Creation。",
 		"kr": "Myriad Races {0}에는 Dao of Creation이 필요하다 (API {2} 이상; 현재: {1})!\nSteam 창작마당에서 Dao of Creation을 구독하고 활성화하라."
+	},
+	{
+		"id": -1300000004,
+		"key": "mr_ui_taoist_missing",
+		"en": "Myriad Races {0} needs Taoist (its API {2} or above; found: {1})!\nPlease subscribe to Taoist on the Steam Workshop and enable it.",
+		"ch": "Myriad Races {0} 需要 Taoist（其 API {2} 或更高；当前：{1}）！\n请在 Steam 创意工坊订阅并启用 Taoist。",
+		"tc": "Myriad Races {0} 需要 Taoist（其 API {2} 或更高；目前：{1}）！\n請在 Steam 工作坊訂閱並啟用 Taoist。",
+		"kr": "Myriad Races {0}에는 Taoist가 필요하다 (API {2} 이상; 현재: {1})!\nSteam 창작마당에서 Taoist를 구독하고 활성화하라."
 	}
 ]

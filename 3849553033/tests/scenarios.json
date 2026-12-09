@@ -137,6 +137,30 @@
         "The quarrel noted; the loser of the duel wounded, nobody killed",
         "The make-up, closed or open, the tension (no missing text)"
       ]
+    },
+    {
+      "id": "TG-06",
+      "kind": "auto",
+      "feature": "RaceSocietyEvent",
+      "title": "The duel of the player (yield, spare), the towns by the race of their master",
+      "description": "The duel of the player (00-Ideas 5.2): a member of a race hostile to the player's challenges them, or the player challenges one from the sect window. A real battle where both fighters are kept alive until one falls below YieldHp of its HP: the NPC yields (the player spares or kills it) or fights on to the death; the player yields (reputation lost) or fights on to the death. The towns (Taoist, TaoistApi 3): the relation between the race of a buyer and the race of the town master changes the prices of the town's shops and the intimacy rate of the player in the town.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Start a duel with an NPC of the race most hostile to the player's (it will yield)",
+        "Hit the NPC below YieldHp",
+        "Back on the map, spare it",
+        "Start a second duel, hit the player below YieldHp",
+        "Yield",
+        "Read the prices of a town with a master (Taoist)"
+      ],
+      "expected": [
+        "The duel starts, both fighters kept alive (NotDie)",
+        "The NPC yields: the battle is won",
+        "The spare-or-kill window; spared, it likes the player more",
+        "The player is asked: yield or fight to the death",
+        "Back on the map, both alive, reputation lost",
+        "The price multiplier of the town is the one of the relation of the races (Taoist's combined multiplier)"
+      ]
     }
   ]
 }

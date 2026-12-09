@@ -98,5 +98,95 @@
 		"id": "-1300003019",
 		"key": "mr_soc_close_btn",
 		"en|ch|tc|kr": "{0}のみ受け入れる"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0}（{1}）が宗門の皆の前で決闘を申し込んできた。"
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "決闘を受ける"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "断る（名声-{0}）"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "{0}の決闘を断った。宗門中で噂になっている。"
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0}は負けを認めない。生死を賭けた戦いだ！"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0}は負けを認めた。"
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "{0}との決闘で力尽きかけている。"
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "負けを認める（名声-{0}）"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "死ぬまで戦う"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "生死を賭けた戦いだ！"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0}は負けを認め、お前の処置を待っている。"
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "命を助ける"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "殺す（その友と同族に恨まれる）"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "{0}を見逃した。宗門が少し落ち着いた。"
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "{0}との決闘に敗れた。"
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "ライバルに挑む"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "敵対する種族のどの同門に挑むか？"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "宗門に境界の近い敵対種族の同門はいない。"
 	}
 ]

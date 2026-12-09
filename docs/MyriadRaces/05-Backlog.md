@@ -11,25 +11,33 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Create the BugSplat database `myriadraces-ggbh` (`ModConf/crash_reports.json`), or point it to an existing one.
 - Steam Workshop page: description, pictures, required items (ModLib 3385996759, Dao of Creation 3844723387).
 - Translations of `ui_localText.json` into the locale folders (`GuiGuBaHuang-ModLib/Translate/`).
-- GitHub repository `4azuo/GuiGuBaHuang-MyriadRaces` (public) and its release variables (Nexus Mods, optional).
+- GitHub repository `4azuo/GuiGuBaHuang-MyriadRaces`: public (done); its release variables (Nexus Mods, optional).
 
 ## Dao of Creation
 
 - DocApi: give a martial art **from a design** (a `DOC1:` code) to a unit: needed only for the in-game download of the
-  website library (the mod gives no race art). In the Dao of Creation repository first (`DocApi.VERSION` 4), then
+  website library (the mod gives no race art). In the Dao of Creation repository first (the next `DocApi.VERSION`: 5, DocApi 4 is `IsSummoning`), then
   `DOC_API_REQUIRED_VERSION` here.
 
 ## Phase 1 (mod)
 
-- Races: done (`RaceEvent`; layers A to D of [00-Ideas.md](00-Ideas.md) section 4). When TaoistApi 1 is released: Taoist a
-  required mod (Workshop required items, title screen check). Balance of the special stats with the Taoist session (the
-  bases of SCritChance and EvadeChance are small at low realms).
-  To check in play: the balance of the stats, the share of the races among the NPCs.
-- Races in the sects: done (`RaceSocietyEvent`, TG-05). Still to make ([00-Ideas.md](00-Ideas.md) 5.2): the duel of the player
-  (a real battle, yield or fight to the death, the units close to both sides react), the towns (prices and intimacy by
-  the race of the town lord); the duel power on ModLib BattlePowerHelper (2.4.0, with the contributors of Taoist and
-  Dao of Creation). No world-wide race panel (decided 2026-12-04).
+- Races: done (`RaceEvent`; layers A to D of [00-Ideas.md](00-Ideas.md) section 4). Taoist required: the title screen
+  check is done (`TAOIST_API_REQUIRED_VERSION` 3); still to add Taoist (3161035078) to the required items of the Workshop
+  page. Balance of the special stats with the Taoist session (the bases of SCritChance and EvadeChance are small at low
+  realms). To check in play: the balance of the stats, the share of the races among the NPCs.
+- Races in the sects and the towns: done (`RaceSocietyEvent` + `.Duel` + `.Towns`, TG-05, TG-06; the NPC duels on ModLib
+  BattlePowerHelper). Reviewed 2026-12-09: the tension now settles (`TensionFade`), a duel never kills (1 health left),
+  infighting sends away a member of one of the two races in the fight, the sect master never dies in a death duel,
+  siding with a race wins its members. To check in play: the tension of the sects after some years (the relations move
+  with the frictions), the place of the buttons in the sect window, the duel windows in a real battle, the prices of the
+  town shops with Taoist 6.6.1. No world-wide race panel (decided 2026-12-04).
 - Conflicts between races (events from the relations): v0.2.
+
+## Phase 4 (achievements, after the mod is complete; decided 2026-12-09)
+
+- The achievements of Myriad Races in the shared window of ModLib 2.4.0 (`ModChild.DeclareAchievements`,
+  `AchievementHelper`; example: Taoist `Helper/TaoistOwnAchievements.cs`): ideas in [00-Ideas.md](00-Ideas.md) 7.1.
+  Starts when phase 1 (and the later ideas kept for the basic mod) is done.
 
 ## Later (ideas only, not before the basic mod is complete)
 

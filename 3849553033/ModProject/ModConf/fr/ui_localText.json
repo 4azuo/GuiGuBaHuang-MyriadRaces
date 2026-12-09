@@ -18,5 +18,10 @@
 		"id": "-1300000003",
 		"key": "mr_ui_doc_missing",
 		"en|ch|tc|kr": "Myriad Races {0} a besoin de Dao of Creation (son API {2} ou plus ; trouvée : {1}) !\nAbonnez-vous à Dao of Creation sur le Steam Workshop et activez-le."
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} nécessite Taoist (son API {2} ou plus ; trouvée : {1}) !\nAbonne-toi à Taoist sur le Steam Workshop et active-le."
 	}
 ]

@@ -23,7 +23,8 @@ Dao of Creation. Steam Workshop id 3849553033, mod id (soleID) `tzPClH`: namespa
 ## Structure
 
 - **3849553033/ModProject/ModCode/ModMain/** - C# source (solution `ModMain.sln`): `Mod/` events, `Const/`, `Helper/`,
-  `Object/`, `AutoTest/` (`Scenarios/<Group>/<Id>_<Feature>.cs`, helpers; the runner is ModLib's `AutoTestRunner`, `Mod/AutoTestEvent.cs` is its Myriad Races subclass)
+  `Object/`, `AutoTest/` (`Scenarios/<Group>/<Id>_<Feature>.cs`; the runner and the shortcuts are ModLib's: `AutoTestRunner`,
+  `using static ModLib.AutoTest.AutoTestHelper` / `TownTestHelper`; `Mod/AutoTestEvent.cs` is its Myriad Races subclass)
 - **3849553033/ModProject/ModConf/** - JSON configs (name as `<feature>_<original>.json`, reference SampleConfs),
   `mod_configs.json` (= `Object/ModStts.cs`), `_EventOrderIndex.json` (order of every event), `*_localText.json` + locale folders
 - **3849553033/ModProject/ModImg/** - Assets; **SteamImg/** - Workshop pictures (promo)

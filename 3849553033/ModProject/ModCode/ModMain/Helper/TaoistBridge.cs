@@ -96,6 +96,20 @@ namespace MOD_tzPClH.Helper
         /// <summary>The month a mother gives birth (TaoistApi 2), -1 when she is not pregnant or without the API.</summary>
         public static int PregnantUntil(string motherId) => ApiVersion >= 2 ? Call<int?>("PregnantUntil", motherId) ?? -1 : -1;
 
+        /// <summary>The masters / guardians of a town (TaoistApi 3; MapBuildTown.buildData.id), the master first; empty without
+        /// them or without the API. They change (elections, deaths): read again rather than kept long.</summary>
+        public static string[] TownMastersOf(string townId) =>
+            ApiVersion >= 3 ? Call<string[]>("TownMastersOf", townId) ?? new string[0] : new string[0];
+
+        /// <summary>A price provider of a source (TaoistApi 3): (town id, buyer unit id) -> multiplier of what the buyer pays in
+        /// the shops of the town (1 unchanged; the sell price divided by it); null removes it. False: no TaoistApi 3.</summary>
+        public static bool RegisterPriceProvider(string source, Func<string, string, double> provider) =>
+            ApiVersion >= 3 && Call<bool>("RegisterPriceProvider", source, provider);
+
+        /// <summary>The combined price multiplier of every source (TaoistApi 3; 1 without the API).</summary>
+        public static double PriceMultiplier(string townId, string buyerUnitId) =>
+            ApiVersion >= 3 ? Call<double?>("PriceMultiplier", townId, buyerUnitId) ?? 1d : 1d;
+
         private static MethodInfo Find(string name, int args) =>
             ApiVersion < 1 ? null : Api?.GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == name && x.GetParameters().Length == args);
 

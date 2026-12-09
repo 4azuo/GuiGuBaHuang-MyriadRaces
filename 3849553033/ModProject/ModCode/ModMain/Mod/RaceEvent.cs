@@ -77,6 +77,8 @@ namespace MOD_tzPClH.Mod
         {
             base.OnLoadClass(isNew, modId, attr);
             Conf = LoadConf(modId);
+            // a save loaded: the units of the world before are gone, and a DynInt of this world may reuse the address of one of them
+            _socialHooked.Clear();
         }
 
         /// <summary>A new save: the same as a loaded one (NPCs get their races, the player is asked).</summary>
@@ -317,8 +319,10 @@ namespace MOD_tzPClH.Mod
             {
                 var race = GetRace(wunit);
                 if (race == null) return 0;
-                var pct = intim ? race.IntimRate : race.HateRate;
-                return pct == 0f ? 0 : (int)Math.Round(rate.baseValue * pct * Math.Max(0f, Options.SocialScale) / 100d);
+                var pct = (double)(intim ? race.IntimRate : race.HateRate) * Math.Max(0f, Options.SocialScale);
+                // the player in a town: the relation of their race to the race of the town master (RaceSocietyEvent.Towns)
+                if (intim && wunit.IsPlayer()) pct += RaceSocietyEvent.TownIntimPct(wunit);
+                return pct == 0d ? 0 : (int)Math.Round(rate.baseValue * pct / 100d);
             }
             catch (Exception ex) { DebugHelper.WriteLine(ex); return 0; }
         }

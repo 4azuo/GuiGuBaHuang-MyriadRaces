@@ -2,7 +2,7 @@ using ModLib.AutoTest;
 using MOD_tzPClH.Const;
 using MOD_tzPClH.Helper;
 using ModLib.Helper;
-using static MOD_tzPClH.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 
 namespace MOD_tzPClH.AutoTest.Scenarios.Core
 {

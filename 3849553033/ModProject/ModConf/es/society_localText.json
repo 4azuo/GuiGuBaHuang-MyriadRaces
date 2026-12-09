@@ -98,5 +98,95 @@
 		"id": "-1300003019",
 		"key": "mr_soc_close_btn",
 		"en|ch|tc|kr": "Aceptar solo {0}"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0} ({1}) te reta a duelo ante toda la secta."
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "Aceptar el duelo"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "Rechazar (reputación -{0})"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "Rechazas el duelo de {0}: la secta habla de ello."
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0} no se rinde: ¡un combate a muerte!"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0} se rinde."
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "Estás al límite de tus fuerzas contra {0}."
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "Rendirse (reputación -{0})"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "Luchar a muerte"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "¡Un combate a muerte!"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0} se rinde y espera tu decisión."
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "Perdonarle la vida"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "Matarle (sus amigos y su raza te odiarán)"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "Perdonas a {0}: la secta se calma un poco."
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "Has perdido el duelo contra {0}."
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "Retar a un rival"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "¿A qué miembro de una raza hostil retas?"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "No hay en la secta miembros de una raza hostil cerca de tu reino."
 	}
 ]

@@ -41,13 +41,13 @@
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.cs" />
+    <Compile Include="Mod\RaceSocietyEvent.Duel.cs" />
+    <Compile Include="Mod\RaceSocietyEvent.Towns.cs" />
     <Compile Include="Mod\RaceSocietyPatches.cs" />
     <Compile Include="Object\RaceConfigs.cs" />
     <Compile Include="Object\RaceSociety.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />
-    <Compile Include="AutoTest\AutoTestHelper.cs" />
     <Compile Include="AutoTest\AutoTestScenarios.cs" />
-    <Compile Include="AutoTest\TownTestHelper.cs" />
     <Compile Include="AutoTest\Scenarios\Title\TP01_NewCharacter.cs" />
     <Compile Include="AutoTest\Scenarios\Title\TT01_TitleScreen.cs" />
     <Compile Include="AutoTest\Scenarios\Core\TG01_ModMain.cs" />
@@ -55,6 +55,7 @@
     <Compile Include="AutoTest\Scenarios\Unit\TG03_Races.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG04_RaceLifecycle.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG05_RaceSociety.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG06_PlayerDuelTowns.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

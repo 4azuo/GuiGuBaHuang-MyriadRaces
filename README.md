@@ -11,7 +11,9 @@ Myriad Races adds **6 races** to the world: Human, Demon Beast, Devil, Spirit, D
 shown as a destiny: its strengths and weaknesses, the lifespan its realms give, resistances to the statuses of
 [Dao of Creation](https://github.com/4azuo/GuiGuBaHuang-DaoOfCreation), special battle stats with
 [Taoist](https://github.com/4azuo/GuiGuBaHuang-Taoist). You choose your race once, after entering the game; the
-relations between the races follow what their cultivators think of each other. Later, a **community website** will let
+relations between the races follow what their cultivators think of each other. In the sects the races live together
+or apart: closed sects, tension, quarrels and duels (the player is challenged too); a town master's race changes the
+prices of its shops. Later, a **community website** will let
 players share their Dao of Creation arts.
 
 Myriad Races is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
@@ -20,8 +22,8 @@ Myriad Races is **free for everyone** and open source (MIT). Support the work on
 
 1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.4.0 or newer), at the **TOP of your mod list**.
 2. [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) (v1.1.6 or newer: the resistances of the races).
-3. [Myriad Races](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033).
-4. Recommended: [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078) (with its TaoistApi: the special battle stats of the races).
+3. [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078) (v6.6.1 or newer, TaoistApi 3: the special battle stats of the races, the births, the town masters and their prices).
+4. [Myriad Races](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033).
 ## Repository
 
 | Folder | What |
@@ -29,7 +31,7 @@ Myriad Races is **free for everyone** and open source (MIT). Support the work on
 | `3849553033/` | the mod (its Steam Workshop id): `ModProject/` (code, configs, images), `debug/Mod_tzPClH/` (build output), `scripts/`, `tests/` (scenarios) |
 | `GuiGuBaHuang-ModLib/` | submodule: ModLib (its build `ModLib.dll` used here), docs, the shared scripts, viewers, Translate, test setup |
 | `GuiGuBaHuang-DaoOfCreation/` | submodule (read only): Dao of Creation, reached through its API `DocApi` |
-| `GuiGuBaHuang-Taoist/` | submodule (read only): Taoist, the example mod |
+| `GuiGuBaHuang-Taoist/` | submodule (read only): Taoist, a required mod reached through its API `TaoistApi`, and the example mod |
 | `scripts/` | `settings.json`, `setup/` (install); the scripts themselves are shared in `GuiGuBaHuang-ModLib/scripts/` |
 | `tests/UnitTests/` | unit tests (no game) |
 | `docs/` | documentation ([docs/README.md](docs/README.md)) |

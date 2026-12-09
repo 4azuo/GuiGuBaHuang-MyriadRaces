@@ -3,11 +3,13 @@
 	"ClosedShare": 0.2,
 	"LeaveChance": 0.03,
 	// tension a month: + TensionGain x (-relation / 100) x 4 x shareA x shareB for each hostile pair of races
-	// (x MinorityWeight for a minority below MinorityShare), - TensionCalm x ... for each friendly pair, - TensionDecay
+	// (x MinorityWeight for a minority below MinorityShare), - TensionCalm x ... for each friendly pair, - TensionDecay,
+	// - TensionFade x the tension: a sect settles at (gain - calm - decay) / TensionFade (a mixed sect of the world ~25)
 	"TensionGain": 12,
 	"TensionCalm": 6,
-	"TensionDecay": 1.5,
-	"MinorityShare": 0.2,
+	"TensionDecay": 0.5,
+	"TensionFade": 0.05,
+	"MinorityShare": 0.1,
 	"MinorityWeight": 1.5,
 	// tension a friction needs: quarrel, insult / theft, duel, infighting, death; chance a month = tension / 100 x FrictionRate
 	"Thresholds": [ 10, 30, 50, 70, 90 ],
@@ -21,5 +23,27 @@
 	"WinPower": 2,
 	"AfterDeath": 0.4,
 	"MediateTension": 30,
-	"MediateCostPerMember": 200
+	"MediateCostPerMember": 200,
+	// the duel of the player (a real battle): a duel friction of the player's sect is a challenge to the player (ChallengeChance)
+	// from a member of a race hostile to theirs, at most ChallengeGrades realms away; refused: reputation lost
+	"ChallengeChance": 0.25,
+	"ChallengeGrades": 1,
+	"RefuseReputation": 30,
+	// a fighter below YieldHp of its HP is down: the NPC fights on with FightOnBase + FightOnProud x its proud traits
+	// - its intimacy to the player / FightOnIntim (else it yields: the player spares or kills it); the player yields or fights on
+	"YieldHp": 0.15,
+	"FightOnBase": 0.1,
+	"FightOnProud": 0.2,
+	"FightOnIntim": 400,
+	"SpareIntim": 15,
+	"SpareTension": 10,
+	"YieldReputation": 50,
+	"KillRaceIntim": 10,
+	// the towns (needs Taoist, TaoistApi 3: the town masters): the relation between the race of a buyer and the race of the
+	// master of the town: the prices of its shops x TownPriceBest at 100 (same race) .. 1 at 0 .. x TownPriceWorst at -100;
+	// the intimacy rate of the player in the town + TownIntimBest % .. 0 .. TownIntimWorst %
+	"TownPriceBest": 0.9,
+	"TownPriceWorst": 1.2,
+	"TownIntimBest": 20,
+	"TownIntimWorst": -30
 }

@@ -10,7 +10,7 @@ namespace MOD_tzPClH.Mod
 {
     /// <summary>
     /// Title screen (ModLib TitleScreenKit): the version button in the row of the mods (opens the cache folder of the mod),
-    /// the warnings (ModLib too old, Dao of Creation missing or older than its API this mod needs), the description of the
+    /// the warnings (ModLib too old, Dao of Creation or Taoist missing or older than the API this mod needs), the description of the
     /// Steam Workshop page once per game start.
     /// </summary>
     [Cache(ModConst.UI_TITLE_SCREEN_EVENT, CacheType = CacheAttribute.CType.Global, WorkOn = CacheAttribute.WType.Global)]
@@ -49,12 +49,17 @@ namespace MOD_tzPClH.Mod
         /// <summary>Dao of Creation is loaded with a DocApi of at least DOC_API_REQUIRED_VERSION.</summary>
         public static bool DocReady => DocBridge.ApiVersion >= ModConst.DOC_API_REQUIRED_VERSION;
 
+        /// <summary>Taoist is loaded with a TaoistApi of at least TAOIST_API_REQUIRED_VERSION.</summary>
+        public static bool TaoistReady => TaoistBridge.ApiVersion >= ModConst.TAOIST_API_REQUIRED_VERSION;
+
         /// <summary>Login UI: the version button, the warnings, the description.</summary>
         public override void OnOpenUIEnd(OpenUIEnd e)
         {
             base.OnOpenUIEnd(e);
             if (e.uiType.uiName == UIType.Login.uiName)
-                Kit.OnLogin((() => !DocReady, () => LocalTextHelper.LSF("mr_ui_doc_missing", ModConst.MYRIAD_RACES_VERSION, DocBridge.ApiVersion, ModConst.DOC_API_REQUIRED_VERSION)));
+                Kit.OnLogin(
+                    (() => !DocReady, () => LocalTextHelper.LSF("mr_ui_doc_missing", ModConst.MYRIAD_RACES_VERSION, DocBridge.ApiVersion, ModConst.DOC_API_REQUIRED_VERSION)),
+                    (() => !TaoistReady, () => LocalTextHelper.LSF("mr_ui_taoist_missing", ModConst.MYRIAD_RACES_VERSION, TaoistBridge.ApiVersion, ModConst.TAOIST_API_REQUIRED_VERSION)));
         }
 
         /// <summary>The label of the button is set again when the title screen shows (after the character creation).</summary>

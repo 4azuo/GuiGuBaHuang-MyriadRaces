@@ -2,8 +2,8 @@
 using ModLib.Helper;
 using System;
 using System.Linq;
-using static MOD_tzPClH.AutoTest.AutoTestHelper;
-using static MOD_tzPClH.AutoTest.TownTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.TownTestHelper;
 
 namespace MOD_tzPClH.AutoTest.Scenarios.Title
 {

@@ -18,5 +18,10 @@
 		"id": "-1300000003",
 		"key": "mr_ui_doc_missing",
 		"en|ch|tc|kr": "Myriad Races {0} ต้องการ Dao of Creation (API {2} ขึ้นไป; พบ: {1})!\nโปรดสมัครรับ Dao of Creation ใน Steam Workshop และเปิดใช้งาน"
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} ต้องใช้ Taoist (API {2} ขึ้นไป; พบ: {1})!\nโปรดสมัคร Taoist ใน Steam Workshop และเปิดใช้งาน"
 	}
 ]

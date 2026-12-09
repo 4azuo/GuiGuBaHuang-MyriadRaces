@@ -5,7 +5,7 @@ using MOD_tzPClH.Helper;
 using MOD_tzPClH.Mod;
 using MOD_tzPClH.Object;
 using System.Linq;
-using static MOD_tzPClH.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 
 namespace MOD_tzPClH.AutoTest.Scenarios.Unit
 {

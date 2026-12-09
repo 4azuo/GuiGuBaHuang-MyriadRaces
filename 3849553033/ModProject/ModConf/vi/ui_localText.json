@@ -18,5 +18,10 @@
 		"id": "-1300000003",
 		"key": "mr_ui_doc_missing",
 		"en|ch|tc|kr": "Vạn Tộc {0} cần Dao of Creation (API {2} trở lên; đang có: {1})!\nHãy đăng ký Dao of Creation trên Steam Workshop và bật nó."
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} cần Taoist (API {2} trở lên; hiện có: {1})!\nHãy đăng ký Taoist trên Steam Workshop và bật nó."
 	}
 ]

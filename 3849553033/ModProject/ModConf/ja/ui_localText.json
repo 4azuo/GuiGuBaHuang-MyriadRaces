@@ -18,5 +18,10 @@
 		"id": "-1300000003",
 		"key": "mr_ui_doc_missing",
 		"en|ch|tc|kr": "万族 {0} には Dao of Creation が必要です（API {2} 以上；検出：{1}）！\nSteam Workshop で Dao of Creation を購読して有効にしてください。"
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} には Taoist が必要です（API {2} 以上、現在：{1}）！\nSteam ワークショップで Taoist をサブスクライブして有効にしてください。"
 	}
 ]

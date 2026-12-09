@@ -5,7 +5,7 @@ using MOD_tzPClH.Helper;
 using MOD_tzPClH.Mod;
 using MOD_tzPClH.Object;
 using System.Linq;
-using static MOD_tzPClH.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.AutoTestHelper;
 
 namespace MOD_tzPClH.AutoTest.Scenarios.Unit
 {
@@ -131,6 +131,9 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     var stage = c.Bag.TryGetValue("stage", out var s) ? (int)s : 0;
                     DramaHelper.OpenQueuedNow();
                     var text = DramaHelper.GetDramaText() ?? string.Empty;
+                    // the page of the dragons read once its text is there (it may still be empty right after it opened)
+                    if (stage == 1 && !System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", string.Empty).Contains(GameTool.LS(RaceEvent.RaceText("dragon", "_tips"))))
+                        return false;
                     if (stage < labels.Length && Click(labels[stage]))
                     {
                         // the drama writes its text letter by letter: the letters not shown yet are in <color> tags

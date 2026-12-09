@@ -23,10 +23,13 @@ namespace MOD_tzPClH.Object
         public float TensionGain { get; set; } = 12f;
         /// <summary>Tension taken a month by a pair of friendly races: x (relation / 100) x 4 x share A x share B.</summary>
         public float TensionCalm { get; set; } = 6f;
-        /// <summary>Tension that fades every month.</summary>
-        public float TensionDecay { get; set; } = 1.5f;
+        /// <summary>Tension that fades every month (flat).</summary>
+        public float TensionDecay { get; set; } = 0.5f;
+        /// <summary>Share of the tension that fades every month: the tension of a sect settles where its gain equals this fade
+        /// (gain / TensionFade) instead of running to 0 or 100.</summary>
+        public float TensionFade { get; set; } = 0.05f;
         /// <summary>A minority below this share (of the influence) among a hostile majority: its pairs count x MinorityWeight.</summary>
-        public float MinorityShare { get; set; } = 0.2f;
+        public float MinorityShare { get; set; } = 0.1f;
         public float MinorityWeight { get; set; } = 1.5f;
         /// <summary>Tension each friction needs: quarrel, insult / theft, duel, infighting, death.</summary>
         [Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]
@@ -49,6 +52,61 @@ namespace MOD_tzPClH.Object
         /// <summary>Tension taken by a mediation of the player (elder or master), its price a member in spirit stones.</summary>
         public float MediateTension { get; set; } = 30f;
         public int MediateCostPerMember { get; set; } = 200;
+
+        // ------------------------------------------------------------------ the duel of the player (a real battle)
+
+        /// <summary>Chance that a duel friction of the player's sect is a challenge to the player (a member of a race hostile to theirs).</summary>
+        public float ChallengeChance { get; set; } = 0.25f;
+        /// <summary>The challenger is at most this many realms from the player.</summary>
+        public int ChallengeGrades { get; set; } = 1;
+        /// <summary>Reputation the player loses when they refuse a challenge (the challenger dislikes them: QuarrelIntim).</summary>
+        public int RefuseReputation { get; set; } = 30;
+        /// <summary>Share of the HP where a fighter of the duel is down: the NPC yields or fights on, the player chooses.</summary>
+        public float YieldHp { get; set; } = 0.15f;
+        /// <summary>Chance that an NPC down fights on (to the death) instead of yielding: FightOnBase, + FightOnProud for each
+        /// proud trait (Wicked, Evil, Glory hound, Power-hungry, Vengeful), - its intimacy to the player / FightOnIntim.</summary>
+        public float FightOnBase { get; set; } = 0.1f;
+        public float FightOnProud { get; set; } = 0.2f;
+        public float FightOnIntim { get; set; } = 400f;
+        /// <summary>The player spares an NPC that yielded: its intimacy to the player up, the tension of the sect down.</summary>
+        public int SpareIntim { get; set; } = 15;
+        public float SpareTension { get; set; } = 10f;
+        /// <summary>The player yields: reputation lost, the friends of the NPC like the player less (QuarrelIntim).</summary>
+        public int YieldReputation { get; set; } = 50;
+        /// <summary>The player kills the NPC: the members of its race in the sect dislike the player (its friends: DuelFriendsIntim x 2).</summary>
+        public int KillRaceIntim { get; set; } = 10;
+
+        // ------------------------------------------------------------------ the towns (the race of the town master, Taoist)
+
+        /// <summary>Multiplier of the prices a buyer pays in a town whose master's race is at relation 100 to the buyer's
+        /// (the same race), and at -100; 1 at relation 0, linear between.</summary>
+        public float TownPriceBest { get; set; } = 0.9f;
+        public float TownPriceWorst { get; set; } = 1.2f;
+        /// <summary>% of the intimacy rate of the player added in a town whose master's race is at relation 100 to theirs,
+        /// and at -100 (taken when negative); 0 at relation 0, linear between.</summary>
+        public float TownIntimBest { get; set; } = 20f;
+        public float TownIntimWorst { get; set; } = -30f;
+
+        /// <summary>A value at a relation (-100..100): <paramref name="best"/> at 100, <paramref name="neutral"/> at 0,
+        /// <paramref name="worst"/> at -100, linear between.</summary>
+        public static double ByRelation(float relation, double best, double neutral, double worst)
+        {
+            var r = Math.Max(-100d, Math.Min(100d, relation)) / 100d;
+            return r >= 0d ? neutral + (best - neutral) * r : neutral + (worst - neutral) * -r;
+        }
+
+        /// <summary>The price multiplier of a buyer in a town by the relation of their race to the master's.</summary>
+        public double TownPrice(float relation) => ByRelation(relation, TownPriceBest, 1d, TownPriceWorst);
+
+        /// <summary>The % of the intimacy rate of the player in a town by the relation of their race to the master's.</summary>
+        public double TownIntim(float relation) => ByRelation(relation, TownIntimBest, 0d, TownIntimWorst);
+
+        /// <summary>The chance that an NPC down in a duel fights on (0.02..0.9).</summary>
+        public double FightOnChance(int proudTraits, double intimToPlayer) =>
+            Math.Max(0.02d, Math.Min(0.9d, FightOnBase + FightOnProud * Math.Max(0, proudTraits) - (FightOnIntim > 0f ? intimToPlayer / FightOnIntim : 0d)));
+
+        /// <summary>A fighter is down: its HP share below YieldHp (a max HP of 0: never).</summary>
+        public bool IsDown(double hp, double maxHp) => maxHp > 0d && hp / maxHp < YieldHp;
 
         /// <summary>
         /// Tension a month of a sect from its members (race, influence) and the relations of the races: the hostile pairs
@@ -78,8 +136,11 @@ namespace MOD_tzPClH.Object
             return delta;
         }
 
-        /// <summary>The tension after a month (0..100).</summary>
+        /// <summary>The tension after a change (0..100).</summary>
         public static float NextTension(float tension, double delta) => (float)Math.Max(0d, Math.Min(100d, tension + delta));
+
+        /// <summary>The tension of a sect after a month: its delta (TensionDelta) minus the fade of TensionFade of it.</summary>
+        public float MonthTension(float tension, double delta) => NextTension(tension, delta - tension * Math.Max(0d, TensionFade));
 
         /// <summary>Chance of a friction this month at a tension.</summary>
         public double FrictionChance(float tension) => Math.Max(0d, Math.Min(1d, tension / 100d * FrictionRate));
