@@ -58,7 +58,9 @@ else {
     $parent = Split-Path $RepoPath -Parent
     if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
 
-    $cloneArgs = @('clone', '--recurse-submodules')
+    # no --recurse-submodules: the submodules of the submodules (ModLib, Taoist... of Dao of Creation) are not needed here;
+    # Initialize-Submodules takes the three direct ones
+    $cloneArgs = @('clone')
     if ($Branch) { $cloneArgs += @('--branch', $Branch) }
     $cloneArgs += @($RepoUrl, $RepoPath)
     git @cloneArgs

@@ -42,7 +42,8 @@ Myriad Races is **free for everyone** and open source (MIT). Support the work on
 Setup on a new machine: [INSTALLATION.md](INSTALLATION.md). Then:
 
 ```powershell
-git clone --recurse-submodules https://github.com/4azuo/GuiGuBaHuang-MyriadRaces.git
+git clone https://github.com/4azuo/GuiGuBaHuang-MyriadRaces.git
+cd GuiGuBaHuang-MyriadRaces; git submodule update --init   # the 3 direct submodules, not recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File .\3849553033\scripts\build-project.ps1        # build (Release)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\3849553033\scripts\rebuild-and-deploy.ps1   # build + copy to the game (tests)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\GuiGuBaHuang-ModLib\scripts\run-unittests.ps1                   # unit tests

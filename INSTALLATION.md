@@ -25,7 +25,8 @@ Steps (each one can be run alone from `scripts/setup/`):
 2. The game with **MelonLoader** started once (it generates `<game>\MelonLoader\Managed`, the game DLLs of the build).
 3. Clone with the submodules:
    ```powershell
-   git clone --recurse-submodules https://github.com/4azuo/GuiGuBaHuang-MyriadRaces.git
+   git clone https://github.com/4azuo/GuiGuBaHuang-MyriadRaces.git
+   cd GuiGuBaHuang-MyriadRaces; git submodule update --init
    ```
 4. Edit `repositoryPath` / `steamWorkshopPath` in `scripts/settings.json` and `3849553033/scripts/settings.json`
    (or `GuiGuBaHuang-ModLib\scripts\setup\02-configure-settings.ps1`).
@@ -41,7 +42,9 @@ Steps (each one can be run alone from `scripts/setup/`):
 | `3849553033/CodeArtifacts` | third-party DLLs of ModLib (Git LFS), copied into `debug/Mod_tzPClH` by the build |
 | ModLib in the game | from the Steam Workshop (`3385996759`), or deployed with the mod (`"dependencies"` of `scripts/settings.json`: the build of the submodule) |
 
-- Empty submodule folder: `git submodule update --init` (ModLib, Dao of Creation, Taoist)
+- Empty submodule folder: `git submodule update --init` (ModLib, Dao of Creation, Taoist). Not `--recursive`: the
+  submodules of Dao of Creation and Taoist (their own ModLib, Taoist...) are not used here; when they were taken:
+  `git -C GuiGuBaHuang-DaoOfCreation submodule deinit -f --all`
 - DLLs of 130 bytes (Git LFS pointers): `git lfs install`, then `git lfs pull`
 - A newer ModLib: `git -C GuiGuBaHuang-ModLib pull origin main` (+ `git -C GuiGuBaHuang-ModLib lfs pull`), rebuild, test, then commit the new submodule commit here
   (and raise `MODLIB_REQUIRED_VERSION` in `Const/ModConst.cs` when the mod needs it). Keep the submodule on the ModLib

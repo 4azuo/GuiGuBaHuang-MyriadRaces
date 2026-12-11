@@ -41,7 +41,8 @@ $script:DefaultRepoPath      = 'C:\git\GuiGuBaHuang-MyriadRaces'
 # are Git LFS files of this repository: git lfs must be installed before the clone.
 function Initialize-Submodules([string]$RepoPath) {
     $ErrorActionPreference = 'Continue'
-    git -C $RepoPath submodule update --init GuiGuBaHuang-ModLib
+    # the direct submodules only (ModLib, Dao of Creation, Taoist), not their own submodules
+    git -C $RepoPath submodule update --init
     if (-not (Test-Path (Join-Path $RepoPath 'GuiGuBaHuang-ModLib\ModLib\ModLib.csproj'))) {
         Write-Warn 'ModLib is not ready: git submodule update --init GuiGuBaHuang-ModLib'
         return $false
