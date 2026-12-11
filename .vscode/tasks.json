@@ -10,6 +10,18 @@
     },
     "inputs": [
         {
+            "id": "melonVersion",
+            "type": "promptString",
+            "description": "MelonLoader version (0.6+, e.g. 0.7.3: first lines of MelonLoader/Latest.log of that game)",
+            "default": "0.7.3"
+        },
+        {
+            "id": "melonPackage",
+            "type": "promptString",
+            "description": "MelonLoader package: folder or zip of MelonLoader.x64 (empty = download it from the GitHub release)",
+            "default": ""
+        },
+        {
             "id": "project",
             "type": "pickString",
             "description": "Select project",
@@ -229,6 +241,14 @@
             "problemMatcher": []
         },
         {
+            "label": "Project: Build MelonLoader Variant",
+            "detail": "Myriad Races for another MelonLoader (0.6+): game assemblies, build against the ModLib of the submodule for that MelonLoader into 3849553033/debug-ml-<ver> (commit it; Release: Tag MyriadRaces builds every melonLoaderVersions too)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/project/build-ml-variant.ps1", "-RepoRoot", "${workspaceFolder}", "-MelonVersion", "${input:melonVersion}"],
+            "problemMatcher": "$msCompile"
+        },
+        {
             "label": "Project: Start Auto Build",
             "detail": "Watch ModCode/ModConf/ModImg and rebuild & deploy on change (Python + watchdog). Errors -> scripts/auto-built-errors.log",
             "type": "process",
@@ -256,6 +276,15 @@
             "command": "powershell.exe",
             "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-game.ps1", "-UntilModLoaded", "-StopGame", "-Duration", "600"],
             "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "clear": true }
+        },
+        {
+            "label": "Game: Run on Another MelonLoader",
+            "detail": "Build ModLib and Myriad Races for that MelonLoader, run them in a sandbox copy of the game (installed game untouched, runs next to a running game), check that both load; logs in logs/ml-variant/",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/game/run-ml-variant.ps1", "-RepoRoot", "${workspaceFolder}", "-MelonVersion", "${input:melonVersion}"],
+            "problemMatcher": "$msCompile",
             "presentation": { "panel": "dedicated", "clear": true }
         },
         {
@@ -429,6 +458,15 @@
             "command": "powershell.exe",
             "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/04-verify-environment.ps1", "-RepoPath", "${workspaceFolder}"],
             "problemMatcher": []
+        },
+        {
+            "label": "Setup: Add MelonLoader Version",
+            "detail": "Myriad Races for a new MelonLoader (0.6+; the ModLib of the submodule must have it): package (folder/zip, empty = download), game assemblies, build into 3849553033/debug-ml-<ver>, then add it to melonLoaderVersions (released from then on)",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/setup/add-melonloader-version.ps1", "-RepoRoot", "${workspaceFolder}", "-MelonVersion", "${input:melonVersion}", "-PackagePath:${input:melonPackage}"],
+            "presentation": { "focus": true },
+            "problemMatcher": "$msCompile"
         },
         {
             "label": "Setup: Nexus Mods (CI)",

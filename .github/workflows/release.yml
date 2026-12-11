@@ -1,6 +1,8 @@
 # Package of Myriad Races: runs only on a release tag, made by the VS Code task "Release: Tag MyriadRaces"
 # (GuiGuBaHuang-ModLib/scripts/release/create-release-tag.ps1, version read from the source code):
-#   MyriadRaces-<ver> -> MyriadRaces-<ver>.zip
+#   MyriadRaces-<ver> -> MyriadRaces-<ver>.zip (+ MyriadRaces-<ver>-ml-<MelonLoader ver>.zip per
+#                          "melonLoaderVersions" of scripts/settings.json: the committed 3849553033/debug-ml-<ver>,
+#                          made by build-ml-variant.ps1)
 # The zip is the folder 3849553033/debug/Mod_tzPClH (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this package: players get it from the Steam Workshop (3385996759).
@@ -23,6 +25,8 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      myriadraces_ml: ${{ steps.pkg.outputs.myriadraces_ml }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +38,8 @@ jobs:
         shell: pwsh
         env:
           NEXUS_MYRIADRACES_URL: ${{ vars.NEXUS_MYRIADRACES_URL }}
+          # every repository variable: NEXUS_<NAME>_ML_<ver>_FILE_ID (Nexus link of the -ml- zips in the release notes)
+          VARS_JSON: ${{ toJSON(vars) }}
         run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
 
       - name: GitHub Release (zip + release notes)
@@ -61,3 +67,34 @@ jobs:
           description: "Myriad Races ${{ steps.pkg.outputs.myriadraces_version }} (needs ModLib): ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}"
           archive_existing_version: "true"
           update_mod_version: "true"
+
+  # Zips for other MelonLoader versions (MyriadRaces-<ver>-ml-<MelonLoader ver>.zip, "melonLoaderVersions" of
+  # scripts/settings.json: the committed <ProjectId>/debug-ml-<ver>): each one is its own file of the Nexus page,
+  # uploaded when the variable NEXUS_MYRIADRACES_ML_<version with _>_FILE_ID is set (scripts/setup/setup-nexus.ps1).
+  nexus-ml:
+    needs: release
+    if: needs.release.outputs.myriadraces_ml != '' && needs.release.outputs.myriadraces_ml != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ml: ${{ fromJSON(needs.release.outputs.myriadraces_ml) }}
+    steps:
+      - name: Zip of the release
+        if: vars[format('NEXUS_MYRIADRACES_ML_{0}_FILE_ID', matrix.ml.key)] != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ github.ref_name }}" --repo "${{ github.repository }}" --pattern "${{ matrix.ml.zip }}" --dir dist
+
+      - name: Nexus Mods - Myriad Races (MelonLoader ${{ matrix.ml.melon }})
+        if: vars[format('NEXUS_MYRIADRACES_ML_{0}_FILE_ID', matrix.ml.key)] != ''
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ vars[format('NEXUS_MYRIADRACES_ML_{0}_FILE_ID', matrix.ml.key)] }}
+          filename: dist/${{ matrix.ml.zip }}
+          version: ${{ matrix.ml.version }}
+          display_name: Myriad Races ${{ matrix.ml.version }} (MelonLoader ${{ matrix.ml.melon }})
+          description: "Myriad Races ${{ matrix.ml.version }} for MelonLoader ${{ matrix.ml.melon }} (needs ModLib for MelonLoader ${{ matrix.ml.melon }}; install notes: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }})"
+          archive_existing_version: "true"
+          update_mod_version: "false"
