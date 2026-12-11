@@ -5,6 +5,19 @@
 # - MOD_tzPClH.dll network-socket: the autotest TG-07 (AutoTest/Scenarios/Unit/TG07_Website.cs) answers the sync from a
 #   test server on 127.0.0.1 (TcpListener on the loopback); the sync itself goes through ModLib (FouruWebsiteHelper.PostJson).
 MOD_tzPClH.dll|network-socket
+# Reviewed 2026-12-11 (the scanner now also lists the source files):
+# - TG07_Website.cs network-socket: the same test server of TG-07 on 127.0.0.1 (TcpListener on the loopback), autotest only.
+# - PolicyHelper.cs network-http: one GET of the voted policies (tol/v1/policies/active) at the address of the Fouru website
+#   set by ModLib (FouruWebsiteHelper.ApiBase; none when empty), with the client header only (no token, no player data
+#   sent), once a day on a thread; the answer is parsed (WorldPolicies.Parse) and kept in a file of the mod.
+3849553033/ModProject/ModCode/ModMain/AutoTest/Scenarios/Unit/TG07_Website.cs|network-socket
+3849553033/ModProject/ModCode/ModMain/Helper/PolicyHelper.cs|network-http
+# - MOD_tzPClH.dll network-http: the GET of PolicyHelper above, built into the DLL.
+# - ModLib.dll native-call (Windows DPAPI of FouruWebsiteHelper: the keys of the account encrypted) and process-start
+#   (WebsiteHelper.OpenUrl: http / https addresses only, in the default browser): reviewed in the allowlist of ModLib.
+MOD_tzPClH.dll|network-http
+ModLib.dll|native-call
+ModLib.dll|process-start
 ModLib.dll|dynamic-code
 ModLib.dll|network-http
 ModLib.dll|network-socket
