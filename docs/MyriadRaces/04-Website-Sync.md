@@ -59,7 +59,7 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 
 The sync runs on a thread (the game is not held), its answer is applied on the main thread (`WebsiteEvent.Apply`).
 
-## The account (ModLib `FouruWebsiteHelper`, 2.4.5)
+## The account (ModLib `FouruWebsiteHelper`, 2.4.6)
 
 The account belongs to ModLib: one account on the Fouru website for every mod of Fouru. ModLib signs in as the client
 `tol/modlib` with the device sign-in of the website (FPage `docs/12-API.md`): the "Link account" button of its "Fouru

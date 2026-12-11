@@ -61,7 +61,7 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Mod side only here ([00-Ideas.md](00-Ideas.md) section 6, the contract: [04-Website-Sync.md](04-Website-Sync.md)).
   Done (2026-12-10): the save id, the progress journal (hash chain: born / linked, race, realm), the character code
   `MR1:`, the website window (Copy code, Sync now; the account linked and sync on / off in the Fouru website
-  window of ModLib 2.4.5, shared by the mods), the sync client (tested against
+  window of ModLib 2.4.6, shared by the mods), the sync client (tested against
   a local test server, TG-07).
 - Waiting for the website (`GuiGuBaHuang-FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
   24 h, refresh token used once), the header `X-Fouru-Mod`, the endpoint `POST /api/integrate/tol/v1/characters/sync`, the
