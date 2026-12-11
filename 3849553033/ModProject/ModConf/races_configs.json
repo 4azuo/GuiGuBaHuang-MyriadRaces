@@ -37,6 +37,8 @@
 			"ghost|spirit": -30
 		},
 		"PriorWeight": 50,
+		"WebPullPerMonth": 1,
+		"WebMinWorlds": 3,
 		"GradePower": 1.5,
 		"PostFactor": {
 			"SchoolMain": 3.0,

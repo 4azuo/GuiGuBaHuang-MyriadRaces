@@ -8,6 +8,8 @@
 | [MyriadRaces/03-Test-Scenarios.md](MyriadRaces/03-Test-Scenarios.md) | test scenarios (generated from `3849553033/tests/scenarios.json`: `python scripts/game/export-scenarios-doc.py`) |
 | [MyriadRaces/04-Website-Sync.md](MyriadRaces/04-Website-Sync.md) | phase 2: the character code `MR1:`, the journal, the sync with the website (the contract with `GuiGuBaHuang-FPage`) |
 | [MyriadRaces/05-Backlog.md](MyriadRaces/05-Backlog.md) | open work |
+| [MyriadRaces/06-Policies.md](MyriadRaces/06-Policies.md) | phase 2: the policies of the world voted on the website, applied by the mod every day |
+| [MyriadRaces/07-Race-Relations.md](MyriadRaces/07-Race-Relations.md) | phase 2: the relations of the races across the players' worlds (median on the website), a new save starts at them, an older one is pulled every month |
 | [Known-Issues.md](Known-Issues.md) | known bugs |
 | [../INSTALLATION.md](../INSTALLATION.md) | setup of a development machine |
 

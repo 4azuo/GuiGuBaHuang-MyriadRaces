@@ -38,6 +38,10 @@
     <Compile Include="Object\ModStts.cs" />
     <Compile Include="Helper\DocBridge.cs" />
     <Compile Include="Helper\TaoistBridge.cs" />
+    <Compile Include="Helper\PolicyHelper.cs" />
+    <Compile Include="Object\WorldPolicies.cs" />
+    <Compile Include="Helper\RelationHelper.cs" />
+    <Compile Include="Object\WorldRelations.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.cs" />

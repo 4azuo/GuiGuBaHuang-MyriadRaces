@@ -57,9 +57,15 @@ namespace MOD_tzPClH.Mod
         {
             base.OnOpenUIEnd(e);
             if (e.uiType.uiName == UIType.Login.uiName)
+            {
+                // the policies of the world voted on the website: downloaded once a day, used by the next world load
+                PolicyHelper.RefreshIfOld(ModMain.ModObj?.ModId ?? "tzPClH");
+                // the relations of the races across the players' worlds: the same, pulled into the world every game month
+                RelationHelper.RefreshIfOld(ModMain.ModObj?.ModId ?? "tzPClH");
                 Kit.OnLogin(
                     (() => !DocReady, () => LocalTextHelper.LSF("mr_ui_doc_missing", ModConst.MYRIAD_RACES_VERSION, DocBridge.ApiVersion, ModConst.DOC_API_REQUIRED_VERSION)),
                     (() => !TaoistReady, () => LocalTextHelper.LSF("mr_ui_taoist_missing", ModConst.MYRIAD_RACES_VERSION, TaoistBridge.ApiVersion, ModConst.TAOIST_API_REQUIRED_VERSION)));
+            }
         }
 
         /// <summary>The label of the button is set again when the title screen shows (after the character creation).</summary>

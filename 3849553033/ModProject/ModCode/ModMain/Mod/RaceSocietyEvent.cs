@@ -1,5 +1,6 @@
 using EGameTypeData;
 using MOD_tzPClH.Const;
+using MOD_tzPClH.Helper;
 using MOD_tzPClH.Object;
 using ModLib.Attributes;
 using ModLib.Enum;
@@ -42,7 +43,9 @@ namespace MOD_tzPClH.Mod
 
         private static readonly Random Rnd = new Random();
 
-        public static RaceSociety LoadConf(string modId) => ConfHelper.ReadConfJson(modId, RaceSociety.FILE, new RaceSociety()) ?? new RaceSociety();
+        public static RaceSociety LoadConf(string modId) =>
+            // the policies voted on the website (docs/MyriadRaces/06-Policies.md)
+            PolicyHelper.Apply(modId, ConfHelper.ReadConfJson(modId, RaceSociety.FILE, new RaceSociety()) ?? new RaceSociety());
 
         public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
         {

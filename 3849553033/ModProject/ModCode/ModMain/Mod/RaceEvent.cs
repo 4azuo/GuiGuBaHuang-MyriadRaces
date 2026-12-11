@@ -34,6 +34,14 @@ namespace MOD_tzPClH.Mod
         /// to the counted relation and kept across the yearly counts.</summary>
         public Dictionary<string, float> RelationShifts { get; set; } = new Dictionary<string, float>();
 
+        /// <summary>The web layer of the relations ("a|b" -> -200..200, docs/MyriadRaces/07-Race-Relations.md): what pulls the world
+        /// towards the relations across the players' worlds (set at once for a new save, a little every game month after);
+        /// added to the counted relation and its shift.</summary>
+        public Dictionary<string, float> WebShifts { get; set; } = new Dictionary<string, float>();
+
+        /// <summary>The web layer was set for this save (a new save starts at the website's relations, once).</summary>
+        public bool WebStarted { get; set; }
+
         /// <summary>Game year of the last count of the relations (-1: never).</summary>
         public int RelationsYear { get; set; } = -1;
 
@@ -59,6 +67,9 @@ namespace MOD_tzPClH.Mod
 
         private static readonly Random Rnd = new Random();
 
+        /// <summary>This load is a new save (OnLoadNewGame): it starts at the website's relations.</summary>
+        [JsonIgnore] private static bool _newSave;
+
         /// <summary>The choice window was asked for in this load (OnLoadNewGame and OnLoadGame may both come).</summary>
         private bool _asked;
 
@@ -71,7 +82,8 @@ namespace MOD_tzPClH.Mod
             foreach (var r in conf.Races)
                 r.NpcChance = Math.Max(0f, opt.ChanceOf(r.Id) ?? r.NpcChance);
             if (conf.Relations != null) conf.Relations.PriorWeight = Math.Max(0f, opt.RelationWeight);
-            return conf;
+            // the policies voted on the website (docs/MyriadRaces/06-Policies.md), over the options of the player
+            return PolicyHelper.Apply(modId, conf);
         }
 
         /// <summary>The options of the races (mod_configs.json + the player's options).</summary>
@@ -89,6 +101,7 @@ namespace MOD_tzPClH.Mod
         public override void OnLoadNewGame()
         {
             base.OnLoadNewGame();
+            _newSave = true;
             Prepare();
         }
 
@@ -129,6 +142,7 @@ namespace MOD_tzPClH.Mod
             if (n > 0) DebugHelper.WriteLine($"MyriadRaces-Races: {n} units got a race ({Races.Count} known)");
             if (LifeHeld > 0) DebugHelper.WriteLine($"MyriadRaces-Races: {LifeHeld} units: the lifespan taken by their race held at {Conf.MinLifeLeft} months left");
             if (RelationsYear < 0) CountRelations();
+            StartWebRelations();
             var player = g.world?.playerUnit;
             if (player != null && GetRaceId(player) == null && !Options.AskPlayer)
             {
@@ -158,6 +172,7 @@ namespace MOD_tzPClH.Mod
         {
             base.OnMonthly();
             ApplyRace(g.world?.playerUnit);
+            PullWebRelations();
         }
 
         /// <summary>The relations of the races, once a year.</summary>
@@ -165,6 +180,8 @@ namespace MOD_tzPClH.Mod
         {
             base.OnYearly();
             CountRelations();
+            // the world's own relations to the website (signed in, the save synced as a character)
+            RelationHelper.Report(WebsiteEvent.Instance?.SaveId, RelationsYear, OwnRelations());
         }
 
         // ------------------------------------------------------------------ races of the units
@@ -440,13 +457,59 @@ namespace MOD_tzPClH.Mod
         }
 
         /// <summary>Relation of two races (-100..100: the counted relation, the prior before the first count, plus the shift of
-        /// the pair; 100 for one race).</summary>
+        /// the pair and its web layer; 100 for one race).</summary>
         public static float RelationOf(string a, string b)
         {
             if (a == b) return 100f;
             var k = RaceConfigs.PairKey(a, b);
-            var v = Instance != null && Instance.Relations.TryGetValue(k, out var c) ? c : Conf.PriorOf(a, b);
-            return RaceConfigs.Shifted(v, Instance != null && Instance.RelationShifts.TryGetValue(k, out var s) ? s : 0f);
+            var web = Instance != null && Instance.WebShifts.TryGetValue(k, out var w) ? w : 0f;
+            return RaceConfigs.Shifted(OwnRelationOf(k), web);
+        }
+
+        /// <summary>The world's own relation of a pair ("a|b"): counted (or prior) plus its shift, without the web layer.</summary>
+        public static float OwnRelationOf(string pair)
+        {
+            var ids = pair.Split('|');
+            if (ids.Length != 2) return 0f;
+            var v = Instance != null && Instance.Relations.TryGetValue(pair, out var c) ? c : Conf.PriorOf(ids[0], ids[1]);
+            return RaceConfigs.Shifted(v, Instance != null && Instance.RelationShifts.TryGetValue(pair, out var s) ? s : 0f);
+        }
+
+        /// <summary>The world's own relations, every pair (what is sent to the website).</summary>
+        public static Dictionary<string, float> OwnRelations()
+        {
+            var rs = new Dictionary<string, float>();
+            for (var i = 0; i < Conf.Races.Count; i++)
+                for (var j = i + 1; j < Conf.Races.Count; j++)
+                {
+                    var k = RaceConfigs.PairKey(Conf.Races[i].Id, Conf.Races[j].Id);
+                    rs[k] = OwnRelationOf(k);
+                }
+            return rs;
+        }
+
+        /// <summary>A new save starts at the relations across the players' worlds (once; none downloaded yet: the monthly pull
+        /// brings it there later).</summary>
+        private void StartWebRelations()
+        {
+            var isNew = _newSave;
+            _newSave = false;
+            if (!isNew || WebStarted) return;
+            var targets = RelationHelper.Current(ModId).Targets(Conf.Relations?.WebMinWorlds ?? 3);
+            if (targets.Count == 0) return;
+            WebShifts = WorldRelations.StartShifts(targets, OwnRelationOf);
+            WebStarted = true;
+            DebugHelper.WriteLine($"MyriadRaces-WebRelations: new save started at the website's relations ({targets.Count} pairs)");
+        }
+
+        /// <summary>Every game month: the relations move a little towards those across the players' worlds.</summary>
+        private void PullWebRelations()
+        {
+            RelationHelper.RefreshIfOld(ModId);
+            var targets = RelationHelper.Current(ModId).Targets(Conf.Relations?.WebMinWorlds ?? 3);
+            if (targets.Count == 0) return;
+            var n = WorldRelations.Pull(targets, k => RaceConfigs.Shifted(OwnRelationOf(k), WebShifts.TryGetValue(k, out var w) ? w : 0f), WebShifts, Conf.Relations?.WebPullPerMonth ?? 1f);
+            if (n > 0) DebugHelper.WriteLine($"MyriadRaces-WebRelations: {n} pairs pulled towards the website");
         }
 
         /// <summary>Moves the relation of two races by an event of the world (kept across the yearly counts; the shift of a pair

@@ -102,6 +102,11 @@ namespace MOD_tzPClH.Object
             /// <summary>... x (1 + min(reputation, ReputationCap) / ReputationScale).</summary>
             public float ReputationCap { get; set; } = 5000f;
             public float ReputationScale { get; set; } = 2500f;
+            /// <summary>The relations across the players' worlds (docs/MyriadRaces/07-Race-Relations.md): how far a pair moves
+            /// towards them every game month (a new save starts at them)...</summary>
+            public float WebPullPerMonth { get; set; } = 1f;
+            /// <summary>... only for pairs of at least this many worlds (fewer: one player would steer every world).</summary>
+            public int WebMinWorlds { get; set; } = 3;
         }
 
         /// <summary>A race that takes lifespan (LifePerRealm below 0) leaves a unit at least this many months to live (it never

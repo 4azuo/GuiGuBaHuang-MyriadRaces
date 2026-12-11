@@ -51,10 +51,9 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 
 ## Phase 2 (website sync of the numbers)
 
-- The numbers of `races_configs.json` that the website may tune for every player: the NPC chances of the races
-  (`Races[].NpcChance`: 45 / 15 / 12 / 12 / 11 / 5) and the starting relations of the pairs (`Relations.Prior`), maybe
-  `PriorWeight` / `PostFactor`. Plan: the mod reads a newer copy downloaded from the website (signed, with a version),
-  falls back to the file of the mod; a new world uses the copy of its creation (the save keeps which version it uses).
+- Built as the **policies** voted by the players ([06-Policies.md](06-Policies.md)). Open: test it in the game once the
+  website is online (a TG scenario with a copy set by `PolicyHelper.SetForTests`); maybe an option of the player to
+  turn the policies off; maybe a world keeping the policies of its creation (now: those of the day it loads).
 
 ## Phase 2 (website, repository `GuiGuBaHuang-FPage`)
 
