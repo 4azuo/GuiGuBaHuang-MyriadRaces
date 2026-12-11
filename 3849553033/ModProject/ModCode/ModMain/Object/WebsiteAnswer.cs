@@ -13,6 +13,10 @@ namespace MOD_tzPClH.Object
         public const string SAVE_TAKEN = "save_taken";
         public const string INVALID_CODE = "invalid_code";
         public const string TOKEN = "token";
+        public const string TOO_MANY = "too_many_characters";
+        public const string PERMISSION = "client_scope";
+        public const string OUTDATED = "client_outdated";
+        public const string BUSY = "busy";
         public const string UNREACHABLE = "unreachable";
         public const string ERROR = "error";
 
@@ -23,6 +27,8 @@ namespace MOD_tzPClH.Object
         public string Nonce { get; set; }
         public string Url { get; set; }
         public bool Verified { get; set; }
+        /// <summary>Why the code was refused (400 invalid_code: prefix, format, chain, nonce...; null: not given).</summary>
+        public string Reason { get; set; }
         /// <summary>The HTTP status (0: no answer).</summary>
         public int Status { get; set; }
 
@@ -37,9 +43,14 @@ namespace MOD_tzPClH.Object
             a.Url = j?.Value<string>("url");
             a.Verified = j?.Value<bool?>("verified") ?? false;
             var error = j?.Value<string>("error");
+            a.Reason = j?.Value<string>("reason");
             if (status == 0) a.Result = UNREACHABLE;
             else if (status == 200 && a.Acked >= 0 && !string.IsNullOrEmpty(a.Nonce)) a.Result = OK;
+            else if (status == 403 && j?.Value<string>("reason") == PERMISSION) a.Result = PERMISSION;
             else if (status == 401 || status == 403) a.Result = TOKEN;
+            else if (status == 426) a.Result = OUTDATED;
+            else if (status == 429) a.Result = BUSY;
+            else if (status == 409 && error == TOO_MANY) a.Result = TOO_MANY;
             else if (status == 409 && error == JOURNAL_GAP && a.Acked >= 0) a.Result = JOURNAL_GAP;
             else if (status == 409 && error == SAVE_TAKEN) a.Result = SAVE_TAKEN;
             else if (status == 400 && error == INVALID_CODE) a.Result = INVALID_CODE;

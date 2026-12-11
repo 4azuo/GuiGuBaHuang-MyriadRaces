@@ -194,7 +194,7 @@ namespace MOD_tzPClH.Mod
             Syncing = false;
             LastAnswer = a;
             var inStep = Journal.Apply(a);
-            DebugHelper.WriteLine($"MyriadRaces-Website: answer {a.Result} (HTTP {a.Status}, acked {a.Acked}, in step {inStep})");
+            DebugHelper.WriteLine($"MyriadRaces-Website: answer {a.Result}{(a.Reason == null ? "" : " (" + a.Reason + ")")} (HTTP {a.Status}, acked {a.Acked}, in step {inStep})");
             if (a.Result == WebsiteAnswer.OK)
             {
                 Url = a.Url;
@@ -217,6 +217,10 @@ namespace MOD_tzPClH.Mod
                 case WebsiteAnswer.INVALID_CODE: return "mr_web_err_invalid_code";
                 case WebsiteAnswer.TOKEN: return "mr_web_err_token";
                 case WebsiteAnswer.UNREACHABLE: return "mr_web_err_unreachable";
+                case WebsiteAnswer.TOO_MANY: return "mr_web_err_too_many";
+                case WebsiteAnswer.PERMISSION: return "mr_web_err_permission";
+                case WebsiteAnswer.OUTDATED: return "mr_web_err_outdated";
+                case WebsiteAnswer.BUSY: return "mr_web_err_busy";
                 default: return "mr_web_err_error";
             }
         }

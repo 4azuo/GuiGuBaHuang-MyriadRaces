@@ -55,7 +55,18 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 | 200 `{ "acked": seq, "nonce": "...", "url": "...", "verified": bool }` | drops the entries up to `acked`, keeps the nonce, shows the url |
 | 409 `{ "error": "journal_gap", "acked": seq }` | sends again from `acked` + 1, once, at once (it keeps every entry not acknowledged; when the website lost entries the mod dropped already, the character cannot be synced any more: told) |
 | 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player |
-| 400 `invalid_code`, 401 / 403 (account signed out, or the permission of the mod) | shown to the player |
+| 400 `{ "error": "invalid_code", "reason": "..." }` (format: `prefix`, `unreadable`, `too_big`, `format`, `save_id`, `linked`, `text`, `race`, `realm`, `time`, `mods`, `journal`; checks: `chain`, `nonce`) | shown to the player, the reason in the log |
+| 409 `{ "error": "too_many_characters", "max": 200 }` | shown to the player (a character to remove on the website) |
+| 401 (account signed out: ModLib forgets its keys) / 403 `reason: client_scope` (no `characters:sync` for the mod) / 426 `client_outdated` / 429 (20 syncs a minute per account) | shown to the player |
+
+The website reads the code strictly: `SaveId` 32 lowercase hex, `Race` "" or one of the 6 ids, `Grade` 1..10, `Phase`
+0..9, `Year` >= 1, `Month` 1..12, `Kind` `[a-z_]{1,24}`, `Value` / `Name` at most 64, `Hash` 64 lowercase hex, `Prev` ""
+or 64 hex, at most 500 entries and 300 mods. An entry it acknowledged already, sent again, is accepted; an older save
+loaded again (its journal branching off an acknowledged `Seq`) replaces the entries after the branch (flag `reload`:
+not Verified). Verified: `Linked` = `birth`, entry 1 `born`, no flag `reload`, `realm_down`, `realm_skip` (more than one
+grade in an entry), `cheat_mod`, `not_born`. The page of the character is `<site>/tol/characters/view?id=<n>`; a code
+can also be pasted by hand on `/tol/characters/sync` (its nonce does not come back to the mod: the next sync of the mod
+still works).
 
 The sync runs on a thread (the game is not held), its answer is applied on the main thread (`WebsiteEvent.Apply`).
 

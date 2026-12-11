@@ -86,6 +86,11 @@ namespace UnitTests.MyriadRaces
             Assert.AreEqual(WebsiteAnswer.INVALID_CODE, WebsiteAnswer.Read(400, "{\"error\":\"invalid_code\"}").Result);
             Assert.AreEqual(WebsiteAnswer.TOKEN, WebsiteAnswer.Read(401, "{\"error\":\"unauthorized\"}").Result);
             Assert.AreEqual(WebsiteAnswer.TOKEN, WebsiteAnswer.Read(403, "").Result);
+            Assert.AreEqual(WebsiteAnswer.PERMISSION, WebsiteAnswer.Read(403, "{\"error\":\"forbidden\",\"reason\":\"client_scope\",\"needs\":\"characters:sync\"}").Result);
+            Assert.AreEqual(WebsiteAnswer.OUTDATED, WebsiteAnswer.Read(426, "{\"error\":\"client_outdated\",\"minVersion\":\"0.2.0\"}").Result);
+            Assert.AreEqual(WebsiteAnswer.BUSY, WebsiteAnswer.Read(429, "").Result);
+            Assert.AreEqual(WebsiteAnswer.TOO_MANY, WebsiteAnswer.Read(409, "{\"error\":\"too_many_characters\",\"max\":200}").Result);
+            Assert.AreEqual("chain", WebsiteAnswer.Read(400, "{\"error\":\"invalid_code\",\"reason\":\"chain\"}").Reason, "why the code was refused");
             Assert.AreEqual(WebsiteAnswer.UNREACHABLE, WebsiteAnswer.Read(0, null).Result);
             Assert.AreEqual(WebsiteAnswer.ERROR, WebsiteAnswer.Read(500, "<html>").Result);
         }

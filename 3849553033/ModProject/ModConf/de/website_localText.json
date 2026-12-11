@@ -103,5 +103,25 @@
 		"id": "-1300004027",
 		"key": "mr_web_err_error",
 		"en|ch|tc|kr": "Die Website hat mit einem Fehler geantwortet."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Dein Konto hat die meisten Charaktere, die die Website speichert (200): entferne zuerst einen auf der Website."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Die Website erlaubt Myriad Races nicht, Charaktere für dieses Konto zu synchronisieren."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Diese Version von Myriad Races (oder ModLib) ist für die Website zu alt: aktualisiere die Mods."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Zu viele Synchronisierungen in kurzer Zeit: versuche es in einer Minute erneut."
 	}
 ]

@@ -19,5 +19,9 @@
   {"id":-1300004024,"key":"mr_web_err_invalid_code","en":"The website refused the code of this character.","ch":"网站拒绝了此角色码。","tc":"網站拒絕了此角色碼。","kr":"웹사이트가 이 캐릭터 코드를 거부했다."},
   {"id":-1300004025,"key":"mr_web_err_token","en":"The website refused the account (signed out, or taken back on the website): link it again in the Fouru website window.","ch":"网站拒绝了该账号（已退出或已在网站上撤销）：请在 Fouru 网站窗口中重新链接。","tc":"網站拒絕了該帳號（已登出或已在網站上撤銷）：請在 Fouru 網站視窗中重新連結。","kr":"웹사이트가 계정을 거부했습니다 (로그아웃되었거나 웹사이트에서 취소됨): Fouru 웹사이트 창에서 다시 연결하세요."},
   {"id":-1300004026,"key":"mr_web_err_unreachable","en":"The website cannot be reached.","ch":"无法连接网站。","tc":"無法連接網站。","kr":"웹사이트에 연결할 수 없다."},
-  {"id":-1300004027,"key":"mr_web_err_error","en":"The website answered with an error.","ch":"网站返回了错误。","tc":"網站回傳了錯誤。","kr":"웹사이트가 오류로 응답했다."}
+  {"id":-1300004027,"key":"mr_web_err_error","en":"The website answered with an error.","ch":"网站返回了错误。","tc":"網站回傳了錯誤。","kr":"웹사이트가 오류로 응답했다."},
+  {"id":-1300004028,"key":"mr_web_err_too_many","en":"Your account has the most characters the website keeps (200): remove one on the website first.","ch":"你的账号角色数已达网站上限（200）：请先在网站上删除一个。","tc":"你的帳號角色數已達網站上限（200）：請先在網站上刪除一個。","kr":"계정의 캐릭터 수가 웹사이트 한도(200)에 도달했습니다: 먼저 웹사이트에서 하나를 삭제하세요."},
+  {"id":-1300004029,"key":"mr_web_err_permission","en":"The website does not allow Myriad Races to sync characters for this account.","ch":"网站不允许万族为此账号同步角色。","tc":"網站不允許萬族為此帳號同步角色。","kr":"웹사이트가 이 계정에 대해 만족의 캐릭터 동기화를 허용하지 않습니다."},
+  {"id":-1300004030,"key":"mr_web_err_outdated","en":"This version of Myriad Races (or ModLib) is too old for the website: update the mods.","ch":"此版本的万族（或 ModLib）对网站来说过旧：请更新模组。","tc":"此版本的萬族（或 ModLib）對網站來說過舊：請更新模組。","kr":"이 버전의 만족(또는 ModLib)은 웹사이트에 너무 오래되었습니다: 모드를 업데이트하세요."},
+  {"id":-1300004031,"key":"mr_web_err_busy","en":"Too many syncs in a short time: try again in a minute.","ch":"短时间内同步次数过多：请一分钟后再试。","tc":"短時間內同步次數過多：請一分鐘後再試。","kr":"짧은 시간에 동기화가 너무 많습니다: 1분 후 다시 시도하세요."}
 ]

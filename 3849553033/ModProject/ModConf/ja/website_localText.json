@@ -103,5 +103,25 @@
 		"id": "-1300004027",
 		"key": "mr_web_err_error",
 		"en|ch|tc|kr": "ウェブサイトがエラーを返した。"
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "アカウントのキャラクター数がウェブサイトの上限（200）に達しました：先にウェブサイトで1人削除してください。"
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "ウェブサイトはこのアカウントでMyriad Racesのキャラクター同期を許可していません。"
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "このバージョンのMyriad Races（またはModLib）はウェブサイトには古すぎます：MODを更新してください。"
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "短時間に同期が多すぎます：1分後にもう一度お試しください。"
 	}
 ]

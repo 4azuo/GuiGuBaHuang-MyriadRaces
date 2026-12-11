@@ -103,5 +103,25 @@
 		"id": "-1300004027",
 		"key": "mr_web_err_error",
 		"en|ch|tc|kr": "Website trả về lỗi."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Tài khoản của bạn đã đạt số nhân vật tối đa website lưu (200): hãy xóa bớt một nhân vật trên website trước."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Website không cho phép Myriad Races đồng bộ nhân vật cho tài khoản này."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Phiên bản Myriad Races (hoặc ModLib) này quá cũ với website: hãy cập nhật các mod."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Đồng bộ quá nhiều lần trong thời gian ngắn: hãy thử lại sau một phút."
 	}
 ]

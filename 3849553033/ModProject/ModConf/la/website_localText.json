@@ -103,5 +103,25 @@
 		"id": "-1300004027",
 		"key": "mr_web_err_error",
 		"en|ch|tc|kr": "Situs errore respondit."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Ratio tua plurimas personas habet quas situs servat (200): primum unam in situ remove."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Situs Myriad Races personas huius rationis synchronizare non sinit."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Haec versio Myriad Races (aut ModLib) situi nimis vetus est: modos renova."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Nimis multae synchronizationes brevi tempore: post minutum iterum tempta."
 	}
 ]
