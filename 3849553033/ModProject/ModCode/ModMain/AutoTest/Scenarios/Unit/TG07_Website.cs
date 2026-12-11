@@ -1,0 +1,212 @@
+using ModLib.AutoTest;
+using ModLib.Helper;
+using static ModLib.AutoTest.AutoTestHelper;
+using static ModLib.AutoTest.TownTestHelper;
+using MOD_tzPClH.Mod;
+using MOD_tzPClH.Object;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+
+namespace MOD_tzPClH.AutoTest.Scenarios.Unit
+{
+    /// <summary>
+    /// TG-07 (WebsiteEvent): the character of the save for the website - the save id and the journal (a hash chain), a
+    /// breakthrough written, the code MR1 read back, copied, the website window of the character and the Fouru website
+    /// window of ModLib (the address and the token, shared by the mods), a sync with a website of the test (a
+    /// local server: first a journal gap - sent again by itself -, then accepted: the entries acknowledged, the nonce kept).
+    /// </summary>
+    public class TG07_Website : IScenarioDefinition
+    {
+        public string Id => "TG-07";
+
+        /// <summary>A website of the test: answers every request with the next answer of its list (status, JSON).</summary>
+        private class FakeSite : IDisposable
+        {
+            private readonly TcpListener _listener = new TcpListener(IPAddress.Loopback, 0);
+            private readonly Queue<(int status, string body)> _answers;
+            public readonly List<(string path, string auth, string body)> Requests = new List<(string, string, string)>();
+            public int Port => ((IPEndPoint)_listener.LocalEndpoint).Port;
+
+            public FakeSite(IEnumerable<(int, string)> answers)
+            {
+                _answers = new Queue<(int, string)>(answers);
+                _listener.Start();
+                new Thread(Loop) { IsBackground = true }.Start();
+            }
+
+            private void Loop()
+            {
+                try
+                {
+                    while (true)
+                    {
+                        using (var client = _listener.AcceptTcpClient())
+                        using (var s = client.GetStream())
+                        {
+                            var head = new StringBuilder();
+                            while (!head.ToString().EndsWith("\r\n\r\n")) { var b = s.ReadByte(); if (b < 0) break; head.Append((char)b); }
+                            var lines = head.ToString().Split(new[] { "\r\n" }, StringSplitOptions.None);
+                            var path = lines[0].Split(' ').Skip(1).FirstOrDefault();
+                            string Header(string name) => lines.Select(l => l.Split(new[] { ':' }, 2)).Where(p => p.Length == 2 && p[0].Trim().Equals(name, StringComparison.OrdinalIgnoreCase)).Select(p => p[1].Trim()).FirstOrDefault();
+                            var len = int.TryParse(Header("Content-Length"), out var n) ? n : 0;
+                            var body = new byte[len];
+                            for (var read = 0; read < len;) { var r = s.Read(body, read, len - read); if (r <= 0) break; read += r; }
+                            (int status, string json) a;
+                            lock (Requests)
+                            {
+                                Requests.Add((path, Header("Authorization"), Encoding.UTF8.GetString(body)));
+                                a = _answers.Count > 0 ? _answers.Dequeue() : (500, "{}");
+                            }
+                            var bytes = Encoding.UTF8.GetBytes(a.json);
+                            var resp = Encoding.ASCII.GetBytes($"HTTP/1.1 {a.status} X\r\nContent-Type: application/json\r\nContent-Length: {bytes.Length}\r\nConnection: close\r\n\r\n");
+                            s.Write(resp, 0, resp.Length);
+                            s.Write(bytes, 0, bytes.Length);
+                        }
+                    }
+                }
+                catch (Exception) { /* stopped */ }
+            }
+
+            public void Dispose() { try { _listener.Stop(); } catch (Exception) { } }
+        }
+
+        private static string CodeOf(string body)
+        {
+            var m = Regex.Match(body ?? string.Empty, "\"code\"\\s*:\\s*\"([^\"]+)\"");
+            return m.Success ? m.Groups[1].Value : null;
+        }
+
+        public Scenario Create()
+        {
+            return new Scenario { Id = "TG-07", Feature = "WebsiteEvent", Title = "Website: save id, journal chain, code MR1, window, sync" }
+                .Step("journal", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    c.Assert(ev != null, "the website event of the save");
+                    c.Assert(Regex.IsMatch(ev.SaveId ?? string.Empty, "^[0-9a-f]{32}$"), $"a save id ({ev.SaveId})");
+                    c.Assert(ev.Linked == CharacterCode.LINKED_BIRTH || ev.Linked == CharacterCode.LINKED_LATE, $"linked at birth or late ({ev.Linked})");
+                    c.Assert(!ev.Journal.IsEmpty, "the journal started");
+                    c.Assert(JournalEntry.IsChain(ev.Journal.Entries, ev.Journal.AckedHash), "the journal is an unbroken chain");
+                    if (ev.Journal.Acked == 0 && ev.Journal.Entries.Count > 0)
+                        c.AssertEqual(ev.Linked == CharacterCode.LINKED_BIRTH ? JournalEntry.BORN : JournalEntry.LINKED, ev.Journal.Entries[0].Kind, "the first entry");
+                    c.Info("journal: " + string.Join(", ", ev.Journal.Entries.Select(e => $"{e.Seq} {e.Year}/{e.Month} {e.Kind} {e.Value}")));
+                })
+                .Step("a breakthrough written", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    var before = ev.Journal.LastSeq;
+                    ev.LastRealm = "0.0";
+                    ev.Track();
+                    c.AssertEqual(before + 1, ev.Journal.LastSeq, "one entry more");
+                    var last = ev.Journal.Entries.Last();
+                    c.AssertEqual(JournalEntry.REALM, last.Kind, "a realm entry");
+                    c.AssertEqual(WebsiteEvent.RealmOf(Player), last.Value, "the realm of the player");
+                    ev.Track();
+                    c.AssertEqual(before + 1, ev.Journal.LastSeq, "nothing more while nothing changes");
+                })
+                .Step("the code", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    var code = ev.MakeCode();
+                    var back = CharacterCode.Decode(code.Encode());
+                    c.Assert(back != null, "the code read back");
+                    c.AssertEqual(ev.SaveId, back.SaveId, "save id");
+                    c.AssertEqual(RaceEvent.GetRaceId(Player) ?? string.Empty, back.Race, "race");
+                    c.Assert(back.Mods.Any(m => m.Id == "tzPClH"), "Myriad Races in the loaded mods");
+                    c.Assert(JournalEntry.IsChain(back.Journal, ev.Journal.AckedHash), "the journal of the code is a chain");
+                    c.Info($"code: {code.Encode().Length} chars, {back.Mods.Count} mods ({string.Join(", ", back.Mods.Select(m => m.Id + (m.Workshop.Length > 0 ? "/" + m.Workshop : "")))}), {back.Name}, {back.Grade}.{back.Phase}, {back.Year}/{back.Month}");
+                    ev.CopyCode();
+                    c.AssertEqual(WebsiteEvent.LastCode, UnityEngine.GUIUtility.systemCopyBuffer, "the code is in the clipboard");
+                })
+                .Step("the character window", c =>
+                {
+                    g.ui.OpenUISafe<UIPlayerInfo>(UIType.PlayerInfo);
+                }, 1500)
+                .Step("its Website button", c =>
+                {
+                    var btn = UIHelper.GetUICustomBase(UIType.PlayerInfo).SelectMany(x => x.Items).OfType<ModLib.Object.UIItemButton>()
+                        .FirstOrDefault(x => x.Item != null && x.ButtonLabel?.text == GameTool.LS("mr_web_btn"));
+                    c.Assert(btn != null, "a Website button in the character window of the player");
+                }, 1500)
+                .Step("open the website window", c =>
+                {
+                    CloseAll(UIType.PlayerInfo);
+                    WebsiteEvent.OpenWindow();
+                }, 1500)
+                .Step("the window", c =>
+                {
+                    // checked in one step: the runner closes the windows left open between two steps
+                    c.Assert(WebsiteEvent.Window != null, "the website window is open");
+                    c.Snap("website-window");
+                    g.ui.CloseUI(UIType.TextInfoLong);
+                })
+                .Step("open the Fouru website window", c =>
+                {
+                    FouruWebsiteHelper.OpenWindow();
+                }, 1500)
+                .Step("the Fouru website window", c =>
+                {
+                    c.Assert(FouruWebsiteHelper.Window != null, "the Fouru website window of ModLib is open");
+                    c.Assert(FouruWebsiteHelper.UrlInput != null && FouruWebsiteHelper.TokenInput != null && FouruWebsiteHelper.SyncToggle != null, "address, token, sync on");
+                    c.Snap("fouru-website-window");
+                    g.ui.CloseUI(UIType.TextInfoLong);
+                })
+                .Step("sync", c =>
+                {
+                    c.Bag["settings"] = (FouruWebsiteHelper.ApiBase, FouruWebsiteHelper.Token, FouruWebsiteHelper.SyncOn);
+                    var ev = WebsiteEvent.Instance;
+                    c.Bag["lastSeq"] = ev.Journal.LastSeq;
+                    var site = new FakeSite(new[]
+                    {
+                        (409, $"{{\"error\":\"journal_gap\",\"acked\":{ev.Journal.Acked}}}"),
+                        (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-test\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}"),
+                    });
+                    c.Bag["site"] = site;
+                    FouruWebsiteHelper.Set($"http://127.0.0.1:{site.Port}/tol/api/v1/", "test-token", true);
+                    c.AssertEqual($"http://127.0.0.1:{site.Port}/tol/api/v1", FouruWebsiteHelper.ApiBase, "the address without its last /");
+                    c.Assert(ev.Sync(), "the sync starts");
+                    c.Assert(!ev.Sync(), "not twice at once");
+                })
+                .Wait("answered", c => !WebsiteEvent.Syncing && WebsiteEvent.LastAnswer?.Result == WebsiteAnswer.OK, 20000)
+                .Step("synced", c =>
+                {
+                    var site = (FakeSite)c.Bag["site"];
+                    var ev = WebsiteEvent.Instance;
+                    List<(string path, string auth, string body)> reqs;
+                    lock (site.Requests) reqs = site.Requests.ToList();
+                    c.AssertEqual(2, reqs.Count, "the journal gap sent again once by itself");
+                    c.Assert(reqs.All(r => r.path == "/tol/api/v1/characters/sync"), "POST to /characters/sync");
+                    c.Assert(reqs.All(r => r.auth == "Bearer test-token"), "the token in the header");
+                    var sent = CharacterCode.Decode(CodeOf(reqs[1].body));
+                    c.Assert(sent != null && sent.SaveId == ev.SaveId, "a code of this save was sent");
+                    c.Assert(sent != null && sent.Journal.Count > 0 && sent.Journal.Last().Seq == (int)c.Bag["lastSeq"], "with the journal up to its last entry");
+                    c.AssertEqual(0, ev.Journal.Entries.Count, "the acknowledged entries dropped");
+                    c.AssertEqual("n-test", ev.Journal.Nonce, "the nonce of the sync kept");
+                    c.AssertEqual("http://127.0.0.1/tol/characters/test", ev.Url, "the page of the character");
+                    ev.LastRealm = "0.0";
+                    ev.Track();
+                    var next = ev.Journal.Entries.LastOrDefault();
+                    c.Assert(next != null && next.Prev == ev.Journal.AckedHash && next.Nonce == "n-test", "the next entry chained to the acknowledged one, with the nonce");
+                    c.Snap("website-synced");
+                })
+                .Step("restore", c =>
+                {
+                    if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
+                    if (c.Bag.TryGetValue("settings", out var o))
+                    {
+                        var (url, token, on) = ((string, string, bool))o;
+                        FouruWebsiteHelper.Set(url, token, on);
+                    }
+                    g.ui.CloseUI(UIType.TextInfo);
+                    g.ui.CloseUI(UIType.TextInfoLong);
+                });
+        }
+    }
+}

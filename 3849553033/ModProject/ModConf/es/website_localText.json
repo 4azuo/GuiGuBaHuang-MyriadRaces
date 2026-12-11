@@ -1,0 +1,107 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Web"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - web"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Tu personaje en la web de Fouru: su raza, su reino y su diario de progreso (nunca el archivo de guardado). La dirección y el token de API son los ajustes de la web de Fouru (su botón aquí o en la pantalla de título)."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Personaje {0} ({1}), {2} entradas del diario en espera"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "vinculado desde el nacimiento"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "vinculado tarde"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Página: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Verificado"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "No verificado"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Copiar código"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "El código está en el portapapeles."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Sincronizar ahora"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Enviando..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "No se puede sincronizar: pon la dirección y el token de API en Fouru website y activa la sincronización (o ya hay una en curso)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Sincronizado ({0}). Tu página: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "A la web le faltan entradas antiguas del diario de este personaje: ya no se puede sincronizar."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Esta partida ya es el personaje de otra cuenta."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "La web rechazó el código de este personaje."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "El token de API fue rechazado (incorrecto, revocado o no para Tale of Immortal)."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "No se puede conectar con la web."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "La web respondió con un error."
+	}
+]

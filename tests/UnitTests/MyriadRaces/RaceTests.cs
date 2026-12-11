@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using MOD_tzPClH.Object;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -166,6 +166,15 @@ namespace UnitTests.MyriadRaces
             Check.Eq(none[RaceConfigs.PairKey("human", "demon")], same[RaceConfigs.PairKey("human", "demon")], "samples of one race alone change no relation");
             var extreme = c.CountRelations(Enumerable.Range(0, 100).Select(_ => ("human", "dragon", -1000d, 50d, 50d)));
             Check.True(extreme.Values.All(x => x >= -100f && x <= 100f), "relations within -100..100");
+        }
+
+        [TestMethod, Description("Shifted: a relation moved by the shift of a storyline (TaoistApi 4), within -100..100")]
+        public void Shifted_ClampsRelations()
+        {
+            Check.Eq(-5f, RaceConfigs.Shifted(-30f, 25f), "a shift added to the counted relation");
+            Check.Eq(100f, RaceConfigs.Shifted(90f, 40f), "never above 100");
+            Check.Eq(-100f, RaceConfigs.Shifted(-80f, -40f), "never below -100");
+            Check.Eq(-30f, RaceConfigs.Shifted(-30f, 0f), "no shift: the counted relation");
         }
     }
 }

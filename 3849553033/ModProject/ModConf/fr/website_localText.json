@@ -1,0 +1,107 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Site"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - site"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Ton personnage sur le site Fouru : sa race, son royaume et son journal de progression (jamais la sauvegarde). L'adresse et le jeton d'API sont les réglages du site Fouru (son bouton ici ou sur l'écran titre)."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Personnage {0} ({1}), {2} entrées du journal en attente"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "lié dès la naissance"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "lié tard"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Page : {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Vérifié"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Non vérifié"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Copier le code"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Le code est dans le presse-papiers."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Synchroniser"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Envoi..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Synchronisation impossible : renseigne l'adresse et le jeton d'API dans Fouru website et active la synchronisation (ou une synchronisation est en cours)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Synchronisé ({0}). Ta page : {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Il manque au site d'anciennes entrées du journal de ce personnage : il ne peut plus être synchronisé."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Cette sauvegarde est déjà le personnage d'un autre compte."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Le site a refusé le code de ce personnage."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Le jeton d'API a été refusé (faux, révoqué ou pas pour Tale of Immortal)."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Le site est injoignable."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Le site a répondu par une erreur."
+	}
+]

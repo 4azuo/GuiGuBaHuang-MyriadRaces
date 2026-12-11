@@ -1,0 +1,107 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Website"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Vạn Tộc - website"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Nhân vật của bạn trên Fouru website: chủng tộc, cảnh giới và nhật ký tu luyện (không bao giờ gửi file save). Địa chỉ và API token nằm trong cài đặt Fouru website (nút ở đây hoặc ở màn hình chính)."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Nhân vật {0} ({1}), {2} mục nhật ký đang chờ"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "liên kết từ khi sinh ra"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "liên kết muộn"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Trang: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Đã xác minh"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Chưa xác minh"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Sao chép mã"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Mã đã được chép vào clipboard."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Đồng bộ ngay"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Đang gửi..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Không thể đồng bộ: hãy nhập địa chỉ và API token trong Fouru website rồi bật đồng bộ (hoặc đang có một lần đồng bộ)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Đã đồng bộ ({0}). Trang của bạn: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Website thiếu các mục nhật ký cũ của nhân vật này: không thể đồng bộ được nữa."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Save này đã là nhân vật của một tài khoản khác."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Website từ chối mã của nhân vật này."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "API token bị từ chối (sai, đã thu hồi, hoặc không dành cho Tale of Immortal)."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Không kết nối được website."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Website trả về lỗi."
+	}
+]

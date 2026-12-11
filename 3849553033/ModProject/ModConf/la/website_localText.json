@@ -1,0 +1,107 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Situs"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - situs"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Persona tua in situ Fouru: gens, regnum et diarium profectus (numquam plica servata). Inscriptio et signum API in optionibus situs Fouru sunt (puga hic vel in tabula tituli)."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Persona {0} ({1}), {2} res diarii exspectant"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "a nativitate coniuncta"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "sero coniuncta"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Pagina: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Probata"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Non probata"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Codicem exscribe"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Codex in tabula exscriptionis est."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Nunc synchroniza"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Mittitur..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Synchronia fieri non potest: inscriptionem et signum API in Fouru website pone et synchroniam accende (aut synchronia iam fit)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Synchronizatum ({0}). Pagina tua: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Situi desunt res antiquiores diarii huius personae: synchronizari iam non potest."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Haec servatio iam persona alterius rationis est."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Situs codicem huius personae recusavit."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Signum API recusatum est (falsum, revocatum, aut non pro Tale of Immortal)."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Situs attingi non potest."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Situs errore respondit."
+	}
+]

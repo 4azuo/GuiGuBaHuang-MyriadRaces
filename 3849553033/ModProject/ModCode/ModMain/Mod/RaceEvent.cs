@@ -30,6 +30,10 @@ namespace MOD_tzPClH.Mod
         /// <summary>Relations of the races ("a|b" -> -100..100), counted every year (RaceConfigs.CountRelations).</summary>
         public Dictionary<string, float> Relations { get; set; } = new Dictionary<string, float>();
 
+        /// <summary>Shifts of the relations by events of the world ("a|b" -> -100..100: the storylines of Taoist, TaoistApi 4), added
+        /// to the counted relation and kept across the yearly counts.</summary>
+        public Dictionary<string, float> RelationShifts { get; set; } = new Dictionary<string, float>();
+
         /// <summary>Game year of the last count of the relations (-1: never).</summary>
         public int RelationsYear { get; set; } = -1;
 
@@ -111,6 +115,9 @@ namespace MOD_tzPClH.Mod
             // the births of Taoist (TaoistApi 2): the gestation by the race of the mother, a grown child of a parent's race
             if (TaoistBridge.RegisterBirthProvider(TAOIST_SOURCE, BirthOf) && TaoistBridge.RegisterChildCallback(TAOIST_SOURCE, OnChildGrown))
                 DebugHelper.WriteLine("MyriadRaces-Races: births by race given to Taoist");
+            // the relations of the races (TaoistApi 4): read by the storylines of Taoist, moved by their endings
+            if (TaoistBridge.RegisterRaceRelationProvider(TAOIST_SOURCE, TaoistRelationOf, ChangeRelation))
+                DebugHelper.WriteLine("MyriadRaces-Races: race relations given to Taoist");
             var n = 0;
             foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
             {
@@ -432,12 +439,32 @@ namespace MOD_tzPClH.Mod
                 + string.Join(", ", Relations.Select(x => $"{x.Key} {x.Value}")));
         }
 
-        /// <summary>Relation of two races (-100..100; the prior before the first count; 100 for one race).</summary>
+        /// <summary>Relation of two races (-100..100: the counted relation, the prior before the first count, plus the shift of
+        /// the pair; 100 for one race).</summary>
         public static float RelationOf(string a, string b)
         {
             if (a == b) return 100f;
-            if (Instance != null && Instance.Relations.TryGetValue(RaceConfigs.PairKey(a, b), out var v)) return v;
-            return Conf.PriorOf(a, b);
+            var k = RaceConfigs.PairKey(a, b);
+            var v = Instance != null && Instance.Relations.TryGetValue(k, out var c) ? c : Conf.PriorOf(a, b);
+            return RaceConfigs.Shifted(v, Instance != null && Instance.RelationShifts.TryGetValue(k, out var s) ? s : 0f);
+        }
+
+        /// <summary>Moves the relation of two races by an event of the world (kept across the yearly counts; the shift of a pair
+        /// stays within -100..100). Nothing for one race or an unknown race.</summary>
+        public static void ChangeRelation(string a, string b, int delta)
+        {
+            if (Instance == null || delta == 0 || a == b || Conf.Races.All(r => r.Id != a) || Conf.Races.All(r => r.Id != b)) return;
+            var k = RaceConfigs.PairKey(a, b);
+            var s = RaceConfigs.Shifted(Instance.RelationShifts.TryGetValue(k, out var o) ? o : 0f, delta);
+            Instance.RelationShifts[k] = s;
+            DebugHelper.WriteLine($"MyriadRaces-Relations: {k} moved by {delta} (shift {s}, relation {RelationOf(a, b)})");
+        }
+
+        /// <summary>The relation of two races for Taoist (TaoistApi 4; its keys are the race ids): rounded, 0 for an unknown race.</summary>
+        public static int TaoistRelationOf(string a, string b)
+        {
+            if (a == null || b == null || Conf.Races.All(r => r.Id != a) || Conf.Races.All(r => r.Id != b)) return 0;
+            return (int)Math.Round(RelationOf(a, b));
         }
     }
 }

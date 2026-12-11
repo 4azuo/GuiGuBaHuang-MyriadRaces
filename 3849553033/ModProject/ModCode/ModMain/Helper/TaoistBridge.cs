@@ -1,5 +1,6 @@
-using ModLib.Helper;
+﻿using ModLib.Helper;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
@@ -9,7 +10,8 @@ namespace MOD_tzPClH.Helper
     /// Access to Taoist (Workshop 3161035078) through its public API by reflection: type "MOD_nE7UL2.Helper.TaoistApi",
     /// public static members, plain types (VERSION 1: StatNames, StatUnit, StatCap, RegisterStatProvider, SetStatBonus,
     /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
-    /// PregnantUntil). The races give the special stats of Taoist's battle pipeline
+    /// PregnantUntil; VERSION 3: TownMastersOf, RegisterPriceProvider, PriceMultiplier; VERSION 4:
+    /// RegisterRaceRelationProvider). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>
@@ -17,6 +19,9 @@ namespace MOD_tzPClH.Helper
     {
         /// <summary>Full name of the API type of Taoist.</summary>
         public const string API_TYPE = "MOD_nE7UL2.Helper.TaoistApi";
+
+        /// <summary>The providers / callbacks given to Taoist in this load (method name, e.g. "RegisterBirthProvider").</summary>
+        public static readonly HashSet<string> Registered = new HashSet<string>();
 
         private static Type _api;
         private static bool _searched;
@@ -55,7 +60,7 @@ namespace MOD_tzPClH.Helper
         /// <summary>A provider of special stats for a source ((unit id, stat) -> value; null removes it), shown in Taoist by
         /// the text <paramref name="displayKey"/>. False: no TaoistApi.</summary>
         public static bool RegisterStatProvider(string source, string displayKey, Func<string, string, double> provider) =>
-            Call<bool>("RegisterStatProvider", source, displayKey, provider);
+            Reg("RegisterStatProvider", Call<bool>("RegisterStatProvider", source, displayKey, provider));
 
         /// <summary>The base of a special stat for a unit (what a refine slot of Taoist scales; 0: unknown).</summary>
         public static double GetStatBase(string unitId, string stat)
@@ -86,12 +91,12 @@ namespace MOD_tzPClH.Helper
         /// <summary>A birth provider of a source (TaoistApi 2): (father id, mother id) -> { chance multiplier, gestation months,
         /// twin multiplier }, 0 = unchanged; null removes it. False: no TaoistApi 2.</summary>
         public static bool RegisterBirthProvider(string source, Func<string, string, double[]> provider) =>
-            ApiVersion >= 2 && Call<bool>("RegisterBirthProvider", source, provider);
+            ApiVersion >= 2 && Reg("RegisterBirthProvider", Call<bool>("RegisterBirthProvider", source, provider));
 
         /// <summary>A callback of a source (TaoistApi 2): a child of Taoist's families grown up into an NPC (child id, father id,
         /// mother id; a parent may be dead or "ancestorN_..."). False: no TaoistApi 2.</summary>
         public static bool RegisterChildCallback(string source, Action<string, string, string> callback) =>
-            ApiVersion >= 2 && Call<bool>("RegisterChildCallback", source, callback);
+            ApiVersion >= 2 && Reg("RegisterChildCallback", Call<bool>("RegisterChildCallback", source, callback));
 
         /// <summary>The month a mother gives birth (TaoistApi 2), -1 when she is not pregnant or without the API.</summary>
         public static int PregnantUntil(string motherId) => ApiVersion >= 2 ? Call<int?>("PregnantUntil", motherId) ?? -1 : -1;
@@ -104,11 +109,24 @@ namespace MOD_tzPClH.Helper
         /// <summary>A price provider of a source (TaoistApi 3): (town id, buyer unit id) -> multiplier of what the buyer pays in
         /// the shops of the town (1 unchanged; the sell price divided by it); null removes it. False: no TaoistApi 3.</summary>
         public static bool RegisterPriceProvider(string source, Func<string, string, double> provider) =>
-            ApiVersion >= 3 && Call<bool>("RegisterPriceProvider", source, provider);
+            ApiVersion >= 3 && Reg("RegisterPriceProvider", Call<bool>("RegisterPriceProvider", source, provider));
 
         /// <summary>The combined price multiplier of every source (TaoistApi 3; 1 without the API).</summary>
         public static double PriceMultiplier(string townId, string buyerUnitId) =>
             ApiVersion >= 3 ? Call<double?>("PriceMultiplier", townId, buyerUnitId) ?? 1d : 1d;
+
+        /// <summary>The race relations of a source (TaoistApi 4): relation (race a, race b) -> -100..100, the order of a / b
+        /// not mattering; change (race a, race b, delta) moves it (storyline endings). Race keys: human, demon, devil, spirit,
+        /// dragon, ghost. False: no TaoistApi 4.</summary>
+        public static bool RegisterRaceRelationProvider(string source, Func<string, string, int> relation, Action<string, string, int> change) =>
+            ApiVersion >= 4 && Reg("RegisterRaceRelationProvider", Call<bool>("RegisterRaceRelationProvider", source, relation, change));
+
+        /// <summary>Notes a registration that Taoist accepted.</summary>
+        private static bool Reg(string name, bool ok)
+        {
+            if (ok) Registered.Add(name);
+            return ok;
+        }
 
         private static MethodInfo Find(string name, int args) =>
             ApiVersion < 1 ? null : Api?.GetMethods(BindingFlags.Public | BindingFlags.Static).FirstOrDefault(x => x.Name == name && x.GetParameters().Length == args);

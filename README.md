@@ -3,6 +3,7 @@
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033)
 [![Discord](https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white)](https://discord.gg/XKaP3EYfw)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
+[![Patreon](https://img.shields.io/badge/Patreon-support-f96854?logo=patreon)](https://www.patreon.com/cw/Fouru)
 
 > Status: **early development** (v0.1.0). The features are listed in [docs/MyriadRaces/01-Features.md](docs/MyriadRaces/01-Features.md),
 > the ideas in [docs/MyriadRaces/00-Ideas.md](docs/MyriadRaces/00-Ideas.md).
@@ -16,11 +17,11 @@ or apart: closed sects, tension, quarrels and duels (the player is challenged to
 prices of its shops. Later, a **community website** will let
 players share their Dao of Creation arts.
 
-Myriad Races is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) if you like it.
+Myriad Races is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) or support me on [Patreon](https://www.patreon.com/cw/Fouru) if you like it.
 
 ## Requirements
 
-1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.4.0 or newer), at the **TOP of your mod list**.
+1. [Fouru's ModLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3385996759) (v2.4.6 or newer), at the **TOP of your mod list**.
 2. [Dao of Creation](https://steamcommunity.com/sharedfiles/filedetails/?id=3844723387) (v1.1.6 or newer: the resistances of the races).
 3. [Taoist](https://steamcommunity.com/sharedfiles/filedetails/?id=3161035078) (v6.6.1 or newer, TaoistApi 3: the special battle stats of the races, the births, the town masters and their prices).
 4. [Myriad Races](https://steamcommunity.com/sharedfiles/filedetails/?id=3849553033).

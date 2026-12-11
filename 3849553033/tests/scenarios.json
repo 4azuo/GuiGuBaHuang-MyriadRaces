@@ -161,6 +161,47 @@
         "Back on the map, both alive, reputation lost",
         "The price multiplier of the town is the one of the relation of the races (Taoist's combined multiplier)"
       ]
+    },
+    {
+      "id": "TG-07",
+      "kind": "auto",
+      "feature": "WebsiteEvent",
+      "title": "Website: save id, journal chain, code MR1, window, sync",
+      "description": "The character of the save for the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): a save id and a progress journal written as a hash chain (born or linked, the race, the breakthroughs), the character code MR1 (gzip + base64 of the JSON) read back and copied, the website window of the character (Website button of the character window) and the Fouru website window of ModLib (address, API token, sync on: shared by the mods), a sync to a website of the test (a local server) that first answers a journal gap (sent again by itself) then accepts: the acknowledged entries dropped, the nonce kept for the next entries.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Read the save id and the journal",
+        "Write a breakthrough",
+        "Make the code, read it back, copy it",
+        "Open the website window of the character",
+        "Open the Fouru website window (ModLib)",
+        "Sync to a local test server: journal gap, then accepted"
+      ],
+      "expected": [
+        "A 32-hex save id, a journal starting with born / linked, an unbroken chain",
+        "One realm entry, none more while nothing changes",
+        "The code read back has the save id, the race, the loaded mods and the chain; it is in the clipboard",
+        "The window has the address, the token and the sync toggle",
+        "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one"
+      ]
+    },
+    {
+      "id": "TG-08",
+      "kind": "auto",
+      "feature": "Core",
+      "title": "Myriad Races with its required mods only",
+      "description": "The game started by the runner's switch for the required mods only (ModLib, Dao of Creation, Taoist, Myriad Races: Myriad Races has no optional mod): the two required mods reached through their APIs (no fallback), every provider given to Taoist (stats, births, grown children, town prices, race relations with TaoistApi 4), the events up, the website window opens, a month runs to its end with nothing thrown. Skipped when any other mod is loaded (a normal run).",
+      "preconditions": "Test save loaded (map screen), the game started with the required mods only",
+      "steps": [
+        "Check the loaded mods, the APIs of Dao of Creation and Taoist, the providers given to Taoist",
+        "Check the events, open the website window",
+        "Pass a month (next month button)"
+      ],
+      "expected": [
+        "No other mod; DocApi and TaoistApi at the required versions; every provider accepted; the player has a race (given one when a new save has none)",
+        "The events of Myriad Races loaded; the website window open",
+        "The month counter moves, the month ends, the player alive with the race"
+      ]
     }
   ]
 }

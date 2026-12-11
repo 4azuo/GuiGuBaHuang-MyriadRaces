@@ -5,6 +5,10 @@
     "dependencies": [
         "GuiGuBaHuang-ModLib/3385996759"
     ],
+    "requiredMods": [
+        "3844723387",
+        "3161035078"
+    ],
     "modProject": "3849553033",
     "modName": "Myriad Races",
     "modId": "tzPClH",

@@ -1,0 +1,22 @@
+# Security checks of Myriad Races (CodeQL, ClamAV, suspicious code and DLLs): the reusable workflow of ModLib
+# (4azuo/GuiGuBaHuang-ModLib/.github/workflows/security.yml, what it does is written there). Accepted findings of the
+# scan: .github/security/allowlist.txt, the known third-party DLLs: .github/security/third-party.sha256 (update both
+# with python GuiGuBaHuang-ModLib/scripts/security/scan-suspicious.py --root . --update, then review the diff).
+# Secret scanning and push protection: on in the settings of the repository.
+name: Security
+
+on:
+  push:
+    branches: [main]
+    tags: ["MyriadRaces-*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  security:
+    uses: 4azuo/GuiGuBaHuang-ModLib/.github/workflows/security.yml@main

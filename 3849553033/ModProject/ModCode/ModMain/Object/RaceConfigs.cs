@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -135,6 +135,9 @@ namespace MOD_tzPClH.Object
 
         /// <summary>Key of a pair of races ("a|b", ids in order).</summary>
         public static string PairKey(string a, string b) => string.CompareOrdinal(a, b) <= 0 ? a + "|" + b : b + "|" + a;
+
+        /// <summary>A relation (or a shift) moved by a shift, within -100..100.</summary>
+        public static float Shifted(float relation, float shift) => (float)Math.Round(Math.Max(-100d, Math.Min(100d, (double)relation + shift)), 1);
 
         /// <summary>The prior of a pair (0 when not set).</summary>
         public float PriorOf(string a, string b)

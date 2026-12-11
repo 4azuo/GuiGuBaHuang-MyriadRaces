@@ -1,0 +1,10 @@
+# Accepted findings of scan-suspicious.py: <file or DLL name>|<indicator>. Every line was reviewed:
+# say why next to a group of lines (a comment). A new finding fails the security workflow.
+# Reviewed 2026-12-10:
+# - ModLib.dll: see the allowlist of GuiGuBaHuang-ModLib.
+# - MOD_tzPClH.dll network-socket: the autotest TG-07 (AutoTest/Scenarios/Unit/TG07_Website.cs) answers the sync from a
+#   test server on 127.0.0.1 (TcpListener on the loopback); the sync itself goes through ModLib (FouruWebsiteHelper.PostJson).
+MOD_tzPClH.dll|network-socket
+ModLib.dll|dynamic-code
+ModLib.dll|network-http
+ModLib.dll|network-socket

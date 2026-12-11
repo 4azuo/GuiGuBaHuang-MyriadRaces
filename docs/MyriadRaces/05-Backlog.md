@@ -43,6 +43,11 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 
 - Devouring blood essence ([00-Ideas.md](00-Ideas.md) 5.1): an idea, nothing to make yet.
 - Bloodlines, inheritance, race fortune.
+- NPC growth turns (postponed 2026-12-11: the monthly NPC work of Myriad Races is still small): follow the S&M
+  GrowUpSpeed of Taoist through ModLib `GrowTurnHelper` (Taoist sets `PeriodOf`; no TaoistApi needed). `ApplyRace` of
+  the NPCs on their turn only (`GrowTurnHelper.Turns(w) > 0`; `Ensure` stays monthly, a new NPC applied at once); later,
+  if the sects grow heavy, `RaceSocietyEvent.Month` by groups of sects (`GrowTurnHelper.Group`) with the tension, its
+  fading and the friction chances over `GrowTurnHelper.Months(turns)` months (TG-05, `RaceSocietyTests`).
 
 ## Phase 2 (website sync of the numbers)
 
@@ -53,6 +58,12 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 
 ## Phase 2 (website, repository `GuiGuBaHuang-FPage`)
 
-- Mod side only here ([00-Ideas.md](00-Ideas.md) section 6): character code export / sync, the progress journal
-  (hash chain), the API token in the mod settings, the option to turn the sync off, in-game download of library arts
-  (supporters, checked by the server).
+- Mod side only here ([00-Ideas.md](00-Ideas.md) section 6, the contract: [04-Website-Sync.md](04-Website-Sync.md)).
+  Done (2026-12-10): the save id, the progress journal (hash chain: born / linked, race, realm), the character code
+  `MR1:`, the website window (Copy code, Sync now; the address, the API token and sync on / off in the Fouru website
+  window of ModLib 2.4.6, shared by the mods), the sync client (tested against
+  a local test server, TG-07).
+- Waiting for the website (`GuiGuBaHuang-FPage`): its review of the contract, the endpoint `POST /characters/sync`, the
+  production domain (then the default `ApiBase`). Then a test against `wrangler dev`.
+- Later in the journal: bosses, awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the
+  achievements (phase 4). In-game download of library arts (supporters, checked by the server; needs a DocApi member).

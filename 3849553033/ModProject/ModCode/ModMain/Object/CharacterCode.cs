@@ -1,0 +1,166 @@
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace MOD_tzPClH.Object
+{
+    /// <summary>
+    /// The character code sent to the website (docs/MyriadRaces/04-Website-Sync.md): "MR1:" + base64 of the gzip of this
+    /// object as JSON (nulls left out), never the save file. Pure code (no game type): the unit tests read it.
+    /// </summary>
+    public class CharacterCode
+    {
+        public const string PREFIX = "MR1:";
+        public const int FORMAT = 1;
+        /// <summary>Upper bound of the JSON of a code (against gzip bombs when decoding).</summary>
+        public const int MAX_JSON_BYTES = 64 * 1024;
+        /// <summary>Longest name / journal value kept (cut beyond).</summary>
+        public const int MAX_TEXT = 64;
+        /// <summary>Most journal entries in one code (the rest goes with the next sync).</summary>
+        public const int MAX_ENTRIES = 500;
+
+        public const string LINKED_BIRTH = "birth";
+        public const string LINKED_LATE = "late";
+
+        public int Format { get; set; } = FORMAT;
+        public string Mod { get; set; }
+        public string SaveId { get; set; }
+        public string Linked { get; set; }
+        public string Name { get; set; }
+        public string Race { get; set; }
+        public int Grade { get; set; }
+        public int Phase { get; set; }
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public List<ModRef> Mods { get; set; } = new List<ModRef>();
+        public List<JournalEntry> Journal { get; set; } = new List<JournalEntry>();
+        public string Nonce { get; set; } = string.Empty;
+        // kept for later (sent empty)
+        public List<string> Arts { get; set; } = new List<string>();
+        public List<string> Achievements { get; set; } = new List<string>();
+
+        /// <summary>A loaded mod: its soleID and its Workshop id ("" when not from the Workshop).</summary>
+        public class ModRef
+        {
+            public string Id { get; set; }
+            public string Workshop { get; set; } = string.Empty;
+        }
+
+        /// <summary>The code of this character: "MR1:" + base64(gzip(JSON)).</summary>
+        public string Encode()
+        {
+            var json = JsonConvert.SerializeObject(this, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            var bytes = Encoding.UTF8.GetBytes(json);
+            using (var ms = new MemoryStream())
+            {
+                using (var gz = new GZipStream(ms, CompressionMode.Compress, true)) gz.Write(bytes, 0, bytes.Length);
+                return PREFIX + Convert.ToBase64String(ms.ToArray());
+            }
+        }
+
+        /// <summary>A code read back (null: not a code of this format, or broken, or too big).</summary>
+        public static CharacterCode Decode(string code)
+        {
+            if (string.IsNullOrWhiteSpace(code)) return null;
+            code = code.Trim();
+            if (!code.StartsWith(PREFIX, StringComparison.Ordinal)) return null;
+            try
+            {
+                var raw = Convert.FromBase64String(code.Substring(PREFIX.Length));
+                using (var gz = new GZipStream(new MemoryStream(raw), CompressionMode.Decompress))
+                using (var outMs = new MemoryStream())
+                {
+                    var buf = new byte[8192];
+                    int n;
+                    while ((n = gz.Read(buf, 0, buf.Length)) > 0)
+                    {
+                        outMs.Write(buf, 0, n);
+                        if (outMs.Length > MAX_JSON_BYTES) return null;
+                    }
+                    var c = JsonConvert.DeserializeObject<CharacterCode>(Encoding.UTF8.GetString(outMs.ToArray()));
+                    return c != null && c.Format == FORMAT ? c : null;
+                }
+            }
+            catch { return null; }
+        }
+
+        /// <summary>A text cut to MAX_TEXT characters ("" for null).</summary>
+        public static string Cut(string s) => s == null ? string.Empty : s.Length <= MAX_TEXT ? s : s.Substring(0, MAX_TEXT);
+
+        /// <summary>A realm as written in the journal: "grade.phase".</summary>
+        public static string Realm(int grade, int phase) => grade + "." + phase;
+    }
+
+    /// <summary>
+    /// An entry of the progress journal, a hash chain (anti-cheat of the website): Hash = SHA-256 (lowercase hex) of
+    /// "Prev|Seq|Year|Month|Kind|Value|Nonce", Prev = the hash of the entry before ("" for the first), Nonce = the nonce
+    /// the website gave at the last sync when the entry was written ("" before the first sync).
+    /// </summary>
+    public class JournalEntry
+    {
+        public const string BORN = "born";
+        public const string LINKED = "linked";
+        public const string RACE = "race";
+        public const string REALM = "realm";
+
+        public int Seq { get; set; }
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public string Kind { get; set; }
+        public string Value { get; set; }
+        public string Nonce { get; set; }
+        public string Prev { get; set; }
+        public string Hash { get; set; }
+
+        /// <summary>The hash of an entry from its fields.</summary>
+        public static string HashOf(string prev, int seq, int year, int month, string kind, string value, string nonce)
+        {
+            var text = $"{prev ?? string.Empty}|{seq}|{year}|{month}|{kind ?? string.Empty}|{value ?? string.Empty}|{nonce ?? string.Empty}";
+            using (var sha = SHA256.Create())
+                return string.Concat(sha.ComputeHash(Encoding.UTF8.GetBytes(text)).Select(b => b.ToString("x2")));
+        }
+
+        /// <summary>The hash this entry should have.</summary>
+        public string Expected() => HashOf(Prev, Seq, Year, Month, Kind, Value, Nonce);
+
+        /// <summary>A new entry after <paramref name="last"/> (null: the first), its hash made.</summary>
+        public static JournalEntry Next(JournalEntry last, int year, int month, string kind, string value, string nonce)
+        {
+            var e = new JournalEntry
+            {
+                Seq = (last?.Seq ?? 0) + 1,
+                Year = year,
+                Month = month,
+                Kind = kind,
+                Value = CharacterCode.Cut(value),
+                Nonce = nonce ?? string.Empty,
+                Prev = last?.Hash ?? string.Empty,
+            };
+            e.Hash = e.Expected();
+            return e;
+        }
+
+        /// <summary>
+        /// A part of a chain is unbroken: every hash right, every Prev the hash of the entry before (the first one's Prev:
+        /// <paramref name="prevHash"/>), the numbers one after another, game time never going back.
+        /// </summary>
+        public static bool IsChain(IList<JournalEntry> entries, string prevHash)
+        {
+            var prev = prevHash ?? string.Empty;
+            JournalEntry before = null;
+            foreach (var e in entries)
+            {
+                if (e == null || e.Prev != prev || e.Hash != e.Expected()) return false;
+                if (before != null && (e.Seq != before.Seq + 1 || e.Year * 12 + e.Month < before.Year * 12 + before.Month)) return false;
+                prev = e.Hash;
+                before = e;
+            }
+            return true;
+        }
+    }
+}

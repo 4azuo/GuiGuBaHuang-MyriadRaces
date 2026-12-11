@@ -6,6 +6,9 @@
 	"MR_RaceEvent": 2000,
 	"MR_RaceSocietyEvent": 2100,
 
+	//website (phase 2)
+	"MR_WebsiteEvent": 3100,
+
 	//tools (loaded only while an autotest request exists)
 	"MR_AutoTestEvent": 9000
 }

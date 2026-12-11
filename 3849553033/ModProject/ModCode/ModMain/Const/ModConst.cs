@@ -8,7 +8,7 @@ namespace MOD_tzPClH.Const
         /// <summary>Version of the mod (release tag MyriadRaces-&lt;version&gt;, title screen button, autotest reports).</summary>
         public const string MYRIAD_RACES_VERSION = "0.1.0";
         /// <summary>Lowest ModLib version this mod is built for (warning on the title screen when older).</summary>
-        public const string MODLIB_REQUIRED_VERSION = "2.4.0";
+        public const string MODLIB_REQUIRED_VERSION = "2.4.6";
         /// <summary>Lowest version of the DocApi of Dao of Creation this mod needs (warning on the title screen when
         /// Dao of Creation is missing or older).</summary>
         public const int DOC_API_REQUIRED_VERSION = 3;
@@ -21,5 +21,6 @@ namespace MOD_tzPClH.Const
         public const string AUTOTEST_EVENT = "MR_AutoTestEvent";
         public const string RACE_EVENT = "MR_RaceEvent";
         public const string RACE_SOCIETY_EVENT = "MR_RaceSocietyEvent";
+        public const string WEBSITE_EVENT = "MR_WebsiteEvent";
     }
 }
