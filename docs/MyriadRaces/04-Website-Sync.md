@@ -57,7 +57,7 @@ gave, game time never going back, realm against game years and real time (its ow
 
 The sync runs on a thread (the game is not held), its answer is applied on the main thread (`WebsiteEvent.Apply`).
 
-## Settings of the player (ModLib `FouruWebsiteHelper`, 2.4.6)
+## Settings of the player (ModLib `FouruWebsiteHelper`, 2.4.5)
 
 The settings belong to ModLib: one account on the Fouru website for every mod of Fouru, kept in the global cache of
 ModLib (`ModTitleEvent.WebsiteApiBase` / `WebsiteToken` / `WebsiteSyncOn`). The base URL (empty by default: no sync
