@@ -1,7 +1,7 @@
 [
   {"id":-1300004000,"key":"mr_web_btn","en":"Website","ch":"网站","tc":"網站","kr":"웹사이트"},
   {"id":-1300004002,"key":"mr_web_title","en":"Myriad Races - website","ch":"万族 - 网站","tc":"萬族 - 網站","kr":"만족 - 웹사이트"},
-  {"id":-1300004004,"key":"mr_web_intro","en":"Your character on the Fouru website: its race, realm and progress journal (never the save file). The address and the API token are the settings of the Fouru website (its button here or on the title screen).","ch":"你在 Fouru 网站上的角色：种族、境界与修行日志（绝不上传存档）。地址与API令牌在 Fouru 网站设置中（此处或标题画面的按钮）。","tc":"你在 Fouru 網站上的角色：種族、境界與修行日誌（絕不上傳存檔）。地址與API令牌在 Fouru 網站設定中（此處或標題畫面的按鈕）。","kr":"Fouru 웹사이트의 내 캐릭터: 종족, 경지, 수행 일지 (세이브 파일은 절대 보내지 않음). 주소와 API 토큰은 Fouru 웹사이트 설정에 있습니다 (여기 또는 타이틀 화면의 버튼)."},
+  {"id":-1300004004,"key":"mr_web_intro","en":"Your character on the Fouru website: its race, realm and progress journal (never the save file). It is sent with the account linked in the Fouru website window (its button here or on the title screen).","ch":"你在 Fouru 网站上的角色：种族、境界与修行日志（绝不上传存档）。使用 Fouru 网站窗口中链接的账号发送（此处或标题画面的按钮）。","tc":"你在 Fouru 網站上的角色：種族、境界與修行日誌（絕不上傳存檔）。使用 Fouru 網站視窗中連結的帳號傳送（此處或標題畫面的按鈕）。","kr":"Fouru 웹사이트의 내 캐릭터: 종족, 경지, 수행 일지 (세이브 파일은 절대 보내지 않음). Fouru 웹사이트 창에서 연결한 계정으로 보냅니다 (여기 또는 타이틀 화면의 버튼)."},
   {"id":-1300004010,"key":"mr_web_character","en":"Character {0} ({1}), {2} journal entries waiting","ch":"角色{0}（{1}），{2}条日志待同步","tc":"角色{0}（{1}），{2}條日誌待同步","kr":"캐릭터 {0} ({1}), 대기 중인 일지 {2}개"},
   {"id":-1300004011,"key":"mr_web_linked_birth","en":"linked from birth","ch":"自出生起关联","tc":"自出生起關聯","kr":"탄생부터 연결"},
   {"id":-1300004012,"key":"mr_web_linked_late","en":"linked late","ch":"后期关联","tc":"後期關聯","kr":"나중에 연결"},
@@ -12,12 +12,12 @@
   {"id":-1300004017,"key":"mr_web_copied","en":"The code is in the clipboard.","ch":"角色码已复制到剪贴板。","tc":"角色碼已複製到剪貼簿。","kr":"코드가 클립보드에 복사되었다."},
   {"id":-1300004018,"key":"mr_web_sync","en":"Sync now","ch":"立即同步","tc":"立即同步","kr":"지금 동기화"},
   {"id":-1300004019,"key":"mr_web_sending","en":"Sending...","ch":"发送中……","tc":"發送中……","kr":"보내는 중..."},
-  {"id":-1300004020,"key":"mr_web_cannot","en":"Cannot sync: set the address and the API token in Fouru website and turn the sync on (or a sync is on its way).","ch":"无法同步：请在 Fouru 网站中填写地址与API令牌并开启同步（或同步正在进行）。","tc":"無法同步：請在 Fouru 網站中填寫地址與API令牌並開啟同步（或同步正在進行）。","kr":"동기화할 수 없음: Fouru 웹사이트에서 주소와 API 토큰을 입력하고 동기화를 켜세요 (또는 동기화 진행 중)."},
+  {"id":-1300004020,"key":"mr_web_cannot","en":"Cannot sync: link your account in the Fouru website window and turn the sync on (or a sync is on its way).","ch":"无法同步：请在 Fouru 网站窗口中链接账号并开启同步（或同步正在进行）。","tc":"無法同步：請在 Fouru 網站視窗中連結帳號並開啟同步（或同步正在進行）。","kr":"동기화할 수 없음: Fouru 웹사이트 창에서 계정을 연결하고 동기화를 켜세요 (또는 동기화 진행 중)."},
   {"id":-1300004021,"key":"mr_web_synced","en":"Synced ({0}). Your page: {1}","ch":"已同步（{0}）。你的页面：{1}","tc":"已同步（{0}）。你的頁面：{1}","kr":"동기화됨 ({0}). 내 페이지: {1}"},
   {"id":-1300004022,"key":"mr_web_err_journal_gap","en":"The website is missing older entries of the journal of this character: it cannot be synced any more.","ch":"网站缺少此角色较早的日志：无法再同步。","tc":"網站缺少此角色較早的日誌：無法再同步。","kr":"웹사이트에 이 캐릭터의 이전 일지가 없다: 더 이상 동기화할 수 없다."},
   {"id":-1300004023,"key":"mr_web_err_save_taken","en":"This save is already the character of another account.","ch":"此存档已是另一个账号的角色。","tc":"此存檔已是另一個帳號的角色。","kr":"이 세이브는 이미 다른 계정의 캐릭터다."},
   {"id":-1300004024,"key":"mr_web_err_invalid_code","en":"The website refused the code of this character.","ch":"网站拒绝了此角色码。","tc":"網站拒絕了此角色碼。","kr":"웹사이트가 이 캐릭터 코드를 거부했다."},
-  {"id":-1300004025,"key":"mr_web_err_token","en":"The API token was refused (wrong, revoked, or not for Tale of Immortal).","ch":"API令牌被拒绝（错误、已撤销或不适用于鬼谷八荒）。","tc":"API令牌被拒絕（錯誤、已撤銷或不適用於鬼谷八荒）。","kr":"API 토큰이 거부되었다 (잘못됨, 취소됨, 또는 귀곡팔황용이 아님)."},
+  {"id":-1300004025,"key":"mr_web_err_token","en":"The website refused the account (signed out, or taken back on the website): link it again in the Fouru website window.","ch":"网站拒绝了该账号（已退出或已在网站上撤销）：请在 Fouru 网站窗口中重新链接。","tc":"網站拒絕了該帳號（已登出或已在網站上撤銷）：請在 Fouru 網站視窗中重新連結。","kr":"웹사이트가 계정을 거부했습니다 (로그아웃되었거나 웹사이트에서 취소됨): Fouru 웹사이트 창에서 다시 연결하세요."},
   {"id":-1300004026,"key":"mr_web_err_unreachable","en":"The website cannot be reached.","ch":"无法连接网站。","tc":"無法連接網站。","kr":"웹사이트에 연결할 수 없다."},
   {"id":-1300004027,"key":"mr_web_err_error","en":"The website answered with an error.","ch":"网站返回了错误。","tc":"網站回傳了錯誤。","kr":"웹사이트가 오류로 응답했다."}
 ]

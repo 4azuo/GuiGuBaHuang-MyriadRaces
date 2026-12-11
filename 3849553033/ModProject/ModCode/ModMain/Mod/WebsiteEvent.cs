@@ -17,8 +17,8 @@ namespace MOD_tzPClH.Mod
     /// <summary>
     /// The character of this save on the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): the save id, the progress
     /// journal (hash chain: born / linked, race, realm), the character code "MR1:" and the sync. The website window
-    /// (button of the character window): the character, copy the code, sync now. The address and the token are the
-    /// settings of the Fouru website, shared by the mods (ModLib FouruWebsiteHelper: its button on the title screen).
+    /// (button of the character window): the character, copy the code, sync now. The account is the one linked in ModLib,
+    /// shared by the mods (FouruWebsiteHelper: its button on the title screen; calls as "tol/myriad-races").
     /// </summary>
     [Cache(ModConst.WEBSITE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
     public class WebsiteEvent : ModEvent
@@ -154,8 +154,11 @@ namespace MOD_tzPClH.Mod
             try { GUIUtility.systemCopyBuffer = LastCode; } catch (Exception ex) { DebugHelper.WriteLine(ex); }
         }
 
-        /// <summary>The path of the sync, after the address of the API.</summary>
-        public const string SYNC_PATH = "characters/sync";
+        /// <summary>The path of the sync, after the address of the API (/api/integrate).</summary>
+        public const string SYNC_PATH = "tol/v1/characters/sync";
+
+        /// <summary>Myriad Races on the website (header X-Fouru-Mod: the website checks its permissions).</summary>
+        public const string WEBSITE_CLIENT = "tol/myriad-races@" + ModConst.MYRIAD_RACES_VERSION;
 
         /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.</summary>
         public bool Sync()
@@ -168,7 +171,7 @@ namespace MOD_tzPClH.Mod
             var json = JsonConvert.SerializeObject(new { code });
             Task.Run(() =>
             {
-                var reply = FouruWebsiteHelper.PostJson(SYNC_PATH, json);
+                var reply = FouruWebsiteHelper.PostJson(SYNC_PATH, json, WEBSITE_CLIENT);
                 _arrived = WebsiteAnswer.Read(reply.Status, reply.Body);
             });
             return true;
@@ -225,7 +228,7 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>
         /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page;
-        /// Copy the code, Sync now, and the settings of the Fouru website (ModLib: the address, the token, sync on / off).
+        /// Copy the code, Sync now, and the window of the Fouru website (ModLib: the linked account, sync on / off).
         /// </summary>
         public static void OpenWindow()
         {

@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Tu personaje en la web de Fouru: su raza, su reino y su diario de progreso (nunca el archivo de guardado). La dirección y el token de API son los ajustes de la web de Fouru (su botón aquí o en la pantalla de título)."
+		"en|ch|tc|kr": "Tu personaje en el sitio web de Fouru: raza, reino y diario de progreso (nunca el archivo de guardado). Se envía con la cuenta vinculada en la ventana del sitio web de Fouru (su botón aquí o en la pantalla de título)."
 	},
 	{
 		"id": "-1300004010",
@@ -67,7 +67,7 @@
 	{
 		"id": "-1300004020",
 		"key": "mr_web_cannot",
-		"en|ch|tc|kr": "No se puede sincronizar: pon la dirección y el token de API en Fouru website y activa la sincronización (o ya hay una en curso)."
+		"en|ch|tc|kr": "No se puede sincronizar: vincula tu cuenta en la ventana del sitio web de Fouru y activa la sincronización (o ya hay una en curso)."
 	},
 	{
 		"id": "-1300004021",
@@ -92,7 +92,7 @@
 	{
 		"id": "-1300004025",
 		"key": "mr_web_err_token",
-		"en|ch|tc|kr": "El token de API fue rechazado (incorrecto, revocado o no para Tale of Immortal)."
+		"en|ch|tc|kr": "El sitio web rechazó la cuenta (sesión cerrada o retirada en el sitio): vincúlala de nuevo en la ventana del sitio web de Fouru."
 	},
 	{
 		"id": "-1300004026",

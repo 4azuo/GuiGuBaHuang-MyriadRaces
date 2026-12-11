@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Dein Charakter auf der Fouru-Website: Rasse, Reich und Fortschrittstagebuch (niemals die Speicherdatei). Adresse und API-Token sind die Einstellungen der Fouru-Website (ihre Schaltfläche hier oder im Titelbildschirm)."
+		"en|ch|tc|kr": "Dein Charakter auf der Fouru-Website: Rasse, Reich und Fortschrittsjournal (nie die Speicherdatei). Gesendet mit dem im Fouru-Website-Fenster verknüpften Konto (Schaltfläche hier oder im Titelbildschirm)."
 	},
 	{
 		"id": "-1300004010",
@@ -67,7 +67,7 @@
 	{
 		"id": "-1300004020",
 		"key": "mr_web_cannot",
-		"en|ch|tc|kr": "Kein Abgleich möglich: Adresse und API-Token in Fouru website eintragen und den Abgleich einschalten (oder ein Abgleich läuft gerade)."
+		"en|ch|tc|kr": "Synchronisieren nicht möglich: verknüpfe dein Konto im Fouru-Website-Fenster und schalte die Synchronisierung ein (oder eine läuft bereits)."
 	},
 	{
 		"id": "-1300004021",
@@ -92,7 +92,7 @@
 	{
 		"id": "-1300004025",
 		"key": "mr_web_err_token",
-		"en|ch|tc|kr": "Das API-Token wurde abgelehnt (falsch, widerrufen oder nicht für Tale of Immortal)."
+		"en|ch|tc|kr": "Die Website hat das Konto abgelehnt (abgemeldet oder auf der Website entzogen): verknüpfe es im Fouru-Website-Fenster erneut."
 	},
 	{
 		"id": "-1300004026",

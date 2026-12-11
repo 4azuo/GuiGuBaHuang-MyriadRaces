@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Nhân vật của bạn trên Fouru website: chủng tộc, cảnh giới và nhật ký tu luyện (không bao giờ gửi file save). Địa chỉ và API token nằm trong cài đặt Fouru website (nút ở đây hoặc ở màn hình chính)."
+		"en|ch|tc|kr": "Nhân vật của bạn trên Fouru website: chủng tộc, cảnh giới và nhật ký tu luyện (không bao giờ gửi file save). Được gửi bằng tài khoản đã liên kết trong cửa sổ Fouru website (nút ở đây hoặc ở màn hình chính)."
 	},
 	{
 		"id": "-1300004010",
@@ -67,7 +67,7 @@
 	{
 		"id": "-1300004020",
 		"key": "mr_web_cannot",
-		"en|ch|tc|kr": "Không thể đồng bộ: hãy nhập địa chỉ và API token trong Fouru website rồi bật đồng bộ (hoặc đang có một lần đồng bộ)."
+		"en|ch|tc|kr": "Không thể đồng bộ: hãy liên kết tài khoản trong cửa sổ Fouru website rồi bật đồng bộ (hoặc đang có một lần đồng bộ)."
 	},
 	{
 		"id": "-1300004021",
@@ -92,7 +92,7 @@
 	{
 		"id": "-1300004025",
 		"key": "mr_web_err_token",
-		"en|ch|tc|kr": "API token bị từ chối (sai, đã thu hồi, hoặc không dành cho Tale of Immortal)."
+		"en|ch|tc|kr": "Website từ chối tài khoản (đã đăng xuất, hoặc bị thu hồi trên website): hãy liên kết lại trong cửa sổ Fouru website."
 	},
 	{
 		"id": "-1300004026",

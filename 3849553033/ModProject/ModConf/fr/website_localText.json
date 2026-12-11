@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Ton personnage sur le site Fouru : sa race, son royaume et son journal de progression (jamais la sauvegarde). L'adresse et le jeton d'API sont les réglages du site Fouru (son bouton ici ou sur l'écran titre)."
+		"en|ch|tc|kr": "Votre personnage sur le site web de Fouru : race, royaume et journal de progression (jamais la sauvegarde). Envoyé avec le compte lié dans la fenêtre du site web de Fouru (son bouton ici ou sur l'écran titre)."
 	},
 	{
 		"id": "-1300004010",
@@ -67,7 +67,7 @@
 	{
 		"id": "-1300004020",
 		"key": "mr_web_cannot",
-		"en|ch|tc|kr": "Synchronisation impossible : renseigne l'adresse et le jeton d'API dans Fouru website et active la synchronisation (ou une synchronisation est en cours)."
+		"en|ch|tc|kr": "Synchronisation impossible : liez votre compte dans la fenêtre du site web de Fouru et activez la synchronisation (ou une est en cours)."
 	},
 	{
 		"id": "-1300004021",
@@ -92,7 +92,7 @@
 	{
 		"id": "-1300004025",
 		"key": "mr_web_err_token",
-		"en|ch|tc|kr": "Le jeton d'API a été refusé (faux, révoqué ou pas pour Tale of Immortal)."
+		"en|ch|tc|kr": "Le site web a refusé le compte (déconnecté ou retiré sur le site) : liez-le à nouveau dans la fenêtre du site web de Fouru."
 	},
 	{
 		"id": "-1300004026",

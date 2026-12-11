@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Persona tua in situ Fouru: gens, regnum et diarium profectus (numquam plica servata). Inscriptio et signum API in optionibus situs Fouru sunt (puga hic vel in tabula tituli)."
+		"en|ch|tc|kr": "Persona tua in situ Fouru: gens, regnum et diarium progressus (numquam plica servata). Mittitur cum ratione in fenestra situs Fouru coniuncta (bulla eius hic aut in tabula tituli)."
 	},
 	{
 		"id": "-1300004010",
@@ -67,7 +67,7 @@
 	{
 		"id": "-1300004020",
 		"key": "mr_web_cannot",
-		"en|ch|tc|kr": "Synchronia fieri non potest: inscriptionem et signum API in Fouru website pone et synchroniam accende (aut synchronia iam fit)."
+		"en|ch|tc|kr": "Synchronizari non potest: rationem in fenestra situs Fouru coniunge et synchronizationem accende (aut iam fit)."
 	},
 	{
 		"id": "-1300004021",
@@ -92,7 +92,7 @@
 	{
 		"id": "-1300004025",
 		"key": "mr_web_err_token",
-		"en|ch|tc|kr": "Signum API recusatum est (falsum, revocatum, aut non pro Tale of Immortal)."
+		"en|ch|tc|kr": "Situs rationem recusavit (exiit, aut in situ ablata est): iterum in fenestra situs Fouru coniunge."
 	},
 	{
 		"id": "-1300004026",

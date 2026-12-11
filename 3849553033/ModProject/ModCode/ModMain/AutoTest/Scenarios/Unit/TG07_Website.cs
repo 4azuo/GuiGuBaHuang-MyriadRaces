@@ -31,7 +31,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
         {
             private readonly TcpListener _listener = new TcpListener(IPAddress.Loopback, 0);
             private readonly Queue<(int status, string body)> _answers;
-            public readonly List<(string path, string auth, string body)> Requests = new List<(string, string, string)>();
+            public readonly List<(string path, string auth, string body, string mod)> Requests = new List<(string, string, string, string)>();
             public int Port => ((IPEndPoint)_listener.LocalEndpoint).Port;
 
             public FakeSite(IEnumerable<(int, string)> answers)
@@ -61,7 +61,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                             (int status, string json) a;
                             lock (Requests)
                             {
-                                Requests.Add((path, Header("Authorization"), Encoding.UTF8.GetString(body)));
+                                Requests.Add((path, Header("Authorization"), Encoding.UTF8.GetString(body), Header("X-Fouru-Mod")));
                                 a = _answers.Count > 0 ? _answers.Dequeue() : (500, "{}");
                             }
                             var bytes = Encoding.UTF8.GetBytes(a.json);
@@ -154,13 +154,13 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 .Step("the Fouru website window", c =>
                 {
                     c.Assert(FouruWebsiteHelper.Window != null, "the Fouru website window of ModLib is open");
-                    c.Assert(FouruWebsiteHelper.UrlInput != null && FouruWebsiteHelper.TokenInput != null && FouruWebsiteHelper.SyncToggle != null, "address, token, sync on");
+                    c.Assert(FouruWebsiteHelper.StatusText != null && FouruWebsiteHelper.LinkButton != null && FouruWebsiteHelper.ChangeButton != null
+                        && FouruWebsiteHelper.SignOutButton != null && FouruWebsiteHelper.SyncToggle != null, "account state, link / change / sign out, sync on");
                     c.Snap("fouru-website-window");
                     g.ui.CloseUI(UIType.TextInfoLong);
                 })
                 .Step("sync", c =>
                 {
-                    c.Bag["settings"] = (FouruWebsiteHelper.ApiBase, FouruWebsiteHelper.Token, FouruWebsiteHelper.SyncOn);
                     var ev = WebsiteEvent.Instance;
                     c.Bag["lastSeq"] = ev.Journal.LastSeq;
                     var site = new FakeSite(new[]
@@ -169,8 +169,10 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                         (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-test\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}"),
                     });
                     c.Bag["site"] = site;
-                    FouruWebsiteHelper.Set($"http://127.0.0.1:{site.Port}/tol/api/v1/", "test-token", true);
-                    c.AssertEqual($"http://127.0.0.1:{site.Port}/tol/api/v1", FouruWebsiteHelper.ApiBase, "the address without its last /");
+                    c.Bag["syncOn"] = FouruWebsiteHelper.SyncOn;
+                    FouruWebsiteHelper.SetSyncOn(true);
+                    FouruWebsiteHelper.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
+                    c.AssertEqual($"http://127.0.0.1:{site.Port}/api/integrate", FouruWebsiteHelper.ApiBase, "the address without its last /");
                     c.Assert(ev.Sync(), "the sync starts");
                     c.Assert(!ev.Sync(), "not twice at once");
                 })
@@ -179,10 +181,11 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 {
                     var site = (FakeSite)c.Bag["site"];
                     var ev = WebsiteEvent.Instance;
-                    List<(string path, string auth, string body)> reqs;
+                    List<(string path, string auth, string body, string mod)> reqs;
                     lock (site.Requests) reqs = site.Requests.ToList();
                     c.AssertEqual(2, reqs.Count, "the journal gap sent again once by itself");
-                    c.Assert(reqs.All(r => r.path == "/tol/api/v1/characters/sync"), "POST to /characters/sync");
+                    c.Assert(reqs.All(r => r.path == "/api/integrate/tol/v1/characters/sync"), "POST to /api/integrate/tol/v1/characters/sync");
+                    c.Assert(reqs.All(r => r.mod == WebsiteEvent.WEBSITE_CLIENT), "as Myriad Races (X-Fouru-Mod)");
                     c.Assert(reqs.All(r => r.auth == "Bearer test-token"), "the token in the header");
                     var sent = CharacterCode.Decode(CodeOf(reqs[1].body));
                     c.Assert(sent != null && sent.SaveId == ev.SaveId, "a code of this save was sent");
@@ -199,11 +202,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 .Step("restore", c =>
                 {
                     if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
-                    if (c.Bag.TryGetValue("settings", out var o))
-                    {
-                        var (url, token, on) = ((string, string, bool))o;
-                        FouruWebsiteHelper.Set(url, token, on);
-                    }
+                    FouruWebsiteHelper.ClearTestSession();
+                    if (c.Bag.TryGetValue("syncOn", out var on)) FouruWebsiteHelper.SetSyncOn((bool)on);
                     g.ui.CloseUI(UIType.TextInfo);
                     g.ui.CloseUI(UIType.TextInfoLong);
                 });
