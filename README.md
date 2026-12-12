@@ -5,7 +5,7 @@
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi)](https://ko-fi.com/fouru)
 [![Patreon](https://img.shields.io/badge/Patreon-support-f96854?logo=patreon)](https://www.patreon.com/Fouru)
 
-> Status: **early development** (v0.1.0). The features are listed in [docs/MyriadRaces/01-Features.md](docs/MyriadRaces/01-Features.md),
+> Status: **v1.0.0**, the first release. The features are listed in [docs/MyriadRaces/01-Features.md](docs/MyriadRaces/01-Features.md),
 > the ideas in [docs/MyriadRaces/00-Ideas.md](docs/MyriadRaces/00-Ideas.md).
 
 Myriad Races adds **6 races** to the world: Human, Demon Beast, Devil, Spirit, Dragon, Ghost. Every cultivator has one,
