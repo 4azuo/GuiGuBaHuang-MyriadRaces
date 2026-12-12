@@ -66,6 +66,7 @@
     <Compile Include="AutoTest\Scenarios\Unit\TG05_RaceSociety.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG06_PlayerDuelTowns.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG07_Website.cs" />
+    <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

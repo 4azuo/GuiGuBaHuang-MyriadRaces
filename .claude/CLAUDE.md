@@ -67,6 +67,11 @@ Always build in Release. Run scripts with `powershell -NoProfile -ExecutionPolic
 - Run the game and collect logs: `GuiGuBaHuang-ModLib/scripts/game/run-game.ps1`; read `logs/game-runs/<latest>/summary.json` first
 - Autotest (scenarios + evidence): `GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1 -Deploy` -> evidence in `logs/autotest/<time>/`; OK/NG per
   scenario id in `3849553033/tests/scenario-status.json`. New scenario = a class in `AutoTest/Scenarios/<Group>/` + an entry in `scenarios.json`
+- Promo pictures (Steam Workshop): `"promo"` entries of `scenarios.json` (TT-01, the tool TR-01 `AutoTest/Scenarios/Tool/TR01_Promo.cs`)
+  taken by `GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1 -Deploy` into `ModProject/SteamImg/promo-<promoVersion>/`; view:
+  `logs/promo-viewer/index.html` (`GuiGuBaHuang-ModLib/promo-viewer/update-data.py --open`)
+- Preview images: `marketing/preview/preview.html` rendered by `marketing/preview/render.ps1` (Edge headless, as Dao of Creation and
+  Taoist): `ModProject/SteamImg/Preview.png` (1024 square, Workshop) and `ModProject/ModProjectPreview.png` (1092 x 300, the game's mod list)
 - Known bugs to check: `docs/Known-Issues.md`
 
 ## Documentation

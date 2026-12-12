@@ -18,6 +18,10 @@
         "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)",
         "No 'needs Dao of Creation' warning (DocApi >= DOC_API_REQUIRED_VERSION)",
         "The description window does not open by itself during an autotest; opened, it shows the description of the Steam Workshop page"
+      ],
+      "promoVersion": "0.1.0",
+      "promo": [
+        { "step": "title-buttons", "nth": 1, "name": "title-screen", "caption": "Myriad Races on the title screen" }
       ]
     },
     {
@@ -201,6 +205,38 @@
         "No other mod; DocApi and TaoistApi at the required versions; every provider accepted; the player has a race (given one when a new save has none)",
         "The events of Myriad Races loaded; the website window open",
         "The month counter moves, the month ends, the player alive with the race"
+      ]
+    },
+    {
+      "id": "TR-01",
+      "kind": "tool",
+      "feature": "Promo",
+      "title": "Promotion pictures: Myriad Races 0.1",
+      "description": "Not a test: the Steam Workshop pictures, taken by GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1 (no check panel, 1600x900) into ModProject/SteamImg/promo-<promoVersion>. The race of the player is taken away to show the choice window, then given back; the player joins the most mixed sect when they have none, and fights a duel with a member of a hostile race (the save is restored after the run). A feature missing in the save only skips its picture.",
+      "preconditions": "Test save loaded (map screen), NPCs of several races",
+      "steps": [
+        "The choice window of the races: the list, the page of the dragons, back, the page of the ghosts, the race taken",
+        "The character window of the NPC dragon of the highest realm",
+        "The sect window of the player (joins the most mixed sect when they have none)",
+        "A duel with an NPC of the most hostile race: the battle, the NPC down yields, spared",
+        "The website window",
+        "Give the player its race of before"
+      ],
+      "expected": [
+        "One picture per window, no tooltip, no check panel",
+        "The player has the race of before the run"
+      ],
+      "promoVersion": "0.1.0",
+      "promo": [
+        { "step": "promo-race-choice", "nth": 1, "name": "race-choice", "caption": "Six races: choose yours once, it never changes" },
+        { "step": "promo-race-dragon", "nth": 1, "name": "race-dragon", "caption": "Dragons: rare, strong in everything, a much longer life - and proud" },
+        { "step": "promo-race-ghost", "nth": 1, "name": "race-ghost", "caption": "Ghosts: unseen and swift, a short life that wears away" },
+        { "step": "promo-race-chosen", "nth": 1, "name": "race-chosen", "caption": "Your race shapes your lifespan, your stats and your resistances" },
+        { "step": "promo-npc-dragon", "nth": 1, "name": "npc-dragon", "caption": "Every NPC has a race too, shown by its destiny" },
+        { "step": "promo-sect", "nth": 1, "name": "sect", "caption": "Sects of many races: tension, quarrels, closed sects" },
+        { "step": "promo-duel-battle", "nth": 1, "name": "duel-battle", "caption": "A rival of a hostile race challenges you: a real duel" },
+        { "step": "promo-duel-spare", "nth": 1, "name": "duel-spare", "caption": "The loser yields: spare it or finish it" },
+        { "step": "promo-website", "nth": 1, "name": "website", "caption": "Your character on the website: one code, synced as you play" }
       ]
     }
   ]
