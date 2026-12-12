@@ -1,7 +1,7 @@
 [
   {"id":-1300004000,"key":"mr_web_btn","en":"Website","ch":"网站","tc":"網站","kr":"웹사이트"},
   {"id":-1300004002,"key":"mr_web_title","en":"Myriad Races - website","ch":"万族 - 网站","tc":"萬族 - 網站","kr":"만족 - 웹사이트"},
-  {"id":-1300004004,"key":"mr_web_intro","en":"Your character on the Fouru website: its race, realm and progress journal (never the save file). It is sent with the account linked in the Fouru website window (its button here or on the title screen).","ch":"你在 Fouru 网站上的角色：种族、境界与修行日志（绝不上传存档）。使用 Fouru 网站窗口中链接的账号发送（此处或标题画面的按钮）。","tc":"你在 Fouru 網站上的角色：種族、境界與修行日誌（絕不上傳存檔）。使用 Fouru 網站視窗中連結的帳號傳送（此處或標題畫面的按鈕）。","kr":"Fouru 웹사이트의 내 캐릭터: 종족, 경지, 수행 일지 (세이브 파일은 절대 보내지 않음). Fouru 웹사이트 창에서 연결한 계정으로 보냅니다 (여기 또는 타이틀 화면의 버튼)."},
+  {"id":-1300004004,"key":"mr_web_intro","en":"Your character on the Fouru website: its race, realm and progress journal (never the save file). It is sent with the account linked in the Fouru website window (its button here).","ch":"你在 Fouru 网站上的角色：种族、境界与修行日志（绝不上传存档）。使用 Fouru 网站窗口中链接的账号发送（此处的按钮）。","tc":"你在 Fouru 網站上的角色：種族、境界與修行日誌（絕不上傳存檔）。使用 Fouru 網站視窗中連結的帳號傳送（此處的按鈕）。","kr":"Fouru 웹사이트의 내 캐릭터: 종족, 경지, 수행 일지 (세이브 파일은 절대 보내지 않음). Fouru 웹사이트 창에서 연결한 계정으로 보냅니다 (여기의 버튼)."},
   {"id":-1300004010,"key":"mr_web_character","en":"Character {0} ({1}), {2} journal entries waiting","ch":"角色{0}（{1}），{2}条日志待同步","tc":"角色{0}（{1}），{2}條日誌待同步","kr":"캐릭터 {0} ({1}), 대기 중인 일지 {2}개"},
   {"id":-1300004011,"key":"mr_web_linked_birth","en":"linked from birth","ch":"自出生起关联","tc":"自出生起關聯","kr":"탄생부터 연결"},
   {"id":-1300004012,"key":"mr_web_linked_late","en":"linked late","ch":"后期关联","tc":"後期關聯","kr":"나중에 연결"},

@@ -74,8 +74,8 @@ The sync runs on a thread (the game is not held), its answer is applied on the m
 
 The account belongs to ModLib: one account on the Fouru website for every mod of Fouru. ModLib signs in as the client
 `tol/modlib` with the device sign-in of the website (FPage `docs/12-API.md`): the "Link account" button of its "Fouru
-website" window (its button under "Powered by ModLib" on the title screen, or the same button in the website window of
-the character) asks a code, opens the /link page of the website in the browser, and the player allows it there; no
+website" window (the "Fouru website" button in the website window of the character; the title-screen button of ModLib
+is off since 2.4.8) asks a code, opens the /link page of the website in the browser, and the player allows it there; no
 password or token is typed in the game. Keys: an access token of 24 h and a refresh token used once, changed every day
 (at the title screen once 20 h old, on 401 `token_expired`); a refresh token used twice makes the website sign the
 account out (link again). They are kept in the global cache of ModLib (`ModTitleEvent.WebsiteAuth`) encrypted with
