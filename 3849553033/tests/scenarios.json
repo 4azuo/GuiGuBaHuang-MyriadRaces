@@ -11,12 +11,14 @@
       "steps": [
         "Open the title screen",
         "Close the popups of the title screen",
+        "Open the Support window on Myriad Races (ModLib 2.4.8+), then close it",
         "Open the description window of the mod"
       ],
       "expected": [
         "Button 'Myriad Races <version>' exists",
         "No 'not supported in ModLib' warning (ModLib >= MODLIB_REQUIRED_VERSION)",
         "No 'needs Dao of Creation' warning (DocApi >= DOC_API_REQUIRED_VERSION)",
+        "The Support window shows the two pages of Myriad Races side by side: Ko-fi (QR code) and Patreon (picture), each with its address and its button (an older ModLib loaded: one page, not checked)",
         "The description window does not open by itself during an autotest; opened, it shows the description of the Steam Workshop page"
       ],
       "promoVersion": "0.1.0",
@@ -205,6 +207,28 @@
         "No other mod; DocApi and TaoistApi at the required versions; every provider accepted; the player has a race (given one when a new save has none)",
         "The events of Myriad Races loaded; the website window open",
         "The month counter moves, the month ends, the player alive with the race"
+      ]
+    },
+    {
+      "id": "TG-09",
+      "kind": "auto",
+      "feature": "PolicyHelper",
+      "title": "Policies of the world applied at a world load (a test copy, no website)",
+      "description": "The policies voted on the website (docs/MyriadRaces/06-Policies.md) without the website: a copy set by PolicyHelper.SetForTests (race.dragon.NpcChance x2, relation.* x0.5, relation.demon|human +5, society.TensionGain x2, society.ChallengeGrades x3, society.ClosedShare x100, an unknown key and a wrong op) is applied by RaceEvent.LoadConf, RaceSocietyEvent.LoadConf and the world load (RaceEvent.Prepare); the policies kept by the game are put back at the end.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Read the configs with no policy",
+        "Read the races with the test policies",
+        "Read the sects with the test policies",
+        "Load the world again (RaceEvent.Prepare) with the test policies",
+        "Put the kept policies back, load the world again"
+      ],
+      "expected": [
+        "races_configs.json read (dragons, starting relations)",
+        "The dragons' share doubled, the other races unchanged; every starting relation halved; demon|human halved then +5; the unknown key changes nothing",
+        "TensionGain doubled, ChallengeGrades x3 (an integer), ClosedShare held at 1, FrictionRate unchanged (wrong op)",
+        "The races of the world load follow the policies",
+        "Online again; with no kept policy the share of the dragons of the configs"
       ]
     },
     {

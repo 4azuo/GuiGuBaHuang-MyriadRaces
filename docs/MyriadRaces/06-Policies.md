@@ -40,4 +40,4 @@ Any other key, or another op for a key, is ignored by the mod (the website's tes
 - `Object/WorldPolicies.cs`: reads the answer and applies the effects (`ApplyTo(RaceConfigs)`, `ApplyTo(RaceSociety)`).
 - Applied at every world load, after the options of the player: `RaceEvent.LoadConf`, `RaceSocietyEvent.LoadConf`. A
   new count is used from the next world load; nothing is written to a save.
-- Unit tests: `PolicyTests`.
+- Unit tests: `PolicyTests`; in the game: TG-09 (a copy set by `PolicyHelper.SetForTests`, put back by `ResetForTests`).

@@ -14,10 +14,11 @@ namespace MOD_tzPClH
     [Cache("tzPClH", CacheType = CacheAttribute.CType.Global, OrderIndex = 0)]
     public class ModMain : ModChild
     {
-        /// <summary>The "Support" button of the title screen (ModLib SupportHelper, 2.3.07+; an older ModLib ignores them):
-        /// the page, its QR code (ModImg) and the name of the mod in its window.</summary>
-        public const string SUPPORT_URL = "https://ko-fi.com/fouru";
-        public const string SUPPORT_QR = "fouru-kofi-qr.png";
+        /// <summary>The support pages of the mod (ModLib SupportHelper; the arrays 2.4.8+, an older ModLib ignores them): the
+        /// pages (Ko-fi, Patreon) side by side, their images (ModImg: QR code, banner) and the name of the mod in its window
+        /// (the Support button of the title screen is off since ModLib 2.4.8; the window opens from code only).</summary>
+        public static readonly string[] SUPPORT_URLS = { "https://ko-fi.com/fouru", "https://www.patreon.com/Fouru" };
+        public static readonly string[] SUPPORT_IMAGES = { "fouru-kofi-qr.png", "fouru-patreon.png" };
         public const string SUPPORT_NAME = "Myriad Races";
         public const string SUPPORT_INFO = "mr_ui_support_info";
 

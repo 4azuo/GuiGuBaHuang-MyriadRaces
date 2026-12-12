@@ -72,6 +72,31 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Title
                     ModLib.Helper.CacheHelper.SaveGlobalCache(t);
                     c.Info($"the player's answer put back: {t.CrashReportConsent} ({t.CrashReportConsentKey})");
                 }, 800)
+                .Step("support window", c =>
+                {
+                    // the "Support" window of ModLib on Myriad Races: its pages side by side (SUPPORT_URLS / SUPPORT_IMAGES, ModLib 2.4.8+)
+                    CloseAll(UIType.TextInfoLong, UIType.TextInfo, UIType.CheckPopup);
+                    _support = -1;
+                    // by reflection only: a type of a newer ModLib named here would break every scenario under an older ModLib.dll
+                    var pagesProp = typeof(SupportHelper.Info).GetProperty("Pages");
+                    if (pagesProp == null) { c.Info("the ModLib.dll loaded (older than 2.4.8, or the copy of another mod loaded first) shows one support page only"); return; }
+                    var mods = SupportHelper.Mods.ToList();
+                    _support = mods.FindIndex(x => x.ModId == (ModMain.ModObj?.ModId ?? "tzPClH"));
+                    if (!c.Assert(_support >= 0, "Myriad Races gives its support pages")) return;
+                    var pages = ((System.Collections.IEnumerable)pagesProp.GetValue(mods[_support])).Cast<object>()
+                        .Select(p => new { Url = p.GetType().GetProperty("Url").GetValue(p) as string, Image = p.GetType().GetProperty("Image").GetValue(p) as string })
+                        .ToList();
+                    c.Info(string.Join(" | ", pages.Select(p => $"{p.Url} ({p.Image})")));
+                    c.Assert(pages.Count == 2 && pages[0].Url == "https://ko-fi.com/fouru" && pages[1].Url == "https://www.patreon.com/Fouru", "two pages: Ko-fi, Patreon");
+                    c.Assert(pages.All(p => System.IO.File.Exists(SpriteHelper.GetImgFilePath(mods[_support].ModId, p.Image))), "the image of each page is in ModImg");
+                    SupportHelper.OpenWindow(_support);
+                }, 1500)
+                .Step("support window closed", c =>
+                {
+                    if (_support < 0) return;
+                    c.Assert(SupportHelper.Window != null, "the window was open on Myriad Races");
+                    CloseAll(UIType.TextInfoLong);
+                }, 800)
                 .Step("description window", c =>
                 {
                     // not opened by itself in a run (UITitleScreenEvent.NoIntro): opened here
@@ -88,5 +113,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Title
         // the player's answer to the error reports, put back after the window was shown
         private static int _consent;
         private static string _consentKey;
+
+        // the index of Myriad Races in the support window (-1: not shown)
+        private static int _support;
     }
 }

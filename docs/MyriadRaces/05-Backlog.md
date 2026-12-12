@@ -9,10 +9,10 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   `ModProjectPreview.png` (the picture of the project, a real PNG: the copy in `debug/Mod_tzPClH` and in the Workshop
   folder is the one the editor exports, encrypted) is rendered by `marketing/preview/render.ps1`.
 - Create the BugSplat database `myriadraces-ggbh` (`ModConf/crash_reports.json`), or point it to an existing one.
-- Steam Workshop page: description, required items (ModLib 3385996759, Dao of Creation 3844723387); the pictures: take them
+- Steam Workshop page: make it **public** (2026-12-12 the Steam API answers `result 9` for 3849553033: hidden, so the game
+  cannot download the description and TT-01-14 is NG), paste the description (`marketing/workshop-description-mr.bbcode`), required items (ModLib 3385996759, Dao of Creation 3844723387); the pictures: take them
   with `run-promo.ps1 -Deploy -ConfirmTools` (TT-01, TR-01: `SteamImg/promo-0.1.0/`, not taken yet), check them in the promo
   viewer, upload them with `SteamImg/Preview.png` in the mod editor.
-- Translations of `ui_localText.json` into the locale folders (`GuiGuBaHuang-ModLib/Translate/`).
 - GitHub repository `4azuo/GuiGuBaHuang-MyriadRaces`: public (done); its release variables (Nexus Mods, optional).
 
 ## Dao of Creation
@@ -53,8 +53,8 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 
 ## Phase 2 (website sync of the numbers)
 
-- Built as the **policies** voted by the players ([06-Policies.md](06-Policies.md)). Open: test it in the game once the
-  website is online (a TG scenario with a copy set by `PolicyHelper.SetForTests`); maybe an option of the player to
+- Built as the **policies** voted by the players ([06-Policies.md](06-Policies.md)). Tested in the game with a copy
+  set by `PolicyHelper.SetForTests` (TG-09). Open: a test of the download once the website is online; maybe an option of the player to
   turn the policies off; maybe a world keeping the policies of its creation (now: those of the day it loads).
 
 ## Phase 2 (website, repository `GuiGuBaHuang-FPage`)

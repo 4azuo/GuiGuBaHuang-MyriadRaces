@@ -52,6 +52,14 @@ namespace MOD_tzPClH.Helper
             _current = p ?? new WorldPolicies();
         }
 
+        /// <summary>Tests: back to the kept copy (read again from policies.json) and to the website.</summary>
+        public static void ResetForTests()
+        {
+            Offline = false;
+            _loaded = false;
+            _current = null;
+        }
+
         /// <summary>The policies applied to the races (after the options of the player).</summary>
         public static RaceConfigs Apply(string modId, RaceConfigs conf)
         {
