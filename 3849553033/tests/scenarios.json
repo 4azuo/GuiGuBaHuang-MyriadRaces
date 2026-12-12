@@ -173,21 +173,21 @@
       "kind": "auto",
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
-      "description": "The character of the save for the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): a save id and a progress journal written as a hash chain (born or linked, the race, the breakthroughs), the character code MR1 (gzip + base64 of the JSON) read back and copied, the website window of the character (Website button of the character window) and the Fouru website window of ModLib (address, API token, sync on: shared by the mods), a sync to a website of the test (a local server) that first answers a journal gap (sent again by itself) then accepts: the acknowledged entries dropped, the nonce kept for the next entries.",
+      "description": "The character of the save for the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): a save id and a progress journal written as a hash chain (born or linked, the race, the breakthroughs), the character code MR1 (gzip + base64 of the JSON) read back and copied, the website window of the character (Website button of the character window; no button to a window describing the website: Sync now links the account straight in the browser) and the account page of ModLib for the Fouru website the mod declares (opened from code: account state, link / change / sign out, sync on), a sync to a website of the test (a local server) that first answers a journal gap (sent again by itself) then accepts: the acknowledged entries dropped, the nonce kept for the next entries.",
       "preconditions": "Test save loaded (map screen)",
       "steps": [
         "Read the save id and the journal",
         "Write a breakthrough",
         "Make the code, read it back, copy it",
         "Open the website window of the character",
-        "Open the Fouru website window (ModLib)",
+        "Open the account page of the Fouru website (ModLib WebAccount, from code)",
         "Sync to a local test server: journal gap, then accepted"
       ],
       "expected": [
         "A 32-hex save id, a journal starting with born / linked, an unbroken chain",
         "One realm entry, none more while nothing changes",
         "The code read back has the save id, the race, the loaded mods and the chain; it is in the clipboard",
-        "The window has the address, the token and the sync toggle",
+        "The website window of the character has no button to the website's window; the account page has the state, link / change / sign out and the sync toggle",
         "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one"
       ]
     },

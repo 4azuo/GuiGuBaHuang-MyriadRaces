@@ -208,7 +208,7 @@ namespace MOD_tzPClH.Mod
             var text = a.Result == WebsiteAnswer.OK
                 ? LocalTextHelper.LSF("mr_web_synced", GameTool.LS(a.Verified ? "mr_web_verified" : "mr_web_unverified"), a.Url ?? string.Empty)
                 : GameTool.LS(ErrorKey(a.Result));
-            UICustom1.WhenFree(() => g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo).InitData(GameTool.LS("mr_web_title"), text));
+            Tell(text);
         }
 
         /// <summary>The text of a failed sync.</summary>
@@ -236,8 +236,8 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>
         /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page;
-        /// Copy the code, Sync now (not linked: the account linked in the browser first, WebAccount.RequireLink), and
-        /// the window of the Fouru website (ModLib: the linked account, sync on / off).
+        /// Copy the code, Sync now (not linked: the account linked straight in the browser first, WebAccount.RequireLink;
+        /// no window describing the website, no "linked" notice, a failed link told).
         /// </summary>
         public static void OpenWindow()
         {
@@ -280,24 +280,28 @@ namespace MOD_tzPClH.Mod
             {
                 if (!FouruWebsite.Account.IsLinked)
                 {
-                    // the account is needed only now: linked in the browser (no window of the game), then sent (ModLib 2.4.8);
-                    // the website shows the characters of the account once linked
+                    // the account is needed only now: linked straight in the browser (no window of the game, ModLib 2.4.8),
+                    // then the character sent as usual (no "linked" notice); a failed link is told, as a failed sync is
                     FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
                     {
                         Next = CHARACTERS_PAGE,
+                        TipWhenLinked = false,
                         OnWaiting = (url, code) => Line(y - 36f, GameTool.LS("mr_web_linking"), 14),
-                        OnLinked = user => { var sent = me.Sync(); Line(y - 36f, GameTool.LS(sent ? "mr_web_sending" : "mr_web_cannot"), 14); },
-                        OnFailed = reason => Line(y - 36f, reason == WebAccount.REASON_STOPPED ? GameTool.LS("mr_web_cannot") : GameTool.LS(reason), 14),
+                        OnLinked = user => me.Sync(),
+                        OnFailed = reason => Tell(reason == WebAccount.REASON_STOPPED
+                            ? GameTool.LS("mr_web_cannot")
+                            : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName())),
                     });
                     return;
                 }
                 var started = me.Sync();
                 Line(y - 36f, GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"), 14);
             }, GameTool.LS("mr_web_sync")).Size(180f, 36f).Align(TextAnchor.MiddleCenter);
-            // the settings of the Fouru website (ModLib), shared by the mods
-            ui.AddButton(right - 110f, y, () => FouruWebsite.Account.OpenWindow(), FouruWebsite.Account.DisplayName())
-                .Size(220f, 36f).Align(TextAnchor.MiddleCenter);
         }
+
+        /// <summary>A message of the website in the game's text window (a failed link or sync).</summary>
+        private static void Tell(string text) =>
+            UICustom1.WhenFree(() => g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo).InitData(GameTool.LS("mr_web_title"), text));
 
         /// <summary>Place of the Website button: right of the close button of the character window (UI units).</summary>
         public const float WEBSITE_BUTTON_DX = -800f;

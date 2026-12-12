@@ -75,9 +75,9 @@ The sync runs on a thread (the game is not held), its answer is applied on the m
 The Fouru website is declared by Myriad Races (`FouruWebsite.Account`: id `fouru`, its address, the client `tol/modlib`, the
 headers `X-Fouru-Client` / `X-Fouru-Mod`); ModLib only makes the link and keeps the keys, and a mod declaring the same id
 shares the account (one link for every mod of Fouru). ModLib signs in as the client
-`tol/modlib` with the device sign-in of the website (FPage `docs/12-API.md`): the "Link account" button of its "Fouru
-website" window (the "Fouru website" button in the website window of the character; the title-screen button of ModLib
-is off since 2.4.8) asks a code, opens the /link page of the website in the browser, and the player allows it there; no
+`tol/modlib` with the device sign-in of the website (FPage `docs/12-API.md`): the first "Sync now" of the website window of the
+character, not linked yet, asks a code (no window of the game describes the website or the account; the title-screen
+button of ModLib is off since 2.4.8), opens the /link page of the website in the browser, and the player allows it there; no
 password or token is typed in the game. Keys: an access token of 24 h and a refresh token used once, changed every day
 (at the title screen once 20 h old, on 401 `token_expired`); a refresh token used twice makes the website sign the
 account out (link again). They are kept in the global cache of ModLib (`ModTitleEvent.WebAccounts["fouru"]`; the keys of ModLib 2.4.6 - 2.4.7
@@ -90,7 +90,8 @@ The call itself is `FouruWebsite.Account.PostJson("tol/v1/characters/sync", json
 (`WebsiteEvent.SYNC_PATH`, `WEBSITE_CLIENT`); a 401 that is not `token_expired` signs the account out in ModLib.
 
 The website window of Myriad Races: the button "Website" of the player's character window (the character: save id,
-linked at birth or late, entries waiting, its page; "Copy code", "Sync now", "Fouru website").
+linked at birth or late, entries waiting, its page; "Copy code", "Sync now"; a failed link is told in the game's text window, a
+successful one is not: the character is simply sent).
 
 ## Journal of the mod (`MR_WebsiteEvent`, saved with the save)
 

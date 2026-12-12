@@ -145,6 +145,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 {
                     // checked in one step: the runner closes the windows left open between two steps
                     c.Assert(WebsiteEvent.Window != null, "the website window is open");
+                    c.Assert(WebsiteEvent.Window != null && !WebsiteEvent.Window.Items.OfType<ModLib.Object.UIItemButton>()
+                        .Any(x => x.ButtonLabel?.text == FouruWebsite.Account.DisplayName()), "no button to a window describing the website (linked straight in the browser by Sync now)");
                     c.Snap("website-window");
                     g.ui.CloseUI(UIType.TextInfoLong);
                 })
