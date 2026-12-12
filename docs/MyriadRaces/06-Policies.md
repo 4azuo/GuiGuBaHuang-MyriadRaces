@@ -28,7 +28,7 @@ account needed: also on `/api/public`):
 | `race.<race>.NpcChance` | mul | the share of a race among the new NPCs (after the player's `Chance<Race>` options) |
 | `relation.*` | mul | every starting relation (`Relations.Prior`), held in -100..100 |
 | `relation.<a>\|<b>` | add | the starting relation of one pair (ids in the order of `races_configs.json`), held in -100..100 |
-| `society.<Field>` | mul | a number of `society_configs.json`: `ClosedShare`, `LeaveChance`, `TensionGain`, `TensionCalm`, `FrictionRate`, `ChallengeChance`, `RefuseReputation`, `TownPriceBest`, `TownPriceWorst`, `TownIntimBest`, `TownIntimWorst` (shares and chances held in 0..1, integers rounded) |
+| `society.<Field>` | mul | a number of `society_configs.json`: `ClosedShare`, `LeaveChance`, `TensionGain`, `TensionCalm`, `FrictionRate`, `ChallengeChance`, `RefuseReputation`, `TownPriceBest`, `TownPriceWorst`, `TownIntimBest`, `TownIntimWorst`; and the behaviour of the NPCs: `TensionDecay`, `TensionFade`, `MinorityShare`, `MinorityWeight`, `QuarrelIntim`, `InsultIntim`, `DuelWound`, `GearWeight`, `WinPower`, `AfterDeath`, `MediateTension`, `MediateCostPerMember`, `ChallengeGrades`, `YieldHp`, `FightOnBase`, `FightOnProud`, `SpareIntim`, `SpareTension`, `YieldReputation`, `KillRaceIntim` (shares and chances held in 0..1, integers rounded; an older mod leaves the fields it does not know alone) |
 
 Any other key, or another op for a key, is ignored by the mod (the website's test refuses it too).
 

@@ -19,10 +19,18 @@ namespace MOD_tzPClH.Object
         {
             "ClosedShare", "LeaveChance", "TensionGain", "TensionCalm", "FrictionRate", "ChallengeChance", "RefuseReputation",
             "TownPriceBest", "TownPriceWorst", "TownIntimBest", "TownIntimWorst",
+            // the behaviour of the NPCs in the sects and the duels
+            "TensionDecay", "TensionFade", "MinorityShare", "MinorityWeight", "QuarrelIntim", "InsultIntim", "DuelWound",
+            "GearWeight", "WinPower", "AfterDeath", "MediateTension", "MediateCostPerMember", "ChallengeGrades", "YieldHp",
+            "FightOnBase", "FightOnProud", "SpareIntim", "SpareTension", "YieldReputation", "KillRaceIntim",
         };
 
         /// <summary>Numbers that are chances or shares: kept in 0..1.</summary>
-        private static readonly string[] SHARES = { "ClosedShare", "LeaveChance", "ChallengeChance" };
+        private static readonly string[] SHARES =
+        {
+            "ClosedShare", "LeaveChance", "ChallengeChance", "TensionFade", "MinorityShare", "DuelWound", "AfterDeath", "YieldHp",
+            "FightOnBase", "FightOnProud",
+        };
 
         public class Effect
         {
