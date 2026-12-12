@@ -123,5 +123,20 @@
 		"id": "-1300004031",
 		"key": "mr_web_err_busy",
 		"en|ch|tc|kr": "Zu viele Synchronisierungen in kurzer Zeit: versuche es in einer Minute erneut."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Dein Browser hat die Fouru-Website geöffnet: melde dich dort an oder erstelle ein Konto und erlaube den Code; der Charakter wird gesendet, sobald das Konto verknüpft ist."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Fouru-Website"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Die Fouru-Website: die Kunstbibliothek von Dao of Creation, die Seiten deiner Myriad-Races-Charaktere, das Wiki und das Forum der Fouru-Mods. Verknüpfe dein Konto hier einmal: jede Fouru-Mod nutzt es."
 	}
 ]

@@ -57,9 +57,9 @@ namespace MOD_tzPClH.Helper
         {
             if (Offline || _fetching) return;
             if (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - Current(modId).FetchedAt < (long)(REFRESH_HOURS * 3600 * 1000)) return;
-            var apiBase = FouruWebsiteHelper.ApiBase;
+            var apiBase = FouruWebsite.Account.BaseUrl();
             if (apiBase.Length == 0) return;
-            var client = FouruWebsiteHelper.ClientHeader;
+            var client = FouruWebsite.Account.ClientHeader;
             var path = FilePath(modId);
             _fetching = true;
             Task.Run(() =>
@@ -82,13 +82,13 @@ namespace MOD_tzPClH.Helper
         /// character, else answers 409 no_character: nothing to do).</summary>
         public static void Report(string saveId, int year, Dictionary<string, float> own)
         {
-            if (Offline || string.IsNullOrEmpty(saveId) || own == null || own.Count == 0 || !FouruWebsiteHelper.CanSync) return;
+            if (Offline || string.IsNullOrEmpty(saveId) || own == null || own.Count == 0 || !FouruWebsite.Account.CanSync) return;
             var json = JsonConvert.SerializeObject(new { saveId, year, relations = own });
             Task.Run(() =>
             {
                 try
                 {
-                    var reply = FouruWebsiteHelper.PostJson(REPORT_PATH, json, Mod.WebsiteEvent.WEBSITE_CLIENT);
+                    var reply = FouruWebsite.Account.PostJson(REPORT_PATH, json, Mod.WebsiteEvent.WEBSITE_CLIENT);
                     DebugHelper.WriteLine($"MyriadRaces-WebRelations: report of year {year}: HTTP {reply.Status}{(reply.Error == null ? "" : " " + reply.Error)}");
                 }
                 catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-WebRelations: report not sent: {ex.Message}"); }

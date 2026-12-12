@@ -70,19 +70,23 @@ still works).
 
 The sync runs on a thread (the game is not held), its answer is applied on the main thread (`WebsiteEvent.Apply`).
 
-## The account (ModLib `FouruWebsiteHelper`, 2.4.6)
+## The account (ModLib `WebAccount`, 2.4.8; declared in `Helper/FouruWebsite.cs`)
 
-The account belongs to ModLib: one account on the Fouru website for every mod of Fouru. ModLib signs in as the client
+The Fouru website is declared by Myriad Races (`FouruWebsite.Account`: id `fouru`, its address, the client `tol/modlib`, the
+headers `X-Fouru-Client` / `X-Fouru-Mod`); ModLib only makes the link and keeps the keys, and a mod declaring the same id
+shares the account (one link for every mod of Fouru). ModLib signs in as the client
 `tol/modlib` with the device sign-in of the website (FPage `docs/12-API.md`): the "Link account" button of its "Fouru
 website" window (the "Fouru website" button in the website window of the character; the title-screen button of ModLib
 is off since 2.4.8) asks a code, opens the /link page of the website in the browser, and the player allows it there; no
 password or token is typed in the game. Keys: an access token of 24 h and a refresh token used once, changed every day
 (at the title screen once 20 h old, on 401 `token_expired`); a refresh token used twice makes the website sign the
-account out (link again). They are kept in the global cache of ModLib (`ModTitleEvent.WebsiteAuth`) encrypted with
-Windows DPAPI. Sync on / off (off: no call to the server; the code can still be copied by hand) is in the same window.
-The base URL is `ModLibConst.FOURU_API_BASE` (empty until the website has its domain: no sync), or the environment
+account out (link again). They are kept in the global cache of ModLib (`ModTitleEvent.WebAccounts["fouru"]`; the keys of ModLib 2.4.6 - 2.4.7
+taken over once) encrypted with Windows DPAPI. Not linked yet, "Sync now" links the account first with no window of the
+game (`RequireLink`: the /link page in the browser, sign in or create an account there, allow the code; then the
+character is sent and the website shows `/tol/characters`). Sync on / off (off: no call to the server; the code can still be copied by hand) is in the same window.
+The base URL is `FouruWebsite.API_BASE` (empty until the website has its domain: no sync), or the environment
 variable `FOURU_API_BASE` (development: `http://127.0.0.1:8787/api/integrate` of `wrangler dev`).
-The call itself is `FouruWebsiteHelper.PostJson("tol/v1/characters/sync", json, "tol/myriad-races@<version>")`
+The call itself is `FouruWebsite.Account.PostJson("tol/v1/characters/sync", json, "tol/myriad-races@<version>")`
 (`WebsiteEvent.SYNC_PATH`, `WEBSITE_CLIENT`); a 401 that is not `token_expired` signs the account out in ModLib.
 
 The website window of Myriad Races: the button "Website" of the player's character window (the character: save id,

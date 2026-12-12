@@ -123,5 +123,20 @@
 		"id": "-1300004031",
 		"key": "mr_web_err_busy",
 		"en|ch|tc|kr": "短時間に同期が多すぎます：1分後にもう一度お試しください。"
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "ブラウザでFouruウェブサイトを開きました：そこでログインまたはアカウントを作成し、コードを許可してください。アカウントが連携されるとキャラクターが送信されます。"
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Fouruウェブサイト"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Fouruウェブサイト：Dao of Creationの功法ライブラリ、Myriad Racesのキャラクターページ、Fouru MODのWikiとフォーラム。ここでアカウントを一度連携すれば、FouruのすべてのMODが使います。"
 	}
 ]

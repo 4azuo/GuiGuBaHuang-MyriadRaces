@@ -123,5 +123,20 @@
 		"id": "-1300004031",
 		"key": "mr_web_err_busy",
 		"en|ch|tc|kr": "Đồng bộ quá nhiều lần trong thời gian ngắn: hãy thử lại sau một phút."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Trình duyệt đã mở Fouru website: hãy đăng nhập hoặc tạo tài khoản ở đó và cho phép mã; nhân vật sẽ được gửi khi tài khoản đã liên kết."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Fouru website"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Fouru website: thư viện công pháp của Dao of Creation, trang nhân vật Myriad Races của bạn, wiki và diễn đàn các mod của Fouru. Liên kết tài khoản một lần ở đây: mọi mod của Fouru đều dùng nó."
 	}
 ]

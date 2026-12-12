@@ -82,9 +82,9 @@ namespace MOD_tzPClH.Helper
             if (Offline || _fetching) return;
             var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             if (now - Current(modId).FetchedAt < (long)(REFRESH_HOURS * 3600 * 1000)) return;
-            var apiBase = FouruWebsiteHelper.ApiBase;
+            var apiBase = FouruWebsite.Account.BaseUrl();
             if (apiBase.Length == 0) return;
-            var client = FouruWebsiteHelper.ClientHeader;
+            var client = FouruWebsite.Account.ClientHeader;
             var path = FilePath(modId);
             _fetching = true;
             Task.Run(() =>
@@ -111,7 +111,7 @@ namespace MOD_tzPClH.Helper
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var req = (HttpWebRequest)WebRequest.Create(url);
             req.Method = "GET";
-            req.Timeout = FouruWebsiteHelper.TIMEOUT_MS;
+            req.Timeout = FouruWebsite.Account.TimeoutMs;
             req.Headers["X-Fouru-Client"] = clientHeader;
             using (var res = (HttpWebResponse)req.GetResponse())
             using (var reader = new StreamReader(res.GetResponseStream(), Encoding.UTF8))

@@ -66,6 +66,6 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   a local test server, TG-07).
 - Waiting for the website (`GuiGuBaHuang-FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
   24 h, refresh token used once), the header `X-Fouru-Mod`, the endpoint `POST /api/integrate/tol/v1/characters/sync`, the
-  production domain (then `ModLibConst.FOURU_API_BASE`). Then a test against `wrangler dev` (`FOURU_API_BASE`).
+  production domain (then `FouruWebsite.API_BASE` of Myriad Races). Then a test against `wrangler dev` (`FOURU_API_BASE`).
 - Later in the journal: bosses, awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the
   achievements (phase 4). In-game download of library arts (supporters, checked by the server; needs a DocApi member).

@@ -123,5 +123,20 @@
 		"id": "-1300004031",
 		"key": "mr_web_err_busy",
 		"en|ch|tc|kr": "Nimis multae synchronizationes brevi tempore: post minutum iterum tempta."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Navigatrum tuum situm Fouru aperuit: ibi inscribe te aut rationem crea et codicem permitte; persona mittitur cum ratio coniuncta erit."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Situs Fouru"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Situs Fouru: bibliotheca artium Dao of Creation, paginae personarum tuarum Myriad Races, wiki et forum modorum Fouru. Rationem tuam hic semel coniunge: omnes modi Fouru ea utuntur."
 	}
 ]

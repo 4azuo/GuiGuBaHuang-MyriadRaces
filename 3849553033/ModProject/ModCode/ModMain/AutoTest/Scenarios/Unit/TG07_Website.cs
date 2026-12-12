@@ -1,3 +1,4 @@
+using MOD_tzPClH.Helper;
 using ModLib.AutoTest;
 using ModLib.Helper;
 using static ModLib.AutoTest.AutoTestHelper;
@@ -149,13 +150,13 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 })
                 .Step("open the Fouru website window", c =>
                 {
-                    FouruWebsiteHelper.OpenWindow();
+                    FouruWebsite.Account.OpenWindow();
                 }, 1500)
                 .Step("the Fouru website window", c =>
                 {
-                    c.Assert(FouruWebsiteHelper.Window != null, "the Fouru website window of ModLib is open");
-                    c.Assert(FouruWebsiteHelper.StatusText != null && FouruWebsiteHelper.LinkButton != null && FouruWebsiteHelper.ChangeButton != null
-                        && FouruWebsiteHelper.SignOutButton != null && FouruWebsiteHelper.SyncToggle != null, "account state, link / change / sign out, sync on");
+                    c.Assert(FouruWebsite.Account.Window != null, "the Fouru website window of ModLib is open");
+                    c.Assert(FouruWebsite.Account.StatusText != null && FouruWebsite.Account.LinkButton != null && FouruWebsite.Account.ChangeButton != null
+                        && FouruWebsite.Account.SignOutButton != null && FouruWebsite.Account.SyncToggle != null, "account state, link / change / sign out, sync on");
                     c.Snap("fouru-website-window");
                     g.ui.CloseUI(UIType.TextInfoLong);
                 })
@@ -169,10 +170,10 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                         (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-test\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}"),
                     });
                     c.Bag["site"] = site;
-                    c.Bag["syncOn"] = FouruWebsiteHelper.SyncOn;
-                    FouruWebsiteHelper.SetSyncOn(true);
-                    FouruWebsiteHelper.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
-                    c.AssertEqual($"http://127.0.0.1:{site.Port}/api/integrate", FouruWebsiteHelper.ApiBase, "the address without its last /");
+                    c.Bag["syncOn"] = FouruWebsite.Account.SyncOn;
+                    FouruWebsite.Account.SetSyncOn(true);
+                    FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
+                    c.AssertEqual($"http://127.0.0.1:{site.Port}/api/integrate", FouruWebsite.Account.BaseUrl(), "the address without its last /");
                     c.Assert(ev.Sync(), "the sync starts");
                     c.Assert(!ev.Sync(), "not twice at once");
                 })
@@ -202,8 +203,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 .Step("restore", c =>
                 {
                     if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
-                    FouruWebsiteHelper.ClearTestSession();
-                    if (c.Bag.TryGetValue("syncOn", out var on)) FouruWebsiteHelper.SetSyncOn((bool)on);
+                    FouruWebsite.Account.ClearTestSession();
+                    if (c.Bag.TryGetValue("syncOn", out var on)) FouruWebsite.Account.SetSyncOn((bool)on);
                     g.ui.CloseUI(UIType.TextInfo);
                     g.ui.CloseUI(UIType.TextInfoLong);
                 });

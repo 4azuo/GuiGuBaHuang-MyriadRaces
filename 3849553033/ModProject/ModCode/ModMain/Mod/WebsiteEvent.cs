@@ -1,3 +1,4 @@
+using MOD_tzPClH.Helper;
 using EGameTypeData;
 using MOD_tzPClH.Const;
 using MOD_tzPClH.Object;
@@ -18,7 +19,7 @@ namespace MOD_tzPClH.Mod
     /// The character of this save on the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): the save id, the progress
     /// journal (hash chain: born / linked, race, realm), the character code "MR1:" and the sync. The website window
     /// (button of the character window): the character, copy the code, sync now. The account is the one linked in ModLib,
-    /// shared by the mods (FouruWebsiteHelper: its button on the title screen; calls as "tol/myriad-races").
+    /// shared by the mods (ModLib WebAccount, declared in Helper/FouruWebsite.cs; calls as "tol/myriad-races").
     /// </summary>
     [Cache(ModConst.WEBSITE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
     public class WebsiteEvent : ModEvent
@@ -157,21 +158,24 @@ namespace MOD_tzPClH.Mod
         /// <summary>The path of the sync, after the address of the API (/api/integrate).</summary>
         public const string SYNC_PATH = "tol/v1/characters/sync";
 
+        /// <summary>The page of the website shown once the account is linked from "Sync now": the characters of the account.</summary>
+        public const string CHARACTERS_PAGE = "/tol/characters";
+
         /// <summary>Myriad Races on the website (header X-Fouru-Mod: the website checks its permissions).</summary>
         public const string WEBSITE_CLIENT = "tol/myriad-races@" + ModConst.MYRIAD_RACES_VERSION;
 
         /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.</summary>
         public bool Sync()
         {
-            if (Syncing || !FouruWebsiteHelper.CanSync) return false;
+            if (Syncing || !FouruWebsite.Account.CanSync) return false;
             var code = MakeCode().Encode();
             LastCode = code;
             Syncing = true;
-            DebugHelper.WriteLine($"MyriadRaces-Website: sync to {FouruWebsiteHelper.ApiBase}/{SYNC_PATH} ({Journal.Pending().Count} entries)");
+            DebugHelper.WriteLine($"MyriadRaces-Website: sync to {FouruWebsite.Account.BaseUrl()}/{SYNC_PATH} ({Journal.Pending().Count} entries)");
             var json = JsonConvert.SerializeObject(new { code });
             Task.Run(() =>
             {
-                var reply = FouruWebsiteHelper.PostJson(SYNC_PATH, json, WEBSITE_CLIENT);
+                var reply = FouruWebsite.Account.PostJson(SYNC_PATH, json, WEBSITE_CLIENT);
                 _arrived = WebsiteAnswer.Read(reply.Status, reply.Body);
             });
             return true;
@@ -232,7 +236,8 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>
         /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page;
-        /// Copy the code, Sync now, and the window of the Fouru website (ModLib: the linked account, sync on / off).
+        /// Copy the code, Sync now (not linked: the account linked in the browser first, WebAccount.RequireLink), and
+        /// the window of the Fouru website (ModLib: the linked account, sync on / off).
         /// </summary>
         public static void OpenWindow()
         {
@@ -273,11 +278,24 @@ namespace MOD_tzPClH.Mod
                 .Size(180f, 36f).Align(TextAnchor.MiddleCenter);
             ui.AddButton(left + 295f, y, () =>
             {
+                if (!FouruWebsite.Account.IsLinked)
+                {
+                    // the account is needed only now: linked in the browser (no window of the game), then sent (ModLib 2.4.8);
+                    // the website shows the characters of the account once linked
+                    FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
+                    {
+                        Next = CHARACTERS_PAGE,
+                        OnWaiting = (url, code) => Line(y - 36f, GameTool.LS("mr_web_linking"), 14),
+                        OnLinked = user => { var sent = me.Sync(); Line(y - 36f, GameTool.LS(sent ? "mr_web_sending" : "mr_web_cannot"), 14); },
+                        OnFailed = reason => Line(y - 36f, reason == WebAccount.REASON_STOPPED ? GameTool.LS("mr_web_cannot") : GameTool.LS(reason), 14),
+                    });
+                    return;
+                }
                 var started = me.Sync();
                 Line(y - 36f, GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"), 14);
             }, GameTool.LS("mr_web_sync")).Size(180f, 36f).Align(TextAnchor.MiddleCenter);
             // the settings of the Fouru website (ModLib), shared by the mods
-            ui.AddButton(right - 110f, y, () => FouruWebsiteHelper.OpenWindow(), GameTool.LS("libtxt999990104"))
+            ui.AddButton(right - 110f, y, () => FouruWebsite.Account.OpenWindow(), FouruWebsite.Account.DisplayName())
                 .Size(220f, 36f).Align(TextAnchor.MiddleCenter);
         }
 
