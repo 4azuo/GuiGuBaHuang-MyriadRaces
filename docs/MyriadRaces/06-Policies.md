@@ -1,6 +1,6 @@
 # Myriad Races - Policies of the world
 
-Phase 2. The players vote on the website (`GuiGuBaHuang-FPage`, page `/tol/policies`) for the rules of the world of
+Phase 2. The players vote on the website (`FPage`, page `/tol/policies`) for the rules of the world of
 Myriad Races; the mod applies the winning options to every world. The list of the policies and their options lives
 on the website (`packages/tol/src/policies.ts` of FPage): a new policy or option needs no new build of the mod as long
 as it only uses the keys below.

@@ -1,7 +1,7 @@
 # Myriad Races - Race relations across the worlds
 
 Phase 2. Every world counts the relations of its races once a game year (`RaceEvent.CountRelations`, -100..100 per
-pair). The website (`GuiGuBaHuang-FPage`, page `/tol/relations`) gathers the worlds of the players and keeps, per pair,
+pair). The website (`FPage`, page `/tol/relations`) gathers the worlds of the players and keeps, per pair,
 the **median** of the worlds; every world then follows it:
 
 - **A new save** starts at the website's relations (once, `WebStarted`).

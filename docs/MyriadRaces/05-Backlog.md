@@ -57,14 +57,14 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   set by `PolicyHelper.SetForTests` (TG-09). Open: a test of the download once the website is online; maybe an option of the player to
   turn the policies off; maybe a world keeping the policies of its creation (now: those of the day it loads).
 
-## Phase 2 (website, repository `GuiGuBaHuang-FPage`)
+## Phase 2 (website, repository `FPage`)
 
 - Mod side only here ([00-Ideas.md](00-Ideas.md) section 6, the contract: [04-Website-Sync.md](04-Website-Sync.md)).
   Done (2026-12-10): the save id, the progress journal (hash chain: born / linked, race, realm), the character code
   `MR1:`, the website window (Copy code, Sync now; the account linked and sync on / off in the Fouru website
   window of ModLib 2.4.6, shared by the mods), the sync client (tested against
   a local test server, TG-07).
-- Waiting for the website (`GuiGuBaHuang-FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
+- Waiting for the website (`FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
   24 h, refresh token used once), the header `X-Fouru-Mod`, the endpoint `POST /api/integrate/tol/v1/characters/sync`, the
   production domain (then `FouruWebsite.API_BASE` of Myriad Races). Then a test against `wrangler dev` (`FOURU_API_BASE`).
 - Later in the journal: bosses, awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the

@@ -1,6 +1,6 @@
 # Myriad Races - Website sync (phase 2)
 
-The mod side of the character pages of the website (`GuiGuBaHuang-FPage`, its `docs/01-Features.md` "Characters" and
+The mod side of the character pages of the website (`FPage`, its `docs/01-Features.md` "Characters" and
 `docs/03-Anti-Cheat.md`). The server side is built in that repository; this file is the contract between the two.
 
 ## Character code `MR1:`

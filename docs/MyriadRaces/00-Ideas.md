@@ -150,7 +150,7 @@ both sides react; the player may close the sect they lead to one race.
   window) and the town they stand in. Nothing of the whole world.
 ## 6. Community website (phase 2)
 
-The website is a project of its own: **`GuiGuBaHuang-FPage`** (a sibling folder of this repository, its `docs/` holds
+The website is a project of its own: **`FPage`** (a sibling folder of this repository, its `docs/` holds
 the details: features, accounts and privacy, anti-cheat, hosting, funding). Here only the summary and the **mod side**.
 
 Summary of the decisions (2026-12-04):
@@ -204,7 +204,7 @@ factions. What they give stays small (no power that breaks the balance of the ra
 - How a race changes the look of a character (horns, ears, tails: needs assets). For now: a destiny (section 4).
 - Which functions DocApi needs; to be discussed and done in the Dao of Creation repository first.
 - Item ids (race manuals) that do not overlap Dao of Creation (`384472301`..) and Taoist.
-- Website: decided (Cloudflare, Ko-fi, accounts with e-mail); its open questions are in `GuiGuBaHuang-FPage`.
+- Website: decided (Cloudflare, Ko-fi, accounts with e-mail); its open questions are in `FPage`.
 
 ## 10. Roadmap
 
