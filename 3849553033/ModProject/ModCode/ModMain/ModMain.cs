@@ -26,6 +26,10 @@ namespace MOD_tzPClH
         /// docs/guide/10-Signing.md of ModLib): a JSON of FPage by the mod id.</summary>
         public const string SIGNATURE_KEY_URL = "https://fpage.site/keys/tzPClH.json";
 
+        /// <summary>The mods whose signature Myriad Races checks (ModLib ModSignatureHelper): ModLib (flQrxq) by the public
+        /// key of its author; other anchors separated by ';'. An unsigned ModLib shows "ModLib !" on the title screen.</summary>
+        public const string SIGNATURE_TRUSTS = "flQrxq=key:prtuJXb-f6R53OvIMtdMV_aRWw6rsaWZGfLBlhDpJCTzhbAcUGwiUvabu9HcBJyFgCtluBaJ620Hs6-g18Qdemsabxu_SiHeqHvRbuyu7dluFJaP-nPqOpZ4T5TJyY3EPiOtITfYl4MBgclNbV6UpTrhITDrWY7Q8R5xuKgKouqAaPuVSb7UHh9A5gUT6U8WGOUpdYhIr_li7_ysHSAAsxVoEZMLU9dKlgXQOi3-zuUcVAWi7YEQs88SMuNSV4ZXjim9TUmkOMy8C1fuiXIf16D0eP0suRh-kOKakXbQl4gTseSlTnQg70MVJIE_2ADjhloPbaUravbS4GoGfdB3nQ";
+
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }
 
