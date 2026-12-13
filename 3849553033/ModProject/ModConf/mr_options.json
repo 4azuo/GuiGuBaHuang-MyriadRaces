@@ -107,7 +107,8 @@
                         "Step":  0.1,
                         "Label":  "mr_opt_social",
                         "Group":  "mr_opt_g_world",
-                        "Desc":  "mr_opt_social_desc"
+                        "Desc":  "mr_opt_social_desc",
+                        "Levels":  [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2]
                     },
                     {
                         "Key":  "Races.RelationWeight",

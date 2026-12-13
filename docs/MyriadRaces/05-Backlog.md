@@ -8,7 +8,11 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   Dao of Creation one: soleID `tzPClH`, Workshop id 3849553033); `ModData.cache` (the editor's tables) does not exist yet.
   `ModProjectPreview.png` (the picture of the project, a real PNG: the copy in `debug/Mod_tzPClH` and in the Workshop
   folder is the one the editor exports, encrypted) is rendered by `marketing/preview/render.ps1`.
-- Create the BugSplat database `myriadraces-ggbh` (`ModConf/crash_reports.json`), or point it to an existing one.
+- Error reports: to fpage.site (`ModConf/crash_reports.json` `Endpoint` `https://fpage.site/api/public/crash`, no BugSplat
+  since 2026-12-13). Release or deploy it only once FPage says its endpoint is live.
+- Signing (ModLib `docs/guide/10-Signing.md`): `ModMain.SIGNATURE_KEY_URL` set (fpage.site/keys/tzPClH.json, no key yet).
+  The user makes the key (VS Code task "Release: New Signing Key"), puts the public key on FPage and the secrets in the
+  repository ("Release: Set Signing Secrets"); the CI then signs the releases (`package-release.ps1 -Sign`).
 - Steam Workshop page: make it **public** (2026-12-12 the Steam API answers `result 9` for 3849553033: hidden, so the game
   cannot download the description and TT-01-14 is NG), paste the description (`marketing/workshop-description-mr.bbcode`), required items (ModLib 3385996759, Dao of Creation 3844723387); the pictures: take them
   with `run-promo.ps1 -Deploy -ConfirmTools` (TT-01, TR-01: `SteamImg/promo-0.1.0/`, not taken yet), check them in the promo

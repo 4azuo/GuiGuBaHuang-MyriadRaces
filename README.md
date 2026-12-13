@@ -17,7 +17,7 @@ or apart: closed sects, tension, quarrels and duels (the player is challenged to
 prices of its shops. Later, a **community website** will let
 players share their Dao of Creation arts.
 
-Myriad Races is **free for everyone** and open source (MIT). Support the work on [Ko-fi](https://ko-fi.com/fouru) or support me on [Patreon](https://www.patreon.com/Fouru) if you like it.
+Myriad Races is **free for everyone**, its source open to read (Fouru Mod License 1.0). Support the work on [Ko-fi](https://ko-fi.com/fouru) or support me on [Patreon](https://www.patreon.com/Fouru) if you like it.
 
 ## Requirements
 
@@ -54,4 +54,6 @@ Every script is also a VS Code task (`.vscode/tasks.json`). Start with [GuiGuBaH
 
 ## License
 
-[MIT](LICENSE). GuiGuBaHuang-ModLib, Dao of Creation and the third-party libraries keep their own licenses.
+Fouru Mod License 1.0, see [LICENSE](LICENSE) (the same license as every mod of Fouru): read and learn from it, make
+your own mod with its ideas and code (with credit); no re-release of Myriad Races as it is or with small changes (versions
+released before it stay MIT). The third-party libraries keep their own licenses.

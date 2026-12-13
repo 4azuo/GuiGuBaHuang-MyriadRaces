@@ -9,6 +9,7 @@
         "clear": true
     },
     "inputs": [
+        { "id": "signingKeyId", "type": "promptString", "description": "Signing key id (file %USERPROFILE%\\.modsign\\<id>.xml)", "default": "2026-12-mr" },
         {
             "id": "logDays",
             "type": "promptString",
@@ -199,6 +200,24 @@
             "type": "process",
             "command": "powershell.exe",
             "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/package-release.ps1", "-RepoRoot", "${workspaceFolder}"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Release: New Signing Key",
+            "detail": "A key pair for signing the mod (private key in %USERPROFILE%\\.modsign, never in the repository); prints the public key for fpage.site/keys/tzPClH.json",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/new-signing-key.ps1", "-KeyId", "${input:signingKeyId}", "-ModId", "tzPClH", "-WorkshopIds", "3849553033"],
+            "presentation": { "focus": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Release: Set Signing Secrets",
+            "detail": "Sends the signing key of %USERPROFILE%\\.modsign\\<key id>.xml to the GitHub secrets MOD_SIGNING_KEY / MOD_SIGNING_KEY_ID of this repository (gh CLI), for the signed releases of the CI",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/GuiGuBaHuang-ModLib/scripts/release/set-signing-secrets.ps1", "-RepoRoot", "${workspaceFolder}", "-KeyId", "${input:signingKeyId}", "-ModId", "tzPClH"],
+            "presentation": { "focus": true },
             "problemMatcher": []
         },
 

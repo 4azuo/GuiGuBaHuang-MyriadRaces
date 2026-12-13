@@ -7,7 +7,7 @@ First notes (2026-12-01). Everything here is a **proposal** and may change.
 | Item | Value |
 |---|---|
 | Mod name | **Myriad Races** (万族 / Vạn Tộc) |
-| Repository | `GuiGuBaHuang-MyriadRaces` (public, MIT like Dao of Creation) |
+| Repository | `GuiGuBaHuang-MyriadRaces` (public, Fouru Mod License 1.0 like every mod of Fouru; MIT before 2026-12-13) |
 | Event cache id prefix | `MR_` (like `DOC_` of Dao of Creation: cache ids are shared by all loaded mods, so it must be its own) |
 | localText key prefix | `mr_` |
 | Steam Workshop id, soleID | `3849553033`, `tzPClH` (namespace `MOD_tzPClH`, build folder `debug/Mod_tzPClH`) |

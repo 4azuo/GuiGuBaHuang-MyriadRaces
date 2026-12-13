@@ -22,6 +22,10 @@ namespace MOD_tzPClH
         public const string SUPPORT_NAME = "Myriad Races";
         public const string SUPPORT_INFO = "mr_ui_support_info";
 
+        /// <summary>The source of the public keys of the signature of the mod (ModLib ModSignatureHelper,
+        /// docs/guide/10-Signing.md of ModLib): a JSON of FPage by the mod id.</summary>
+        public const string SIGNATURE_KEY_URL = "https://fpage.site/keys/tzPClH.json";
+
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }
 

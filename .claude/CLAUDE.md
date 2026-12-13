@@ -33,7 +33,7 @@ Dao of Creation. Steam Workshop id 3849553033, mod id (soleID) `tzPClH`: namespa
 - **3849553033/debug-ml-<ver>/** - Build for MelonLoader `<ver>` (0.6+; `melonLoaderVersions` of `scripts/settings.json`): `GuiGuBaHuang-ModLib/scripts/project/build-ml-variant.ps1 -RepoRoot . -MelonVersion <ver>` (VS Code task "Project: Build MelonLoader Variant"), committed, zipped by the release (`MyriadRaces-<ver>-ml-<MelonLoader ver>.zip`)
 - **3849553033/tests/** - `scenarios.json` (test scenarios + promo pictures), `scenario-status.json` (latest OK/NG)
 - **3849553033/scripts/** - `settings.json` + 3-line wrappers of the shared build/deploy scripts (`GuiGuBaHuang-ModLib/scripts/project/`)
-- **scripts/** - `settings.json` (projects, dependencies, `modProject`, `modName`, `modId`), `setup/` (install, clone), `game/export-scenarios-doc.py`, `game/read-bugsplat.ps1` (the error reports of the mod: env `BUGSPLAT_MYRIADRACES_GGBH_CLIENT_ID` / `_SECRET`); every other script is shared in `GuiGuBaHuang-ModLib/scripts/`
+- **scripts/** - `settings.json` (projects, dependencies, `modProject`, `modName`, `modId`), `setup/` (install, clone), `game/export-scenarios-doc.py`, `game/read-bugsplat.ps1` (the error reports of BugSplat, before ModLib 2.4.8 `fc0c4ca`; the reports now go to the `Endpoint` of `ModConf/crash_reports.json`, fpage.site); every other script is shared in `GuiGuBaHuang-ModLib/scripts/`
 - **tests/UnitTests/** - Unit tests (no game; shared setup `GuiGuBaHuang-ModLib/tests/UnitTests.props`)
 
 ## Guidelines

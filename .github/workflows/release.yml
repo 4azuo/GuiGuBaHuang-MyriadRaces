@@ -6,6 +6,9 @@
 # The zip is the folder 3849553033/debug/Mod_tzPClH (package-release.ps1 of ModLib). The CI cannot build (no game DLLs):
 # the DLLs of debug/ are the committed ones, ModConf/ModImg/SteamImg are copied by build-project.ps1 -ResourcesOnly.
 # ModLib is not part of this package: players get it from the Steam Workshop (3385996759).
+# Signed (GuiGuBaHuang-ModLib/docs/guide/10-Signing.md) when the repository has the secrets MOD_SIGNING_KEY and
+# MOD_SIGNING_KEY_ID (VS Code task "Release: Set Signing Secrets"): each zipped mod folder gets ModSignature.json + .sig,
+# and ModSignatures.json is attached to the release; without them the release is made unsigned (a warning).
 # Then a GitHub Release of the tag (release notes as its body), and a new file version on Nexus Mods when set up
 # (VS Code task "Setup: Nexus Mods (CI)", GuiGuBaHuang-ModLib/scripts/setup/setup-nexus.ps1).
 name: Release
@@ -40,19 +43,24 @@ jobs:
           NEXUS_MYRIADRACES_URL: ${{ vars.NEXUS_MYRIADRACES_URL }}
           # every repository variable: NEXUS_<NAME>_ML_<ver>_FILE_ID (Nexus link of the -ml- zips in the release notes)
           VARS_JSON: ${{ toJSON(vars) }}
-        run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -OutDir dist -GitHubOutput
+          MOD_SIGNING_KEY: ${{ secrets.MOD_SIGNING_KEY }}
+          MOD_SIGNING_KEY_ID: ${{ secrets.MOD_SIGNING_KEY_ID }}
+        run: ./GuiGuBaHuang-ModLib/scripts/release/package-release.ps1 -Tag "${{ github.ref_name }}" -RepoRoot . -PrepareResources -Sign -OutDir dist -GitHubOutput
 
       - name: GitHub Release (zip + release notes)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          # Re-run of the same tag: replace the zip of the existing Release
+          # the zips, and the signatures of the signed builds when signed
+          files=(dist/*.zip)
+          if [ -f dist/ModSignatures.json ]; then files+=(dist/ModSignatures.json); fi
+          # Re-run of the same tag: replace the files of the existing Release
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.zip --clobber
+            gh release upload "$TAG" "${files[@]}" --clobber
             gh release edit "$TAG" --notes-file dist/release-notes.md
           else
-            gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file dist/release-notes.md --verify-tag
+            gh release create "$TAG" "${files[@]}" --title "$TAG" --notes-file dist/release-notes.md --verify-tag
           fi
 
       - name: Nexus Mods - Myriad Races
