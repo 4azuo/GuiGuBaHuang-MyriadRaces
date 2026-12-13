@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T21:33:55",
+  "updatedAt": "2026-12-13T21:45:22",
   "counts": {
     "OK": 12,
     "NG": 1,
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "OK",
-      "lastRun": "2026-12-13T21:33:55",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-212814-s2",
+      "lastRun": "2026-12-13T21:45:22",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-213836-s3",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -402,8 +402,8 @@
       "feature": "RaceAchievementEvent",
       "title": "Achievements: declared, conditions, unlocked by a duel, what they give, the window",
       "result": "OK",
-      "lastRun": "2026-12-13T21:33:55",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-212814-s2",
+      "lastRun": "2026-12-13T21:45:22",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-213836-s3",
       "tester": "autotest",
       "note": null,
       "checks": {
