@@ -39,6 +39,8 @@
     <Compile Include="Helper\DocBridge.cs" />
     <Compile Include="Helper\TaoistBridge.cs" />
     <Compile Include="Helper\FouruWebsite.cs" />
+    <Compile Include="Helper\CharacterStateReader.cs" />
+    <Compile Include="Helper\PortraitCapture.cs" />
     <Compile Include="Helper\PolicyHelper.cs" />
     <Compile Include="Object\WorldPolicies.cs" />
     <Compile Include="Helper\RelationHelper.cs" />
@@ -55,6 +57,8 @@
     <Compile Include="Object\RaceSociety.cs" />
     <Compile Include="Object\RaceConflicts.cs" />
     <Compile Include="Object\CharacterCode.cs" />
+    <Compile Include="Object\CharacterState.cs" />
+    <Compile Include="Object\PngWriter.cs" />
     <Compile Include="Object\CharacterJournal.cs" />
     <Compile Include="Object\WebsiteAnswer.cs" />
     <Compile Include="Mod\AutoTestEvent.cs" />

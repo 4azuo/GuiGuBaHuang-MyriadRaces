@@ -14,8 +14,8 @@ namespace MOD_tzPClH.Helper
         /// <summary>Its id (the key of its keys in ModLib's global cache, the id of its page in the Websites window).</summary>
         public const string ID = "fouru";
 
-        /// <summary>The address of its /api/integrate; empty until the website has its domain (then no call, no link).</summary>
-        public const string API_BASE = "";
+        /// <summary>The address of its /api/integrate (the website fpage.site).</summary>
+        public const string API_BASE = "https://fpage.site/api/integrate";
 
         /// <summary>Environment variable: another address of /api/integrate (development: http://127.0.0.1:8787/api/integrate).</summary>
         public const string API_BASE_ENV = "FOURU_API_BASE";

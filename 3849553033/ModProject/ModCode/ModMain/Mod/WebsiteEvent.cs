@@ -46,6 +46,54 @@ namespace MOD_tzPClH.Mod
         /// <summary>The website marks this character Verified (last sync).</summary>
         public bool Verified { get; set; }
 
+        /// <summary>The id of the character on the website (from a sync answer; null: an older website, not given yet).</summary>
+        public string WebsiteId { get; set; }
+
+        /// <summary>The hash of the portrait the website took last (PngWriter.HashOf): a portrait is sent again only when it changed.</summary>
+        public string PortraitHash { get; set; }
+
+        /// <summary>The path of the portrait of a character (PUT, image/png).</summary>
+        public const string PORTRAIT_PATH = "tol/v1/characters/{0}/portrait";
+
+        /// <summary>The last portrait: "sent", "same" (not changed), "none" (no looks, not read, too big), "http &lt;status&gt;" (tests, logs).</summary>
+        [JsonIgnore] public static string LastPortrait { get; internal set; }
+
+        private class PortraitReply { public int Status; public string Hash; }
+        private static volatile PortraitReply _portraitArrived;
+
+        /// <summary>
+        /// After a sync the website answered with the id of the character: the portrait drawn and sent when it changed
+        /// (PUT on a thread; silent, a failure only logged). <paramref name="force"/>: sent even when the same (tests).
+        /// </summary>
+        public void SendPortrait(bool force = false)
+        {
+            if (string.IsNullOrEmpty(WebsiteId) || !FouruWebsite.Account.CanSync || g.world?.playerUnit == null) return;
+            var id = WebsiteId;
+            PortraitCapture.Capture(g.world.playerUnit, png =>
+            {
+                if (png == null) { LastPortrait = "none"; return; }
+                var hash = PngWriter.HashOf(png);
+                if (!force && hash == PortraitHash) { LastPortrait = "same"; return; }
+                var path = string.Format(PORTRAIT_PATH, Uri.EscapeDataString(id));
+                Task.Run(() =>
+                {
+                    var r = FouruWebsite.Account.CallBytes("PUT", path, png, "image/png", WEBSITE_CLIENT);
+                    _portraitArrived = new PortraitReply { Status = r.Status, Hash = hash };
+                });
+            });
+        }
+
+        //the sync on its way sends the bag (false: sent again without it, the code was too big)
+        private static bool _withBag = true;
+
+        /// <summary>The state of the character for its code (the bag left out when <paramref name="withBag"/> is false).</summary>
+        public static CharacterState StateOf(WorldUnitBase w, bool withBag)
+        {
+            var s = CharacterStateReader.Read(w);
+            if (s != null && !withBag) s.Bag = null;
+            return s;
+        }
+
         /// <summary>The bosses of the game the player has killed (BattleUnitAttr ids): each written once in the journal.</summary>
         public List<int> BossesKilled { get; set; } = new List<int>();
 
@@ -152,7 +200,7 @@ namespace MOD_tzPClH.Mod
         public static string RealmOf(WorldUnitBase wunit) => CharacterCode.Realm(wunit.GetGradeLvl(), wunit.GetPhaseLvl());
 
         /// <summary>The character code of this save now (the journal brought up to date first).</summary>
-        public CharacterCode MakeCode()
+        public CharacterCode MakeCode(bool withBag = true)
         {
             Track();
             var player = g.world.playerUnit;
@@ -170,6 +218,8 @@ namespace MOD_tzPClH.Mod
                 Mods = LoadedMods(),
                 Journal = Journal.Pending(),
                 Nonce = Journal.Nonce,
+                // the state of the character (not in the chain); the bag left out when a website refused a code that big
+                State = StateOf(player, withBag),
             };
         }
 
@@ -185,7 +235,16 @@ namespace MOD_tzPClH.Mod
                 var workshop = string.Empty;
                 try { var m = WORKSHOP_ID.Match(AssemblyHelper.GetModPathRootFolderAssembly(mod.t1) ?? string.Empty); if (m.Success) workshop = m.Groups[1].Value; }
                 catch (Exception) { workshop = string.Empty; }
-                rs.Add(new CharacterCode.ModRef { Id = mod.t1, Workshop = workshop });
+                // its name and version: the project of the mod editor (ModProject.cache)
+                string name = null, version = null;
+                try
+                {
+                    var project = g.mod.GetModProjectData(mod.t1);
+                    name = string.IsNullOrWhiteSpace(project?.name) ? null : CharacterState.Cut(project.name.Trim(), CharacterState.MAX_NAME);
+                    version = string.IsNullOrWhiteSpace(project?.ver) ? null : CharacterState.Cut(project.ver.Trim(), CharacterState.MAX_KEY);
+                }
+                catch (Exception) { name = version = null; }
+                rs.Add(new CharacterCode.ModRef { Id = mod.t1, Workshop = workshop, Name = name, Version = version });
             }
             return rs;
         }
@@ -213,11 +272,12 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.
         /// <paramref name="silent"/>: a success not told (the yearly sync).</summary>
-        public bool Sync(bool silent = false)
+        public bool Sync(bool silent = false, bool withBag = true)
         {
             if (Syncing || !FouruWebsite.Account.CanSync) return false;
             _silent = silent;
-            var code = MakeCode().Encode();
+            _withBag = withBag;
+            var code = MakeCode(withBag).Encode();
             LastCode = code;
             Syncing = true;
             DebugHelper.WriteLine($"MyriadRaces-Website: sync to {FouruWebsite.Account.BaseUrl()}/{SYNC_PATH} ({Journal.Pending().Count} entries)");
@@ -235,6 +295,14 @@ namespace MOD_tzPClH.Mod
         public override void OnTimeUpdate200ms()
         {
             base.OnTimeUpdate200ms();
+            var p = _portraitArrived;
+            if (p != null)
+            {
+                _portraitArrived = null;
+                if (p.Status == 200) { PortraitHash = p.Hash; LastPortrait = "sent"; }
+                else LastPortrait = "http " + p.Status;
+                DebugHelper.WriteLine($"MyriadRaces-Website: portrait {LastPortrait}");
+            }
             var a = _arrived;
             if (a == null) return;
             _arrived = null;
@@ -252,8 +320,13 @@ namespace MOD_tzPClH.Mod
             {
                 Url = a.Url;
                 Verified = a.Verified;
+                if (!string.IsNullOrEmpty(a.Id)) WebsiteId = a.Id;
+                // a newer website (it gives the id): the portrait when it changed
+                if (!string.IsNullOrEmpty(a.Id)) SendPortrait();
             }
-            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync(_silent)) return;
+            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync(_silent, _withBag)) return;
+            // an older website takes codes of 64 KiB only: sent again at once without the bag
+            else if (a.Result == WebsiteAnswer.INVALID_CODE && a.Reason == "too_big" && _withBag && Sync(_silent, false)) return;
             if (a.Result == WebsiteAnswer.OK && _silent) return;
             var text = a.Result == WebsiteAnswer.OK
                 ? LocalTextHelper.LSF("mr_web_synced", GameTool.LS(a.Verified ? "mr_web_verified" : "mr_web_unverified"), a.Url ?? string.Empty)
@@ -282,7 +355,7 @@ namespace MOD_tzPClH.Mod
         // ------------------------------------------------------------------ window
 
         /// <summary>The website window (null: closed). Tests.</summary>
-        public static UICustom1 Window { get; private set; }
+        public static UICustom2 Window { get; private set; }
 
         /// <summary>
         /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page;
@@ -292,61 +365,102 @@ namespace MOD_tzPClH.Mod
         public static void OpenWindow()
         {
             if (Instance == null || g.world?.playerUnit == null) return;
-            UICustom1.WhenFree(() =>
+            UICustom2.WhenFree(() =>
             {
-                Window = new UICustom1(GameTool.LS("mr_web_title"), string.Empty, () => Window = null);
-                try { BuildWindow(Window, Instance); }
+                var title = GameTool.LS("mr_web_title");
+                Window = new UICustom2(title, string.Empty, () => { Window = null; _windowResult = null; });
+                try
+                {
+                    ShowTitle(Window, title);
+                    BuildWindow(Window, Instance);
+                }
                 catch (Exception ex) { DebugHelper.WriteLine(ex); }
             });
         }
 
-        private static void BuildWindow(UICustom1 ui, WebsiteEvent me)
+        //the line of result of the open website window (null: closed)
+        private static Action<string> _windowResult;
+
+        //the title shown whole: the title text of the small window is narrow (the game wraps it, then cuts what does not fit)
+        private static void ShowTitle(UICustom2 ui, string title)
         {
-            float left = ui.MinWidth + 30f, right = ui.MaxWidth - 30f, top = ui.MinHeight - 20f;
+            foreach (var t in ui.UI.GetComponentsInChildren<UnityEngine.UI.Text>(true))
+            {
+                if (t.text != title) continue;
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                t.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+        }
+
+        /// <summary>The save id shortened for the window (its first 8 characters).</summary>
+        public static string ShortId(string saveId) => string.IsNullOrEmpty(saveId) || saveId.Length <= 8 ? saveId ?? string.Empty : saveId.Substring(0, 8);
+
+        //a small window (UICustom2): the intro, the character, its page, the two buttons, one line of result under them
+        private static void BuildWindow(UICustom2 ui, WebsiteEvent me)
+        {
+            float left = ui.MinWidth + 10f, right = ui.MaxWidth - 10f, top = ui.MinHeight - 4f;
             var width = right - left;
             var cx = (left + right) / 2f;
             var brown = new Color(0.35f, 0.24f, 0.13f);
-            UIItemText Line(float y0, string text, int size = 16)
+            UIItemText Line(float y0, string text, int size, float height)
             {
-                var t = ui.AddText(cx, y0, text);
-                t.Align(TextAnchor.MiddleLeft, VerticalWrapMode.Overflow, HorizontalWrapMode.Wrap).Format(brown, size);
-                t.Item.rectTransform.sizeDelta = new Vector2(width, 26f);
+                var t = ui.AddText(cx, y0 - height / 2f, text);
+                t.Align(TextAnchor.UpperLeft, VerticalWrapMode.Overflow, HorizontalWrapMode.Wrap).Format(brown, size);
+                t.Item.rectTransform.sizeDelta = new Vector2(width, height);
                 return t;
             }
             var y = top;
-            Line(y, GameTool.LS("mr_web_intro"), 15);
-            y -= 60f;
-            Line(y, LocalTextHelper.LSF("mr_web_character", me.SaveId, GameTool.LS(me.Linked == CharacterCode.LINKED_BIRTH ? "mr_web_linked_birth" : "mr_web_linked_late"), me.Journal.Entries.Count), 15);
-            y -= 30f;
+            Line(y, GameTool.LS("mr_web_intro"), 13, 66f);
+            y -= 70f;
+            Line(y, LocalTextHelper.LSF("mr_web_character", ShortId(me.SaveId), GameTool.LS(me.Linked == CharacterCode.LINKED_BIRTH ? "mr_web_linked_birth" : "mr_web_linked_late"), me.Journal.Entries.Count), 13, 20f);
+            y -= 22f;
             if (!string.IsNullOrEmpty(me.Url))
             {
-                Line(y, LocalTextHelper.LSF("mr_web_page", me.Url, GameTool.LS(me.Verified ? "mr_web_verified" : "mr_web_unverified")), 15);
-                y -= 30f;
+                Line(y, LocalTextHelper.LSF("mr_web_page", me.Url, GameTool.LS(me.Verified ? "mr_web_verified" : "mr_web_unverified")), 13, 20f);
+                y -= 22f;
             }
-            y -= 16f;
-            ui.AddButton(left + 95f, y, () => { me.CopyCode(); Line(y - 36f, GameTool.LS("mr_web_copied"), 14); }, GameTool.LS("mr_web_copy"))
-                .Size(180f, 36f).Align(TextAnchor.MiddleCenter);
-            ui.AddButton(left + 295f, y, () =>
+            y -= 20f;
+            // the result of a button, one line under the buttons (replaced by the next one)
+            UIItemText result = null;
+            var resultY = y - 24f;
+            void Result(string text)
+            {
+                if (result == null) result = Line(resultY, text, 13, 36f);
+                else result.Set(text);
+            }
+            _windowResult = Result;
+            // the website not open yet (no address): said at once, no link, no call
+            if (!FouruWebsite.Account.IsOpen)
+                Result(string.Format(GameTool.LS(WebAccount.TXT_ERR_NOT_OPEN), FouruWebsite.Account.DisplayName()));
+            var bw = Math.Min(150f, (width - 20f) / 2f);
+            ui.AddButton(cx - bw / 2f - 10f, y, () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); }, GameTool.LS("mr_web_copy"))
+                .Size(bw, 32f).Align(TextAnchor.MiddleCenter);
+            ui.AddButton(cx + bw / 2f + 10f, y, () =>
             {
                 if (!FouruWebsite.Account.IsLinked)
                 {
                     // the account is needed only now: linked straight in the browser (no window of the game, ModLib 2.4.8),
-                    // then the character sent as usual (no "linked" notice); a failed link is told, as a failed sync is
+                    // then the character sent as usual (no "linked" notice); a failed link is told here (in the window when it
+                    // is still open, else in the game's text window)
                     FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
                     {
                         Next = CHARACTERS_PAGE,
                         TipWhenLinked = false,
-                        OnWaiting = (url, code) => Line(y - 36f, GameTool.LS("mr_web_linking"), 14),
+                        OnWaiting = (url, code) => Result(GameTool.LS("mr_web_linking")),
                         OnLinked = user => me.Sync(),
-                        OnFailed = reason => Tell(reason == WebAccount.REASON_STOPPED
-                            ? GameTool.LS("mr_web_cannot")
-                            : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName())),
+                        OnFailed = reason =>
+                        {
+                            var text = reason == WebAccount.REASON_STOPPED
+                                ? GameTool.LS("mr_web_cannot")
+                                : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName());
+                            if (WindowOpen()) Result(text); else Tell(text);
+                        },
                     });
                     return;
                 }
                 var started = me.Sync();
-                Line(y - 36f, GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"), 14);
-            }, GameTool.LS("mr_web_sync")).Size(180f, 36f).Align(TextAnchor.MiddleCenter);
+                Result(GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"));
+            }, GameTool.LS("mr_web_sync")).Size(bw, 32f).Align(TextAnchor.MiddleCenter);
         }
 
         //the yearly sync option as last seen (null: not read yet): turned on by the player, the account is linked then
@@ -378,9 +492,21 @@ namespace MOD_tzPClH.Mod
         /// <summary>Tests: the option seen again from scratch (no link at the next WatchOptions).</summary>
         public static void ResetOptionsWatch() => _yearlySeen = null;
 
-        /// <summary>A message of the website in the game's text window (a failed link or sync).</summary>
-        private static void Tell(string text) =>
-            UICustom1.WhenFree(() => g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo).InitData(GameTool.LS("mr_web_title"), text));
+        /// <summary>A message of the website (a result, a failed link or sync): in the website window when it is open, else
+        /// in the game's text window.</summary>
+        private static void Tell(string text)
+        {
+            // the website window open: the line of its result; else the game's text window
+            if (WindowOpen() && _windowResult != null) { _windowResult(text); return; }
+            UICustom2.WhenFree(() => g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo).InitData(GameTool.LS("mr_web_title"), text));
+        }
+
+        /// <summary>The website window is shown (closed by its button or by the game: false).</summary>
+        public static bool WindowOpen()
+        {
+            try { return Window != null && Window.UI != null && Window.UI.gameObject != null && Window.UI.gameObject.activeInHierarchy; }
+            catch { return false; }
+        }
 
         /// <summary>Place of the Website button: right of the close button of the character window (UI units).</summary>
         public const float WEBSITE_BUTTON_DX = -800f;

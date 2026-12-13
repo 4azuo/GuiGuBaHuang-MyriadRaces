@@ -17,8 +17,9 @@ namespace MOD_tzPClH.Object
     {
         public const string PREFIX = "MR1:";
         public const int FORMAT = 1;
-        /// <summary>Upper bound of the JSON of a code (against gzip bombs when decoding).</summary>
-        public const int MAX_JSON_BYTES = 64 * 1024;
+        /// <summary>Upper bound of the JSON of a code (against gzip bombs when decoding; the website's MR1_MAX_JSON_BYTES: 256 KiB
+        /// since the state of the character, 64 KiB before).</summary>
+        public const int MAX_JSON_BYTES = 256 * 1024;
         /// <summary>Longest name / journal value kept (cut beyond).</summary>
         public const int MAX_TEXT = 64;
         /// <summary>Most journal entries in one code (the rest goes with the next sync).</summary>
@@ -40,6 +41,9 @@ namespace MOD_tzPClH.Object
         public List<ModRef> Mods { get; set; } = new List<ModRef>();
         public List<JournalEntry> Journal { get; set; } = new List<JournalEntry>();
         public string Nonce { get; set; } = string.Empty;
+        /// <summary>The state of the character (stones, age, sect, stats, luck, equipment, skills, bag): optional, not in the
+        /// hash chain (null: not sent; the website keeps the last one).</summary>
+        public CharacterState State { get; set; }
         // kept for later (sent empty)
         public List<string> Arts { get; set; } = new List<string>();
         public List<string> Achievements { get; set; } = new List<string>();
@@ -49,6 +53,10 @@ namespace MOD_tzPClH.Object
         {
             public string Id { get; set; }
             public string Workshop { get; set; } = string.Empty;
+            /// <summary>Its name (the mod editor's project, at most 40 characters; null: not known).</summary>
+            public string Name { get; set; }
+            /// <summary>Its version (the mod editor's project, at most 24 characters; null: not known).</summary>
+            public string Version { get; set; }
         }
 
         /// <summary>The code of this character: "MR1:" + base64(gzip(JSON)).</summary>

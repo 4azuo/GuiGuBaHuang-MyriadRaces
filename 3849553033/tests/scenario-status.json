@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T07:18:26",
+  "updatedAt": "2026-12-13T09:40:13",
   "counts": {
     "OK": 10,
     "NG": 1,
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-13T07:18:26",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-071541",
+      "lastRun": "2026-12-13T09:40:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-093647",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -224,8 +224,8 @@
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
       "result": "OK",
-      "lastRun": "2026-12-13T02:52:11",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-023742-s3",
+      "lastRun": "2026-12-13T09:40:13",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-093647",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -272,7 +272,22 @@
         "TG-07-41": "OK",
         "TG-07-42": "OK",
         "TG-07-43": "OK",
-        "TG-07-44": "OK"
+        "TG-07-44": "OK",
+        "TG-07-45": "OK",
+        "TG-07-46": "OK",
+        "TG-07-47": "OK",
+        "TG-07-48": "OK",
+        "TG-07-49": "OK",
+        "TG-07-50": "OK",
+        "TG-07-51": "OK",
+        "TG-07-52": "OK",
+        "TG-07-53": "OK",
+        "TG-07-54": "OK",
+        "TG-07-55": "OK",
+        "TG-07-56": "OK",
+        "TG-07-57": "OK",
+        "TG-07-58": "OK",
+        "TG-07-59": "OK"
       }
     },
     {

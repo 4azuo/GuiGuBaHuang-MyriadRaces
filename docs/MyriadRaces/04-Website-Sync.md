@@ -6,7 +6,7 @@ The mod side of the character pages of the website (`FPage`, its `docs/01-Featur
 ## Character code `MR1:`
 
 `MR1:` + base64 of the gzip of a JSON (Newtonsoft, PascalCase keys, nulls left out), like the `DOC1:` codes of Dao of
-Creation (`Object/CharacterCode.cs`). Never the save file. Limits: at most 64 KiB of JSON, `Name` and every journal
+Creation (`Object/CharacterCode.cs`). Never the save file. Limits: at most 256 KiB of JSON (64 KiB before the state), `Name` and every journal
 `Value` at most 64 characters (cut), at most 500 journal entries in a code (the rest goes with the next sync). The
 website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows them as reported by the mod.
 
@@ -19,7 +19,8 @@ website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows
 | `Name`, `Race` | name of the character, race id (`human`, `demon`, `devil`, `spirit`, `dragon`, `ghost`; empty before the choice) |
 | `Grade`, `Phase` | realm (1..10) and its phase (the game's `roleGrade`: grade, phase) |
 | `Year`, `Month` | game time of the code (year from 1, month 1..12) |
-| `Mods` | the loaded mods: `[{ "Id": soleID, "Workshop": Workshop id or "" }]` |
+| `Mods` | the loaded mods: `[{ "Id": soleID, "Workshop": Workshop id or "", "Name": name (40), "Version": version (24) }]` (Name and Version from the mod editor's project, `g.mod.GetModProjectData`); the list is public on the character page (other players can pick the same mods) |
+| `State` | optional, not in the hash chain (absent: the website keeps the last one): `Stones`, `Age` / `Lifespan` (years), `Sect { Name, Position }`, `Stats [{ Key, Name, Value, Max? }]` (30, the character window), `Luck [{ Id, Name, Desc?, Grade? }]` (the hidden destinies left out), `Equipment [{ Id, Name, Slot?, Grade?, Level? }]`, `Skills [{ Id, Name, Kind?, Grade?, Level? }]` (Kind attack / step / ultimate / ability), `Bag [{ Id, Name, Count, Grade? }]` (kept by the website, not shown); names in the player's game language; bounds of the website cut by the mod (`Object/CharacterState.cs`, `Helper/CharacterStateReader.cs`). A website that refuses a code that big (`invalid_code` / `too_big`, an older one: 64 KiB) gets it again at once without the bag |
 | `Journal` | the entries the server has not acknowledged yet (all of them before the first sync) |
 | `Nonce` | the nonce the server gave at the last sync ("" before the first) |
 
@@ -85,12 +86,12 @@ account out (link again). They are kept in the global cache of ModLib (`ModTitle
 taken over once) encrypted with Windows DPAPI. Not linked yet, "Sync now" links the account first with no window of the
 game (`RequireLink`: the /link page in the browser, sign in or create an account there, allow the code; then the
 character is sent and the website shows `/tol/characters`). Sync on / off (off: no call to the server; the code can still be copied by hand) is in the same window.
-The base URL is `FouruWebsite.API_BASE` (empty until the website has its domain: no sync), or the environment
+The base URL is `FouruWebsite.API_BASE` (`https://fpage.site/api/integrate`), or the environment
 variable `FOURU_API_BASE` (development: `http://127.0.0.1:8787/api/integrate` of `wrangler dev`).
 The call itself is `FouruWebsite.Account.PostJson("tol/v1/characters/sync", json, "tol/myriad-races@<version>")`
 (`WebsiteEvent.SYNC_PATH`, `WEBSITE_CLIENT`); a 401 that is not `token_expired` signs the account out in ModLib.
 
-The website window of Myriad Races: the button "Website" of the player's character window (the character: save id,
+The website window of Myriad Races: the button "Connect" of the player's character window (a small window) (the character: save id,
 linked at birth or late, entries waiting, its page; "Copy code", "Sync now"; a failed link is told in the game's text window, a
 successful one is not: the character is simply sent).
 
@@ -107,3 +108,8 @@ it works, a failure told. Turning the option on links the account in the browser
 (`WebsiteEvent.WatchOptions`, every second, the player's own action); a game year never opens the browser. The
 character only goes from the game to the website: what comes back (`acked`, `nonce`, `url`, `verified`) changes no
 data of the character.
+
+Portrait: when a sync answer gives the `id` of the character (a newer website), the portrait is drawn (the game's portrait
+art, `Helper/PortraitCapture.cs`, cropped to the figure, PNG 256 x 320, 4:5, about 30 KiB, at most 128 KiB) and sent
+`PUT tol/v1/characters/{id}/portrait` (`image/png`, the same token, `WebAccount.CallBytes`) when its hash changed since the
+last one the website took (`PortraitHash` of the save). Silent: a failure is only logged.

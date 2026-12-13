@@ -26,6 +26,8 @@ namespace MOD_tzPClH.Object
         public int Acked { get; set; } = -1;
         public string Nonce { get; set; }
         public string Url { get; set; }
+        /// <summary>The id of the character on the website (a newer website; null: not given).</summary>
+        public string Id { get; set; }
         public bool Verified { get; set; }
         /// <summary>Why the code was refused (400 invalid_code: prefix, format, chain, nonce...; null: not given).</summary>
         public string Reason { get; set; }
@@ -41,6 +43,7 @@ namespace MOD_tzPClH.Object
             a.Acked = j?.Value<int?>("acked") ?? -1;
             a.Nonce = j?.Value<string>("nonce");
             a.Url = j?.Value<string>("url");
+            a.Id = j?["id"]?.ToString();
             a.Verified = j?.Value<bool?>("verified") ?? false;
             var error = j?.Value<string>("error");
             a.Reason = j?.Value<string>("reason");

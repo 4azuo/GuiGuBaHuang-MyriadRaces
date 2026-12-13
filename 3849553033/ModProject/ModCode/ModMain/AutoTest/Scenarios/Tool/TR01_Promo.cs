@@ -207,7 +207,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Tool
                     if (WebsiteEvent.Window == null) { c.Info("website: no window, no picture"); return true; }
                     if ((DateTime.Now - (DateTime)c.Bag["webSince"]).TotalMilliseconds < RENDER_MS) return false;
                     c.Snap("promo-website");
-                    g.ui.CloseUI(UIType.TextInfoLong);
+                    g.ui.CloseUI(UIType.TextInfo);
                     return true;
                 }, 15000, 250, 800)
                 .Step("restore", c =>

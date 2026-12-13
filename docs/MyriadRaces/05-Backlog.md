@@ -67,9 +67,9 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   `MR1:`, the website window (Copy code, Sync now; the account linked and sync on / off in the Fouru website
   window of ModLib 2.4.6, shared by the mods), the sync client (tested against
   a local test server, TG-07).
-- Waiting for the website (`FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
-  24 h, refresh token used once), the header `X-Fouru-Mod`, the endpoint `POST /api/integrate/tol/v1/characters/sync`, the
-  production domain (then `FouruWebsite.API_BASE` of Myriad Races). Then a test against `wrangler dev` (`FOURU_API_BASE`).
+- The website is online at `https://fpage.site` (2026-12-13: `FouruWebsite.API_BASE` = `https://fpage.site/api/integrate`;
+  its policies and relations answer). To check in play: the first link in the browser (/link), a sync of a real
+  character, the refresh of the keys after a day.
 - Done (2026-12-13): the bosses in the journal (kind `boss`, the first kill of each), the yearly sync (option
   `Website.YearlySync`, off by default, linked in the browser when turned on). The website shows the `boss` entries on the
   character page (FPage side).

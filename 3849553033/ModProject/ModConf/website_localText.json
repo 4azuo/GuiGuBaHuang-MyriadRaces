@@ -1,5 +1,5 @@
 [
-  {"id":-1300004000,"key":"mr_web_btn","en":"Website","ch":"网站","tc":"網站","kr":"웹사이트"},
+  {"id":-1300004000,"key":"mr_web_btn","en":"Connect","ch":"连接","tc":"連接","kr":"연결"},
   {"id":-1300004002,"key":"mr_web_title","en":"Myriad Races - website","ch":"万族 - 网站","tc":"萬族 - 網站","kr":"만족 - 웹사이트"},
   {"id":-1300004004,"key":"mr_web_intro","en":"Your character on the Fouru website: its race, realm and progress journal (never the save file). It is sent with your Fouru account: the first time you press \"Sync now\", your browser opens to link it.","ch":"你在 Fouru 网站上的角色：种族、境界与修行日志（绝不上传存档）。使用你的 Fouru 账号发送：第一次按“立即同步”时，浏览器会打开以链接账号。","tc":"你在 Fouru 網站上的角色：種族、境界與修行日誌（絕不上傳存檔）。使用你的 Fouru 帳號傳送：第一次按「立即同步」時，瀏覽器會打開以連結帳號。","kr":"Fouru 웹사이트의 내 캐릭터: 종족, 경지, 수행 일지 (세이브 파일은 절대 보내지 않음). Fouru 계정으로 보냅니다: 처음 \"지금 동기화\"를 누르면 브라우저가 열려 계정을 연결합니다."},
   {"id":-1300004010,"key":"mr_web_character","en":"Character {0} ({1}), {2} journal entries waiting","ch":"角色{0}（{1}），{2}条日志待同步","tc":"角色{0}（{1}），{2}條日誌待同步","kr":"캐릭터 {0} ({1}), 대기 중인 일지 {2}개"},

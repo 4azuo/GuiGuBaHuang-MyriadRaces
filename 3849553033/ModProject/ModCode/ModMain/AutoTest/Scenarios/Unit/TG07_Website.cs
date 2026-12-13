@@ -33,6 +33,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
             private readonly TcpListener _listener = new TcpListener(IPAddress.Loopback, 0);
             private readonly Queue<(int status, string body)> _answers;
             public readonly List<(string path, string auth, string body, string mod)> Requests = new List<(string, string, string, string)>();
+            /// <summary>The method and the body length of each request (same order as Requests).</summary>
+            public readonly List<(string method, int length, string type)> Raw = new List<(string, int, string)>();
             public int Port => ((IPEndPoint)_listener.LocalEndpoint).Port;
 
             public FakeSite(IEnumerable<(int, string)> answers)
@@ -63,6 +65,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                             lock (Requests)
                             {
                                 Requests.Add((path, Header("Authorization"), Encoding.UTF8.GetString(body), Header("X-Fouru-Mod")));
+                                Raw.Add((lines[0].Split(' ').FirstOrDefault(), body.Length, Header("Content-Type")));
                                 a = _answers.Count > 0 ? _answers.Dequeue() : (500, "{}");
                             }
                             var bytes = Encoding.UTF8.GetBytes(a.json);
@@ -148,7 +151,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(WebsiteEvent.Window != null && !WebsiteEvent.Window.Items.OfType<ModLib.Object.UIItemButton>()
                         .Any(x => x.ButtonLabel?.text == FouruWebsite.Account.DisplayName()), "no button to a window describing the website (linked straight in the browser by Sync now)");
                     c.Snap("website-window");
-                    g.ui.CloseUI(UIType.TextInfoLong);
+                    g.ui.CloseUI(UIType.TextInfo);
                 })
                 .Step("open the Fouru website window", c =>
                 {
@@ -244,9 +247,80 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.AssertEqual("n-year", WebsiteEvent.Instance.Journal.Nonce, "its nonce kept");
                     c.Assert(!g.ui.HasUI(UIType.TextInfo), "silent: no message for a yearly sync that worked");
                 })
+                .Step("the state of the character", c =>
+                {
+                    var st = WebsiteEvent.StateOf(Player, true);
+                    if (!c.Assert(st != null, "the state is read")) return;
+                    c.Info($"stones {st.Stones}, age {st.Age}/{st.Lifespan}, sect {st.Sect?.Name} {st.Sect?.Position}, stats {st.Stats.Count}, luck {st.Luck.Count}, equipment {st.Equipment.Count}, skills {st.Skills.Count}, bag {st.Bag.Count}");
+                    c.Assert(st.Stones >= 0 && st.Age > 0 && st.Lifespan >= st.Age, "stones, age and lifespan");
+                    c.Assert(st.Stats.Count >= 20 && st.Stats.Any(x => x.Key == "hp" && x.Max > 0 && !string.IsNullOrEmpty(x.Name)), "the stats of the character window with their names");
+                    c.Assert(st.Skills.Count > 0 && st.Skills.All(x => !string.IsNullOrEmpty(x.Name) && x.Kind != null), $"the skills with a name and a kind ({string.Join(", ", st.Skills.Take(4).Select(x => x.Name + " " + x.Kind))})");
+                    c.Assert(st.Bag.Count > 0 && st.Bag.All(x => x.Count > 0 && !string.IsNullOrEmpty(x.Name)), $"the bag ({string.Join(", ", st.Bag.Take(4).Select(x => x.Name + " x" + x.Count))})");
+                    var site = (FakeSite)c.Bag["site2"];
+                    string body;
+                    lock (site.Requests) body = site.Requests.FirstOrDefault().body;
+                    var sent = CharacterCode.Decode(CodeOf(body));
+                    c.Assert(sent?.State != null && sent.State.Stats.Count == st.Stats.Count, "the yearly sync sent the state with the code");
+                })
+                .Step("the portrait drawn", c =>
+                {
+                    c.Bag.Remove("png");
+                    PortraitCapture.Capture(Player, png => c.Bag["png"] = png ?? new byte[0]);
+                })
+                .Wait("portrait read", c => c.Bag.ContainsKey("png"), 10000)
+                .Step("the portrait", c =>
+                {
+                    var png = (byte[])c.Bag["png"];
+                    c.Assert(png.Length > 0 && png.Length <= PortraitCapture.MAX_BYTES, $"a PNG of at most 128 KiB ({png.Length / 1024} KiB)");
+                    var file = Path.Combine(Path.GetTempPath(), "mr_portrait_test.png");
+                    try { File.WriteAllBytes(file, png); c.Info($"written to {file}"); } catch (Exception ex) { c.Info(ex.Message); }
+                })
+                .Step("the portrait sent", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    c.Bag["webId"] = ev.WebsiteId;
+                    c.Bag["portraitHash"] = ev.PortraitHash;
+                    ev.PortraitHash = null;
+                    WebsiteEvent.LastPortrait = null;
+                    var site = new FakeSite(new[]
+                    {
+                        (200, $"{{\"id\":42,\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-portrait\",\"url\":\"http://127.0.0.1/tol/characters/view?id=42\",\"verified\":false}}"),
+                        (200, "{\"url\":\"http://127.0.0.1/portraits/42.png\"}"),
+                    });
+                    c.Bag["site3"] = site;
+                    FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
+                    c.Assert(ev.Sync(true), "a sync to a website that gives the id");
+                })
+                .Wait("portrait answered", c => WebsiteEvent.LastPortrait != null, 20000)
+                .Step("the portrait on the website", c =>
+                {
+                    var site = (FakeSite)c.Bag["site3"];
+                    List<(string method, int length, string type)> raw;
+                    List<(string path, string auth, string body, string mod)> reqs;
+                    lock (site.Requests) { raw = site.Raw.ToList(); reqs = site.Requests.ToList(); }
+                    c.AssertEqual("42", WebsiteEvent.Instance.WebsiteId, "the id of the character kept");
+                    c.AssertEqual("sent", WebsiteEvent.LastPortrait, "the portrait sent");
+                    c.Assert(raw.Count == 2 && raw[1].method == "PUT" && reqs[1].path == "/api/integrate/tol/v1/characters/42/portrait", $"PUT /api/integrate/tol/v1/characters/42/portrait ({string.Join(" | ", raw.Select(x => x.method))} {reqs.LastOrDefault().path})");
+                    c.Assert(raw.Count == 2 && raw[1].type == "image/png" && raw[1].length > 0 && raw[1].length <= PortraitCapture.MAX_BYTES, $"an image/png of {(raw.Count == 2 ? raw[1].length / 1024 : 0)} KiB");
+                    c.Assert(!string.IsNullOrEmpty(WebsiteEvent.Instance.PortraitHash), "its hash kept");
+                    WebsiteEvent.LastPortrait = null;
+                    WebsiteEvent.Instance.SendPortrait();
+                })
+                .Wait("the same portrait", c => WebsiteEvent.LastPortrait != null, 10000)
+                .Step("not sent twice", c =>
+                {
+                    var site = (FakeSite)c.Bag["site3"];
+                    int n;
+                    lock (site.Requests) n = site.Requests.Count;
+                    c.AssertEqual("same", WebsiteEvent.LastPortrait, "the same portrait not sent again");
+                    c.AssertEqual(2, n, "no new request");
+                })
                 .Step("restore", c =>
                 {
                     if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
+                    if (c.Bag.TryGetValue("site3", out var site3)) ((FakeSite)site3).Dispose();
+                    if (c.Bag.ContainsKey("webId")) WebsiteEvent.Instance.WebsiteId = (string)c.Bag["webId"];
+                    if (c.Bag.ContainsKey("portraitHash")) WebsiteEvent.Instance.PortraitHash = (string)c.Bag["portraitHash"];
                     if (c.Bag.TryGetValue("site2", out var site2)) ((FakeSite)site2).Dispose();
                     if (c.Bag.TryGetValue("yearly", out var yearly)) WebsiteEvent.Options.YearlySync = (bool)yearly;
                     FouruWebsite.Account.ClearTestSession();
