@@ -15,12 +15,6 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   viewer, upload them with `SteamImg/Preview.png` in the mod editor.
 - GitHub repository `4azuo/GuiGuBaHuang-MyriadRaces`: public (done); its release variables (Nexus Mods, optional).
 
-## Dao of Creation
-
-- DocApi: give a martial art **from a design** (a `DOC1:` code) to a unit: needed only for the in-game download of the
-  website library (the mod gives no race art). In the Dao of Creation repository first (the next `DocApi.VERSION`: 5, DocApi 4 is `IsSummoning`), then
-  `DOC_API_REQUIRED_VERSION` here.
-
 ## Phase 1 (mod)
 
 - Races: done (`RaceEvent`; layers A to D of [00-Ideas.md](00-Ideas.md) section 4). Taoist required: the title screen
@@ -73,5 +67,8 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Done (2026-12-13): the bosses in the journal (kind `boss`, the first kill of each), the yearly sync (option
   `Website.YearlySync`, off by default, linked in the browser when turned on). The website shows the `boss` entries on the
   character page (FPage side).
+- Done (2026-12-13): the state of the character with its code (stones, age, sect, stats, luck, equipment, skills, bag),
+  its portrait (PNG after a sync that gives the id) and the icons of its items and skills (once for the whole website).
+  They reach fpage.site once its new server is deployed (the old one ignores them).
 - Later in the journal: awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the achievements
   (phase 4). The upload / download of library arts is a feature of Dao of Creation (its repository, 2026-12-13).
