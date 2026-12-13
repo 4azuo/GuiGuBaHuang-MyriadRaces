@@ -83,6 +83,9 @@ namespace MOD_tzPClH.Mod
             });
         }
 
+        //the state of the sync on its way (its icons asked after it)
+        private static CharacterState _lastState;
+
         //the sync on its way sends the bag (false: sent again without it, the code was too big)
         private static bool _withBag = true;
 
@@ -277,7 +280,9 @@ namespace MOD_tzPClH.Mod
             if (Syncing || !FouruWebsite.Account.CanSync) return false;
             _silent = silent;
             _withBag = withBag;
-            var code = MakeCode(withBag).Encode();
+            var made = MakeCode(withBag);
+            _lastState = made.State;
+            var code = made.Encode();
             LastCode = code;
             Syncing = true;
             DebugHelper.WriteLine($"MyriadRaces-Website: sync to {FouruWebsite.Account.BaseUrl()}/{SYNC_PATH} ({Journal.Pending().Count} entries)");
@@ -295,6 +300,7 @@ namespace MOD_tzPClH.Mod
         public override void OnTimeUpdate200ms()
         {
             base.OnTimeUpdate200ms();
+            IconUpload.Tick();
             var p = _portraitArrived;
             if (p != null)
             {
@@ -321,8 +327,12 @@ namespace MOD_tzPClH.Mod
                 Url = a.Url;
                 Verified = a.Verified;
                 if (!string.IsNullOrEmpty(a.Id)) WebsiteId = a.Id;
-                // a newer website (it gives the id): the portrait when it changed
-                if (!string.IsNullOrEmpty(a.Id)) SendPortrait();
+                // a newer website (it gives the id): the portrait when it changed, the icons it lacks
+                if (!string.IsNullOrEmpty(a.Id))
+                {
+                    SendPortrait();
+                    IconUpload.Start(_lastState, WEBSITE_CLIENT);
+                }
             }
             else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync(_silent, _withBag)) return;
             // an older website takes codes of 64 KiB only: sent again at once without the bag

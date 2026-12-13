@@ -62,22 +62,23 @@ namespace MOD_tzPClH.Helper
             if (tex == null) return null;
             foreach (var (w, h) in SIZES)
             {
-                var png = PngWriter.Encode(PngWriter.FlipRows(Pixels(tex, w, h), w, h), w, h);
+                var png = PngWriter.Encode(PngWriter.FlipRows(Pixels(tex, w, h, new Vector2(CROP, CROP), new Vector2(CROP_X, CROP_Y)), w, h), w, h);
                 DebugHelper.WriteLine($"MyriadRaces-Portrait: {w} x {h}: {png.Length / 1024} KiB");
                 if (png.Length <= MAX_BYTES) return png;
             }
             return null;
         }
 
-        //the RGBA pixels of a texture scaled to w x h (rows from the bottom, as Unity reads them)
-        private static byte[] Pixels(Texture tex, int w, int h)
+        /// <summary>The RGBA pixels of a part of a texture (UV <paramref name="scale"/> and <paramref name="offset"/>, from the
+        /// bottom left) scaled to w x h (rows from the bottom, as Unity reads them). Also the icons (IconUpload).</summary>
+        public static byte[] Pixels(Texture tex, int w, int h, Vector2 scale, Vector2 offset)
         {
             var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32);
             var prev = RenderTexture.active;
             try
             {
                 // the part of the drawing with the art, scaled to the portrait
-                Graphics.Blit(tex, rt, new Vector2(CROP, CROP), new Vector2(CROP_X, CROP_Y));
+                Graphics.Blit(tex, rt, scale, offset);
                 RenderTexture.active = rt;
                 var t2 = new Texture2D(w, h, TextureFormat.RGBA32, false);
                 t2.ReadPixels(new Rect(0, 0, w, h), 0, 0);

@@ -113,3 +113,10 @@ Portrait: when a sync answer gives the `id` of the character (a newer website), 
 art, `Helper/PortraitCapture.cs`, cropped to the figure, PNG 256 x 320, 4:5, about 30 KiB, at most 128 KiB) and sent
 `PUT tol/v1/characters/{id}/portrait` (`image/png`, the same token, `WebAccount.CallBytes`) when its hash changed since the
 last one the website took (`PortraitHash` of the save). Silent: a failure is only logged.
+
+Icons (one shared icon per game id for the whole website): after that sync, `POST tol/v1/icons/missing {item, skill,
+luck}` (the ids of the state's equipment and bag, skills; at most 2000) asks which ones it lacks, then the missing ones
+are drawn from the game's own sprites (an item: the icon the game draws for it, `UIIconTool.CreatePropsIcon`, its sprite
+named by the item's config; a skill: `SpriteTool.GetMartialPropIcon`), PNG 64 x 64 at most 12 KiB, and sent by 50
+(`POST tol/v1/icons {icons: [{Kind, Id, Data}]}`), at most 4 calls a sync (the rest goes with the next sync). The luck has
+no icon in the game (a coloured label): none sent. `Helper/IconUpload.cs`; silent, an older website (404): nothing.

@@ -91,5 +91,20 @@ namespace UnitTests.MyriadRaces
             Check.Eq(16, PngWriter.HashOf(png).Length, "a 16-character hash");
             Check.True(PngWriter.HashOf(png) != PngWriter.HashOf(PngWriter.Encode(flipped, w, h)), "another image, another hash");
         }
+
+        [TestMethod, Description("IconUpload.IdsOf: the ids to ask about: items (equipment and bag) and skills once each, valid ids only, no luck")]
+        public void Icons_IdsOf()
+        {
+            var s = new CharacterState();
+            s.Equipment.Add(new CharacterState.Item { Id = "10", Name = "a" });
+            s.Bag.Add(new CharacterState.BagItem { Id = "10", Name = "a", Count = 2 });
+            s.Bag.Add(new CharacterState.BagItem { Id = "bad id!", Name = "b", Count = 1 });
+            s.Skills.Add(new CharacterState.Skill { Id = "301", Name = "c" });
+            s.Luck.Add(new CharacterState.LuckItem { Id = "5", Name = "d" });
+            var ids = MOD_tzPClH.Helper.IconUpload.IdsOf(s);
+            Check.Eq("10", string.Join(",", ids["item"]), "an item once, the bad id dropped");
+            Check.Eq("301", string.Join(",", ids["skill"]), "the skill");
+            Check.Eq(0, ids["luck"].Count, "no luck icon (a coloured label in the game)");
+        }
     }
 }

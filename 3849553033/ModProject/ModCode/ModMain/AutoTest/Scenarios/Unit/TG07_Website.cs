@@ -37,6 +37,11 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
             public readonly List<(string method, int length, string type)> Raw = new List<(string, int, string)>();
             public int Port => ((IPEndPoint)_listener.LocalEndpoint).Port;
 
+            /// <summary>Answers by the path of the request (null: the queue of answers).</summary>
+            private readonly Func<string, (int, string)> _route;
+
+            public FakeSite(Func<string, (int, string)> route) : this(new (int, string)[0]) { _route = route; }
+
             public FakeSite(IEnumerable<(int, string)> answers)
             {
                 _answers = new Queue<(int, string)>(answers);
@@ -66,7 +71,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                             {
                                 Requests.Add((path, Header("Authorization"), Encoding.UTF8.GetString(body), Header("X-Fouru-Mod")));
                                 Raw.Add((lines[0].Split(' ').FirstOrDefault(), body.Length, Header("Content-Type")));
-                                a = _answers.Count > 0 ? _answers.Dequeue() : (500, "{}");
+                                a = _route != null ? _route(path) : _answers.Count > 0 ? _answers.Dequeue() : (500, "{}");
                             }
                             var bytes = Encoding.UTF8.GetBytes(a.json);
                             var resp = Encoding.ASCII.GetBytes($"HTTP/1.1 {a.status} X\r\nContent-Type: application/json\r\nContent-Length: {bytes.Length}\r\nConnection: close\r\n\r\n");
@@ -282,11 +287,19 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Bag["portraitHash"] = ev.PortraitHash;
                     ev.PortraitHash = null;
                     WebsiteEvent.LastPortrait = null;
-                    var site = new FakeSite(new[]
-                    {
-                        (200, $"{{\"id\":42,\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-portrait\",\"url\":\"http://127.0.0.1/tol/characters/view?id=42\",\"verified\":false}}"),
-                        (200, "{\"url\":\"http://127.0.0.1/portraits/42.png\"}"),
-                    });
+                    // the icons it lacks: the first item of the bag and the first skill of the state
+                    var st = WebsiteEvent.StateOf(Player, true);
+                    var item = st?.Bag.FirstOrDefault()?.Id ?? "0";
+                    var skill = st?.Skills.FirstOrDefault()?.Id ?? "0";
+                    c.Bag["iconIds"] = (item, skill);
+                    var acked = ev.Journal.LastSeq;
+                    var site = new FakeSite(path =>
+                        path.EndsWith("/characters/sync") ? (200, $"{{\"id\":42,\"acked\":{acked},\"nonce\":\"n-portrait\",\"url\":\"http://127.0.0.1/tol/characters/view?id=42\",\"verified\":false}}")
+                        : path.EndsWith("/portrait") ? (200, "{\"url\":\"http://127.0.0.1/portraits/42.png\"}")
+                        : path.EndsWith("/icons/missing") ? (200, $"{{\"missing\":{{\"item\":[\"{item}\"],\"skill\":[\"{skill}\"],\"luck\":[]}}}}")
+                        : path.EndsWith("/icons") ? (200, "{\"stored\":2,\"kept\":0,\"refused\":[]}")
+                        : (404, "{}"));
+                    IconUpload.Last = null;
                     c.Bag["site3"] = site;
                     FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
                     c.Assert(ev.Sync(true), "a sync to a website that gives the id");
@@ -300,8 +313,9 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     lock (site.Requests) { raw = site.Raw.ToList(); reqs = site.Requests.ToList(); }
                     c.AssertEqual("42", WebsiteEvent.Instance.WebsiteId, "the id of the character kept");
                     c.AssertEqual("sent", WebsiteEvent.LastPortrait, "the portrait sent");
-                    c.Assert(raw.Count == 2 && raw[1].method == "PUT" && reqs[1].path == "/api/integrate/tol/v1/characters/42/portrait", $"PUT /api/integrate/tol/v1/characters/42/portrait ({string.Join(" | ", raw.Select(x => x.method))} {reqs.LastOrDefault().path})");
-                    c.Assert(raw.Count == 2 && raw[1].type == "image/png" && raw[1].length > 0 && raw[1].length <= PortraitCapture.MAX_BYTES, $"an image/png of {(raw.Count == 2 ? raw[1].length / 1024 : 0)} KiB");
+                    var put = Enumerable.Range(0, raw.Count).FirstOrDefault(k => reqs[k].path.EndsWith("/portrait"));
+                    c.Assert(raw.Count >= 2 && raw[put].method == "PUT" && reqs[put].path == "/api/integrate/tol/v1/characters/42/portrait", $"PUT /api/integrate/tol/v1/characters/42/portrait ({string.Join(" | ", reqs.Select(x => x.path))})");
+                    c.Assert(raw.Count >= 2 && raw[put].type == "image/png" && raw[put].length > 0 && raw[put].length <= PortraitCapture.MAX_BYTES, $"an image/png of {raw[put].length / 1024} KiB");
                     c.Assert(!string.IsNullOrEmpty(WebsiteEvent.Instance.PortraitHash), "its hash kept");
                     WebsiteEvent.LastPortrait = null;
                     WebsiteEvent.Instance.SendPortrait();
@@ -311,9 +325,32 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 {
                     var site = (FakeSite)c.Bag["site3"];
                     int n;
-                    lock (site.Requests) n = site.Requests.Count;
+                    lock (site.Requests) n = site.Requests.Count(x => x.path.EndsWith("/portrait"));
                     c.AssertEqual("same", WebsiteEvent.LastPortrait, "the same portrait not sent again");
-                    c.AssertEqual(2, n, "no new request");
+                    c.AssertEqual(1, n, "no new portrait request");
+                })
+                .Wait("icons sent", c => IconUpload.Last != null, 15000)
+                .Step("the icons", c =>
+                {
+                    var site = (FakeSite)c.Bag["site3"];
+                    List<(string path, string auth, string body, string mod)> reqs;
+                    lock (site.Requests) reqs = site.Requests.ToList();
+                    var (item, skill) = ((string, string))c.Bag["iconIds"];
+                    var ask = reqs.FirstOrDefault(x => x.path.EndsWith("/icons/missing"));
+                    c.Assert(ask.body != null && ask.body.Contains("\"" + item + "\"") && ask.body.Contains("\"skill\""), $"the website asked which icons it lacks ({(ask.body ?? "").Length} chars)");
+                    var sent = reqs.FirstOrDefault(x => x.path.EndsWith("/icons"));
+                    var icons = sent.body == null ? null : Newtonsoft.Json.Linq.JObject.Parse(sent.body)["icons"] as Newtonsoft.Json.Linq.JArray;
+                    c.Info($"icons: {IconUpload.Last}; {string.Join(", ", (icons ?? new Newtonsoft.Json.Linq.JArray()).Select(x => (string)x["Kind"] + " " + (string)x["Id"] + " " + ((string)x["Data"]).Length))}");
+                    c.Assert(icons != null && icons.Count > 0 && icons.Count <= 2, "only the missing icons sent");
+                    var ok = icons != null && icons.All(x => { var png = Convert.FromBase64String((string)x["Data"]); return png.Length > 8 && png.Length <= IconUpload.MAX_BYTES && png[1] == 0x50; });
+                    c.Assert(ok, "each a PNG of at most 12 KiB");
+                    c.Assert(icons != null && icons.Any(x => (string)x["Kind"] == "item") && icons.Any(x => (string)x["Kind"] == "skill"), "an item icon and a skill icon");
+                    foreach (var x in icons ?? new Newtonsoft.Json.Linq.JArray())
+                    {
+                        var file = Path.Combine(Path.GetTempPath(), "mr_icon_" + (string)x["Kind"] + ".png");
+                        try { File.WriteAllBytes(file, Convert.FromBase64String((string)x["Data"])); c.Info($"written to {file}"); } catch (Exception ex) { c.Info(ex.Message); }
+                    }
+                    c.Assert(IconUpload.Last != null && IconUpload.Last.StartsWith("sent"), $"stored by the website ({IconUpload.Last})");
                 })
                 .Step("restore", c =>
                 {

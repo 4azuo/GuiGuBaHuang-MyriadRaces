@@ -41,6 +41,7 @@
     <Compile Include="Helper\FouruWebsite.cs" />
     <Compile Include="Helper\CharacterStateReader.cs" />
     <Compile Include="Helper\PortraitCapture.cs" />
+    <Compile Include="Helper\IconUpload.cs" />
     <Compile Include="Helper\PolicyHelper.cs" />
     <Compile Include="Object\WorldPolicies.cs" />
     <Compile Include="Helper\RelationHelper.cs" />

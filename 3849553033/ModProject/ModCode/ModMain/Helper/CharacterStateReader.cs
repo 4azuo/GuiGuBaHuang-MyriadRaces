@@ -54,6 +54,9 @@ namespace MOD_tzPClH.Helper
         /// <summary>The game's texts of the posts of a sect, by SchoolPostType (1 sect leader .. 6 outer disciple).</summary>
         private static readonly string[] POSTS = { null, "schoolPostName1", "schoolPostName2", "schoolPostName3", "schoolPostName4", "schoolPostName5", "schoolPostName6", "schoolPostName7" };
 
+        /// <summary>The skills of the last state read: their id -> what draws their icon (base id, martial type, grade).</summary>
+        public static Dictionary<string, (int BaseId, int Type, int Level)> LastSkillIcons { get; } = new Dictionary<string, (int, int, int)>();
+
         /// <summary>The state of a unit now (null: no unit).</summary>
         public static CharacterState Read(WorldUnitBase w)
         {
@@ -101,12 +104,14 @@ namespace MOD_tzPClH.Helper
             });
             Part("skills", () =>
             {
+                LastSkillIcons.Clear();
                 foreach (var kv in w.GetActionMartials())
                 {
                     var data = kv.Value?.data;
                     var martial = data?.To<DataProps.MartialData>();
                     var info = martial?.martialInfo;
                     if (martial == null || info == null) continue;
+                    LastSkillIcons[martial.baseID.ToString()] = (martial.baseID, (int)martial.martialType, info.grade);
                     s.Skills.Add(new CharacterState.Skill
                     {
                         Id = martial.baseID.ToString(),
