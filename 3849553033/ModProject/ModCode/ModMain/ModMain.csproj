@@ -49,6 +49,7 @@
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.cs" />
+    <Compile Include="Mod\RaceAchievementEvent.cs" />
     <Compile Include="Mod\RaceConflictEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.Duel.cs" />
     <Compile Include="Mod\RaceSocietyEvent.Towns.cs" />
@@ -56,6 +57,7 @@
     <Compile Include="Mod\RaceSocietyPatches.cs" />
     <Compile Include="Object\RaceConfigs.cs" />
     <Compile Include="Object\RaceSociety.cs" />
+    <Compile Include="Object\RaceAchievements.cs" />
     <Compile Include="Object\RaceConflicts.cs" />
     <Compile Include="Object\CharacterCode.cs" />
     <Compile Include="Object\CharacterState.cs" />
@@ -76,6 +78,7 @@
     <Compile Include="AutoTest\Scenarios\Unit\TG07_Website.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG09_Policies.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG10_RaceConflicts.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG11_Achievements.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

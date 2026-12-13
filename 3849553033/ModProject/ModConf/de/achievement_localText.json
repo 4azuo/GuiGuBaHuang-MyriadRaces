@@ -1,0 +1,207 @@
+[
+	{
+		"id": "-1300006000",
+		"key": "mr_ach_group_race",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300006001",
+		"key": "mr_ach_group_society",
+		"en|ch|tc|kr": "Myriad Races - Sekten und Duelle"
+	},
+	{
+		"id": "-1300006002",
+		"key": "mr_ach_group_conflict",
+		"en|ch|tc|kr": "Myriad Races - Konflikte"
+	},
+	{
+		"id": "-1300006003",
+		"key": "mr_ach_race_n",
+		"en|ch|tc|kr": "Aufstieg der {0}"
+	},
+	{
+		"id": "-1300006004",
+		"key": "mr_ach_race_c",
+		"en|ch|tc|kr": "Erreiche das Goldkern-Reich mit dem Volk {0}."
+	},
+	{
+		"id": "-1300006005",
+		"key": "mr_ach_race_all_n",
+		"en|ch|tc|kr": "Jede Blutlinie erhoben"
+	},
+	{
+		"id": "-1300006006",
+		"key": "mr_ach_race_all_c",
+		"en|ch|tc|kr": "Erhalte die Reich-Erfolge aller sechs Völker."
+	},
+	{
+		"id": "-1300006007",
+		"key": "mr_ach_race_peak_n",
+		"en|ch|tc|kr": "Gipfel der Völker"
+	},
+	{
+		"id": "-1300006008",
+		"key": "mr_ach_race_peak_c",
+		"en|ch|tc|kr": "Erreiche das Seelenformungs-Reich mit einem beliebigen Volk."
+	},
+	{
+		"id": "-1300006009",
+		"key": "mr_ach_duel_first_n",
+		"en|ch|tc|kr": "Erstes gewonnenes Duell"
+	},
+	{
+		"id": "-1300006010",
+		"key": "mr_ach_duel_first_c",
+		"en|ch|tc|kr": "Gewinne ein Duell gegen einen Rivalen eines feindlichen Volkes (oder einen, der dich überfiel)."
+	},
+	{
+		"id": "-1300006011",
+		"key": "mr_ach_duel_spare_n",
+		"en|ch|tc|kr": "Gnade"
+	},
+	{
+		"id": "-1300006012",
+		"key": "mr_ach_duel_spare_c",
+		"en|ch|tc|kr": "Verschone einen Rivalen, der im Duell aufgab."
+	},
+	{
+		"id": "-1300006013",
+		"key": "mr_ach_duel_death_n",
+		"en|ch|tc|kr": "Bis zum bitteren Ende"
+	},
+	{
+		"id": "-1300006014",
+		"key": "mr_ach_duel_death_c",
+		"en|ch|tc|kr": "Gewinne ein Duell auf Leben und Tod."
+	},
+	{
+		"id": "-1300006015",
+		"key": "mr_ach_duel_ten_n",
+		"en|ch|tc|kr": "Duellant"
+	},
+	{
+		"id": "-1300006016",
+		"key": "mr_ach_duel_ten_c",
+		"en|ch|tc|kr": "Gewinne {0} Duelle in einem Spielstand."
+	},
+	{
+		"id": "-1300006017",
+		"key": "mr_ach_sect_master_n",
+		"en|ch|tc|kr": "Meister einer geschlossenen Sekte"
+	},
+	{
+		"id": "-1300006018",
+		"key": "mr_ach_sect_master_c",
+		"en|ch|tc|kr": "Sei Meister einer Sekte, die nur dein Volk aufnimmt."
+	},
+	{
+		"id": "-1300006019",
+		"key": "mr_ach_sect_calm_n",
+		"en|ch|tc|kr": "Viele Völker, eine Sekte"
+	},
+	{
+		"id": "-1300006020",
+		"key": "mr_ach_sect_calm_c",
+		"en|ch|tc|kr": "Gehöre einer Sekte mit mindestens {0} Völkern an, deren Spannung {2} Jahre in Folge unter {1} bleibt."
+	},
+	{
+		"id": "-1300006021",
+		"key": "mr_ach_town_kin_n",
+		"en|ch|tc|kr": "Unter Verwandten"
+	},
+	{
+		"id": "-1300006022",
+		"key": "mr_ach_town_kin_c",
+		"en|ch|tc|kr": "Halte dich in einer Stadt auf, deren Herr deinem Volk angehört."
+	},
+	{
+		"id": "-1300006023",
+		"key": "mr_ach_ambush_won_n",
+		"en|ch|tc|kr": "Hinterhalt abgewehrt"
+	},
+	{
+		"id": "-1300006024",
+		"key": "mr_ach_ambush_won_c",
+		"en|ch|tc|kr": "Besiege einen Kultivator eines feindlichen Volkes, der dich überfiel."
+	},
+	{
+		"id": "-1300006025",
+		"key": "mr_ach_war_duel_n",
+		"en|ch|tc|kr": "Kriegsheld"
+	},
+	{
+		"id": "-1300006026",
+		"key": "mr_ach_war_duel_c",
+		"en|ch|tc|kr": "Gewinne ein Duell oder einen Hinterhalt gegen ein Volk im Krieg mit deinem."
+	},
+	{
+		"id": "-1300006027",
+		"key": "mr_ach_alliance_n",
+		"en|ch|tc|kr": "Verbündete Völker"
+	},
+	{
+		"id": "-1300006028",
+		"key": "mr_ach_alliance_c",
+		"en|ch|tc|kr": "Erlebe, wie dein Volk ein Bündnis mit einem anderen schließt."
+	},
+	{
+		"id": "-1300006029",
+		"key": "mr_ach_stat_SkillCD",
+		"en|ch|tc|kr": "Fertigkeits-Abklingzeit -{0}%"
+	},
+	{
+		"id": "-1300006030",
+		"key": "mr_ach_stat_ItemCD",
+		"en|ch|tc|kr": "Gegenstands-Abklingzeit -{0}%"
+	},
+	{
+		"id": "-1300006031",
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en|ch|tc|kr": "Max. Blockchance +{0}%"
+	},
+	{
+		"id": "-1300006032",
+		"key": "mr_ach_stat_EvadeChance",
+		"en|ch|tc|kr": "Ausweichchance +{0}%"
+	},
+	{
+		"id": "-1300006033",
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en|ch|tc|kr": "Max. Ausweichchance +{0}%"
+	},
+	{
+		"id": "-1300006034",
+		"key": "mr_ach_stat_SCritChance",
+		"en|ch|tc|kr": "Superkrit-Chance +{0}%"
+	},
+	{
+		"id": "-1300006035",
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en|ch|tc|kr": "Max. Superkrit-Chance +{0}%"
+	},
+	{
+		"id": "-1300006036",
+		"key": "mr_ach_stat_SCritDamage",
+		"en|ch|tc|kr": "Superkrit-Schaden +{0}"
+	},
+	{
+		"id": "-1300006037",
+		"key": "mr_ach_stat_StealHp",
+		"en|ch|tc|kr": "LP-Raub +{0}%"
+	},
+	{
+		"id": "-1300006038",
+		"key": "mr_ach_stat_Nullify",
+		"en|ch|tc|kr": "Aufheben +{0}"
+	},
+	{
+		"id": "-1300006039",
+		"key": "mr_ach_stat_intim",
+		"en|ch|tc|kr": "Zuneigungsrate +{0}%"
+	},
+	{
+		"id": "-1300006040",
+		"key": "mr_ach_unlocked",
+		"en|ch|tc|kr": "Erfolg: {0}"
+	}
+]

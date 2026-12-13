@@ -1,0 +1,330 @@
+[
+	{
+		"id": -1300006000,
+		"key": "mr_ach_group_race",
+		"en": "Myriad Races",
+		"ch": "万族",
+		"tc": "萬族",
+		"kr": "만족"
+	},
+	{
+		"id": -1300006001,
+		"key": "mr_ach_group_society",
+		"en": "Myriad Races - Sects and duels",
+		"ch": "万族 - 宗门与决斗",
+		"tc": "萬族 - 宗門與決鬥",
+		"kr": "만족 - 종문과 결투"
+	},
+	{
+		"id": -1300006002,
+		"key": "mr_ach_group_conflict",
+		"en": "Myriad Races - Conflicts",
+		"ch": "万族 - 种族冲突",
+		"tc": "萬族 - 種族衝突",
+		"kr": "만족 - 종족 분쟁"
+	},
+	{
+		"id": -1300006003,
+		"key": "mr_ach_race_n",
+		"en": "Rise of the {0}",
+		"ch": "{0}崛起",
+		"tc": "{0}崛起",
+		"kr": "{0}의 부상"
+	},
+	{
+		"id": -1300006004,
+		"key": "mr_ach_race_c",
+		"en": "Reach the Golden Core realm with the race {0}.",
+		"ch": "以{0}之身达到金丹境界。",
+		"tc": "以{0}之身達到金丹境界。",
+		"kr": "{0} 종족으로 금단 경지에 도달하십시오."
+	},
+	{
+		"id": -1300006005,
+		"key": "mr_ach_race_all_n",
+		"en": "Every Bloodline Risen",
+		"ch": "万血俱兴",
+		"tc": "萬血俱興",
+		"kr": "모든 혈통의 부상"
+	},
+	{
+		"id": -1300006006,
+		"key": "mr_ach_race_all_c",
+		"en": "Achieve the realm achievement of all six races.",
+		"ch": "完成全部六个种族的境界成就。",
+		"tc": "完成全部六個種族的境界成就。",
+		"kr": "여섯 종족의 경지 업적을 모두 달성하십시오."
+	},
+	{
+		"id": -1300006007,
+		"key": "mr_ach_race_peak_n",
+		"en": "Peak of the Races",
+		"ch": "万族之巅",
+		"tc": "萬族之巔",
+		"kr": "종족의 정점"
+	},
+	{
+		"id": -1300006008,
+		"key": "mr_ach_race_peak_c",
+		"en": "Reach the Soul Formation realm with any race.",
+		"ch": "以任意种族达到化神境界。",
+		"tc": "以任意種族達到化神境界。",
+		"kr": "어느 종족으로든 화신 경지에 도달하십시오."
+	},
+	{
+		"id": -1300006009,
+		"key": "mr_ach_duel_first_n",
+		"en": "First Duel Won",
+		"ch": "首胜决斗",
+		"tc": "首勝決鬥",
+		"kr": "첫 결투 승리"
+	},
+	{
+		"id": -1300006010,
+		"key": "mr_ach_duel_first_c",
+		"en": "Win a duel against a rival of a hostile race (or one who ambushed you).",
+		"ch": "在决斗中战胜敌对种族的对手（或伏击你的人）。",
+		"tc": "在決鬥中戰勝敵對種族的對手（或伏擊你的人）。",
+		"kr": "적대 종족의 라이벌(또는 당신을 기습한 자)과의 결투에서 승리하십시오."
+	},
+	{
+		"id": -1300006011,
+		"key": "mr_ach_duel_spare_n",
+		"en": "Mercy",
+		"ch": "手下留情",
+		"tc": "手下留情",
+		"kr": "자비"
+	},
+	{
+		"id": -1300006012,
+		"key": "mr_ach_duel_spare_c",
+		"en": "Spare a rival who yielded in a duel.",
+		"ch": "放过在决斗中认输的对手。",
+		"tc": "放過在決鬥中認輸的對手。",
+		"kr": "결투에서 항복한 라이벌을 살려 주십시오."
+	},
+	{
+		"id": -1300006013,
+		"key": "mr_ach_duel_death_n",
+		"en": "To the Bitter End",
+		"ch": "死战到底",
+		"tc": "死戰到底",
+		"kr": "최후까지"
+	},
+	{
+		"id": -1300006014,
+		"key": "mr_ach_duel_death_c",
+		"en": "Win a duel fought to the death.",
+		"ch": "赢下一场生死决斗。",
+		"tc": "贏下一場生死決鬥。",
+		"kr": "목숨을 건 결투에서 승리하십시오."
+	},
+	{
+		"id": -1300006015,
+		"key": "mr_ach_duel_ten_n",
+		"en": "Duelist",
+		"ch": "决斗高手",
+		"tc": "決鬥高手",
+		"kr": "결투가"
+	},
+	{
+		"id": -1300006016,
+		"key": "mr_ach_duel_ten_c",
+		"en": "Win {0} duels in one save.",
+		"ch": "在同一存档中赢得{0}场决斗。",
+		"tc": "在同一存檔中贏得{0}場決鬥。",
+		"kr": "한 저장에서 결투 {0}회 승리하십시오."
+	},
+	{
+		"id": -1300006017,
+		"key": "mr_ach_sect_master_n",
+		"en": "Master of a Closed Sect",
+		"ch": "封闭宗门之主",
+		"tc": "封閉宗門之主",
+		"kr": "폐쇄 종문의 주인"
+	},
+	{
+		"id": -1300006018,
+		"key": "mr_ach_sect_master_c",
+		"en": "Be the master of a sect closed to every race but yours.",
+		"ch": "成为只收你本族的宗门之主。",
+		"tc": "成為只收你本族的宗門之主。",
+		"kr": "당신의 종족만 받는 종문의 종주가 되십시오."
+	},
+	{
+		"id": -1300006019,
+		"key": "mr_ach_sect_calm_n",
+		"en": "Many Races, One Sect",
+		"ch": "万族同宗",
+		"tc": "萬族同宗",
+		"kr": "만족 한 종문"
+	},
+	{
+		"id": -1300006020,
+		"key": "mr_ach_sect_calm_c",
+		"en": "Belong to a sect of at least {0} races whose tension stays below {1} for {2} years in a row.",
+		"ch": "身处至少{0}个种族的宗门，且其紧张度连续{2}年低于{1}。",
+		"tc": "身處至少{0}個種族的宗門，且其緊張度連續{2}年低於{1}。",
+		"kr": "최소 {0}개 종족이 있는 종문에 속하고, 그 긴장도가 {2}년 연속 {1} 미만이어야 합니다."
+	},
+	{
+		"id": -1300006021,
+		"key": "mr_ach_town_kin_n",
+		"en": "Among Kin",
+		"ch": "族人之间",
+		"tc": "族人之間",
+		"kr": "동족 사이에서"
+	},
+	{
+		"id": -1300006022,
+		"key": "mr_ach_town_kin_c",
+		"en": "Stand in a town whose master is of your race.",
+		"ch": "身处城主与你同族的城镇。",
+		"tc": "身處城主與你同族的城鎮。",
+		"kr": "성주가 당신과 같은 종족인 마을에 머무르십시오."
+	},
+	{
+		"id": -1300006023,
+		"key": "mr_ach_ambush_won_n",
+		"en": "Ambush Repelled",
+		"ch": "击退伏击",
+		"tc": "擊退伏擊",
+		"kr": "기습 격퇴"
+	},
+	{
+		"id": -1300006024,
+		"key": "mr_ach_ambush_won_c",
+		"en": "Win against a cultivator of an enemy race who ambushed you.",
+		"ch": "战胜伏击你的敌对种族修士。",
+		"tc": "戰勝伏擊你的敵對種族修士。",
+		"kr": "당신을 기습한 적대 종족 수사에게 승리하십시오."
+	},
+	{
+		"id": -1300006025,
+		"key": "mr_ach_war_duel_n",
+		"en": "War Hero",
+		"ch": "战争英雄",
+		"tc": "戰爭英雄",
+		"kr": "전쟁 영웅"
+	},
+	{
+		"id": -1300006026,
+		"key": "mr_ach_war_duel_c",
+		"en": "Win a duel or an ambush against a race at war with yours.",
+		"ch": "在决斗或伏击中战胜与你本族交战的种族。",
+		"tc": "在決鬥或伏擊中戰勝與你本族交戰的種族。",
+		"kr": "당신의 종족과 전쟁 중인 종족에게 결투나 기습에서 승리하십시오."
+	},
+	{
+		"id": -1300006027,
+		"key": "mr_ach_alliance_n",
+		"en": "Allied Races",
+		"ch": "种族结盟",
+		"tc": "種族結盟",
+		"kr": "종족 동맹"
+	},
+	{
+		"id": -1300006028,
+		"key": "mr_ach_alliance_c",
+		"en": "See your race make an alliance with another.",
+		"ch": "见证你的种族与另一种族结盟。",
+		"tc": "見證你的種族與另一種族結盟。",
+		"kr": "당신의 종족이 다른 종족과 동맹을 맺는 것을 보십시오."
+	},
+	{
+		"id": -1300006029,
+		"key": "mr_ach_stat_SkillCD",
+		"en": "Skill cooldown reduction +{0}%",
+		"ch": "功法冷却缩减 +{0}%",
+		"tc": "功法冷卻縮減 +{0}%",
+		"kr": "공법 쿨타임 감소 +{0}%"
+	},
+	{
+		"id": -1300006030,
+		"key": "mr_ach_stat_ItemCD",
+		"en": "Item cooldown reduction +{0}%",
+		"ch": "道具冷却缩减 +{0}%",
+		"tc": "道具冷卻縮減 +{0}%",
+		"kr": "아이템 쿨타임 감소 +{0}%"
+	},
+	{
+		"id": -1300006031,
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en": "Max block chance +{0}%",
+		"ch": "最大格挡几率 +{0}%",
+		"tc": "最大格擋幾率 +{0}%",
+		"kr": "최대 막기 확률 +{0}%"
+	},
+	{
+		"id": -1300006032,
+		"key": "mr_ach_stat_EvadeChance",
+		"en": "Evade chance +{0}%",
+		"ch": "闪避几率 +{0}%",
+		"tc": "閃避幾率 +{0}%",
+		"kr": "회피 확률 +{0}%"
+	},
+	{
+		"id": -1300006033,
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en": "Max evade chance +{0}%",
+		"ch": "最大闪避几率 +{0}%",
+		"tc": "最大閃避幾率 +{0}%",
+		"kr": "최대 회피 확률 +{0}%"
+	},
+	{
+		"id": -1300006034,
+		"key": "mr_ach_stat_SCritChance",
+		"en": "Super crit chance +{0}%",
+		"ch": "超级暴击几率 +{0}%",
+		"tc": "超級暴擊幾率 +{0}%",
+		"kr": "슈퍼 치명타 확률 +{0}%"
+	},
+	{
+		"id": -1300006035,
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en": "Max super crit chance +{0}%",
+		"ch": "最大超级暴击几率 +{0}%",
+		"tc": "最大超級暴擊幾率 +{0}%",
+		"kr": "최대 슈퍼 치명타 확률 +{0}%"
+	},
+	{
+		"id": -1300006036,
+		"key": "mr_ach_stat_SCritDamage",
+		"en": "Super crit damage +{0}",
+		"ch": "超级暴击伤害 +{0}",
+		"tc": "超級暴擊傷害 +{0}",
+		"kr": "슈퍼 치명타 피해 +{0}"
+	},
+	{
+		"id": -1300006037,
+		"key": "mr_ach_stat_StealHp",
+		"en": "HP steal +{0}%",
+		"ch": "生命偷取 +{0}%",
+		"tc": "生命偷取 +{0}%",
+		"kr": "생명력 흡수 +{0}%"
+	},
+	{
+		"id": -1300006038,
+		"key": "mr_ach_stat_Nullify",
+		"en": "Nullify +{0}",
+		"ch": "抵消 +{0}",
+		"tc": "抵消 +{0}",
+		"kr": "무효화 +{0}"
+	},
+	{
+		"id": -1300006039,
+		"key": "mr_ach_stat_intim",
+		"en": "Intimacy rate +{0}%",
+		"ch": "好感获取 +{0}%",
+		"tc": "好感獲取 +{0}%",
+		"kr": "호감 획득 +{0}%"
+	},
+	{
+		"id": -1300006040,
+		"key": "mr_ach_unlocked",
+		"en": "Achievement: {0}",
+		"ch": "成就：{0}",
+		"tc": "成就：{0}",
+		"kr": "업적: {0}"
+	}
+]

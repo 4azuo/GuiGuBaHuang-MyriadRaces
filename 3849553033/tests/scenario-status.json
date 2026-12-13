@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-13T14:02:54",
+  "updatedAt": "2026-12-13T21:33:55",
   "counts": {
-    "OK": 10,
+    "OK": 12,
     "NG": 1,
-    "SKIP": 1,
+    "SKIP": 0,
     "NOT RUN": 0,
     "-": 1
   },
@@ -41,12 +41,27 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "SKIP",
-      "lastRun": "2026-12-13T14:02:54",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-135858",
+      "result": "OK",
+      "lastRun": "2026-12-13T21:33:55",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-212814-s2",
       "tester": "autotest",
       "note": null,
-      "checks": {}
+      "checks": {
+        "TP-01-01": "OK",
+        "TP-01-02": "OK",
+        "TP-01-03": "OK",
+        "TP-01-04": "OK",
+        "TP-01-05": "OK",
+        "TP-01-06": "OK",
+        "TP-01-07": "OK",
+        "TP-01-08": "OK",
+        "TP-01-09": "OK",
+        "TP-01-10": "OK",
+        "TP-01-11": "OK",
+        "TP-01-12": "OK",
+        "TP-01-13": "OK",
+        "TP-01-14": "OK"
+      }
     },
     {
       "id": "TG-01",
@@ -379,6 +394,46 @@
         "TG-10-10": "OK",
         "TG-10-11": "OK",
         "TG-10-12": "OK"
+      }
+    },
+    {
+      "id": "TG-11",
+      "kind": "auto",
+      "feature": "RaceAchievementEvent",
+      "title": "Achievements: declared, conditions, unlocked by a duel, what they give, the window",
+      "result": "OK",
+      "lastRun": "2026-12-13T21:33:55",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-212814-s2",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-11-01": "OK",
+        "TG-11-02": "OK",
+        "TG-11-03": "OK",
+        "TG-11-04": "OK",
+        "TG-11-05": "OK",
+        "TG-11-06": "OK",
+        "TG-11-07": "OK",
+        "TG-11-08": "OK",
+        "TG-11-09": "OK",
+        "TG-11-10": "OK",
+        "TG-11-11": "OK",
+        "TG-11-12": "OK",
+        "TG-11-13": "OK",
+        "TG-11-14": "OK",
+        "TG-11-15": "OK",
+        "TG-11-16": "OK",
+        "TG-11-17": "OK",
+        "TG-11-18": "OK",
+        "TG-11-19": "OK",
+        "TG-11-20": "OK",
+        "TG-11-21": "OK",
+        "TG-11-22": "OK",
+        "TG-11-23": "OK",
+        "TG-11-24": "OK",
+        "TG-11-25": "OK",
+        "TG-11-26": "OK",
+        "TG-11-27": "OK"
       }
     },
     {

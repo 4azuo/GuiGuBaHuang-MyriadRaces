@@ -1,0 +1,207 @@
+[
+	{
+		"id": "-1300006000",
+		"key": "mr_ach_group_race",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300006001",
+		"key": "mr_ach_group_society",
+		"en|ch|tc|kr": "Myriad Races - Sectes et duels"
+	},
+	{
+		"id": "-1300006002",
+		"key": "mr_ach_group_conflict",
+		"en|ch|tc|kr": "Myriad Races - Conflits"
+	},
+	{
+		"id": "-1300006003",
+		"key": "mr_ach_race_n",
+		"en|ch|tc|kr": "Essor des {0}"
+	},
+	{
+		"id": "-1300006004",
+		"key": "mr_ach_race_c",
+		"en|ch|tc|kr": "Atteignez le royaume du Noyau d'or avec la race {0}."
+	},
+	{
+		"id": "-1300006005",
+		"key": "mr_ach_race_all_n",
+		"en|ch|tc|kr": "Toutes les lignées élevées"
+	},
+	{
+		"id": "-1300006006",
+		"key": "mr_ach_race_all_c",
+		"en|ch|tc|kr": "Obtenez le succès de royaume des six races."
+	},
+	{
+		"id": "-1300006007",
+		"key": "mr_ach_race_peak_n",
+		"en|ch|tc|kr": "Sommet des races"
+	},
+	{
+		"id": "-1300006008",
+		"key": "mr_ach_race_peak_c",
+		"en|ch|tc|kr": "Atteignez le royaume de Formation de l'âme avec n'importe quelle race."
+	},
+	{
+		"id": "-1300006009",
+		"key": "mr_ach_duel_first_n",
+		"en|ch|tc|kr": "Premier duel gagné"
+	},
+	{
+		"id": "-1300006010",
+		"key": "mr_ach_duel_first_c",
+		"en|ch|tc|kr": "Gagnez un duel contre un rival d'une race hostile (ou qui vous a tendu une embuscade)."
+	},
+	{
+		"id": "-1300006011",
+		"key": "mr_ach_duel_spare_n",
+		"en|ch|tc|kr": "Clémence"
+	},
+	{
+		"id": "-1300006012",
+		"key": "mr_ach_duel_spare_c",
+		"en|ch|tc|kr": "Épargnez un rival qui s'est rendu en duel."
+	},
+	{
+		"id": "-1300006013",
+		"key": "mr_ach_duel_death_n",
+		"en|ch|tc|kr": "Jusqu'au bout"
+	},
+	{
+		"id": "-1300006014",
+		"key": "mr_ach_duel_death_c",
+		"en|ch|tc|kr": "Gagnez un duel à mort."
+	},
+	{
+		"id": "-1300006015",
+		"key": "mr_ach_duel_ten_n",
+		"en|ch|tc|kr": "Duelliste"
+	},
+	{
+		"id": "-1300006016",
+		"key": "mr_ach_duel_ten_c",
+		"en|ch|tc|kr": "Gagnez {0} duels dans une même partie."
+	},
+	{
+		"id": "-1300006017",
+		"key": "mr_ach_sect_master_n",
+		"en|ch|tc|kr": "Maître d'une secte fermée"
+	},
+	{
+		"id": "-1300006018",
+		"key": "mr_ach_sect_master_c",
+		"en|ch|tc|kr": "Soyez le maître d'une secte qui n'accepte que votre race."
+	},
+	{
+		"id": "-1300006019",
+		"key": "mr_ach_sect_calm_n",
+		"en|ch|tc|kr": "Plusieurs races, une secte"
+	},
+	{
+		"id": "-1300006020",
+		"key": "mr_ach_sect_calm_c",
+		"en|ch|tc|kr": "Appartenez à une secte d'au moins {0} races dont la tension reste sous {1} pendant {2} ans d'affilée."
+	},
+	{
+		"id": "-1300006021",
+		"key": "mr_ach_town_kin_n",
+		"en|ch|tc|kr": "Parmi les siens"
+	},
+	{
+		"id": "-1300006022",
+		"key": "mr_ach_town_kin_c",
+		"en|ch|tc|kr": "Trouvez-vous dans une ville dont le seigneur est de votre race."
+	},
+	{
+		"id": "-1300006023",
+		"key": "mr_ach_ambush_won_n",
+		"en|ch|tc|kr": "Embuscade repoussée"
+	},
+	{
+		"id": "-1300006024",
+		"key": "mr_ach_ambush_won_c",
+		"en|ch|tc|kr": "Battez un cultivateur d'une race ennemie qui vous a tendu une embuscade."
+	},
+	{
+		"id": "-1300006025",
+		"key": "mr_ach_war_duel_n",
+		"en|ch|tc|kr": "Héros de guerre"
+	},
+	{
+		"id": "-1300006026",
+		"key": "mr_ach_war_duel_c",
+		"en|ch|tc|kr": "Gagnez un duel ou une embuscade contre une race en guerre avec la vôtre."
+	},
+	{
+		"id": "-1300006027",
+		"key": "mr_ach_alliance_n",
+		"en|ch|tc|kr": "Races alliées"
+	},
+	{
+		"id": "-1300006028",
+		"key": "mr_ach_alliance_c",
+		"en|ch|tc|kr": "Voyez votre race s'allier à une autre."
+	},
+	{
+		"id": "-1300006029",
+		"key": "mr_ach_stat_SkillCD",
+		"en|ch|tc|kr": "Réduction du temps de recharge des techniques +{0}%"
+	},
+	{
+		"id": "-1300006030",
+		"key": "mr_ach_stat_ItemCD",
+		"en|ch|tc|kr": "Réduction du temps de recharge des objets +{0}%"
+	},
+	{
+		"id": "-1300006031",
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en|ch|tc|kr": "Chance de blocage max. +{0}%"
+	},
+	{
+		"id": "-1300006032",
+		"key": "mr_ach_stat_EvadeChance",
+		"en|ch|tc|kr": "Chance d'esquive +{0}%"
+	},
+	{
+		"id": "-1300006033",
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en|ch|tc|kr": "Chance d'esquive max. +{0}%"
+	},
+	{
+		"id": "-1300006034",
+		"key": "mr_ach_stat_SCritChance",
+		"en|ch|tc|kr": "Chance de super critique +{0}%"
+	},
+	{
+		"id": "-1300006035",
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en|ch|tc|kr": "Chance de super critique max. +{0}%"
+	},
+	{
+		"id": "-1300006036",
+		"key": "mr_ach_stat_SCritDamage",
+		"en|ch|tc|kr": "Dégâts de super critique +{0}"
+	},
+	{
+		"id": "-1300006037",
+		"key": "mr_ach_stat_StealHp",
+		"en|ch|tc|kr": "Vol de PV +{0}%"
+	},
+	{
+		"id": "-1300006038",
+		"key": "mr_ach_stat_Nullify",
+		"en|ch|tc|kr": "Annulation +{0}"
+	},
+	{
+		"id": "-1300006039",
+		"key": "mr_ach_stat_intim",
+		"en|ch|tc|kr": "Taux d'affinité +{0}%"
+	},
+	{
+		"id": "-1300006040",
+		"key": "mr_ach_unlocked",
+		"en|ch|tc|kr": "Succès : {0}"
+	}
+]

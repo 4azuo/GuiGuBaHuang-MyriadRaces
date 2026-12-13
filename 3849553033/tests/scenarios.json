@@ -262,6 +262,30 @@
       ]
     },
     {
+      "id": "TG-11",
+      "kind": "auto",
+      "feature": "RaceAchievementEvent",
+      "title": "Achievements: declared, conditions, unlocked by a duel, what they give, the window",
+      "description": "The achievements of Myriad Races (docs/MyriadRaces/09-Achievements.md) in the shared window of ModLib: every one declared with its texts and the page named Myriad Races; the conditions of the save (the race achievements by the realm, the calm years of a sect, the duels won); a duel won to the death in an ambush (the tenth) and a rival spared unlock theirs; what they give reaches the player (a special stat of Taoist through the provider of the races, the rate of intimacy) and stops when turned off in the save; the window on the page of Myriad Races. The achievements, the counts and the switches put back.",
+      "preconditions": "Test save loaded (map screen), NPCs with a race",
+      "steps": [
+        "Read the achievements of Myriad Races in ModLib; lock them for the test",
+        "Read the conditions; set the calm years and the duels won",
+        "A duel won to the death in an ambush, then a rival spared",
+        "Read the stats the player gets; turn two achievements off",
+        "Open the achievements window on the page of Myriad Races",
+        "Put the achievements, the counts and the switches back"
+      ],
+      "expected": [
+        "Every achievement declared, texts (not keys), the page named by the race group",
+        "The race achievement met by the realm; sect_calm at CALM_YEARS; duel_ten not yet",
+        "duel_first, duel_death, ambush_won, duel_ten, duel_spare achieved; the record names the player",
+        "SCritChance 0.5 x 7 and intimacy 4 % for the player only, seen by Taoist; gone when turned off",
+        "The window shows every card of Myriad Races",
+        "The achievements as before the test"
+      ]
+    },
+    {
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",

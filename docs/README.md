@@ -11,6 +11,7 @@
 | [MyriadRaces/06-Policies.md](MyriadRaces/06-Policies.md) | phase 2: the policies of the world voted on the website, applied by the mod every day |
 | [MyriadRaces/07-Race-Relations.md](MyriadRaces/07-Race-Relations.md) | phase 2: the relations of the races across the players' worlds (median on the website), a new save starts at them, an older one is pulled every month |
 | [MyriadRaces/08-Race-Conflicts.md](MyriadRaces/08-Race-Conflicts.md) | phase 1: feuds, wars and alliances between the races, the clashes of their NPCs, the ambush of the player, the towns |
+| [MyriadRaces/09-Achievements.md](MyriadRaces/09-Achievements.md) | phase 4: the achievements of Myriad Races in the shared window of ModLib, what they give |
 | [Known-Issues.md](Known-Issues.md) | known bugs |
 | [../INSTALLATION.md](../INSTALLATION.md) | setup of a development machine |
 

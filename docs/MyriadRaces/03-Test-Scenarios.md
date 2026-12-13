@@ -21,7 +21,7 @@ Automatic scenario code: `3849553033/ModProject/ModCode/ModMain/AutoTest/Scenari
 
 **Test data**: use a dedicated copy of a save (mid game, in or near a town, a few NPCs around, some items in storage). The scenarios call mod functions on it (most changes are reverted, NPC exp is not).
 
-## Automatic scenarios (12)
+## Automatic scenarios (13)
 
 Field `replaces`: former manual ids now covered by the scenario.
 
@@ -39,6 +39,7 @@ Field `replaces`: former manual ids now covered by the scenario.
 | TG-08 | Core | Myriad Races with its required mods only | Test save loaded (map screen), the game started with the required mods only | 1. No other mod; DocApi and TaoistApi at the required versions; every provider accepted; the player has a race (given one when a new save has none)<br>2. The events of Myriad Races loaded; the website window open<br>3. The month counter moves, the month ends, the player alive with the race | `Core/TG08_Standalone.cs` |
 | TG-09 | PolicyHelper | Policies of the world applied at a world load (a test copy, no website) | Test save loaded (map screen) | 1. races_configs.json read (dragons, starting relations)<br>2. The dragons' share doubled, the other races unchanged; every starting relation halved; demon|human halved then +5; the unknown key changes nothing<br>3. TensionGain doubled, ChallengeGrades x3 (an integer), ClosedShare held at 1, FrictionRate unchanged (wrong op)<br>4. The races of the world load follow the policies<br>5. The share of the dragons and the numbers of the sects of the configs (no policy applied)<br>6. Online again; with no kept policy the share of the dragons of the configs | `Unit/TG09_Policies.cs` |
 | TG-10 | RaceConflictEvent | Conflicts between races: war, clashes, prices, truce, alliance, ambush | Test save loaded (map screen), the player has a race | 1. A war of the pair; the news of the war in the events<br>2. 1..WarClashes clashes between NPCs of the two races; the price factor of the enemy race above 1<br>3. Peace; the relation lifted by WarTruce<br>4. An alliance; the price factor below 1; no clash<br>5. The ambush noted; its drama opens on the map<br>6. The world as before the test | `Unit/TG10_RaceConflicts.cs` |
+| TG-11 | RaceAchievementEvent | Achievements: declared, conditions, unlocked by a duel, what they give, the window | Test save loaded (map screen), NPCs with a race | 1. Every achievement declared, texts (not keys), the page named by the race group<br>2. The race achievement met by the realm; sect_calm at CALM_YEARS; duel_ten not yet<br>3. duel_first, duel_death, ambush_won, duel_ten, duel_spare achieved; the record names the player<br>4. SCritChance 0.5 x 7 and intimacy 4 % for the player only, seen by Taoist; gone when turned off<br>5. The window shows every card of Myriad Races<br>6. The achievements as before the test | `Unit/TG11_Achievements.cs` |
 
 ## Tools (run only when asked) (1)
 

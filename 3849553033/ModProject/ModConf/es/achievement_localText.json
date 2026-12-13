@@ -1,0 +1,207 @@
+[
+	{
+		"id": "-1300006000",
+		"key": "mr_ach_group_race",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300006001",
+		"key": "mr_ach_group_society",
+		"en|ch|tc|kr": "Myriad Races - Sectas y duelos"
+	},
+	{
+		"id": "-1300006002",
+		"key": "mr_ach_group_conflict",
+		"en|ch|tc|kr": "Myriad Races - Conflictos"
+	},
+	{
+		"id": "-1300006003",
+		"key": "mr_ach_race_n",
+		"en|ch|tc|kr": "Ascenso de los {0}"
+	},
+	{
+		"id": "-1300006004",
+		"key": "mr_ach_race_c",
+		"en|ch|tc|kr": "Alcanza el reino del Núcleo Dorado con la raza {0}."
+	},
+	{
+		"id": "-1300006005",
+		"key": "mr_ach_race_all_n",
+		"en|ch|tc|kr": "Todos los linajes alzados"
+	},
+	{
+		"id": "-1300006006",
+		"key": "mr_ach_race_all_c",
+		"en|ch|tc|kr": "Consigue el logro de reino de las seis razas."
+	},
+	{
+		"id": "-1300006007",
+		"key": "mr_ach_race_peak_n",
+		"en|ch|tc|kr": "Cima de las razas"
+	},
+	{
+		"id": "-1300006008",
+		"key": "mr_ach_race_peak_c",
+		"en|ch|tc|kr": "Alcanza el reino de Formación del Alma con cualquier raza."
+	},
+	{
+		"id": "-1300006009",
+		"key": "mr_ach_duel_first_n",
+		"en|ch|tc|kr": "Primer duelo ganado"
+	},
+	{
+		"id": "-1300006010",
+		"key": "mr_ach_duel_first_c",
+		"en|ch|tc|kr": "Gana un duelo contra un rival de una raza hostil (o uno que te emboscó)."
+	},
+	{
+		"id": "-1300006011",
+		"key": "mr_ach_duel_spare_n",
+		"en|ch|tc|kr": "Clemencia"
+	},
+	{
+		"id": "-1300006012",
+		"key": "mr_ach_duel_spare_c",
+		"en|ch|tc|kr": "Perdona a un rival que se rindió en un duelo."
+	},
+	{
+		"id": "-1300006013",
+		"key": "mr_ach_duel_death_n",
+		"en|ch|tc|kr": "Hasta el final"
+	},
+	{
+		"id": "-1300006014",
+		"key": "mr_ach_duel_death_c",
+		"en|ch|tc|kr": "Gana un duelo a muerte."
+	},
+	{
+		"id": "-1300006015",
+		"key": "mr_ach_duel_ten_n",
+		"en|ch|tc|kr": "Duelista"
+	},
+	{
+		"id": "-1300006016",
+		"key": "mr_ach_duel_ten_c",
+		"en|ch|tc|kr": "Gana {0} duelos en una partida."
+	},
+	{
+		"id": "-1300006017",
+		"key": "mr_ach_sect_master_n",
+		"en|ch|tc|kr": "Maestro de una secta cerrada"
+	},
+	{
+		"id": "-1300006018",
+		"key": "mr_ach_sect_master_c",
+		"en|ch|tc|kr": "Sé el maestro de una secta que solo acepta a tu raza."
+	},
+	{
+		"id": "-1300006019",
+		"key": "mr_ach_sect_calm_n",
+		"en|ch|tc|kr": "Muchas razas, una secta"
+	},
+	{
+		"id": "-1300006020",
+		"key": "mr_ach_sect_calm_c",
+		"en|ch|tc|kr": "Pertenece a una secta de al menos {0} razas cuya tensión se mantenga por debajo de {1} durante {2} años seguidos."
+	},
+	{
+		"id": "-1300006021",
+		"key": "mr_ach_town_kin_n",
+		"en|ch|tc|kr": "Entre los tuyos"
+	},
+	{
+		"id": "-1300006022",
+		"key": "mr_ach_town_kin_c",
+		"en|ch|tc|kr": "Encuéntrate en una ciudad cuyo señor sea de tu raza."
+	},
+	{
+		"id": "-1300006023",
+		"key": "mr_ach_ambush_won_n",
+		"en|ch|tc|kr": "Emboscada rechazada"
+	},
+	{
+		"id": "-1300006024",
+		"key": "mr_ach_ambush_won_c",
+		"en|ch|tc|kr": "Vence a un cultivador de una raza enemiga que te emboscó."
+	},
+	{
+		"id": "-1300006025",
+		"key": "mr_ach_war_duel_n",
+		"en|ch|tc|kr": "Héroe de guerra"
+	},
+	{
+		"id": "-1300006026",
+		"key": "mr_ach_war_duel_c",
+		"en|ch|tc|kr": "Gana un duelo o una emboscada contra una raza en guerra con la tuya."
+	},
+	{
+		"id": "-1300006027",
+		"key": "mr_ach_alliance_n",
+		"en|ch|tc|kr": "Razas aliadas"
+	},
+	{
+		"id": "-1300006028",
+		"key": "mr_ach_alliance_c",
+		"en|ch|tc|kr": "Ve a tu raza aliarse con otra."
+	},
+	{
+		"id": "-1300006029",
+		"key": "mr_ach_stat_SkillCD",
+		"en|ch|tc|kr": "Reducción de enfriamiento de técnicas +{0}%"
+	},
+	{
+		"id": "-1300006030",
+		"key": "mr_ach_stat_ItemCD",
+		"en|ch|tc|kr": "Reducción de enfriamiento de objetos +{0}%"
+	},
+	{
+		"id": "-1300006031",
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en|ch|tc|kr": "Prob. máx. de bloqueo +{0}%"
+	},
+	{
+		"id": "-1300006032",
+		"key": "mr_ach_stat_EvadeChance",
+		"en|ch|tc|kr": "Prob. de evasión +{0}%"
+	},
+	{
+		"id": "-1300006033",
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en|ch|tc|kr": "Prob. máx. de evasión +{0}%"
+	},
+	{
+		"id": "-1300006034",
+		"key": "mr_ach_stat_SCritChance",
+		"en|ch|tc|kr": "Prob. de supercrítico +{0}%"
+	},
+	{
+		"id": "-1300006035",
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en|ch|tc|kr": "Prob. máx. de supercrítico +{0}%"
+	},
+	{
+		"id": "-1300006036",
+		"key": "mr_ach_stat_SCritDamage",
+		"en|ch|tc|kr": "Daño supercrítico +{0}"
+	},
+	{
+		"id": "-1300006037",
+		"key": "mr_ach_stat_StealHp",
+		"en|ch|tc|kr": "Robo de vida +{0}%"
+	},
+	{
+		"id": "-1300006038",
+		"key": "mr_ach_stat_Nullify",
+		"en|ch|tc|kr": "Anular +{0}"
+	},
+	{
+		"id": "-1300006039",
+		"key": "mr_ach_stat_intim",
+		"en|ch|tc|kr": "Tasa de afinidad +{0}%"
+	},
+	{
+		"id": "-1300006040",
+		"key": "mr_ach_unlocked",
+		"en|ch|tc|kr": "Logro: {0}"
+	}
+]

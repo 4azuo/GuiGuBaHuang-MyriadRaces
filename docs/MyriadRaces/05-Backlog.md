@@ -31,11 +31,12 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   wars (truce), alliances, clashes of the NPCs, the towns, the ambush of the player, the news of the player's race. To
   check in play: how often feuds and wars start in a real world (the thresholds of `conflict_configs.json`), the ambush battles.
 
-## Phase 4 (achievements, after the mod is complete; decided 2026-12-09)
+## Phase 4 (achievements)
 
-- The achievements of Myriad Races in the shared window of ModLib 2.4.0 (`ModChild.DeclareAchievements`,
-  `AchievementHelper`; example: Taoist `Helper/TaoistOwnAchievements.cs`): ideas in [00-Ideas.md](00-Ideas.md) 7.1.
-  Starts when phase 1 (and the later ideas kept for the basic mod) is done.
+- Done (2026-12-13, `RaceAchievementEvent`, [09-Achievements.md](09-Achievements.md), TG-11): 18 achievements (races,
+  sects and duels, conflicts), each a small stat of Taoist or intimacy for the player. To check in play: how soon the
+  race and duel ones come, the values next to the stats of Taoist's own achievements. Later: the achievements of the
+  bloodlines, the race fortune and the factions when those exist.
 
 ## Later (ideas only, not before the basic mod is complete)
 

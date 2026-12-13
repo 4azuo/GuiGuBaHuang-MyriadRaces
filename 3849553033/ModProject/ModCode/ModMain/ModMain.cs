@@ -53,6 +53,10 @@ namespace MOD_tzPClH
             return $"{values.Count} ({ModOptionsHelper.ValuesFilePath(modId)})";
         }
 
+        /// <summary>The achievements of Myriad Races (phase 4: RaceAchievementEvent, ModLib AchievementHelper).</summary>
+        public override System.Collections.Generic.IEnumerable<ModLib.Object.AchievementDef> DeclareAchievements() =>
+            MOD_tzPClH.Mod.RaceAchievementEvent.Declare();
+
         public override void OnLoadGame()
         {
             base.OnLoadGame();

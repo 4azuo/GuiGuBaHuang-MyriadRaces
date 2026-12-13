@@ -18,8 +18,8 @@ First notes (2026-12-01). Everything here is a **proposal** and may change.
 1. **Mod (phase 1):** races in the world, for the player and the NPCs. Each race has its own martial arts and its own way to grow.
 2. **Community website (phase 2):** players link their characters (save games) to a server. Each character is a member of its race.
 3. **Factions (phase 3):** sects or alliances, within one race or across races.
-4. **Achievements (phase 4, decided 2026-12-09):** once the mod is complete, its own achievements in the shared window of
-   ModLib (2.4.0 `AchievementHelper`, section 7.1).
+4. **Achievements (phase 4, decided 2026-12-09; done 2026-12-13):** its own achievements in the shared window of
+   ModLib (2.4.0 `AchievementHelper`, section 7.1, [09-Achievements.md](09-Achievements.md)).
 
 ## 3. Dependencies
 
@@ -175,7 +175,7 @@ Mod side (in this repository):
 - Seasonal events: contests between races or factions, counted from the race fortune sent.
 - Back into the game: rewards or titles downloaded by character code.
 
-### 7.1 Achievements (phase 4, after the mod is complete)
+### 7.1 Achievements (phase 4: done 2026-12-13, [09-Achievements.md](09-Achievements.md))
 
 ModLib 2.4.0 shares one achievements window for every mod (`AchievementHelper`, `ModChild.DeclareAchievements`, a
 page a mod, the button of the title screen; Taoist `Helper/TaoistOwnAchievements.cs` is the example). Myriad Races
@@ -214,4 +214,4 @@ factions. What they give stays small (no power that breaks the balance of the ra
 4. ~~The races in the sects (section 5.2): closed sects, tension and frictions, the duel of the player, the towns.~~ Done (phase 1; no world-wide race panel, decided 2026-12-04). Wars between races: done (feuds, wars, alliances, ambushes: [08-Race-Conflicts.md](08-Race-Conflicts.md), 2026-12-13). Then devouring blood essence (5.1), bloodlines, inheritance, race fortune.
 5. ~~Character code (export / import), then the website (phase 2).~~ Done on the mod side (the sync, the journal with the bosses, the yearly sync, the policies and the relations of the worlds); the production domain of the website is still to come.
 6. Factions.
-7. Achievements (phase 4, section 7.1), once the mod is complete.
+7. ~~Achievements (phase 4, section 7.1), once the mod is complete.~~ Done (2026-12-13, [09-Achievements.md](09-Achievements.md)).

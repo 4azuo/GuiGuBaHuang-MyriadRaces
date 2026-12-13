@@ -25,6 +25,8 @@ namespace MOD_tzPClH.Mod
         public static DuelPhase Phase { get; private set; }
         public static string DuelNpcId { get; private set; }
         public static string DuelSchoolId { get; private set; }
+        /// <summary>The duel is an ambush of an enemy race (RaceConflictEvent.Ambush): its achievement when won.</summary>
+        public static bool DuelIsAmbush { get; set; }
         /// <summary>A roll in [0, 1) for the NPC down (autotests; null: random).</summary>
         public static double? TestRoll { get; set; }
         /// <summary>The player down: the window of the player is open (since _askedAt).</summary>
@@ -201,6 +203,9 @@ namespace MOD_tzPClH.Mod
                 var dead = npc == null || npc.isDie || (foe != null && foe.isDie);
                 var phase = Phase;
                 DebugHelper.WriteLine($"MyriadRaces-Duel: ended ({phase}, won {e.isWin}, the NPC dead {dead})");
+                // won: the NPC dead or yielded (the achievements of the duels)
+                if (npc != null && (dead || phase == DuelPhase.NpcYielded) && phase != DuelPhase.PlayerYielded)
+                    RaceAchievementEvent.DuelWon(npc, phase == DuelPhase.ToDeath, DuelIsAmbush);
                 if (npc != null && dead) Killed(npc, DuelSchoolId);
                 else if (npc != null && phase == DuelPhase.NpcYielded) Instance?.AskSpare(npc, DuelSchoolId);
                 else if (npc != null && (phase == DuelPhase.PlayerYielded || !e.isWin)) Yielded(npc);
@@ -215,6 +220,7 @@ namespace MOD_tzPClH.Mod
             Phase = DuelPhase.None;
             DuelNpcId = null;
             DuelSchoolId = null;
+            DuelIsAmbush = false;
             _asking = false;
         }
 
@@ -244,6 +250,7 @@ namespace MOD_tzPClH.Mod
             if (Instance != null && schoolId != null)
                 Instance.Tension[schoolId] = RaceSociety.NextTension(Instance.Tension.TryGetValue(schoolId, out var t) ? t : 0f, -Conf.SpareTension);
             UITipItem.AddTip(LocalTextHelper.LSF("mr_duel_spared", npc.GetName()));
+            RaceAchievementEvent.Spared();
         }
 
         /// <summary>The player yielded (or fled): reputation lost, the friends of the NPC think less of the player.</summary>

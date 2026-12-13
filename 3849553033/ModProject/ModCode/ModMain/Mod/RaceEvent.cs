@@ -234,8 +234,12 @@ namespace MOD_tzPClH.Mod
         /// <summary>Source of the special stats of the races in Taoist (TaoistApi), shown there as the text mr_race.</summary>
         public const string TAOIST_SOURCE = "MyriadRaces.race";
 
-        /// <summary>The provider of Taoist: the special stat of the race of a unit (RaceConfigs.TaoistStats; 0: none).</summary>
-        public static double TaoistStatOf(string unitId, string stat)
+        /// <summary>The provider of Taoist: the special stat of the race of a unit (RaceConfigs.TaoistStats; 0: none), and for
+        /// the player the one of the achievements of Myriad Races achieved and on (RaceAchievementEvent).</summary>
+        public static double TaoistStatOf(string unitId, string stat) => RaceStatOf(unitId, stat) + RaceAchievementEvent.TaoistStat(unitId, stat);
+
+        /// <summary>The special stat of Taoist the race of a unit gives.</summary>
+        private static double RaceStatOf(string unitId, string stat)
         {
             if (Instance == null || unitId == null || !Instance.Races.TryGetValue(unitId, out var raceId)) return 0d;
             var race = Conf.Get(raceId);
@@ -346,6 +350,8 @@ namespace MOD_tzPClH.Mod
                 var pct = (double)(intim ? race.IntimRate : race.HateRate) * Math.Max(0f, Options.SocialScale);
                 // the player in a town: the relation of their race to the race of the town master (RaceSocietyEvent.Towns)
                 if (intim && wunit.IsPlayer()) pct += RaceSocietyEvent.TownIntimPct(wunit);
+                // and the achievements of Myriad Races achieved and on (RaceAchievementEvent)
+                if (intim && wunit.IsPlayer()) pct += RaceAchievementEvent.IntimPct();
                 return pct == 0d ? 0 : (int)Math.Round(rate.baseValue * pct / 100d);
             }
             catch (Exception ex) { DebugHelper.WriteLine(ex); return 0; }

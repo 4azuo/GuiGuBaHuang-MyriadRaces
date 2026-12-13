@@ -238,7 +238,11 @@ namespace MOD_tzPClH.Mod
             {
                 if (npc.isDie || RaceSocietyEvent.Phase != RaceSocietyEvent.DuelPhase.None) return;
                 DramaHelper.OpenDrama1(text, new List<string> { GameTool.LS("mr_conf_ambush_fight") },
-                    x => RaceSocietyEvent.Begin(npc, null), npc, g.world.playerUnit, 1);
+                    x =>
+                    {
+                        RaceSocietyEvent.Begin(npc, null);
+                        RaceSocietyEvent.DuelIsAmbush = true;
+                    }, npc, g.world.playerUnit, 1);
                 AmbushShown = npc.GetUnitId();
             });
         }
