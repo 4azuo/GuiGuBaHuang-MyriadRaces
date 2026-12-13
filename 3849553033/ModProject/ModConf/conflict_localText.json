@@ -1,0 +1,90 @@
+[
+	{
+		"id": -1300005000,
+		"key": "mr_conf_feud_start",
+		"en": "A feud breaks out between the {0} and the {1}.",
+		"ch": "{0}与{1}之间爆发了世仇。",
+		"tc": "{0}與{1}之間爆發了世仇。",
+		"kr": "{0}과(와) {1} 사이에 원한이 터졌습니다."
+	},
+	{
+		"id": -1300005001,
+		"key": "mr_conf_feud_end",
+		"en": "The feud between the {0} and the {1} has calmed down.",
+		"ch": "{0}与{1}之间的世仇已经平息。",
+		"tc": "{0}與{1}之間的世仇已經平息。",
+		"kr": "{0}과(와) {1}의 원한이 가라앉았습니다."
+	},
+	{
+		"id": -1300005002,
+		"key": "mr_conf_war_start",
+		"en": "War! The {0} and the {1} are at war.",
+		"ch": "战争！{0}与{1}开战了。",
+		"tc": "戰爭！{0}與{1}開戰了。",
+		"kr": "전쟁! {0}과(와) {1}이(가) 전쟁을 시작했습니다."
+	},
+	{
+		"id": -1300005003,
+		"key": "mr_conf_war_end",
+		"en": "The war between the {0} and the {1} ends in a truce.",
+		"ch": "{0}与{1}的战争以停战告终。",
+		"tc": "{0}與{1}的戰爭以停戰告終。",
+		"kr": "{0}과(와) {1}의 전쟁이 휴전으로 끝났습니다."
+	},
+	{
+		"id": -1300005004,
+		"key": "mr_conf_truce_feud",
+		"en": "The war between the {0} and the {1} ends in a truce, but the feud goes on.",
+		"ch": "{0}与{1}的战争以停战告终，但世仇仍在。",
+		"tc": "{0}與{1}的戰爭以停戰告終，但世仇仍在。",
+		"kr": "{0}과(와) {1}의 전쟁이 휴전으로 끝났지만 원한은 계속됩니다."
+	},
+	{
+		"id": -1300005005,
+		"key": "mr_conf_alliance_start",
+		"en": "The {0} and the {1} form an alliance.",
+		"ch": "{0}与{1}结成同盟。",
+		"tc": "{0}與{1}結成同盟。",
+		"kr": "{0}과(와) {1}이(가) 동맹을 맺었습니다."
+	},
+	{
+		"id": -1300005006,
+		"key": "mr_conf_alliance_end",
+		"en": "The alliance of the {0} and the {1} is over.",
+		"ch": "{0}与{1}的同盟已经解除。",
+		"tc": "{0}與{1}的同盟已經解除。",
+		"kr": "{0}과(와) {1}의 동맹이 끝났습니다."
+	},
+	{
+		"id": -1300005007,
+		"key": "mr_conf_clash",
+		"en": "{0} beat {1} in a clash between their races.",
+		"ch": "{0}在种族冲突中击败了{1}。",
+		"tc": "{0}在種族衝突中擊敗了{1}。",
+		"kr": "{0}이(가) 종족 충돌에서 {1}을(를) 이겼습니다."
+	},
+	{
+		"id": -1300005008,
+		"key": "mr_conf_clash_death",
+		"en": "{0} killed {1} in a clash between their races.",
+		"ch": "{0}在种族冲突中杀死了{1}。",
+		"tc": "{0}在種族衝突中殺死了{1}。",
+		"kr": "{0}이(가) 종족 충돌에서 {1}을(를) 죽였습니다."
+	},
+	{
+		"id": -1300005009,
+		"key": "mr_conf_ambush",
+		"en": "{0} of the {1} race ambushes you!",
+		"ch": "{1}的{0}伏击了你！",
+		"tc": "{1}的{0}伏擊了你！",
+		"kr": "{1}의 {0}이(가) 당신을 기습합니다!"
+	},
+	{
+		"id": -1300005010,
+		"key": "mr_conf_ambush_fight",
+		"en": "Fight",
+		"ch": "迎战",
+		"tc": "迎戰",
+		"kr": "싸운다"
+	}
+]

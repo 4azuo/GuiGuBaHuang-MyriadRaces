@@ -123,5 +123,30 @@
 		"id": "-1300002024",
 		"key": "mr_opt_relweight_desc",
 		"en|ch|tc|kr": "Gewicht der anfänglichen Beziehungen der Rassen gegenüber dem, was ihre Kultivatoren voneinander halten: je höher, desto langsamer ändern sich die Beziehungen."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Website"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Charakter jedes Jahr senden"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Einmal pro Spieljahr wird dein Charakter von selbst an die Fouru-Website gesendet, ohne Meldung (ein Fehler wird gemeldet). Beim Einschalten öffnet sich dein Browser, um dein Fouru-Konto zu verknüpfen, falls es noch nicht verknüpft ist."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Weltregeln der Website verwenden"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Die Spieler stimmen auf der Fouru-Website über Regeln der Welt ab (mehr Drachen, ruhigere Sekten...). Aus: deine Welten behalten die Werte der Mod. Gilt ab dem nächsten Laden einer Welt."
 	}
 ]

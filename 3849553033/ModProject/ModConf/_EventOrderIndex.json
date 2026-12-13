@@ -5,6 +5,7 @@
 	//races
 	"MR_RaceEvent": 2000,
 	"MR_RaceSocietyEvent": 2100,
+	"MR_RaceConflictEvent": 2200,
 
 	//website (phase 2)
 	"MR_WebsiteEvent": 3100,

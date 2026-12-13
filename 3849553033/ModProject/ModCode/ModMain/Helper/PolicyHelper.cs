@@ -60,9 +60,13 @@ namespace MOD_tzPClH.Helper
             _current = null;
         }
 
+        /// <summary>The player's option (Website.UsePolicies): off, no policy applied (a copy of the tests neither).</summary>
+        public static bool Used => ModMain.ModObj?.ModSettings?.Website?.UsePolicies ?? true;
+
         /// <summary>The policies applied to the races (after the options of the player).</summary>
         public static RaceConfigs Apply(string modId, RaceConfigs conf)
         {
+            if (!Used) return conf;
             var n = Current(modId).ApplyTo(conf);
             if (n > 0) DebugHelper.WriteLine($"MyriadRaces-Policies: {n} effects on the races ({Current(modId).Version})");
             return conf;
@@ -71,6 +75,7 @@ namespace MOD_tzPClH.Helper
         /// <summary>The policies applied to the sects, duels and towns.</summary>
         public static RaceSociety Apply(string modId, RaceSociety conf)
         {
+            if (!Used) return conf;
             var n = Current(modId).ApplyTo(conf);
             if (n > 0) DebugHelper.WriteLine($"MyriadRaces-Policies: {n} effects on the society ({Current(modId).Version})");
             return conf;

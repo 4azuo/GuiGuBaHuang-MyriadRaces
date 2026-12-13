@@ -181,14 +181,18 @@
         "Make the code, read it back, copy it",
         "Open the website window of the character",
         "Open the account page of the Fouru website (ModLib WebAccount, from code)",
-        "Sync to a local test server: journal gap, then accepted"
+        "Sync to a local test server: journal gap, then accepted",
+        "Write a boss killed in the journal, twice",
+        "The yearly sync: the option off then on (linked), a new game year"
       ],
       "expected": [
         "A 32-hex save id, a journal starting with born / linked, an unbroken chain",
         "One realm entry, none more while nothing changes",
         "The code read back has the save id, the race, the loaded mods and the chain; it is in the clipboard",
         "The website window of the character has no button to the website's window; the account page has the state, link / change / sign out and the sync toggle",
-        "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one"
+        "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one",
+        "One journal entry of kind boss, \"id|name\" ('|' of the name replaced); the same boss not written again",
+        "Off: no sync; turned on while linked: no link started; on and linked: one request at the new year, accepted, no message shown"
       ]
     },
     {
@@ -221,6 +225,7 @@
         "Read the races with the test policies",
         "Read the sects with the test policies",
         "Load the world again (RaceEvent.Prepare) with the test policies",
+        "Turn the player's option UsePolicies off, read the configs with the test policies",
         "Put the kept policies back, load the world again"
       ],
       "expected": [
@@ -228,7 +233,32 @@
         "The dragons' share doubled, the other races unchanged; every starting relation halved; demon|human halved then +5; the unknown key changes nothing",
         "TensionGain doubled, ChallengeGrades x3 (an integer), ClosedShare held at 1, FrictionRate unchanged (wrong op)",
         "The races of the world load follow the policies",
+        "The share of the dragons and the numbers of the sects of the configs (no policy applied)",
         "Online again; with no kept policy the share of the dragons of the configs"
+      ]
+    },
+    {
+      "id": "TG-10",
+      "kind": "auto",
+      "feature": "RaceConflictEvent",
+      "title": "Conflicts between races: war, clashes, prices, truce, alliance, ambush",
+      "description": "The conflicts between the races (docs/MyriadRaces/08-Race-Conflicts.md) driven by a relation set for the test between the player's race and another: a war at -90 (the news told to the player), the clashes of a month between NPCs of the two races, a town of the enemy race dearer, the war over at -30 in a truce that lifts the relation, an alliance at +70 (cheaper, no clash), an ambush of the player by an NPC of the other race (its drama, closed without the fight). The relations and the states of the world put back.",
+      "preconditions": "Test save loaded (map screen), the player has a race",
+      "steps": [
+        "Set the relation of the player's race and another to -90, a new year",
+        "A month",
+        "Set the relation to -30, a year after the end of the war",
+        "Set the relation to +70, a new year, a month",
+        "An NPC of the other race ambushes the player",
+        "Close the drama, put the relations and the states back"
+      ],
+      "expected": [
+        "A war of the pair; the news of the war in the events",
+        "1..WarClashes clashes between NPCs of the two races; the price factor of the enemy race above 1",
+        "Peace; the relation lifted by WarTruce",
+        "An alliance; the price factor below 1; no clash",
+        "The ambush noted; its drama opens on the map",
+        "The world as before the test"
       ]
     },
     {

@@ -39,8 +39,9 @@ entry of a new character before its race is chosen, `|1|1|1|born||`, has the has
 | `linked` | `grade.phase` | the first entry of an older save (the character existed before Myriad Races) |
 | `race` | race id | the player chose a race |
 | `realm` | `grade.phase` | a breakthrough (grade or phase up) |
+| `boss` | `<BattleUnitAttr id>\|<name>` (the name in the language of the player, `\|` replaced, at most 40 characters) | the first kill of each boss of the game by the player, in a battle that counts (not a spar, the arena: `DungeonHelper.KillCounts`; `BossesKilled` of the save) |
 
-More kinds come later (bosses, awakenings of the bloodline); the server keeps unknown kinds and does not check them.
+More kinds come later (awakenings of the bloodline); the server keeps unknown kinds and does not check them.
 The server checks: the chain unbroken from its last acknowledged entry, the nonces of the entries matching the nonces it
 gave, game time never going back, realm against game years and real time (its own rules).
 
@@ -99,3 +100,10 @@ successful one is not: the character is simply sent).
 `LastSeq` / `LastHash`), `LastRace` / `LastRealm`, `Url`, `Verified`. The first entry at the first load of the save
 (`born` when the game month is the first one, otherwise `linked`); the race and the realm compared every month (and
 before a code is made): a change writes an entry.
+
+Sync: "Sync now" of the character's Website window (linked first in the browser when not linked yet), or **once a game
+year** by itself when the player turned on the option `Website.YearlySync` of S&M Configs (off by default): silent when
+it works, a failure told. Turning the option on links the account in the browser when it is not linked
+(`WebsiteEvent.WatchOptions`, every second, the player's own action); a game year never opens the browser. The
+character only goes from the game to the website: what comes back (`acked`, `nonce`, `url`, `verified`) changes no
+data of the character.

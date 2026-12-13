@@ -202,9 +202,53 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(next != null && next.Prev == ev.Journal.AckedHash && next.Nonce == "n-test", "the next entry chained to the acknowledged one, with the nonce");
                     c.Snap("website-synced");
                 })
+                .Step("a boss in the journal", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    var before = ev.Journal.Entries.Count;
+                    c.Assert(ev.WriteBoss(999001, "Test|Boss"), "a first boss written");
+                    c.Assert(!ev.WriteBoss(999001, "Test|Boss"), "the same boss not written twice");
+                    var e = ev.Journal.Entries.LastOrDefault();
+                    c.Assert(e != null && e.Kind == JournalEntry.BOSS && e.Value == "999001|Test/Boss" && ev.Journal.Entries.Count == before + 1,
+                        $"one entry: kind boss, \"id|name\" ({e?.Kind} {e?.Value})");
+                    ev.BossesKilled.Remove(999001);
+                })
+                .Step("yearly sync", c =>
+                {
+                    g.ui.CloseUI(UIType.TextInfo);
+                    var ev = WebsiteEvent.Instance;
+                    var opt = WebsiteEvent.Options;
+                    c.Bag["yearly"] = opt.YearlySync;
+                    var site = new FakeSite(new[] { (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-year\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}") });
+                    c.Bag["site2"] = site;
+                    FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
+                    opt.YearlySync = false;
+                    ev.OnYearly();
+                    c.Assert(!WebsiteEvent.Syncing, "the option off: no sync at the new year");
+                    opt.YearlySync = true;
+                    WebsiteEvent.ResetOptionsWatch();
+                    WebsiteEvent.WatchOptions();
+                    WebsiteEvent.WatchOptions();
+                    c.AssertEqual(WebAccount.LinkState.Idle, FouruWebsite.Account.State, "turned on while linked: no link started");
+                    ev.OnYearly();
+                    c.Assert(WebsiteEvent.Syncing, "the option on and linked: the character sent at the new year");
+                })
+                .Wait("yearly answered", c => !WebsiteEvent.Syncing, 20000)
+                .Step("yearly synced", c =>
+                {
+                    var site = (FakeSite)c.Bag["site2"];
+                    int n;
+                    lock (site.Requests) n = site.Requests.Count;
+                    c.AssertEqual(1, n, "one request to the website");
+                    c.AssertEqual(WebsiteAnswer.OK, WebsiteEvent.LastAnswer?.Result, "accepted");
+                    c.AssertEqual("n-year", WebsiteEvent.Instance.Journal.Nonce, "its nonce kept");
+                    c.Assert(!g.ui.HasUI(UIType.TextInfo), "silent: no message for a yearly sync that worked");
+                })
                 .Step("restore", c =>
                 {
                     if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
+                    if (c.Bag.TryGetValue("site2", out var site2)) ((FakeSite)site2).Dispose();
+                    if (c.Bag.TryGetValue("yearly", out var yearly)) WebsiteEvent.Options.YearlySync = (bool)yearly;
                     FouruWebsite.Account.ClearTestSession();
                     if (c.Bag.TryGetValue("syncOn", out var on)) FouruWebsite.Account.SetSyncOn((bool)on);
                     g.ui.CloseUI(UIType.TextInfo);

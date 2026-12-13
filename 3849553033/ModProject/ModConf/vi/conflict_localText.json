@@ -1,0 +1,57 @@
+[
+	{
+		"id": "-1300005000",
+		"key": "mr_conf_feud_start",
+		"en|ch|tc|kr": "Thù hằn bùng nổ giữa {0} và {1}."
+	},
+	{
+		"id": "-1300005001",
+		"key": "mr_conf_feud_end",
+		"en|ch|tc|kr": "Thù hằn giữa {0} và {1} đã lắng xuống."
+	},
+	{
+		"id": "-1300005002",
+		"key": "mr_conf_war_start",
+		"en|ch|tc|kr": "Chiến tranh! {0} và {1} khai chiến."
+	},
+	{
+		"id": "-1300005003",
+		"key": "mr_conf_war_end",
+		"en|ch|tc|kr": "Chiến tranh giữa {0} và {1} kết thúc bằng đình chiến."
+	},
+	{
+		"id": "-1300005004",
+		"key": "mr_conf_truce_feud",
+		"en|ch|tc|kr": "Chiến tranh giữa {0} và {1} kết thúc bằng đình chiến, nhưng thù hằn vẫn còn."
+	},
+	{
+		"id": "-1300005005",
+		"key": "mr_conf_alliance_start",
+		"en|ch|tc|kr": "{0} và {1} kết thành liên minh."
+	},
+	{
+		"id": "-1300005006",
+		"key": "mr_conf_alliance_end",
+		"en|ch|tc|kr": "Liên minh giữa {0} và {1} đã tan."
+	},
+	{
+		"id": "-1300005007",
+		"key": "mr_conf_clash",
+		"en|ch|tc|kr": "{0} đánh bại {1} trong một cuộc giao tranh giữa hai tộc."
+	},
+	{
+		"id": "-1300005008",
+		"key": "mr_conf_clash_death",
+		"en|ch|tc|kr": "{0} giết chết {1} trong một cuộc giao tranh giữa hai tộc."
+	},
+	{
+		"id": "-1300005009",
+		"key": "mr_conf_ambush",
+		"en|ch|tc|kr": "{0} của tộc {1} phục kích bạn!"
+	},
+	{
+		"id": "-1300005010",
+		"key": "mr_conf_ambush_fight",
+		"en|ch|tc|kr": "Nghênh chiến"
+	}
+]

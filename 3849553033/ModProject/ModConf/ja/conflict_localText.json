@@ -1,0 +1,57 @@
+[
+	{
+		"id": "-1300005000",
+		"key": "mr_conf_feud_start",
+		"en|ch|tc|kr": "{0}と{1}の間に確執が生まれた。"
+	},
+	{
+		"id": "-1300005001",
+		"key": "mr_conf_feud_end",
+		"en|ch|tc|kr": "{0}と{1}の確執は収まった。"
+	},
+	{
+		"id": "-1300005002",
+		"key": "mr_conf_war_start",
+		"en|ch|tc|kr": "戦争！{0}と{1}が戦争を始めた。"
+	},
+	{
+		"id": "-1300005003",
+		"key": "mr_conf_war_end",
+		"en|ch|tc|kr": "{0}と{1}の戦争は休戦で終わった。"
+	},
+	{
+		"id": "-1300005004",
+		"key": "mr_conf_truce_feud",
+		"en|ch|tc|kr": "{0}と{1}の戦争は休戦で終わったが、確執は続いている。"
+	},
+	{
+		"id": "-1300005005",
+		"key": "mr_conf_alliance_start",
+		"en|ch|tc|kr": "{0}と{1}が同盟を結んだ。"
+	},
+	{
+		"id": "-1300005006",
+		"key": "mr_conf_alliance_end",
+		"en|ch|tc|kr": "{0}と{1}の同盟は終わった。"
+	},
+	{
+		"id": "-1300005007",
+		"key": "mr_conf_clash",
+		"en|ch|tc|kr": "{0}が種族間の衝突で{1}を打ち負かした。"
+	},
+	{
+		"id": "-1300005008",
+		"key": "mr_conf_clash_death",
+		"en|ch|tc|kr": "{0}が種族間の衝突で{1}を殺した。"
+	},
+	{
+		"id": "-1300005009",
+		"key": "mr_conf_ambush",
+		"en|ch|tc|kr": "{1}の{0}があなたを待ち伏せした！"
+	},
+	{
+		"id": "-1300005010",
+		"key": "mr_conf_ambush_fight",
+		"en|ch|tc|kr": "戦う"
+	}
+]

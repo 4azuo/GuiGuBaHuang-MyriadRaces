@@ -1,0 +1,57 @@
+[
+	{
+		"id": "-1300005000",
+		"key": "mr_conf_feud_start",
+		"en|ch|tc|kr": "Une querelle éclate entre les {0} et les {1}."
+	},
+	{
+		"id": "-1300005001",
+		"key": "mr_conf_feud_end",
+		"en|ch|tc|kr": "La querelle entre les {0} et les {1} s'est apaisée."
+	},
+	{
+		"id": "-1300005002",
+		"key": "mr_conf_war_start",
+		"en|ch|tc|kr": "Guerre ! Les {0} et les {1} sont en guerre."
+	},
+	{
+		"id": "-1300005003",
+		"key": "mr_conf_war_end",
+		"en|ch|tc|kr": "La guerre entre les {0} et les {1} se termine par une trêve."
+	},
+	{
+		"id": "-1300005004",
+		"key": "mr_conf_truce_feud",
+		"en|ch|tc|kr": "La guerre entre les {0} et les {1} se termine par une trêve, mais la querelle continue."
+	},
+	{
+		"id": "-1300005005",
+		"key": "mr_conf_alliance_start",
+		"en|ch|tc|kr": "Les {0} et les {1} forment une alliance."
+	},
+	{
+		"id": "-1300005006",
+		"key": "mr_conf_alliance_end",
+		"en|ch|tc|kr": "L'alliance des {0} et des {1} est terminée."
+	},
+	{
+		"id": "-1300005007",
+		"key": "mr_conf_clash",
+		"en|ch|tc|kr": "{0} bat {1} dans un affrontement entre leurs races."
+	},
+	{
+		"id": "-1300005008",
+		"key": "mr_conf_clash_death",
+		"en|ch|tc|kr": "{0} tue {1} dans un affrontement entre leurs races."
+	},
+	{
+		"id": "-1300005009",
+		"key": "mr_conf_ambush",
+		"en|ch|tc|kr": "{0}, de la race {1}, vous tend une embuscade !"
+	},
+	{
+		"id": "-1300005010",
+		"key": "mr_conf_ambush_fight",
+		"en|ch|tc|kr": "Combattre"
+	}
+]

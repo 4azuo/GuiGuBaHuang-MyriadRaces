@@ -118,6 +118,20 @@
                         "Label":  "mr_opt_relweight",
                         "Group":  "mr_opt_g_world",
                         "Desc":  "mr_opt_relweight_desc"
+                    },
+                    {
+                        "Key":  "Website.YearlySync",
+                        "Type":  "bool",
+                        "Label":  "mr_opt_yearly_sync",
+                        "Group":  "mr_opt_g_website",
+                        "Desc":  "mr_opt_yearly_sync_desc"
+                    },
+                    {
+                        "Key":  "Website.UsePolicies",
+                        "Type":  "bool",
+                        "Label":  "mr_opt_policies",
+                        "Group":  "mr_opt_g_website",
+                        "Desc":  "mr_opt_policies_desc"
                     }
                 ]
 }

@@ -91,6 +91,21 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(Near(before.Get("dragon").NpcChance * 2f, RaceEvent.Conf.Get("dragon").NpcChance), "RaceEvent.Prepare (the world load): the dragons of the policies");
                     c.Assert(Near(before.PriorOf("demon", "human") * 0.5f + 5f, RaceEvent.Conf.PriorOf("demon", "human")), "RaceEvent.Prepare: the starting relations of the policies");
                 })
+                .Step("the player's option off", c =>
+                {
+                    var opt = ModMain.ModObj?.ModSettings?.Website;
+                    if (opt == null || !(c.Bag.TryGetValue("races", out var b) && b is RaceConfigs before) || before.Get("dragon") == null
+                        || !(c.Bag.TryGetValue("society", out var s) && s is RaceSociety societyBefore)) { c.Info("no settings"); return; }
+                    var was = opt.UsePolicies;
+                    PolicyHelper.SetForTests(TestPolicies());
+                    opt.UsePolicies = false;
+                    try
+                    {
+                        c.Assert(Near(before.Get("dragon").NpcChance, RaceEvent.LoadConf(ModId).Get("dragon").NpcChance), "UsePolicies off: the share of the dragons of the configs");
+                        c.Assert(Near(societyBefore.TensionGain, RaceSocietyEvent.LoadConf(ModId).TensionGain), "UsePolicies off: the numbers of the sects of the configs");
+                    }
+                    finally { opt.UsePolicies = was; }
+                })
                 .Step("restore", c =>
                 {
                     PolicyHelper.ResetForTests();

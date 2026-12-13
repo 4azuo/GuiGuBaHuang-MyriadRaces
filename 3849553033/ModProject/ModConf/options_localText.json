@@ -198,5 +198,45 @@
 		"ch": "种族初始关系相对于修士之间好感的权重：越高，关系变化越慢。",
 		"tc": "種族初始關係相對於修士之間好感的權重：越高，關係變化越慢。",
 		"kr": "수사들 사이의 호감에 대한 종족 초기 관계의 가중치: 높을수록 관계가 천천히 변한다."
+	},
+	{
+		"id": -1300002025,
+		"key": "mr_opt_g_website",
+		"en": "Website",
+		"ch": "网站",
+		"tc": "網站",
+		"kr": "웹사이트"
+	},
+	{
+		"id": -1300002026,
+		"key": "mr_opt_yearly_sync",
+		"en": "Send the character every year",
+		"ch": "每年发送角色",
+		"tc": "每年傳送角色",
+		"kr": "매년 캐릭터 보내기"
+	},
+	{
+		"id": -1300002027,
+		"key": "mr_opt_yearly_sync_desc",
+		"en": "Once a game year your character is sent to the Fouru website by itself, without a message (a failure is told). Turning it on opens your browser to link your Fouru account if it is not linked yet.",
+		"ch": "每个游戏年自动把角色发送到 Fouru 网站，不显示消息（失败时会提示）。开启时若尚未链接，浏览器会打开以链接你的 Fouru 账号。",
+		"tc": "每個遊戲年自動把角色傳送到 Fouru 網站，不顯示訊息（失敗時會提示）。開啟時若尚未連結，瀏覽器會打開以連結你的 Fouru 帳號。",
+		"kr": "게임 시간으로 1년마다 캐릭터를 Fouru 웹사이트에 자동으로 보냅니다(메시지 없음, 실패 시 알림). 켤 때 아직 연결되지 않았다면 브라우저가 열려 Fouru 계정을 연결합니다."
+	},
+	{
+		"id": -1300002028,
+		"key": "mr_opt_policies",
+		"en": "Use the world policies of the website",
+		"ch": "使用网站的世界规则",
+		"tc": "使用網站的世界規則",
+		"kr": "웹사이트의 세계 정책 사용"
+	},
+	{
+		"id": -1300002029,
+		"key": "mr_opt_policies_desc",
+		"en": "The players vote on the Fouru website for rules of the world (more dragons, calmer sects...). Off: your worlds keep the numbers of the mod. Applies at the next world load.",
+		"ch": "玩家在 Fouru 网站上投票决定世界规则（更多龙族、更平静的宗门……）。关闭：你的世界保持模组原本的数值。下次载入世界时生效。",
+		"tc": "玩家在 Fouru 網站上投票決定世界規則（更多龍族、更平靜的宗門……）。關閉：你的世界保持模組原本的數值。下次載入世界時生效。",
+		"kr": "플레이어들이 Fouru 웹사이트에서 세계 규칙(더 많은 용족, 더 평온한 문파 등)을 투표합니다. 끄면 세계가 모드의 원래 수치를 유지합니다. 다음 세계 로드 때 적용됩니다."
 	}
 ]

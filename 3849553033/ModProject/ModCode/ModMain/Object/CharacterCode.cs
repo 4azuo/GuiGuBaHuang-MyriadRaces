@@ -107,6 +107,8 @@ namespace MOD_tzPClH.Object
         public const string LINKED = "linked";
         public const string RACE = "race";
         public const string REALM = "realm";
+        /// <summary>The first kill of a boss of the game by the player: "&lt;BattleUnitAttr id&gt;|&lt;its name&gt;".</summary>
+        public const string BOSS = "boss";
 
         public int Seq { get; set; }
         public int Year { get; set; }

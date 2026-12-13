@@ -1,4 +1,5 @@
 using MOD_tzPClH.Helper;
+using EBattleTypeData;
 using EGameTypeData;
 using MOD_tzPClH.Const;
 using MOD_tzPClH.Object;
@@ -45,6 +46,12 @@ namespace MOD_tzPClH.Mod
         /// <summary>The website marks this character Verified (last sync).</summary>
         public bool Verified { get; set; }
 
+        /// <summary>The bosses of the game the player has killed (BattleUnitAttr ids): each written once in the journal.</summary>
+        public List<int> BossesKilled { get; set; } = new List<int>();
+
+        /// <summary>The options of the website (ModConf/mr_options.json).</summary>
+        public static ModStts._Website Options => ModMain.ModObj?.ModSettings?.Website ?? new ModStts._Website();
+
         /// <summary>The last code made (tests, the copy button).</summary>
         [JsonIgnore] public static string LastCode { get; private set; }
 
@@ -90,6 +97,43 @@ namespace MOD_tzPClH.Mod
         {
             base.OnMonthly();
             Track();
+        }
+
+        /// <summary>Once a game year: the character sent silently when the player turned the yearly sync on and the account
+        /// is linked (never a link from here: no browser opened by a game year).</summary>
+        public override void OnYearly()
+        {
+            base.OnYearly();
+            if (!Options.YearlySync || !FouruWebsite.Account.CanSync) return;
+            if (Sync(true)) DebugHelper.WriteLine("MyriadRaces-Website: yearly sync");
+        }
+
+        /// <summary>A boss of the game killed in a battle that counts (not a spar, the arena...): written once per boss.</summary>
+        public override void OnBattleUnitDie(UnitDie e)
+        {
+            base.OnBattleUnitDie(e);
+            var dead = e?.unit;
+            if (dead == null || !dead.IsBoss() || !DungeonHelper.KillCounts(dead) || g.world?.playerUnit == null) return;
+            var monst = dead.data?.TryCast<UnitDataMonst>();
+            WriteBoss(monst?.unitAttrItem?.id ?? 0, GameTool.LS(dead.data?.name ?? string.Empty));
+        }
+
+        /// <summary>A boss killed by the player written in the journal, the first time only (true: written). Public: the tests.</summary>
+        public bool WriteBoss(int id, string name)
+        {
+            if (id == 0 || BossesKilled.Contains(id)) return false;
+            BossesKilled.Add(id);
+            Add(JournalEntry.BOSS, BossValue(id, name));
+            DebugHelper.WriteLine($"MyriadRaces-Website: boss {id} ({name}) written in the journal");
+            return true;
+        }
+
+        /// <summary>The journal value of a boss: "&lt;id&gt;|&lt;name&gt;" (the name without '|', cut to 40 characters).</summary>
+        public static string BossValue(int id, string name)
+        {
+            var n = (name ?? string.Empty).Replace("|", "/").Trim();
+            if (n.Length > 40) n = n.Substring(0, 40);
+            return id + "|" + n;
         }
 
         /// <summary>The race chosen and the breakthroughs since the last entries, written in the journal.</summary>
@@ -164,10 +208,15 @@ namespace MOD_tzPClH.Mod
         /// <summary>Myriad Races on the website (header X-Fouru-Mod: the website checks its permissions).</summary>
         public const string WEBSITE_CLIENT = "tol/myriad-races@" + ModConst.MYRIAD_RACES_VERSION;
 
-        /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.</summary>
-        public bool Sync()
+        //the sync on its way is silent (the yearly one): its success is not told, a failure is
+        private static bool _silent;
+
+        /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.
+        /// <paramref name="silent"/>: a success not told (the yearly sync).</summary>
+        public bool Sync(bool silent = false)
         {
             if (Syncing || !FouruWebsite.Account.CanSync) return false;
+            _silent = silent;
             var code = MakeCode().Encode();
             LastCode = code;
             Syncing = true;
@@ -204,7 +253,8 @@ namespace MOD_tzPClH.Mod
                 Url = a.Url;
                 Verified = a.Verified;
             }
-            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync()) return;
+            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync(_silent)) return;
+            if (a.Result == WebsiteAnswer.OK && _silent) return;
             var text = a.Result == WebsiteAnswer.OK
                 ? LocalTextHelper.LSF("mr_web_synced", GameTool.LS(a.Verified ? "mr_web_verified" : "mr_web_unverified"), a.Url ?? string.Empty)
                 : GameTool.LS(ErrorKey(a.Result));
@@ -298,6 +348,35 @@ namespace MOD_tzPClH.Mod
                 Line(y - 36f, GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"), 14);
             }, GameTool.LS("mr_web_sync")).Size(180f, 36f).Align(TextAnchor.MiddleCenter);
         }
+
+        //the yearly sync option as last seen (null: not read yet): turned on by the player, the account is linked then
+        private static bool? _yearlySeen;
+
+        /// <summary>
+        /// Every second (UITitleScreenEvent, title screen and game): when the player has just turned the yearly sync on (S&amp;M
+        /// Configs) and the account is not linked, the account is linked straight in the browser (that is the player's own
+        /// action); once linked, nothing is told (in a game the character is sent at once, silently); a failed link is told
+        /// and the option stays on (turn it off and on to try again). Public: the tests call it.
+        /// </summary>
+        public static void WatchOptions()
+        {
+            var on = Options.YearlySync;
+            var was = _yearlySeen;
+            _yearlySeen = on;
+            if (was != false || !on || FouruWebsite.Account.IsLinked) return;
+            FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
+            {
+                Next = CHARACTERS_PAGE,
+                TipWhenLinked = false,
+                OnLinked = user => Instance?.Sync(true),
+                OnFailed = reason => Tell(reason == WebAccount.REASON_STOPPED
+                    ? GameTool.LS("mr_web_cannot")
+                    : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName())),
+            });
+        }
+
+        /// <summary>Tests: the option seen again from scratch (no link at the next WatchOptions).</summary>
+        public static void ResetOptionsWatch() => _yearlySeen = null;
 
         /// <summary>A message of the website in the game's text window (a failed link or sync).</summary>
         private static void Tell(string text) =>

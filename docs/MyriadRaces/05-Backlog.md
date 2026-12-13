@@ -33,7 +33,9 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   siding with a race wins its members. To check in play: the tension of the sects after some years (the relations move
   with the frictions), the place of the buttons in the sect window, the duel windows in a real battle, the prices of the
   town shops with Taoist 6.6.1. No world-wide race panel (decided 2026-12-04).
-- Conflicts between races (events from the relations): v0.2.
+- Conflicts between races: done (2026-12-13, `RaceConflictEvent`, [08-Race-Conflicts.md](08-Race-Conflicts.md), TG-10): feuds,
+  wars (truce), alliances, clashes of the NPCs, the towns, the ambush of the player, the news of the player's race. To
+  check in play: how often feuds and wars start in a real world (the thresholds of `conflict_configs.json`), the ambush battles.
 
 ## Phase 4 (achievements, after the mod is complete; decided 2026-12-09)
 
@@ -54,8 +56,9 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 ## Phase 2 (website sync of the numbers)
 
 - Built as the **policies** voted by the players ([06-Policies.md](06-Policies.md)). Tested in the game with a copy
-  set by `PolicyHelper.SetForTests` (TG-09). Open: a test of the download once the website is online; maybe an option of the player to
-  turn the policies off; maybe a world keeping the policies of its creation (now: those of the day it loads).
+  set by `PolicyHelper.SetForTests` (TG-09); the option of the player to turn them off: done (`Website.UsePolicies`). Open:
+  a test of the download once the website is online; maybe a world keeping the policies of its creation (now: those of
+  the day it loads).
 
 ## Phase 2 (website, repository `FPage`)
 
@@ -67,5 +70,8 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Waiting for the website (`FPage`): the refresh of the keys (`POST /api/integrate/device/refresh`, keys of
   24 h, refresh token used once), the header `X-Fouru-Mod`, the endpoint `POST /api/integrate/tol/v1/characters/sync`, the
   production domain (then `FouruWebsite.API_BASE` of Myriad Races). Then a test against `wrangler dev` (`FOURU_API_BASE`).
-- Later in the journal: bosses, awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the
-  achievements (phase 4). In-game download of library arts (supporters, checked by the server; needs a DocApi member).
+- Done (2026-12-13): the bosses in the journal (kind `boss`, the first kill of each), the yearly sync (option
+  `Website.YearlySync`, off by default, linked in the browser when turned on). The website shows the `boss` entries on the
+  character page (FPage side).
+- Later in the journal: awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the achievements
+  (phase 4). The upload / download of library arts is a feature of Dao of Creation (its repository, 2026-12-13).

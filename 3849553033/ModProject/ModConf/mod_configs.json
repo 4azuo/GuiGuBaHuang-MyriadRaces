@@ -15,5 +15,9 @@
 		"LifeScale": 1.0,
 		"SocialScale": 1.0,
 		"RelationWeight": 50
+	},
+	"Website": {
+		"YearlySync": false,
+		"UsePolicies": true
 	}
 }

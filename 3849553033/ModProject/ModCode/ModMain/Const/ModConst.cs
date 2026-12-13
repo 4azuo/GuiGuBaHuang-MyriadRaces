@@ -21,6 +21,7 @@ namespace MOD_tzPClH.Const
         public const string AUTOTEST_EVENT = "MR_AutoTestEvent";
         public const string RACE_EVENT = "MR_RaceEvent";
         public const string RACE_SOCIETY_EVENT = "MR_RaceSocietyEvent";
+        public const string RACE_CONFLICT_EVENT = "MR_RaceConflictEvent";
         public const string WEBSITE_EVENT = "MR_WebsiteEvent";
     }
 }

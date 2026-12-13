@@ -56,8 +56,10 @@ namespace MOD_tzPClH.Mod
             try
             {
                 if (Instance == null || RaceEvent.Instance == null || buyerId == null) return 1d;
-                var rel = TownRelation(townId, RaceEvent.Instance.Races.TryGetValue(buyerId, out var r) ? r : null);
-                return rel == null ? 1d : Conf.TownPrice(rel.Value);
+                var race = RaceEvent.Instance.Races.TryGetValue(buyerId, out var r) ? r : null;
+                var rel = TownRelation(townId, race);
+                // a war of the two races: dearer; an alliance: cheaper (RaceConflictEvent)
+                return rel == null ? 1d : Conf.TownPrice(rel.Value) * RaceConflictEvent.Conf.PriceOf(RaceConflictEvent.KindOf(race, MasterRaceOf(townId)));
             }
             catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Towns.PriceOf: {ex.Message}"); return 1d; }
         }

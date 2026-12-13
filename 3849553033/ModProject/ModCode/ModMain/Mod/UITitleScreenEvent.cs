@@ -74,6 +74,8 @@ namespace MOD_tzPClH.Mod
         {
             base.OnTimeUpdate1000ms();
             Kit.Tick();
+            // the yearly sync just turned on by the player: the account linked in the browser (WebsiteEvent)
+            WebsiteEvent.WatchOptions();
         }
 
         /// <summary>True when curVersion &gt;= reqVersion (numeric parts).</summary>

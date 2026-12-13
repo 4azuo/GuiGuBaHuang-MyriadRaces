@@ -72,7 +72,7 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
 - **No race art given**: the players make their own arts with Dao of Creation (and share them later on the website).
 - **Relations** between the races: counted every year from the intimacies between units of two races, each weighted by
   the influence of the two units (realm, post in their sect, reputation), starting from a prior of each pair. Conflicts
-  between races (events, wars) come in a later version.
+  between races: feuds, wars, alliances (done, [08-Race-Conflicts.md](08-Race-Conflicts.md)).
 - **The race never changes.** (Devouring the blood essence of other races, section 5.1, is an idea for later.)
 
 ## 5. How each race grows
@@ -211,7 +211,7 @@ factions. What they give stays small (no power that breaks the balance of the ra
 1. Decide the races and the bloodline mechanics; add the needed API to DocApi.
 2. ~~Create the mod project (Workshop id, soleID) and the repository skeleton; ModLib and Dao of Creation submodules.~~ Done (v0.1.0).
 3. ~~Next version: the 6 races as destinies, choosing a race, race stats, NPCs with a race, relations of the races.~~ Done (no race art: players make their own).
-4. ~~The races in the sects (section 5.2): closed sects, tension and frictions, the duel of the player, the towns.~~ Done (phase 1; no world-wide race panel, decided 2026-12-04). Then devouring blood essence (5.1), bloodlines, inheritance, race fortune, wars between races.
-5. Character code (export / import), then the website (phase 2).
+4. ~~The races in the sects (section 5.2): closed sects, tension and frictions, the duel of the player, the towns.~~ Done (phase 1; no world-wide race panel, decided 2026-12-04). Wars between races: done (feuds, wars, alliances, ambushes: [08-Race-Conflicts.md](08-Race-Conflicts.md), 2026-12-13). Then devouring blood essence (5.1), bloodlines, inheritance, race fortune.
+5. ~~Character code (export / import), then the website (phase 2).~~ Done on the mod side (the sync, the journal with the bosses, the yearly sync, the policies and the relations of the worlds); the production domain of the website is still to come.
 6. Factions.
 7. Achievements (phase 4, section 7.1), once the mod is complete.

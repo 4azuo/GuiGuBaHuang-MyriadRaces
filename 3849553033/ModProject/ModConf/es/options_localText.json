@@ -123,5 +123,30 @@
 		"id": "-1300002024",
 		"key": "mr_opt_relweight_desc",
 		"en|ch|tc|kr": "Peso de las relaciones iniciales de las razas frente a lo que sus cultivadores piensan unos de otros: cuanto más alto, más lento cambian las relaciones."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Sitio web"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Enviar el personaje cada año"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Una vez por año de juego tu personaje se envía solo al sitio web de Fouru, sin mensaje (un fallo se avisa). Al activarlo se abre tu navegador para vincular tu cuenta de Fouru si aún no está vinculada."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Usar las reglas del mundo del sitio web"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Los jugadores votan en el sitio web de Fouru reglas del mundo (más dragones, sectas más tranquilas...). Desactivado: tus mundos conservan los valores del mod. Se aplica al cargar el próximo mundo."
 	}
 ]

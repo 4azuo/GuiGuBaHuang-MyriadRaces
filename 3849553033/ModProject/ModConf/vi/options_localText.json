@@ -123,5 +123,30 @@
 		"id": "-1300002024",
 		"key": "mr_opt_relweight_desc",
 		"en|ch|tc|kr": "Trọng số của quan hệ ban đầu giữa các tộc so với cảm nhận của tu sĩ với nhau: càng cao, quan hệ thay đổi càng chậm."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Website"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Gửi nhân vật mỗi năm"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Mỗi năm trong game, nhân vật tự được gửi lên Fouru website mà không hiện thông báo (lỗi thì có báo). Khi bật, nếu chưa liên kết, trình duyệt sẽ mở để liên kết tài khoản Fouru."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Dùng luật thế giới của website"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Người chơi bình chọn luật của thế giới trên Fouru website (nhiều rồng hơn, tông môn bình ổn hơn...). Tắt: thế giới của bạn giữ số liệu gốc của mod. Áp dụng từ lần tải thế giới tiếp theo."
 	}
 ]
