@@ -139,6 +139,9 @@ logs/unittests/
 */debug/*/ModImg/
 */debug/*/ModAssets/
 */debug/*/SteamImg/
+# The signature of a local build (sign-mod.ps1; copy-to-steam signs the Workshop folder itself)
+3849553033/debug*/*/ModSignature.json
+3849553033/debug*/*/ModSignature.sig
 # Setup scripts of ModLib downloaded by scripts/setup/install.ps1 before the clone
 scripts/setup/modlib-setup/
 
