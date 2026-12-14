@@ -1,0 +1,282 @@
+[
+	{
+		"id": -1300007000,
+		"key": "mr_blood_item_ghost",
+		"en": "Ghost Blood Essence",
+		"ch": "鬼族精血",
+		"tc": "鬼族精血",
+		"kr": "귀신족 정혈"
+	},
+	{
+		"id": -1300007001,
+		"key": "mr_blood_item_dragon",
+		"en": "Dragon Blood Essence",
+		"ch": "龙族精血",
+		"tc": "龍族精血",
+		"kr": "용족 정혈"
+	},
+	{
+		"id": -1300007002,
+		"key": "mr_blood_item_spirit",
+		"en": "Spirit Blood Essence",
+		"ch": "灵族精血",
+		"tc": "靈族精血",
+		"kr": "영족 정혈"
+	},
+	{
+		"id": -1300007003,
+		"key": "mr_blood_item_devil",
+		"en": "Devil Blood Essence",
+		"ch": "魔族精血",
+		"tc": "魔族精血",
+		"kr": "마족 정혈"
+	},
+	{
+		"id": -1300007004,
+		"key": "mr_blood_item_demon",
+		"en": "Demon Beast Blood Essence",
+		"ch": "妖族精血",
+		"tc": "妖族精血",
+		"kr": "요족 정혈"
+	},
+	{
+		"id": -1300007005,
+		"key": "mr_blood_item_human",
+		"en": "Human Blood Essence",
+		"ch": "人族精血",
+		"tc": "人族精血",
+		"kr": "인족 정혈"
+	},
+	{
+		"id": -1300007006,
+		"key": "mr_blood_item_desc",
+		"en": "The blood essence of a cultivator of a race. Devour it in the Bloodline window (character window): of your own race it purifies your bloodline, of another race it gives foreign blood and impurity.",
+		"ch": "某一种族修士的精血。可在血脉窗口（角色窗口）中吞噬：本族精血提纯血脉，异族精血带来异血与杂质。",
+		"tc": "某一種族修士的精血。可在血脈窗口（角色窗口）中吞噬：本族精血提純血脈，異族精血帶來異血與雜質。",
+		"kr": "어느 종족 수사의 정혈. 혈맥 창(캐릭터 창)에서 삼킬 수 있다: 같은 종족이면 혈맥을 정화하고, 다른 종족이면 이혈과 불순물을 준다."
+	},
+	{
+		"id": -1300007007,
+		"key": "mr_blood_btn",
+		"en": "Bloodline",
+		"ch": "血脉",
+		"tc": "血脈",
+		"kr": "혈맥"
+	},
+	{
+		"id": -1300007008,
+		"key": "mr_blood_awakened",
+		"en": "Your {0} bloodline awakens: level {1}!",
+		"ch": "你的{0}血脉觉醒：{1}级！",
+		"tc": "你的{0}血脈覺醒：{1}級！",
+		"kr": "{0} 혈맥이 각성했다: {1}단계!"
+	},
+	{
+		"id": -1300007009,
+		"key": "mr_blood_level_up",
+		"en": "Your bloodline grows stronger: level {0}.",
+		"ch": "你的血脉变得更强：{0}级。",
+		"tc": "你的血脈變得更強：{0}級。",
+		"kr": "혈맥이 강해졌다: {0}단계."
+	},
+	{
+		"id": -1300007010,
+		"key": "mr_blood_stirs",
+		"en": "Your blood stirs: the bloodline grows this year.",
+		"ch": "你的血液躁动：今年血脉增长了。",
+		"tc": "你的血液躁動：今年血脈增長了。",
+		"kr": "피가 끓어오른다: 올해 혈맥이 성장했다."
+	},
+	{
+		"id": -1300007011,
+		"key": "mr_blood_ancestral",
+		"en": "Ancestral return! The blood of your ancestors surges in you.",
+		"ch": "返祖！先祖之血在你体内奔涌。",
+		"tc": "返祖！先祖之血在你體內奔湧。",
+		"kr": "반조! 조상의 피가 몸속에서 용솟음친다."
+	},
+	{
+		"id": -1300007012,
+		"key": "mr_blood_dropped",
+		"en": "{0} x {1} obtained.",
+		"ch": "获得 {1} x {0}。",
+		"tc": "獲得 {1} x {0}。",
+		"kr": "{1} x {0} 획득."
+	},
+	{
+		"id": -1300007013,
+		"key": "mr_blood_devour_own",
+		"en": "You devour the essence of your own race: the bloodline is purer (+{0}).",
+		"ch": "你吞噬本族精血：血脉更加纯净（+{0}）。",
+		"tc": "你吞噬本族精血：血脈更加純淨（+{0}）。",
+		"kr": "같은 종족의 정혈을 삼켰다: 혈맥이 더 순수해졌다 (+{0})."
+	},
+	{
+		"id": -1300007014,
+		"key": "mr_blood_devour_foreign",
+		"en": "You devour the essence: {0} blood +{1} (tier {2}), impurity +{3}.",
+		"ch": "你吞噬了精血：{0}之血 +{1}（{2}阶），杂质 +{3}。",
+		"tc": "你吞噬了精血：{0}之血 +{1}（{2}階），雜質 +{3}。",
+		"kr": "정혈을 삼켰다: {0}의 피 +{1} ({2}단), 불순물 +{3}."
+	},
+	{
+		"id": -1300007015,
+		"key": "mr_blood_backlash",
+		"en": "Backlash! The impure foreign blood tears at your body and stirs a heart demon.",
+		"ch": "反噬！不纯的异血撕扯你的身体，心魔滋生。",
+		"tc": "反噬！不純的異血撕扯你的身體，心魔滋生。",
+		"kr": "반서! 불순한 이혈이 몸을 찢고 심마를 일으킨다."
+	},
+	{
+		"id": -1300007016,
+		"key": "mr_blood_no_stones",
+		"en": "Not enough spirit stones.",
+		"ch": "灵石不足。",
+		"tc": "靈石不足。",
+		"kr": "영석이 부족하다."
+	},
+	{
+		"id": -1300007017,
+		"key": "mr_blood_elder",
+		"en": "{0}, an elder of the {1} race, has heard of you: \"The blood of our race runs in you. Take my inheritance and carry it on.\"",
+		"ch": "{1}长老{0}听闻了你的名声：\"你身上流着我族之血。接受我的传承，将它延续下去吧。\"",
+		"tc": "{1}長老{0}聽聞了你的名聲：「你身上流著我族之血。接受我的傳承，將它延續下去吧。」",
+		"kr": "{1}의 장로 {0}이(가) 너의 소문을 들었다: \"네 안에 우리 종족의 피가 흐른다. 내 전승을 받아 이어 가거라.\""
+	},
+	{
+		"id": -1300007018,
+		"key": "mr_blood_elder_accept",
+		"en": "Accept the inheritance",
+		"ch": "接受传承",
+		"tc": "接受傳承",
+		"kr": "전승을 받는다"
+	},
+	{
+		"id": -1300007019,
+		"key": "mr_blood_elder_decline",
+		"en": "Decline politely",
+		"ch": "婉言谢绝",
+		"tc": "婉言謝絕",
+		"kr": "정중히 사양한다"
+	},
+	{
+		"id": -1300007020,
+		"key": "mr_blood_inherited",
+		"en": "{0} passes their insight of the bloodline to you (+{1}).",
+		"ch": "{0}将血脉感悟传授于你（+{1}）。",
+		"tc": "{0}將血脈感悟傳授於你（+{1}）。",
+		"kr": "{0}이(가) 혈맥의 깨달음을 전해 주었다 (+{1})."
+	},
+	{
+		"id": -1300007021,
+		"key": "mr_blood_inherited_art",
+		"en": "{0} passes their insight of the bloodline to you (+{1}) and a copy of their art \"{2}\" (in your bag).",
+		"ch": "{0}将血脉感悟传授于你（+{1}），并赠你功法《{2}》的抄本（在背包中）。",
+		"tc": "{0}將血脈感悟傳授於你（+{1}），並贈你功法《{2}》的抄本（在背包中）。",
+		"kr": "{0}이(가) 혈맥의 깨달음(+{1})과 공법 「{2}」의 사본(가방)을 전해 주었다."
+	},
+	{
+		"id": -1300007022,
+		"key": "mr_blood_w_level",
+		"en": "Bloodline of the {0} race: level {1} ({2} points, next level at {3}); strengths of the race +{4}%.",
+		"ch": "{0}血脉：{1}级（{2}点，下一级需{3}）；种族优势 +{4}%。",
+		"tc": "{0}血脈：{1}級（{2}點，下一級需{3}）；種族優勢 +{4}%。",
+		"kr": "{0} 혈맥: {1}단계 ({2}점, 다음 단계 {3}); 종족 강점 +{4}%."
+	},
+	{
+		"id": -1300007023,
+		"key": "mr_blood_w_no_foreign",
+		"en": "Foreign blood: none.",
+		"ch": "异血：无。",
+		"tc": "異血：無。",
+		"kr": "이혈: 없음."
+	},
+	{
+		"id": -1300007024,
+		"key": "mr_blood_w_foreign",
+		"en": "Foreign blood (points, tier, share of the strengths): {0}.",
+		"ch": "异血（点数、阶、优势占比）：{0}。",
+		"tc": "異血（點數、階、優勢佔比）：{0}。",
+		"kr": "이혈(점수, 단, 강점 비율): {0}."
+	},
+	{
+		"id": -1300007025,
+		"key": "mr_blood_w_impurity",
+		"en": "Impurity: {0} / {1}.",
+		"ch": "杂质：{0} / {1}。",
+		"tc": "雜質：{0} / {1}。",
+		"kr": "불순물: {0} / {1}."
+	},
+	{
+		"id": -1300007026,
+		"key": "mr_blood_w_impurity_high",
+		"en": "Impurity: {0} / {1} - the foreign blood strikes back every month!",
+		"ch": "杂质：{0} / {1}——异血每月反噬！",
+		"tc": "雜質：{0} / {1}——異血每月反噬！",
+		"kr": "불순물: {0} / {1} - 이혈이 매달 반서한다!"
+	},
+	{
+		"id": -1300007027,
+		"key": "mr_blood_w_fortune",
+		"en": "Fortune of the {0} race: tier {1} ({2}).",
+		"ch": "{0}族运：{1}阶（{2}）。",
+		"tc": "{0}族運：{1}階（{2}）。",
+		"kr": "{0} 족운: {1}단 ({2})."
+	},
+	{
+		"id": -1300007028,
+		"key": "mr_blood_w_faction",
+		"en": "Faction: {0}, title: {1}.",
+		"ch": "势力：{0}，称号：{1}。",
+		"tc": "勢力：{0}，稱號：{1}。",
+		"kr": "세력: {0}, 칭호: {1}."
+	},
+	{
+		"id": -1300007029,
+		"key": "mr_blood_w_devour",
+		"en": "Devour a blood essence",
+		"ch": "吞噬精血",
+		"tc": "吞噬精血",
+		"kr": "정혈을 삼킨다"
+	},
+	{
+		"id": -1300007030,
+		"key": "mr_blood_w_cleanse",
+		"en": "Cleanse impurity ({0} spirit stones: -{1})",
+		"ch": "洗涤杂质（{0}灵石：-{1}）",
+		"tc": "洗滌雜質（{0}靈石：-{1}）",
+		"kr": "불순물 정화 (영석 {0}: -{1})"
+	},
+	{
+		"id": -1300007031,
+		"key": "mr_blood_w_close",
+		"en": "Close",
+		"ch": "关闭",
+		"tc": "關閉",
+		"kr": "닫기"
+	},
+	{
+		"id": -1300007032,
+		"key": "mr_blood_w_devour_text",
+		"en": "Which essence do you devour? Your own race purifies the bloodline; another race gives a share of its strengths, with impurity (more from a hostile race).",
+		"ch": "吞噬哪一种精血？本族精血提纯血脉；异族精血给予其部分优势，并带来杂质（敌对种族更多）。",
+		"tc": "吞噬哪一種精血？本族精血提純血脈；異族精血給予其部分優勢，並帶來雜質（敵對種族更多）。",
+		"kr": "어떤 정혈을 삼킬까? 같은 종족은 혈맥을 정화하고, 다른 종족은 그 강점 일부와 불순물(적대 종족일수록 많음)을 준다."
+	},
+	{
+		"id": -1300007033,
+		"key": "mr_blood_w_essence",
+		"en": "{0} ({1})",
+		"ch": "{0}（{1}）",
+		"tc": "{0}（{1}）",
+		"kr": "{0} ({1})"
+	},
+	{
+		"id": -1300007034,
+		"key": "mr_blood_w_essence_own",
+		"en": "{0} ({1}) - own race",
+		"ch": "{0}（{1}）——本族",
+		"tc": "{0}（{1}）——本族",
+		"kr": "{0} ({1}) - 같은 종족"
+	}
+]

@@ -6,7 +6,9 @@
 	"MR_RaceEvent": 2000,
 	"MR_RaceSocietyEvent": 2100,
 	"MR_RaceConflictEvent": 2200,
+	"MR_RaceFortuneEvent": 2250,
 	"MR_RaceAchievementEvent": 2300,
+	"MR_RaceBloodlineEvent": 2400,
 
 	//website (phase 2)
 	"MR_WebsiteEvent": 3100,

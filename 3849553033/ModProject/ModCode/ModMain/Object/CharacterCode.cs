@@ -44,9 +44,28 @@ namespace MOD_tzPClH.Object
         /// <summary>The state of the character (stones, age, sect, stats, luck, equipment, skills, bag): optional, not in the
         /// hash chain (null: not sent; the website keeps the last one).</summary>
         public CharacterState State { get; set; }
-        // kept for later (sent empty)
+        /// <summary>The names of the martial arts the character forged or was given with Dao of Creation (at most MAX_ARTS).</summary>
         public List<string> Arts { get; set; } = new List<string>();
+        /// <summary>The achievements of Myriad Races the character unlocked (short ids, RaceAchievements).</summary>
         public List<string> Achievements { get; set; } = new List<string>();
+        /// <summary>The bloodline of the character (null: none yet; not in the hash chain, its awakenings are).</summary>
+        public BloodCode Bloodline { get; set; }
+        /// <summary>The tier of the fortune of every race in the character's world (0..5; null: not counted yet).</summary>
+        public Dictionary<string, int> Fortune { get; set; }
+
+        /// <summary>Most art names in one code.</summary>
+        public const int MAX_ARTS = 50;
+
+        /// <summary>The bloodline in a code: level, points, the tier of the foreign blood by race, impurity, essences devoured.</summary>
+        public class BloodCode
+        {
+            public int Level { get; set; }
+            public int Points { get; set; }
+            public Dictionary<string, int> Foreign { get; set; } = new Dictionary<string, int>();
+            public int Impurity { get; set; }
+            public int Devoured { get; set; }
+            public int Inherited { get; set; }
+        }
 
         /// <summary>A loaded mod: its soleID and its Workshop id ("" when not from the Workshop).</summary>
         public class ModRef
@@ -117,6 +136,8 @@ namespace MOD_tzPClH.Object
         public const string REALM = "realm";
         /// <summary>The first kill of a boss of the game by the player: "&lt;BattleUnitAttr id&gt;|&lt;its name&gt;".</summary>
         public const string BOSS = "boss";
+        /// <summary>An awakening of the player's bloodline (levels 3, 6, 9): "&lt;race&gt;|&lt;level&gt;".</summary>
+        public const string BLOODLINE = "bloodline";
 
         public int Seq { get; set; }
         public int Year { get; set; }

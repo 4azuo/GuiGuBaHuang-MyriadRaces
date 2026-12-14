@@ -10,6 +10,7 @@ using ModLib.Object;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -48,6 +49,9 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>The id of the character on the website (from a sync answer; null: an older website, not given yet).</summary>
         public string WebsiteId { get; set; }
+
+        /// <summary>The faction of the character on the website (phase 3, from the last sync that told it; null: none).</summary>
+        public Faction Faction { get; set; }
 
         /// <summary>The hash of the portrait the website took last (PngWriter.HashOf): a portrait is sent again only when it changed.</summary>
         public string PortraitHash { get; set; }
@@ -200,6 +204,13 @@ namespace MOD_tzPClH.Mod
 
         private void Add(string kind, string value) => Journal.Add(GameHelper.GetGameYear(), GameHelper.GetGameMonth(), kind, value);
 
+        /// <summary>An awakening of the player's bloodline written in the journal (RaceBloodlineEvent).</summary>
+        public void WriteBloodline(string race, int level)
+        {
+            if (Journal.IsEmpty || string.IsNullOrEmpty(race)) return;
+            Add(JournalEntry.BLOODLINE, race + "|" + level);
+        }
+
         public static string RealmOf(WorldUnitBase wunit) => CharacterCode.Realm(wunit.GetGradeLvl(), wunit.GetPhaseLvl());
 
         /// <summary>The character code of this save now (the journal brought up to date first).</summary>
@@ -223,6 +234,39 @@ namespace MOD_tzPClH.Mod
                 Nonce = Journal.Nonce,
                 // the state of the character (not in the chain); the bag left out when a website refused a code that big
                 State = StateOf(player, withBag),
+                Arts = ArtNames(player),
+                Achievements = AchievementHelper.All().Where(d => d.ModId == RaceAchievements.MOD && AchievementHelper.IsUnlocked(d.Id))
+                    .Select(d => RaceAchievements.ShortId(d.Id)).Where(x => x != null).ToList(),
+                Bloodline = BloodOf(player),
+                Fortune = RaceFortuneEvent.Instance == null || RaceFortuneEvent.Instance.Year < 0 ? null : RaceFortuneEvent.Tiers(),
+            };
+        }
+
+        /// <summary>The names of the forged martial arts of a unit (Dao of Creation; empty: none or not ready).</summary>
+        public static List<string> ArtNames(WorldUnitBase w)
+        {
+            try
+            {
+                return DocBridge.ArtsOf(w.GetUnitId()).Select(DocBridge.BookName).Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Select(CharacterCode.Cut).Distinct().Take(CharacterCode.MAX_ARTS).ToList();
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Website: arts not read: {ex.Message}"); return new List<string>(); }
+        }
+
+        /// <summary>The bloodline of a unit for its code (null: none yet).</summary>
+        public static CharacterCode.BloodCode BloodOf(WorldUnitBase w)
+        {
+            var s = RaceBloodlineEvent.Of(w.GetUnitId());
+            if (s == null) return null;
+            var c = RaceBloodlineEvent.Conf;
+            return new CharacterCode.BloodCode
+            {
+                Level = c.LevelOf(s.Points),
+                Points = s.Points,
+                Foreign = s.Foreign.Where(x => c.TierOf(x.Value) > 0).ToDictionary(x => x.Key, x => c.TierOf(x.Value)),
+                Impurity = (int)Math.Round(s.Impurity),
+                Devoured = s.Devoured,
+                Inherited = w.IsPlayer() ? RaceBloodlineEvent.Instance?.Inherited ?? 0 : 0,
             };
         }
 
@@ -327,6 +371,7 @@ namespace MOD_tzPClH.Mod
                 Url = a.Url;
                 Verified = a.Verified;
                 if (!string.IsNullOrEmpty(a.Id)) WebsiteId = a.Id;
+                if (a.FactionGiven) SetFaction(a.Faction);
                 // a newer website (it gives the id): the portrait when it changed, the icons it lacks
                 if (!string.IsNullOrEmpty(a.Id))
                 {
@@ -342,6 +387,18 @@ namespace MOD_tzPClH.Mod
                 ? LocalTextHelper.LSF("mr_web_synced", GameTool.LS(a.Verified ? "mr_web_verified" : "mr_web_unverified"), a.Url ?? string.Empty)
                 : GameTool.LS(ErrorKey(a.Result));
             Tell(text);
+        }
+
+        /// <summary>The faction the website told (null: none): a tip when it changed (joined, left, a new title).</summary>
+        public void SetFaction(Faction f)
+        {
+            var before = Faction;
+            Faction = f;
+            if (f != null && (before == null || before.Id != f.Id || before.Title != f.Title))
+                UITipItem.AddTip(LocalTextHelper.LSF("mr_web_faction_joined", f.Name, f.Title ?? "-"));
+            else if (f == null && before != null)
+                UITipItem.AddTip(LocalTextHelper.LSF("mr_web_faction_left", before.Name));
+            if (f != null) AchievementHelper.CheckAll();
         }
 
         /// <summary>The text of a failed sync.</summary>
@@ -427,6 +484,11 @@ namespace MOD_tzPClH.Mod
             if (!string.IsNullOrEmpty(me.Url))
             {
                 Line(y, LocalTextHelper.LSF("mr_web_page", me.Url, GameTool.LS(me.Verified ? "mr_web_verified" : "mr_web_unverified")), 13, 20f);
+                y -= 22f;
+            }
+            if (me.Faction != null)
+            {
+                Line(y, LocalTextHelper.LSF("mr_web_faction", me.Faction.Name, me.Faction.Title ?? "-"), 13, 20f);
                 y -= 22f;
             }
             y -= 20f;

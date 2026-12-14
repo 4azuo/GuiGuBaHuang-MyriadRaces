@@ -326,5 +326,141 @@
 		"ch": "成就：{0}",
 		"tc": "成就：{0}",
 		"kr": "업적: {0}"
+	},
+	{
+		"id": -1300006041,
+		"key": "mr_ach_group_bloodline",
+		"en": "Myriad Races - Bloodlines",
+		"ch": "万族 - 血脉",
+		"tc": "萬族 - 血脈",
+		"kr": "만족 - 혈맥"
+	},
+	{
+		"id": -1300006042,
+		"key": "mr_ach_bl_awaken_n",
+		"en": "First Awakening",
+		"ch": "初次觉醒",
+		"tc": "初次覺醒",
+		"kr": "첫 각성"
+	},
+	{
+		"id": -1300006043,
+		"key": "mr_ach_bl_awaken_c",
+		"en": "Reach bloodline level {0}.",
+		"ch": "血脉达到{0}级。",
+		"tc": "血脈達到{0}級。",
+		"kr": "혈맥 {0}단계 달성."
+	},
+	{
+		"id": -1300006044,
+		"key": "mr_ach_bl_six_n",
+		"en": "Blood Ascendant",
+		"ch": "血脉昌盛",
+		"tc": "血脈昌盛",
+		"kr": "혈맥 융성"
+	},
+	{
+		"id": -1300006045,
+		"key": "mr_ach_bl_six_c",
+		"en": "Reach bloodline level {0}.",
+		"ch": "血脉达到{0}级。",
+		"tc": "血脈達到{0}級。",
+		"kr": "혈맥 {0}단계 달성."
+	},
+	{
+		"id": -1300006046,
+		"key": "mr_ach_bl_pure_n",
+		"en": "Pure Ancestral Blood",
+		"ch": "纯血始祖",
+		"tc": "純血始祖",
+		"kr": "순혈 시조"
+	},
+	{
+		"id": -1300006047,
+		"key": "mr_ach_bl_pure_c",
+		"en": "Reach bloodline level {0}.",
+		"ch": "血脉达到{0}级。",
+		"tc": "血脈達到{0}級。",
+		"kr": "혈맥 {0}단계 달성."
+	},
+	{
+		"id": -1300006048,
+		"key": "mr_ach_bl_devour_n",
+		"en": "Blood Devourer",
+		"ch": "噬血者",
+		"tc": "噬血者",
+		"kr": "정혈 포식자"
+	},
+	{
+		"id": -1300006049,
+		"key": "mr_ach_bl_devour_c",
+		"en": "Devour a blood essence.",
+		"ch": "吞噬一份精血。",
+		"tc": "吞噬一份精血。",
+		"kr": "정혈을 하나 삼킨다."
+	},
+	{
+		"id": -1300006050,
+		"key": "mr_ach_bl_foreign_n",
+		"en": "Mixed Blood",
+		"ch": "混血之躯",
+		"tc": "混血之軀",
+		"kr": "혼혈의 몸"
+	},
+	{
+		"id": -1300006051,
+		"key": "mr_ach_bl_foreign_c",
+		"en": "Bring the foreign blood of a race to tier {0}.",
+		"ch": "某一种族的异血达到{0}阶。",
+		"tc": "某一種族的異血達到{0}階。",
+		"kr": "한 종족의 이혈을 {0}단까지 올린다."
+	},
+	{
+		"id": -1300006052,
+		"key": "mr_ach_bl_inherit_n",
+		"en": "Heir of the Elders",
+		"ch": "长老传人",
+		"tc": "長老傳人",
+		"kr": "장로의 후계자"
+	},
+	{
+		"id": -1300006053,
+		"key": "mr_ach_bl_inherit_c",
+		"en": "Accept the inheritance of an elder of your race.",
+		"ch": "接受本族长老的传承。",
+		"tc": "接受本族長老的傳承。",
+		"kr": "같은 종족 장로의 전승을 받는다."
+	},
+	{
+		"id": -1300006054,
+		"key": "mr_ach_fortune_top_n",
+		"en": "Favoured by Heaven",
+		"ch": "气运鼎盛",
+		"tc": "氣運鼎盛",
+		"kr": "천운 가득"
+	},
+	{
+		"id": -1300006055,
+		"key": "mr_ach_fortune_top_c",
+		"en": "Your race reaches fortune tier {0}.",
+		"ch": "本族族运达到{0}阶。",
+		"tc": "本族族運達到{0}階。",
+		"kr": "자신의 종족이 족운 {0}단에 이른다."
+	},
+	{
+		"id": -1300006056,
+		"key": "mr_ach_faction_n",
+		"en": "Sworn Brethren",
+		"ch": "同道中人",
+		"tc": "同道中人",
+		"kr": "동도"
+	},
+	{
+		"id": -1300006057,
+		"key": "mr_ach_faction_c",
+		"en": "Belong to a faction on the website (synced).",
+		"ch": "在网站上加入一个势力（已同步）。",
+		"tc": "在網站上加入一個勢力（已同步）。",
+		"kr": "웹사이트에서 세력에 소속된다 (동기화)."
 	}
 ]

@@ -138,5 +138,20 @@
 		"id": "-1300004036",
 		"key": "mr_fouru_intro",
 		"en|ch|tc|kr": "Situs Fouru: bibliotheca artium Dao of Creation, paginae personarum tuarum Myriad Races, wiki et forum modorum Fouru. Rationem tuam hic semel coniunge: omnes modi Fouru ea utuntur."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Factio: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Factio in situ: {0}, titulus: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Iam non es in factione {0}."
 	}
 ]

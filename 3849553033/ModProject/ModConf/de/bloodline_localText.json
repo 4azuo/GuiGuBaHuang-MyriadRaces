@@ -1,0 +1,177 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Blutessenz: Gespenst"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Blutessenz: Drache"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Blutessenz: Geist"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Blutessenz: Teufel"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Blutessenz: Dämonenbestie"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Blutessenz: Mensch"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "Die Blutessenz eines Kultivierenden einer Rasse. Verschlinge sie im Blutlinien-Fenster (Charakterfenster): von deiner Rasse reinigt sie deine Blutlinie, von einer anderen gibt sie fremdes Blut und Unreinheit."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Blutlinie"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Deine Blutlinie ({0}) erwacht: Stufe {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Deine Blutlinie wird stärker: Stufe {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Dein Blut regt sich: die Blutlinie wächst in diesem Jahr."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Ahnenrückkehr! Das Blut deiner Ahnen wallt in dir."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{0} x {1} erhalten."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Du verschlingst die Essenz deiner Rasse: die Blutlinie wird reiner (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Du verschlingst die Essenz: Blut ({0}) +{1} (Rang {2}), Unreinheit +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Rückschlag! Das unreine fremde Blut zerrt an deinem Körper und weckt einen Herzdämon."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Nicht genug Geiststeine."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, ein Ältester der Rasse {1}, hat von dir gehört: „Das Blut unserer Rasse fließt in dir. Nimm mein Erbe an und trage es weiter.“"
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Das Erbe annehmen"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Höflich ablehnen"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} gibt dir die Einsicht der Blutlinie weiter (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} gibt dir die Einsicht der Blutlinie (+{1}) und eine Abschrift der Kunst „{2}“ (im Beutel)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Blutlinie ({0}): Stufe {1} ({2} Punkte, nächste Stufe bei {3}); Stärken der Rasse +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Fremdes Blut: keines."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Fremdes Blut (Punkte, Rang, Anteil der Stärken): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Unreinheit: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Unreinheit: {0} / {1} - das fremde Blut schlägt jeden Monat zurück!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Glück der Rasse {0}: Rang {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Fraktion: {0}, Titel: {1}."
+	},
+	{
+		"id": "-1300007029",
+		"key": "mr_blood_w_devour",
+		"en|ch|tc|kr": "Eine Blutessenz verschlingen"
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Unreinheit reinigen ({0} Geiststeine: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Schließen"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Welche Essenz verschlingst du? Die eigene Rasse reinigt die Blutlinie; eine andere gibt einen Teil ihrer Stärken, mit Unreinheit (mehr von einer feindlichen Rasse)."
+	},
+	{
+		"id": "-1300007033",
+		"key": "mr_blood_w_essence",
+		"en|ch|tc|kr": "{0} ({1})"
+	},
+	{
+		"id": "-1300007034",
+		"key": "mr_blood_w_essence_own",
+		"en|ch|tc|kr": "{0} ({1}) - eigene Rasse"
+	}
+]

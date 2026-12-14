@@ -28,13 +28,22 @@ every game, not for one save; in a save, the player turns each achieved one on o
 | `ambush_won` | Conflicts | 3 | Win against an ambusher of an enemy race | EvadeChance |
 | `war_duel` | Conflicts | 4 | Win a duel or an ambush against a race at war with yours | SkillCD |
 | `alliance` | Conflicts | 2 | Your race allied with another | intimacy rate |
+| `bl_awaken` | Bloodlines | 2 | Bloodline level 3 ([10-Bloodlines.md](10-Bloodlines.md)) | ItemCD |
+| `bl_six` | Bloodlines | 4 | Bloodline level 6 | SCritDamage |
+| `bl_pure` | Bloodlines | 6 | Bloodline level 9 | EvadeChanceMax |
+| `bl_devour` | Bloodlines | 1 | Devour a blood essence | StealHp |
+| `bl_foreign` | Bloodlines | 4 | A foreign blood of tier 3 | BlockChanceMax |
+| `bl_inherit` | Bloodlines | 2 | Accept the inheritance of an elder of your race | SkillCD |
+| `fortune_top` | Bloodlines | 3 | Your race at fortune tier 5 | intimacy rate |
+| `faction` | Bloodlines | 1 | A faction on the website (told by a sync) | intimacy rate |
 
 The group "Myriad Races" (the races) is the shortest one: the window names the page after it.
 
 ## When they are checked
 
 - Every month and at a save load (ModLib `AchievementHelper.CheckAll`): the realm and race ones, `duel_ten`, `sect_master`,
-  `sect_calm`, `town_kin`, `alliance` (`RaceAchievementEvent.Met`).
+  `sect_calm`, `town_kin`, `alliance`, the bloodline levels, `bl_foreign`, `fortune_top`, `faction` (`RaceAchievementEvent.Met`).
+- When the player devours an essence (`bl_devour`) or accepts an inheritance (`bl_inherit`): `RaceBloodlineEvent`.
 - When a duel ends (`RaceSocietyEvent.OnBattleEndHandler`): the player won when the NPC died or yielded
   (`RaceAchievementEvent.DuelWon`: `duel_first`, `duel_death` when fought to the death, `ambush_won` when the duel was an
   ambush of `RaceConflictEvent`, `war_duel` when the NPC's race is at war with the player's; the count of the save

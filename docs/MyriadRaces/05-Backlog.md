@@ -44,10 +44,16 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   race and duel ones come, the values next to the stats of Taoist's own achievements. Later: the achievements of the
   bloodlines, the race fortune and the factions when those exist.
 
-## Later (ideas only, not before the basic mod is complete)
+## Bloodlines (how each race grows)
 
-- Devouring blood essence ([00-Ideas.md](00-Ideas.md) 5.1): an idea, nothing to make yet.
-- Bloodlines, inheritance, race fortune.
+- Done (2026-12-14, `RaceBloodlineEvent`, `RaceFortuneEvent`, [10-Bloodlines.md](10-Bloodlines.md), TG-12): the bloodline
+  (levels, awakenings, ancestral returns), the essences and devouring them (foreign blood, impurity, backlash, cleansing),
+  the inheritance of an elder, the fortune of the races, the Bloodline window, 8 achievements. To check in play: how fast
+  the levels come (realms, awakenings), how often essences drop and the NPCs devour, the backlash, the fortune of each race
+  in a real world, the place of the Bloodline button next to Taoist's buttons. Not made: mutation and mixed blood, traits
+  opened by a level, essences from the bosses and monsters, the essences in the town shops.
+
+## Later (ideas only)
 - NPC growth turns (postponed 2026-12-11: the monthly NPC work of Myriad Races is still small): follow the S&M
   GrowUpSpeed of Taoist through ModLib `GrowTurnHelper` (Taoist sets `PeriodOf`; no TaoistApi needed). `ApplyRace` of
   the NPCs on their turn only (`GrowTurnHelper.Turns(w) > 0`; `Ensure` stays monthly, a new NPC applied at once); later,
@@ -77,5 +83,6 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Done (2026-12-13): the state of the character with its code (stones, age, sect, stats, luck, equipment, skills, bag),
   its portrait (PNG after a sync that gives the id) and the icons of its items and skills (once for the whole website).
   They reach fpage.site once its new server is deployed (the old one ignores them).
-- Later in the journal: awakenings of the bloodline; in the code: the arts (Dao of Creation designs), the achievements
-  (phase 4). The upload / download of library arts is a feature of Dao of Creation (its repository, 2026-12-13).
+- Done (2026-12-14): the awakenings of the bloodline in the journal (`bloodline`); in the code: the arts (names), the
+  achievements, the bloodline, the race fortune. The faction of the character in the answer of a sync (phase 3, mod side):
+  the website side (factions, seasons, titles) is FPage's. The upload / download of library arts is a feature of Dao of Creation (its repository, 2026-12-13).

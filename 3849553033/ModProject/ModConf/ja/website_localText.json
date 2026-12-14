@@ -138,5 +138,20 @@
 		"id": "-1300004036",
 		"key": "mr_fouru_intro",
 		"en|ch|tc|kr": "Fouruウェブサイト：Dao of Creationの功法ライブラリ、Myriad Racesのキャラクターページ、Fouru MODのWikiとフォーラム。ここでアカウントを一度連携すれば、FouruのすべてのMODが使います。"
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "勢力：{0}（{1}）"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "ウェブサイトの勢力：{0}、称号：{1}。"
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "勢力{0}を離れた。"
 	}
 ]

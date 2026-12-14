@@ -138,5 +138,20 @@
 		"id": "-1300004036",
 		"key": "mr_fouru_intro",
 		"en|ch|tc|kr": "Fouru website: thư viện công pháp của Dao of Creation, trang nhân vật Myriad Races của bạn, wiki và diễn đàn các mod của Fouru. Liên kết tài khoản một lần ở đây: mọi mod của Fouru đều dùng nó."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Thế lực: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Thế lực trên website: {0}, danh hiệu: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Bạn không còn thuộc thế lực {0}."
 	}
 ]

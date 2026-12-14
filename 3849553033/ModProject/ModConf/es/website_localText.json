@@ -138,5 +138,20 @@
 		"id": "-1300004036",
 		"key": "mr_fouru_intro",
 		"en|ch|tc|kr": "El sitio web de Fouru: la biblioteca de artes de Dao of Creation, las páginas de tus personajes de Myriad Races, la wiki y el foro de los mods de Fouru. Vincula tu cuenta aquí una vez: todos los mods de Fouru la usan."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Facción: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Facción en el sitio web: {0}, título: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Ya no perteneces a la facción {0}."
 	}
 ]

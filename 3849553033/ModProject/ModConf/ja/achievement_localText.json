@@ -203,5 +203,90 @@
 		"id": "-1300006040",
 		"key": "mr_ach_unlocked",
 		"en|ch|tc|kr": "実績：{0}"
+	},
+	{
+		"id": "-1300006041",
+		"key": "mr_ach_group_bloodline",
+		"en|ch|tc|kr": "万族 - 血脈"
+	},
+	{
+		"id": "-1300006042",
+		"key": "mr_ach_bl_awaken_n",
+		"en|ch|tc|kr": "最初の覚醒"
+	},
+	{
+		"id": "-1300006043",
+		"key": "mr_ach_bl_awaken_c",
+		"en|ch|tc|kr": "血脈{0}段階に到達する。"
+	},
+	{
+		"id": "-1300006044",
+		"key": "mr_ach_bl_six_n",
+		"en|ch|tc|kr": "血脈隆盛"
+	},
+	{
+		"id": "-1300006045",
+		"key": "mr_ach_bl_six_c",
+		"en|ch|tc|kr": "血脈{0}段階に到達する。"
+	},
+	{
+		"id": "-1300006046",
+		"key": "mr_ach_bl_pure_n",
+		"en|ch|tc|kr": "純血の始祖"
+	},
+	{
+		"id": "-1300006047",
+		"key": "mr_ach_bl_pure_c",
+		"en|ch|tc|kr": "血脈{0}段階に到達する。"
+	},
+	{
+		"id": "-1300006048",
+		"key": "mr_ach_bl_devour_n",
+		"en|ch|tc|kr": "噬血者"
+	},
+	{
+		"id": "-1300006049",
+		"key": "mr_ach_bl_devour_c",
+		"en|ch|tc|kr": "精血をひとつ呑む。"
+	},
+	{
+		"id": "-1300006050",
+		"key": "mr_ach_bl_foreign_n",
+		"en|ch|tc|kr": "混血の身"
+	},
+	{
+		"id": "-1300006051",
+		"key": "mr_ach_bl_foreign_c",
+		"en|ch|tc|kr": "ある種族の異血を{0}段にする。"
+	},
+	{
+		"id": "-1300006052",
+		"key": "mr_ach_bl_inherit_n",
+		"en|ch|tc|kr": "長老の後継"
+	},
+	{
+		"id": "-1300006053",
+		"key": "mr_ach_bl_inherit_c",
+		"en|ch|tc|kr": "同族の長老の伝承を受ける。"
+	},
+	{
+		"id": "-1300006054",
+		"key": "mr_ach_fortune_top_n",
+		"en|ch|tc|kr": "天運隆盛"
+	},
+	{
+		"id": "-1300006055",
+		"key": "mr_ach_fortune_top_c",
+		"en|ch|tc|kr": "自族の族運が{0}段に達する。"
+	},
+	{
+		"id": "-1300006056",
+		"key": "mr_ach_faction_n",
+		"en|ch|tc|kr": "同志"
+	},
+	{
+		"id": "-1300006057",
+		"key": "mr_ach_faction_c",
+		"en|ch|tc|kr": "ウェブサイトで勢力に所属する（同期済み）。"
 	}
 ]

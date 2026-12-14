@@ -203,5 +203,90 @@
 		"id": "-1300006040",
 		"key": "mr_ach_unlocked",
 		"en|ch|tc|kr": "Erfolg: {0}"
+	},
+	{
+		"id": "-1300006041",
+		"key": "mr_ach_group_bloodline",
+		"en|ch|tc|kr": "Myriad Races - Blutlinien"
+	},
+	{
+		"id": "-1300006042",
+		"key": "mr_ach_bl_awaken_n",
+		"en|ch|tc|kr": "Erstes Erwachen"
+	},
+	{
+		"id": "-1300006043",
+		"key": "mr_ach_bl_awaken_c",
+		"en|ch|tc|kr": "Erreiche Blutlinienstufe {0}."
+	},
+	{
+		"id": "-1300006044",
+		"key": "mr_ach_bl_six_n",
+		"en|ch|tc|kr": "Aufsteigendes Blut"
+	},
+	{
+		"id": "-1300006045",
+		"key": "mr_ach_bl_six_c",
+		"en|ch|tc|kr": "Erreiche Blutlinienstufe {0}."
+	},
+	{
+		"id": "-1300006046",
+		"key": "mr_ach_bl_pure_n",
+		"en|ch|tc|kr": "Reines Ahnenblut"
+	},
+	{
+		"id": "-1300006047",
+		"key": "mr_ach_bl_pure_c",
+		"en|ch|tc|kr": "Erreiche Blutlinienstufe {0}."
+	},
+	{
+		"id": "-1300006048",
+		"key": "mr_ach_bl_devour_n",
+		"en|ch|tc|kr": "Blutverschlinger"
+	},
+	{
+		"id": "-1300006049",
+		"key": "mr_ach_bl_devour_c",
+		"en|ch|tc|kr": "Verschlinge eine Blutessenz."
+	},
+	{
+		"id": "-1300006050",
+		"key": "mr_ach_bl_foreign_n",
+		"en|ch|tc|kr": "Gemischtes Blut"
+	},
+	{
+		"id": "-1300006051",
+		"key": "mr_ach_bl_foreign_c",
+		"en|ch|tc|kr": "Bringe das fremde Blut einer Rasse auf Rang {0}."
+	},
+	{
+		"id": "-1300006052",
+		"key": "mr_ach_bl_inherit_n",
+		"en|ch|tc|kr": "Erbe der Ältesten"
+	},
+	{
+		"id": "-1300006053",
+		"key": "mr_ach_bl_inherit_c",
+		"en|ch|tc|kr": "Nimm das Erbe eines Ältesten deiner Rasse an."
+	},
+	{
+		"id": "-1300006054",
+		"key": "mr_ach_fortune_top_n",
+		"en|ch|tc|kr": "Vom Himmel begünstigt"
+	},
+	{
+		"id": "-1300006055",
+		"key": "mr_ach_fortune_top_c",
+		"en|ch|tc|kr": "Deine Rasse erreicht Glücksrang {0}."
+	},
+	{
+		"id": "-1300006056",
+		"key": "mr_ach_faction_n",
+		"en|ch|tc|kr": "Eingeschworene Brüder"
+	},
+	{
+		"id": "-1300006057",
+		"key": "mr_ach_faction_c",
+		"en|ch|tc|kr": "Gehöre einer Fraktion auf der Website an (synchronisiert)."
 	}
 ]

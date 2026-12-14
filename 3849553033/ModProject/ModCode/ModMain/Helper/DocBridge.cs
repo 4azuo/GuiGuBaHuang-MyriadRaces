@@ -58,6 +58,13 @@ namespace MOD_tzPClH.Helper
         /// <summary>The forged martial arts (soleIDs) a unit has learnt (empty: none or not ready).</summary>
         public static string[] ArtsOf(string unitId) => Call<string[]>("ArtsOf", unitId) ?? new string[0];
 
+        /// <summary>A copy of a forged martial art given to a unit (in its bag; learnt when <paramref name="learn"/>): the soleID
+        /// of the copy (null: unknown art or unit, not ready).</summary>
+        public static string GiveCopy(string soleId, string toUnitId, bool learn) => Call<string>("GiveCopy", soleId, toUnitId, learn);
+
+        /// <summary>The name of a forged martial art (null: not forged).</summary>
+        public static string BookName(string soleId) => Call<string>("BookName", soleId);
+
         /// <summary>Dao Essence of a unit (0: not ready).</summary>
         public static float GetEssence(string unitId) => Call<float>("GetEssence", unitId);
 

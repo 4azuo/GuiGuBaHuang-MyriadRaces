@@ -1,0 +1,177 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Essence de sang : Fantôme"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Essence de sang : Dragon"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Essence de sang : Esprit"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Essence de sang : Diable"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Essence de sang : Bête démoniaque"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Essence de sang : Humain"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "L'essence de sang d'un cultivateur d'une race. Dévorez-la dans la fenêtre Lignée (fenêtre du personnage) : de votre race elle purifie votre lignée, d'une autre race elle donne un sang étranger et de l'impureté."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Lignée"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Votre lignée {0} s'éveille : niveau {1} !"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Votre lignée se renforce : niveau {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Votre sang s'agite : la lignée grandit cette année."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Retour ancestral ! Le sang de vos ancêtres déferle en vous."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{0} x {1} obtenu(s)."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Vous dévorez l'essence de votre race : la lignée est plus pure (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Vous dévorez l'essence : sang {0} +{1} (rang {2}), impureté +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Contrecoup ! Le sang étranger impur déchire votre corps et éveille un démon intérieur."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Pas assez de pierres spirituelles."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, un ancien de la race {1}, a entendu parler de vous : « Le sang de notre race coule en toi. Prends mon héritage et perpétue-le. »"
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Accepter l'héritage"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Refuser poliment"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} vous transmet sa compréhension de la lignée (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} vous transmet sa compréhension de la lignée (+{1}) et une copie de son art « {2} » (dans votre sac)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Lignée {0} : niveau {1} ({2} points, niveau suivant à {3}) ; forces de la race +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Sang étranger : aucun."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Sang étranger (points, rang, part des forces) : {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Impureté : {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Impureté : {0} / {1} - le sang étranger frappe en retour chaque mois !"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Fortune de la race {0} : rang {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Faction : {0}, titre : {1}."
+	},
+	{
+		"id": "-1300007029",
+		"key": "mr_blood_w_devour",
+		"en|ch|tc|kr": "Dévorer une essence de sang"
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Purifier l'impureté ({0} pierres spirituelles : -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Fermer"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Quelle essence dévorez-vous ? Votre race purifie la lignée ; une autre race donne une part de ses forces, avec de l'impureté (plus d'une race hostile)."
+	},
+	{
+		"id": "-1300007033",
+		"key": "mr_blood_w_essence",
+		"en|ch|tc|kr": "{0} ({1})"
+	},
+	{
+		"id": "-1300007034",
+		"key": "mr_blood_w_essence_own",
+		"en|ch|tc|kr": "{0} ({1}) - votre race"
+	}
+]

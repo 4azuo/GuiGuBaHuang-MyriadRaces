@@ -175,7 +175,7 @@ namespace UnitTests.MyriadRaces
             Check.True(File.Exists(src), "DocApi.cs in the GuiGuBaHuang-DaoOfCreation submodule", src);
             var text = File.ReadAllText(src);
             Check.True(text.Contains("namespace MOD_rLvJjS.Helper") && text.Contains("public static class DocApi"), "type " + MOD_tzPClH.Helper.DocBridge.API_TYPE);
-            var members = new[] { "VERSION", "IsReady", "ArtsOf", "GetEssence" };
+            var members = new[] { "VERSION", "IsReady", "ArtsOf", "GetEssence", "GiveCopy", "BookName" };
             Check.None(members.Where(m => !Regex.IsMatch(text, $@"public (static|const) [^=;(]*\b{m}\b")).ToList(), "members used by DocBridge missing in DocApi");
             var ver = Regex.Match(text, @"public const int VERSION = (\d+);");
             Check.True(ver.Success && int.Parse(ver.Groups[1].Value) >= MOD_tzPClH.Const.ModConst.DOC_API_REQUIRED_VERSION, "DocApi.VERSION of the submodule >= DOC_API_REQUIRED_VERSION", ver.Value);

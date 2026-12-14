@@ -203,5 +203,90 @@
 		"id": "-1300006040",
 		"key": "mr_ach_unlocked",
 		"en|ch|tc|kr": "Logro: {0}"
+	},
+	{
+		"id": "-1300006041",
+		"key": "mr_ach_group_bloodline",
+		"en|ch|tc|kr": "Myriad Races - Linajes"
+	},
+	{
+		"id": "-1300006042",
+		"key": "mr_ach_bl_awaken_n",
+		"en|ch|tc|kr": "Primer despertar"
+	},
+	{
+		"id": "-1300006043",
+		"key": "mr_ach_bl_awaken_c",
+		"en|ch|tc|kr": "Alcanza el nivel de linaje {0}."
+	},
+	{
+		"id": "-1300006044",
+		"key": "mr_ach_bl_six_n",
+		"en|ch|tc|kr": "Sangre ascendente"
+	},
+	{
+		"id": "-1300006045",
+		"key": "mr_ach_bl_six_c",
+		"en|ch|tc|kr": "Alcanza el nivel de linaje {0}."
+	},
+	{
+		"id": "-1300006046",
+		"key": "mr_ach_bl_pure_n",
+		"en|ch|tc|kr": "Sangre ancestral pura"
+	},
+	{
+		"id": "-1300006047",
+		"key": "mr_ach_bl_pure_c",
+		"en|ch|tc|kr": "Alcanza el nivel de linaje {0}."
+	},
+	{
+		"id": "-1300006048",
+		"key": "mr_ach_bl_devour_n",
+		"en|ch|tc|kr": "Devorador de sangre"
+	},
+	{
+		"id": "-1300006049",
+		"key": "mr_ach_bl_devour_c",
+		"en|ch|tc|kr": "Devora una esencia de sangre."
+	},
+	{
+		"id": "-1300006050",
+		"key": "mr_ach_bl_foreign_n",
+		"en|ch|tc|kr": "Sangre mestiza"
+	},
+	{
+		"id": "-1300006051",
+		"key": "mr_ach_bl_foreign_c",
+		"en|ch|tc|kr": "Lleva la sangre ajena de una raza al rango {0}."
+	},
+	{
+		"id": "-1300006052",
+		"key": "mr_ach_bl_inherit_n",
+		"en|ch|tc|kr": "Heredero de los ancianos"
+	},
+	{
+		"id": "-1300006053",
+		"key": "mr_ach_bl_inherit_c",
+		"en|ch|tc|kr": "Acepta la herencia de un anciano de tu raza."
+	},
+	{
+		"id": "-1300006054",
+		"key": "mr_ach_fortune_top_n",
+		"en|ch|tc|kr": "Favorecido por el Cielo"
+	},
+	{
+		"id": "-1300006055",
+		"key": "mr_ach_fortune_top_c",
+		"en|ch|tc|kr": "Tu raza alcanza el rango de fortuna {0}."
+	},
+	{
+		"id": "-1300006056",
+		"key": "mr_ach_faction_n",
+		"en|ch|tc|kr": "Hermanos jurados"
+	},
+	{
+		"id": "-1300006057",
+		"key": "mr_ach_faction_c",
+		"en|ch|tc|kr": "Pertenece a una facción en el sitio web (sincronizado)."
 	}
 ]

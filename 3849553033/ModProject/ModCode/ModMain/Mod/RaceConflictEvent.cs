@@ -166,6 +166,7 @@ namespace MOD_tzPClH.Mod
             var winA = Rnd.NextDouble() < soc.WinChance(soc.DuelPower(pa.Power, pa.Gear), soc.DuelPower(pb.Power, pb.Gear));
             var winner = winA ? a : b;
             var loser = winA ? b : a;
+            RaceFortuneEvent.ClashWon(RaceEvent.GetRaceId(winner));
             RaceSocietyEvent.Intim(loser, winner, -Conf.ClashIntim);
             RaceSocietyEvent.Intim(winner, loser, -Conf.ClashIntim);
             RaceSocietyEvent.Friends(loser, winner, -Conf.ClashIntim);

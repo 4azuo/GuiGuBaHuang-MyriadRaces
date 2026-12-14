@@ -1,0 +1,177 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Essentia sanguinis: Umbra"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Essentia sanguinis: Draco"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Essentia sanguinis: Spiritus"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Essentia sanguinis: Diabolus"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Essentia sanguinis: Bestia daemoniaca"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Essentia sanguinis: Homo"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "Essentia sanguinis cultoris alicuius gentis. Devora eam in fenestra Stirpis (fenestra personae): tuae gentis stirpem purgat, alienae sanguinem alienum et impuritatem dat."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Stirps"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Stirps tua ({0}) expergiscitur: gradus {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Stirps tua firmior fit: gradus {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Sanguis tuus movetur: stirps hoc anno crescit."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Reditus avitus! Sanguis maiorum in te exundat."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{0} x {1} accepisti."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Essentiam gentis tuae devoras: stirps purior fit (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Essentiam devoras: sanguis ({0}) +{1} (ordo {2}), impuritas +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Repercussio! Sanguis alienus impurus corpus tuum lacerat et daemonem cordis excitat."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Lapides spiritales non sufficiunt."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, senior gentis {1}, de te audivit: \"Sanguis gentis nostrae in te fluit. Hereditatem meam accipe et perfer.\""
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Hereditatem accipere"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Comiter recusare"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} intellectum stirpis tibi tradit (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} intellectum stirpis (+{1}) et exemplar artis \"{2}\" (in sacculo) tibi tradit."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Stirps ({0}): gradus {1} ({2} puncta, gradus proximus ad {3}); virtutes gentis +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Sanguis alienus: nullus."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Sanguis alienus (puncta, ordo, pars virtutum): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Impuritas: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Impuritas: {0} / {1} - sanguis alienus singulis mensibus repercutit!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Fortuna gentis {0}: ordo {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Factio: {0}, titulus: {1}."
+	},
+	{
+		"id": "-1300007029",
+		"key": "mr_blood_w_devour",
+		"en|ch|tc|kr": "Essentiam sanguinis devorare"
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Impuritatem purgare ({0} lapides: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Claudere"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Quam essentiam devoras? Gens tua stirpem purgat; aliena partem virtutum suarum dat, cum impuritate (plus ab hostili)."
+	},
+	{
+		"id": "-1300007033",
+		"key": "mr_blood_w_essence",
+		"en|ch|tc|kr": "{0} ({1})"
+	},
+	{
+		"id": "-1300007034",
+		"key": "mr_blood_w_essence_own",
+		"en|ch|tc|kr": "{0} ({1}) - gens tua"
+	}
+]

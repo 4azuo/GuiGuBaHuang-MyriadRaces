@@ -98,11 +98,17 @@ namespace MOD_tzPClH.Mod
             if (id.StartsWith("race_") && id != "race_all" && id != "race_peak") return new object[] { RaceEvent.RaceName(id.Substring(5)) };
             if (id == "duel_ten") return new object[] { RaceAchievements.DUELS };
             if (id == "sect_calm") return new object[] { RaceAchievements.CALM_RACES, RaceAchievements.CALM_TENSION, RaceAchievements.CALM_YEARS };
+            if (id == "bl_awaken") return new object[] { RaceAchievements.BLOOD_AWAKEN };
+            if (id == "bl_six") return new object[] { RaceAchievements.BLOOD_SIX };
+            if (id == "bl_pure") return new object[] { RaceAchievements.BLOOD_PURE };
+            if (id == "bl_foreign") return new object[] { RaceAchievements.FOREIGN_TIER };
+            if (id == "fortune_top") return new object[] { RaceAchievements.FORTUNE_TIER };
             return new object[0];
         }
 
         /// <summary>Unlocked when a duel ends (no monthly condition).</summary>
-        public static bool ByEvent(string id) => id == "duel_first" || id == "duel_spare" || id == "duel_death" || id == "ambush_won" || id == "war_duel";
+        public static bool ByEvent(string id) => id == "duel_first" || id == "duel_spare" || id == "duel_death" || id == "ambush_won" || id == "war_duel"
+            || id == "bl_devour" || id == "bl_inherit";
 
         // ------------------------------------------------------------------ conditions
 
@@ -135,6 +141,12 @@ namespace MOD_tzPClH.Mod
                     }
                 case "alliance":
                     return race != null && RaceAchievements.RACES.Any(r => RaceConflictEvent.KindOf(race, r) == RaceConflicts.Kind.Alliance);
+                case "bl_awaken": return race != null && RaceBloodlineEvent.LevelOf(p.GetUnitId()) >= RaceAchievements.BLOOD_AWAKEN;
+                case "bl_six": return race != null && RaceBloodlineEvent.LevelOf(p.GetUnitId()) >= RaceAchievements.BLOOD_SIX;
+                case "bl_pure": return race != null && RaceBloodlineEvent.LevelOf(p.GetUnitId()) >= RaceAchievements.BLOOD_PURE;
+                case "bl_foreign": return race != null && RaceBloodlineEvent.TopTier(p.GetUnitId()) >= RaceAchievements.FOREIGN_TIER;
+                case "fortune_top": return race != null && RaceFortuneEvent.TierOf(race) >= RaceAchievements.FORTUNE_TIER;
+                case "faction": return WebsiteEvent.Instance?.Faction != null;
             }
             return false;
         }

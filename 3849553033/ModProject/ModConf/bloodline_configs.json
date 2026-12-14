@@ -1,0 +1,50 @@
+{
+	//the bloodline (docs/MyriadRaces/10-Bloodlines.md): levels 0..9 by points
+	"LevelPoints": [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200],
+	"AwakenLevels": [3, 6, 9],
+	"StatPerLevel": 0.05,
+	"LifePerLevel": 0.5,
+	"RealmPoints": 20,
+	"AwakenChance": 0.06,
+	"AwakenPoints": 80,
+	"AncestralChance": 0.05,
+	"AncestralTimes": 4,
+	"SameRacePoints": 60,
+	"InheritPoints": 150,
+
+	//devouring blood essence
+	"DevourPoints": 40,
+	"DevourHalf": 300,
+	"ForeignCapPerGrade": 70,
+	"ForeignTiers": [100, 300, 600],
+	"ForeignShares": [0.15, 0.3, 0.5],
+	"ImpurityPer": 12,
+	"Tolerance": { "human": 1, "demon": 1.3, "devil": 2, "spirit": 0.6, "dragon": 0.8, "ghost": 1.2 },
+	"ImpurityMax": 100,
+	"BacklashHealth": 0.05,
+	"ImpurityDecay": 1.5,
+	"CleanseAmount": 25,
+	"CleansePrice": 300,
+	"DevourRelation": -1,
+	"NpcDevourChance": 0.02,
+	"NpcDevourByRace": { "devil": 0.08, "demon": 0.04 },
+
+	//the essences (blood_itemProps.json) and their drops
+	"EssenceItems": { "human": 384955301, "demon": 384955302, "devil": 384955303, "spirit": 384955304, "dragon": 384955305, "ghost": 384955306 },
+	"DropChance": 0.15,
+	"DropPerGrade": 0.05,
+	"DropCountGrades": 4,
+
+	//inheritance
+	"InheritChance": 0.12,
+	"InheritGrades": 1,
+
+	//the fortune of the races
+	"FortuneDecay": 0.2,
+	"FortuneGain": 200,
+	"FortuneClash": 3,
+	"FortunePlayer": 30,
+	"FortuneTiers": [300, 600, 900, 1300, 1800],
+	"FortuneStats": { "SCritChance": 0.2, "EvadeChance": 0.2 },
+	"FortuneIntim": 1
+}

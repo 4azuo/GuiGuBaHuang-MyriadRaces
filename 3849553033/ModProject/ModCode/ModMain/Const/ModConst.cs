@@ -23,6 +23,8 @@ namespace MOD_tzPClH.Const
         public const string RACE_SOCIETY_EVENT = "MR_RaceSocietyEvent";
         public const string RACE_CONFLICT_EVENT = "MR_RaceConflictEvent";
         public const string RACE_ACHIEVEMENT_EVENT = "MR_RaceAchievementEvent";
+        public const string RACE_FORTUNE_EVENT = "MR_RaceFortuneEvent";
+        public const string RACE_BLOODLINE_EVENT = "MR_RaceBloodlineEvent";
         public const string WEBSITE_EVENT = "MR_WebsiteEvent";
     }
 }

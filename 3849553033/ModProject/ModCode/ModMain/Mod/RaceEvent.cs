@@ -238,16 +238,53 @@ namespace MOD_tzPClH.Mod
         /// the player the one of the achievements of Myriad Races achieved and on (RaceAchievementEvent).</summary>
         public static double TaoistStatOf(string unitId, string stat) => RaceStatOf(unitId, stat) + RaceAchievementEvent.TaoistStat(unitId, stat);
 
-        /// <summary>The special stat of Taoist the race of a unit gives.</summary>
+        /// <summary>The special stat of Taoist the race of a unit gives: its own race x its bloodline, a share of the races of its
+        /// foreign blood (RaceBloodlineEvent), the fortune of its race (RaceFortuneEvent).</summary>
         private static double RaceStatOf(string unitId, string stat)
         {
             if (Instance == null || unitId == null || !Instance.Races.TryGetValue(unitId, out var raceId)) return 0d;
-            var race = Conf.Get(raceId);
-            if (race?.TaoistStats == null || !race.TaoistStats.TryGetValue(stat, out var s) || s == null) return 0d;
-            var grade = 0;
-            if (s.PerRealm != 0d)
+            var grade = -1;
+            var v = StatOfRace(Conf.Get(raceId), unitId, stat, RaceBloodlineEvent.OwnScale(unitId), ref grade);
+            foreach (var f in RaceBloodlineEvent.ForeignShares(unitId))
+                if (f.Key != raceId) v += StatOfRace(Conf.Get(f.Key), unitId, stat, f.Value, ref grade);
+            return v * Math.Max(0f, Options.StatScale) + RaceFortuneEvent.StatOf(raceId, stat);
+        }
+
+        /// <summary>The special stat of Taoist a race gives a unit, x <paramref name="scale"/> (charges rounded down again);
+        /// <paramref name="grade"/>: the realm of the unit once read (-1: not yet).</summary>
+        private static double StatOfRace(RaceConfigs.Race race, string unitId, string stat, double scale, ref int grade)
+        {
+            if (scale <= 0d || race?.TaoistStats == null || !race.TaoistStats.TryGetValue(stat, out var s) || s == null) return 0d;
+            if (s.PerRealm != 0d && grade < 0)
                 try { grade = g.world?.unit?.GetUnit(unitId)?.GetGradeLvl() ?? 0; } catch { grade = 0; }
-            return RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, grade) * Math.Max(0f, Options.StatScale);
+            var v = RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, Math.Max(0, grade)) * scale;
+            return s.Floor ? Math.Floor(v) : v;
+        }
+
+        /// <summary>The resistances to the statuses of Dao of Creation of a unit: its race x its bloodline and a share of the races
+        /// of its foreign blood, x the option (0..100 %).</summary>
+        public static Dictionary<string, int> ResistsOf(string unitId, RaceConfigs.Race race)
+        {
+            var sum = new Dictionary<string, double>();
+            void Add(RaceConfigs.Race r, double scale)
+            {
+                foreach (var s in r?.StatusResist ?? new Dictionary<string, int>())
+                    sum[s.Key] = (sum.TryGetValue(s.Key, out var v) ? v : 0d) + s.Value * scale;
+            }
+            Add(race, RaceBloodlineEvent.OwnScale(unitId));
+            foreach (var f in RaceBloodlineEvent.ForeignShares(unitId))
+                if (f.Key != race?.Id) Add(Conf.Get(f.Key), f.Value);
+            return sum.ToDictionary(x => x.Key, x => Math.Max(0, Math.Min(100, (int)Math.Round(x.Value * Math.Max(0f, Options.ResistScale)))));
+        }
+
+        /// <summary>The race of a unit applied again at once (its bloodline changed): the resistances given again, its lifespan,
+        /// its special stats computed again by Taoist.</summary>
+        public static void Reapply(WorldUnitBase wunit)
+        {
+            if (wunit == null) return;
+            _resistGiven.Remove(wunit.GetUnitId());
+            ApplyRace(wunit);
+            TaoistBridge.InvalidateStats(wunit.GetUnitId());
         }
 
         // ------------------------------------------------------------------ births of Taoist
@@ -308,7 +345,9 @@ namespace MOD_tzPClH.Mod
             try
             {
                 var id = wunit.GetUnitId();
-                var target = (int)Math.Round(RaceConfigs.LifeBonus(race, LifeByGrade, wunit.GetGradeLvl()) * Math.Max(0f, Options.LifeScale));
+                // the race's lifespan and its bloodline's (RaceBloodlineEvent)
+                var grade = wunit.GetGradeLvl();
+                var target = (int)Math.Round((RaceConfigs.LifeBonus(race, LifeByGrade, grade) + RaceBloodlineEvent.LifeBonus(id, LifeByGrade, grade)) * Math.Max(0f, Options.LifeScale));
                 var given = Instance.LifeGiven.TryGetValue(id, out var gv) ? gv : 0;
                 if (target != given)
                 {
@@ -326,9 +365,9 @@ namespace MOD_tzPClH.Mod
                         Instance.LifeGiven[id] = given + delta;
                     }
                 }
-                if (race.StatusResist != null && race.StatusResist.Count > 0 && _resistGiven.Add(id))
-                    foreach (var s in race.StatusResist)
-                        DocBridge.SetStatusResist(id, s.Key, Math.Max(0, Math.Min(100, (int)Math.Round(s.Value * Math.Max(0f, Options.ResistScale)))));
+                if (_resistGiven.Add(id))
+                    foreach (var s in ResistsOf(id, race))
+                        DocBridge.SetStatusResist(id, s.Key, s.Value);
                 var intim = wunit.GetDynProperty(UnitDynPropertyEnum.IntimRate);
                 if (_socialHooked.Add(intim.Pointer))
                 {
@@ -352,6 +391,8 @@ namespace MOD_tzPClH.Mod
                 if (intim && wunit.IsPlayer()) pct += RaceSocietyEvent.TownIntimPct(wunit);
                 // and the achievements of Myriad Races achieved and on (RaceAchievementEvent)
                 if (intim && wunit.IsPlayer()) pct += RaceAchievementEvent.IntimPct();
+                // and the fortune of its race (RaceFortuneEvent)
+                if (intim) pct += RaceFortuneEvent.IntimPct(race.Id);
                 return pct == 0d ? 0 : (int)Math.Round(rate.baseValue * pct / 100d);
             }
             catch (Exception ex) { DebugHelper.WriteLine(ex); return 0; }

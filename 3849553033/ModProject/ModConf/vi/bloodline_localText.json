@@ -1,0 +1,177 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Tinh huyết Quỷ tộc"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Tinh huyết Long tộc"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Tinh huyết Linh tộc"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Tinh huyết Ma tộc"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Tinh huyết Yêu tộc"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Tinh huyết Nhân tộc"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "Tinh huyết của một tu sĩ thuộc một tộc. Nuốt trong cửa sổ Huyết mạch (cửa sổ nhân vật): cùng tộc thì thanh lọc huyết mạch, khác tộc thì cho dị huyết và tạp chất."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Huyết mạch"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Huyết mạch {0} của bạn thức tỉnh: cấp {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Huyết mạch mạnh lên: cấp {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Máu bạn sôi sục: huyết mạch tăng trưởng trong năm nay."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Phản tổ! Máu của tổ tiên cuộn trào trong bạn."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "Nhận được {0} x {1}."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Bạn nuốt tinh huyết cùng tộc: huyết mạch thuần khiết hơn (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Bạn nuốt tinh huyết: máu {0} +{1} (bậc {2}), tạp chất +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Phản phệ! Dị huyết ô tạp xé rách thân thể, tâm ma trỗi dậy."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Không đủ linh thạch."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, trưởng lão {1}, đã nghe danh bạn: \"Trong ngươi chảy dòng máu tộc ta. Hãy nhận truyền thừa của ta và tiếp nối nó.\""
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Nhận truyền thừa"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Khéo léo từ chối"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} truyền lại lĩnh ngộ huyết mạch cho bạn (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} truyền lại lĩnh ngộ huyết mạch (+{1}) và bản sao công pháp \"{2}\" (trong túi)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Huyết mạch {0}: cấp {1} ({2} điểm, cấp sau ở {3}); ưu thế của tộc +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Dị huyết: không có."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Dị huyết (điểm, bậc, tỉ lệ ưu thế): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Tạp chất: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Tạp chất: {0} / {1} - dị huyết phản phệ mỗi tháng!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Tộc vận {0}: bậc {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Thế lực: {0}, danh hiệu: {1}."
+	},
+	{
+		"id": "-1300007029",
+		"key": "mr_blood_w_devour",
+		"en|ch|tc|kr": "Nuốt tinh huyết"
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Tẩy tạp chất ({0} linh thạch: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Đóng"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Nuốt tinh huyết nào? Cùng tộc thanh lọc huyết mạch; khác tộc cho một phần ưu thế của tộc đó, kèm tạp chất (tộc thù địch nhiều hơn)."
+	},
+	{
+		"id": "-1300007033",
+		"key": "mr_blood_w_essence",
+		"en|ch|tc|kr": "{0} ({1})"
+	},
+	{
+		"id": "-1300007034",
+		"key": "mr_blood_w_essence_own",
+		"en|ch|tc|kr": "{0} ({1}) - cùng tộc"
+	}
+]

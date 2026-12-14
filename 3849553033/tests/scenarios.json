@@ -286,6 +286,40 @@
       ]
     },
     {
+      "id": "TG-12",
+      "kind": "auto",
+      "feature": "RaceBloodlineEvent",
+      "title": "Bloodlines: awakening, devouring essences, impurity, race fortune, inheritance, code, window",
+      "description": "How each race grows (docs/MyriadRaces/10-Bloodlines.md): the player's bloodline rises to an awakening (a share of the race's strengths), an essence of another race dropped by a kill and devoured (foreign blood, impurity, the relation of the two races, its tiers), an essence of the own race (purity), the backlash of the impurity and its cleansing, the fortune of the races and what its tier gives, an inheritance of an elder of the race (points, a copy of a forged art), the character code (bloodline, fortune, achievements, arts), a faction told by the website, the Bloodline button of the character window and the bloodline window. The state of the player put back.",
+      "preconditions": "Test save loaded (map screen), the player and NPCs with a race",
+      "steps": [
+        "Keep the player's bloodline, bag, money, fortune and faction; start a clean bloodline",
+        "Add the points of level 3",
+        "Drop essences of another race by a kill of realm 8 and devour one; set the foreign blood to tier 3",
+        "Devour an essence of the own race",
+        "Set the impurity to its maximum: a month; cleanse it for spirit stones",
+        "Count the fortune of the races; set the player's race to the top tier",
+        "Accept the inheritance of the highest NPC of the race",
+        "Make the character code",
+        "Read an answer of the website with a faction",
+        "Open the character window, then the bloodline window",
+        "Put everything back"
+      ],
+      "expected": [
+        "The events are loaded",
+        "Level 3, an awakening told, the strengths x1.15, bl_awaken met",
+        "Essences by the realm in the bag, one used, foreign blood and impurity, bl_devour; tier 3: half the strengths, bl_foreign met",
+        "Points of the bloodline, no impurity",
+        "Health lost by the backlash, the impurity fades; less impurity for spirit stones",
+        "Every race has a fortune; tier 5 gives its stats and intimacy, fortune_top met",
+        "Points of the inheritance, bl_inherit; a copy of an art when the elder has one",
+        "The code has the bloodline, the fortune of every race, the achievements",
+        "The faction read, faction met",
+        "A Bloodline button; the bloodline window (texts, not keys)",
+        "The player as before the test"
+      ]
+    },
+    {
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",

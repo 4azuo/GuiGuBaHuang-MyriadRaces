@@ -73,9 +73,15 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
 - **Relations** between the races: counted every year from the intimacies between units of two races, each weighted by
   the influence of the two units (realm, post in their sect, reputation), starting from a prior of each pair. Conflicts
   between races: feuds, wars, alliances (done, [08-Race-Conflicts.md](08-Race-Conflicts.md)).
-- **The race never changes.** (Devouring the blood essence of other races, section 5.1, is an idea for later.)
+- **The race never changes.** Devouring the blood essence of other races (section 5.1, done 2026-12-14) adds a share of
+  their strengths, never another race.
 
 ## 5. How each race grows
+
+**Done (2026-12-14):** the bloodline, the race fortune, the inheritance and devouring blood essence
+([10-Bloodlines.md](10-Bloodlines.md), `RaceBloodlineEvent`, `RaceFortuneEvent`, TG-12). Not made: mutation and mixed
+blood of two parents (a child takes the race of a parent), traits or arts opened by a level (a level adds a share of the
+race's strengths), manuals sold in the race's cities (the inheritance gives a copy of an elder's forged art).
 
 - **Bloodline (血脉)**: a bloodline level that rises; each level opens traits or arts. Possible ancestral return, mutation, mixed blood of two races.
 - **Race fortune (族运)**: points shared by the whole race in a world (the player and the NPCs of the race). A stronger race helps all its members. Later it may be synced to the server (section 6).
@@ -84,7 +90,11 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
 - **Choosing a race** (done): a window after entering the game (new character or older save), once; the page of a race
   shows its lore, strengths and weaknesses before the choice.
 
-### 5.1 Devouring blood essence (吞噬精血) - idea only (not before the basic mod is complete)
+### 5.1 Devouring blood essence (吞噬精血) - done 2026-12-14 ([10-Bloodlines.md](10-Bloodlines.md))
+
+Made as below except: no destiny "<Race> blood" (the tiers give a share of the strengths of the race instead of an
+extended feature of their own), no essence from the bosses and monsters, the NPCs do not dislike the devourer one by one
+(the relation of the two races falls).
 
 The only way to change what a race can do. Ideas:
 
@@ -171,6 +181,12 @@ Mod side (in this repository):
 - Faction and race rewards come back as titles or cosmetics, never as power.
 ## 7. Factions (phase 3)
 
+**Mod side done (2026-12-14):** the answer of a sync tells the faction of the character (`faction`: name, title, races,
+members; [04-Website-Sync.md](04-Website-Sync.md)), shown in the website and bloodline windows, a tip when it changes,
+the achievement `faction`; the character code sends the race fortune (`Fortune`), the bloodline, the arts and the
+achievements for the seasons. The factions themselves (making one, joining, the seasons, the titles) are made on the
+website (FPage).
+
 - A faction is a group of players on the website (a sect or an alliance), taking one race or several.
 - Seasonal events: contests between races or factions, counted from the race fortune sent.
 - Back into the game: rewards or titles downloaded by character code.
@@ -211,7 +227,7 @@ factions. What they give stays small (no power that breaks the balance of the ra
 1. Decide the races and the bloodline mechanics; add the needed API to DocApi.
 2. ~~Create the mod project (Workshop id, soleID) and the repository skeleton; ModLib and Dao of Creation submodules.~~ Done (v0.1.0).
 3. ~~Next version: the 6 races as destinies, choosing a race, race stats, NPCs with a race, relations of the races.~~ Done (no race art: players make their own).
-4. ~~The races in the sects (section 5.2): closed sects, tension and frictions, the duel of the player, the towns.~~ Done (phase 1; no world-wide race panel, decided 2026-12-04). Wars between races: done (feuds, wars, alliances, ambushes: [08-Race-Conflicts.md](08-Race-Conflicts.md), 2026-12-13). Then devouring blood essence (5.1), bloodlines, inheritance, race fortune.
+4. ~~The races in the sects (section 5.2): closed sects, tension and frictions, the duel of the player, the towns.~~ Done (phase 1; no world-wide race panel, decided 2026-12-04). Wars between races: done (feuds, wars, alliances, ambushes: [08-Race-Conflicts.md](08-Race-Conflicts.md), 2026-12-13). Devouring blood essence (5.1), bloodlines, inheritance, race fortune: done (2026-12-14, [10-Bloodlines.md](10-Bloodlines.md)).
 5. ~~Character code (export / import), then the website (phase 2).~~ Done on the mod side (the sync, the journal with the bosses, the yearly sync, the policies and the relations of the worlds); the production domain of the website is still to come.
-6. Factions.
+6. Factions: the mod side done (2026-12-14: the faction in the answer of a sync, the race fortune in the code); the website side in FPage.
 7. ~~Achievements (phase 4, section 7.1), once the mod is complete.~~ Done (2026-12-13, [09-Achievements.md](09-Achievements.md)).

@@ -1,4 +1,6 @@
 using Newtonsoft.Json.Linq;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace MOD_tzPClH.Object
 {
@@ -31,6 +33,10 @@ namespace MOD_tzPClH.Object
         public bool Verified { get; set; }
         /// <summary>Why the code was refused (400 invalid_code: prefix, format, chain, nonce...; null: not given).</summary>
         public string Reason { get; set; }
+        /// <summary>The faction of the character on the website (phase 3: null when not given).</summary>
+        public Faction Faction { get; set; }
+        /// <summary>The website told whether the character is in a faction (the key "faction" in the answer: null = none).</summary>
+        public bool FactionGiven { get; set; }
         /// <summary>The HTTP status (0: no answer).</summary>
         public int Status { get; set; }
 
@@ -47,6 +53,11 @@ namespace MOD_tzPClH.Object
             a.Verified = j?.Value<bool?>("verified") ?? false;
             var error = j?.Value<string>("error");
             a.Reason = j?.Value<string>("reason");
+            if (j != null && j.TryGetValue("faction", out var f))
+            {
+                a.FactionGiven = true;
+                a.Faction = Faction.Read(f as JObject);
+            }
             if (status == 0) a.Result = UNREACHABLE;
             else if (status == 200 && a.Acked >= 0 && !string.IsNullOrEmpty(a.Nonce)) a.Result = OK;
             else if (status == 403 && j?.Value<string>("reason") == PERMISSION) a.Result = PERMISSION;
@@ -59,6 +70,51 @@ namespace MOD_tzPClH.Object
             else if (status == 400 && error == INVALID_CODE) a.Result = INVALID_CODE;
             else a.Result = ERROR;
             return a;
+        }
+    }
+
+    /// <summary>
+    /// A faction of the website (phase 3, docs/MyriadRaces/04-Website-Sync.md): a group of players, of one race or several,
+    /// with the title the character holds in it (cosmetic: shown in the game, never power). Pure code.
+    /// </summary>
+    public class Faction
+    {
+        public const int MAX_NAME = 40;
+
+        public string Id { get; set; }
+        public string Name { get; set; }
+        /// <summary>The character's title in the faction (null: none).</summary>
+        public string Title { get; set; }
+        /// <summary>The races it takes (empty: every race).</summary>
+        public List<string> Races { get; set; } = new List<string>();
+        /// <summary>Its members.</summary>
+        public int Members { get; set; }
+
+        /// <summary>A faction from the JSON of an answer (null: none or broken: no id or no name).</summary>
+        public static Faction Read(JObject j)
+        {
+            if (j == null) return null;
+            var id = j.Value<string>("id");
+            var name = Cut(j.Value<string>("name"));
+            if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(name)) return null;
+            var races = (j["races"] as JArray)?.Select(x => x?.ToString()).Where(x => !string.IsNullOrEmpty(x)).Take(16).ToList() ?? new List<string>();
+            var title = Cut(j.Value<string>("title"));
+            return new Faction
+            {
+                Id = Cut(id),
+                Name = name,
+                Title = string.IsNullOrWhiteSpace(title) ? null : title,
+                Races = races,
+                Members = j.Value<int?>("members") ?? 0,
+            };
+        }
+
+        /// <summary>A text cut to MAX_NAME characters, without line breaks (null for null).</summary>
+        public static string Cut(string s)
+        {
+            if (s == null) return null;
+            s = s.Replace("\r", " ").Replace("\n", " ").Trim();
+            return s.Length <= MAX_NAME ? s : s.Substring(0, MAX_NAME);
         }
     }
 }

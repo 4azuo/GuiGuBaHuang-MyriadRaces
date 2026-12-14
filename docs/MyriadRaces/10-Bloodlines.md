@@ -1,0 +1,88 @@
+# Bloodlines, essences, inheritance, race fortune
+
+How each race grows (section 5 of [00-Ideas.md](00-Ideas.md); made 2026-12-14). Everything is in the game, for the
+player and the NPCs; the numbers are in `ModConf/bloodline_configs.json` (`Object/RaceBloodline.cs`, no game types: the
+unit tests `RaceBloodlineTests` read it).
+
+- Code: `Mod/RaceBloodlineEvent.cs` (`MR_RaceBloodlineEvent`: the bloodline of every unit, the essences, the devouring,
+  the impurity, the inheritance, the bloodline window), `Mod/RaceFortuneEvent.cs` (`MR_RaceFortuneEvent`: the fortune of
+  the races). What they give goes through the race: `RaceEvent.RaceStatOf` (special stats of Taoist), `RaceEvent.ResistsOf`
+  (resistances to the statuses of Dao of Creation), `RaceEvent.ApplyRace` (lifespan), `RaceEvent.SocialBonus` (intimacy).
+- Items: `blood_itemProps.json` (the blood essence of each race, ids `384955301`..`384955306`).
+- Texts: `bloodline_localText.json` (`mr_blood_*`, ids `-1300007000`..`-1300007999`) and its 8 locales.
+- Tests: unit tests `RaceBloodlineTests`, autotest TG-12.
+
+## Bloodline (血脉)
+
+Every unit of a race has a bloodline of its own race: a level 0..9 from points (`LevelPoints`: 100, 250, 450, 700, 1000,
+1400, 1900, 2500, 3200).
+
+| Points from | How much |
+|---|---|
+| A new realm | `RealmPoints` (20) x the realm (realms 1..10 together: 1100 = level 5) |
+| An awakening (every year, realm 2 and up) | `AwakenPoints` (80), chance `AwakenChance` (6 %) x realm / 10 |
+| An ancestral return (返祖, an awakening by chance `AncestralChance` 5 %) | `AncestralTimes` (4) x the points of an awakening |
+| An essence of the own race devoured (purity) | `SameRacePoints` (60) |
+| An inheritance of an elder of the race | `InheritPoints` (150) |
+
+A level adds `StatPerLevel` (5 %) of the **strengths of the own race** (its special stats of Taoist and its resistances
+to the statuses of Dao of Creation: +45 % at level 9) and `LifePerLevel` (0.5 %) x level of the lifespan of every realm
+reached (any race). The weaknesses of the race do not grow. The levels 3, 6 and 9 are **awakenings**: a tip, an entry
+`bloodline` in the journal of the website (`<race>|<level>`), the achievements `bl_awaken`, `bl_six`, `bl_pure`.
+
+The NPCs get their points every year (realms, awakenings); the player's realms count every month. The dead keep no
+bloodline (taken out of the save every year).
+
+## Devouring blood essence (吞噬精血)
+
+The only way to take what another race can do (5.1 of the ideas).
+
+1. **Essences**: a unit of a race killed by the player in a battle that counts (not a spar) leaves essences of its race in
+   the player's bag: chance `DropChance` (15 %) + `DropPerGrade` (5 %) x its realm, `1 + realm / DropCountGrades` (4) of
+   them. An essence is an item (sold for 1000 spirit stones, worth 2000; not dropped by the game itself).
+2. **Devouring** (the bloodline window): an essence of another race adds **foreign blood** of that race: `DevourPoints` (40)
+   / (1 + its points / `DevourHalf` 300), at most `ForeignCapPerGrade` (70) x the realm of the devourer.
+3. **Tiers** (`ForeignTiers` 100 / 300 / 600 points): tier 1..3 gives 15 / 30 / 50 % (`ForeignShares`) of the
+   **strengths** of that race (its special stats of Taoist, its resistances), never its weaknesses. Tier 3: `bl_foreign`.
+4. **Impurity** (`ImpurityPer` 12 a devour, x (1 + |relation| / 100) when the two races are hostile, / the tolerance of the
+   devourer's race: Devil 2, Demon Beast 1.3, Ghost 1.2, Human 1, Dragon 0.8, Spirit 0.6). From `ImpurityMax` (100) the
+   foreign blood **strikes back** (反噬) every month: `BacklashHealth` (5 %) of the max health (never below 1 health), a
+   heart demon told. It fades by `ImpurityDecay` (1.5) a month; the player cleanses `CleanseAmount` (25) for
+   `CleansePrice` (300) x realm spirit stones in the window.
+5. **Own race**: an essence of one's own race purifies the bloodline (points, no impurity).
+6. **World**: a devour lowers the relation of the two races by `DevourRelation` (1). Every year an NPC of realm 3 and up
+   may devour an essence of a race hostile to its own (`NpcDevourChance` 2 %, Devil 8 %, Demon Beast 4 %).
+
+## Inheritance (传承)
+
+Every year (`InheritChance` 12 %) an elder of the player's race (an NPC `InheritGrades` (1) realm above or more, never met,
+no hatred to the player) offers an inheritance once the map is idle: accepted, `InheritPoints` (150) of the bloodline and
+a copy of one of the elder's forged martial arts of Dao of Creation in the bag (DocApi `ArtsOf`, `GiveCopy`; an elder
+without one gives the points only). Each elder offers once. `bl_inherit`.
+
+The race manuals of the ideas ("manuals only that race can study") are these copies: Myriad Races gives no art of its
+own (the players and the NPCs forge theirs).
+
+## Race fortune (族运)
+
+Points of each race in a world (`RaceFortuneEvent.Fortune`), every year: `x (1 - FortuneDecay)` (0.2) `+ FortuneGain`
+(200) `x the strength of the race` (its share of the influence of the living units x the number of races: 1 = an average
+race) `+ FortuneClash` (3) a clash won by its NPCs `+ FortunePlayer` (30) a realm reached by the player of that race. An
+average race settles at 1000 (tier 3); a new world starts settled. Tiers 1..5 (`FortuneTiers` 300, 600, 900, 1300, 1800)
+give **every member** of the race `FortuneStats` a tier (SCritChance 0.2, EvadeChance 0.2) and `FortuneIntim` (1 %) of the
+rate of intimacy a tier. Tier 5 of the player's race: `fortune_top`. The fortune is sent with the character code (the
+seasons of the factions are counted from it on the website).
+
+## The bloodline window
+
+A **Bloodline** button in the player's character window (left of the Website button) opens a drama: the race, the level
+and its points, the next level, the share of the strengths; the foreign blood (points, tier, share); the impurity; the
+fortune of the race; the faction of the website. Choices: devour an essence (a list of the essences in the bag: "own race"
+marked), cleanse the impurity, close.
+
+## Website
+
+- Character code (`MR1:`, [04-Website-Sync.md](04-Website-Sync.md)): `Bloodline` (level, points, foreign tiers, impurity,
+  devoured, inheritances), `Fortune` (the tier of every race), `Arts` (the forged arts), `Achievements` (unlocked).
+- Journal: `bloodline` entries (the awakenings).
+- Phase 3: the faction of the character comes back in the answer of a sync (`faction`), shown in the windows, `faction`.

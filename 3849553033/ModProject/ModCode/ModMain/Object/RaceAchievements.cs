@@ -18,7 +18,7 @@ namespace MOD_tzPClH.Object
         public const string MOD = "MOD_tzPClH";
         public const string PREFIX = MOD + ".";
 
-        public const string RACE = "race", SOCIETY = "society", CONFLICT = "conflict";
+        public const string RACE = "race", SOCIETY = "society", CONFLICT = "conflict", BLOOD = "bloodline";
 
         /// <summary>The prefix of a stat of Taoist in AchievementDef.Stats (not the bare name: Taoist sums the bare names of
         /// the achievements it applies itself).</summary>
@@ -36,6 +36,8 @@ namespace MOD_tzPClH.Object
         /// <summary>sect_calm: a sect of at least CALM_RACES races, its tension below CALM_TENSION for CALM_YEARS years in a row.</summary>
         public const int CALM_RACES = 3, CALM_YEARS = 5;
         public const float CALM_TENSION = 10f;
+        /// <summary>The bloodline levels of bl_awaken, bl_six, bl_pure; the foreign tier of bl_foreign; the fortune tier of fortune_top.</summary>
+        public const int BLOOD_AWAKEN = 3, BLOOD_SIX = 6, BLOOD_PURE = 9, FOREIGN_TIER = 3, FORTUNE_TIER = 5;
 
         /// <summary>The value a level of each stat (as the achievements of Taoist); Nullify: whole charges, at least 1.</summary>
         public static readonly Dictionary<string, double> PER_LEVEL = new Dictionary<string, double>
@@ -78,6 +80,14 @@ namespace MOD_tzPClH.Object
             yield return new Spec("ambush_won", CONFLICT, 3, "EvadeChance");
             yield return new Spec("war_duel", CONFLICT, 4, "SkillCD");
             yield return new Spec("alliance", CONFLICT, 2, "intim");
+            yield return new Spec("bl_awaken", BLOOD, 2, "ItemCD");
+            yield return new Spec("bl_six", BLOOD, 4, "SCritDamage");
+            yield return new Spec("bl_pure", BLOOD, 6, "EvadeChanceMax");
+            yield return new Spec("bl_devour", BLOOD, 1, "StealHp");
+            yield return new Spec("bl_foreign", BLOOD, 4, "BlockChanceMax");
+            yield return new Spec("bl_inherit", BLOOD, 2, "SkillCD");
+            yield return new Spec("fortune_top", BLOOD, 3, "intim");
+            yield return new Spec("faction", BLOOD, 1, "intim");
         }
 
         public static Spec Get(string id) => Specs().FirstOrDefault(x => x.Id == id);

@@ -1,0 +1,177 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "鬼族の精血"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "竜族の精血"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "霊族の精血"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "魔族の精血"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "妖族の精血"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "人族の精血"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "ある種族の修士の精血。血脈ウィンドウ（キャラクター画面）で呑み込める：同族なら血脈を純化し、異族なら異血と不純を与える。"
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "血脈"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "{0}の血脈が覚醒した：{1}段階！"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "血脈が強まった：{0}段階。"
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "血が騒ぐ：今年、血脈が成長した。"
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "先祖返り！祖先の血が体内で沸き立つ。"
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{1} x {0} を入手。"
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "同族の精血を呑んだ：血脈がより純粋になった（+{0}）。"
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "精血を呑んだ：{0}の血 +{1}（{2}段）、不純 +{3}。"
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "反噬！不純な異血が体を裂き、心魔が生じる。"
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "霊石が足りない。"
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{1}の長老{0}があなたの噂を聞いた：「お前には我が族の血が流れている。我が伝承を受け継ぎ、伝えてゆけ。」"
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "伝承を受ける"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "丁重に断る"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0}が血脈の悟りを授けてくれた（+{1}）。"
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0}が血脈の悟り（+{1}）と功法「{2}」の写本（バッグ内）を授けてくれた。"
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "{0}の血脈：{1}段階（{2}点、次は{3}）；種族の長所 +{4}%。"
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "異血：なし。"
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "異血（点数、段、長所の割合）：{0}。"
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "不純：{0} / {1}。"
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "不純：{0} / {1} ― 異血が毎月反噬する！"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "{0}の族運：{1}段（{2}）。"
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "勢力：{0}、称号：{1}。"
+	},
+	{
+		"id": "-1300007029",
+		"key": "mr_blood_w_devour",
+		"en|ch|tc|kr": "精血を呑む"
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "不純を洗い流す（霊石{0}：-{1}）"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "閉じる"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "どの精血を呑む？ 同族は血脈を純化し、異族はその長所の一部と不純（敵対種族ほど多い）を与える。"
+	},
+	{
+		"id": "-1300007033",
+		"key": "mr_blood_w_essence",
+		"en|ch|tc|kr": "{0}（{1}）"
+	},
+	{
+		"id": "-1300007034",
+		"key": "mr_blood_w_essence_own",
+		"en|ch|tc|kr": "{0}（{1}）― 同族"
+	}
+]

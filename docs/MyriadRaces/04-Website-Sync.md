@@ -23,8 +23,12 @@ website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows
 | `State` | optional, not in the hash chain (absent: the website keeps the last one): `Stones`, `Age` / `Lifespan` (years), `Sect { Name, Position }`, `Stats [{ Key, Name, Value, Max? }]` (30, the character window), `Luck [{ Id, Name, Desc?, Grade? }]` (the hidden destinies left out), `Equipment [{ Id, Name, Slot?, Grade?, Level? }]`, `Skills [{ Id, Name, Kind?, Grade?, Level? }]` (Kind attack / step / ultimate / ability), `Bag [{ Id, Name, Count, Grade? }]` (kept by the website, not shown); names in the player's game language; bounds of the website cut by the mod (`Object/CharacterState.cs`, `Helper/CharacterStateReader.cs`). A website that refuses a code that big (`invalid_code` / `too_big`, an older one: 64 KiB) gets it again at once without the bag |
 | `Journal` | the entries the server has not acknowledged yet (all of them before the first sync) |
 | `Nonce` | the nonce the server gave at the last sync ("" before the first) |
+| `Arts` | the names of the martial arts the character forged or was given with Dao of Creation (at most 50, 64 characters each; empty: none or no Dao of Creation) |
+| `Achievements` | the achievements of Myriad Races the character unlocked: short ids (`race_human`, `bl_devour`... [09-Achievements.md](09-Achievements.md)) |
+| `Bloodline` | optional (absent: no bloodline yet; not in the hash chain, its awakenings are): `{ "Level": 0..9, "Points", "Foreign": { race: tier 1..3 }, "Impurity", "Devoured", "Inherited" }` ([10-Bloodlines.md](10-Bloodlines.md)) |
+| `Fortune` | optional: the tier (0..5) of the fortune of every race in the character's world (`{ "human": 3, ... }`): the seasons of the factions are counted from it |
 
-Kept for later (sent empty): `Arts` (Dao of Creation designs), `Achievements` (phase 4); more keys may come (a `Format` 1 reader ignores the keys it does not know).
+More keys may come (a `Format` 1 reader ignores the keys it does not know).
 
 ## Journal (hash chain)
 
@@ -40,9 +44,10 @@ entry of a new character before its race is chosen, `|1|1|1|born||`, has the has
 | `linked` | `grade.phase` | the first entry of an older save (the character existed before Myriad Races) |
 | `race` | race id | the player chose a race |
 | `realm` | `grade.phase` | a breakthrough (grade or phase up) |
+| `bloodline` | `<race>\|<level>` | an awakening of the player's bloodline (levels 3, 6, 9: [10-Bloodlines.md](10-Bloodlines.md)) |
 | `boss` | `<BattleUnitAttr id>\|<name>` (the name in the language of the player, `\|` replaced, at most 40 characters) | the first kill of each boss of the game by the player, in a battle that counts (not a spar, the arena: `DungeonHelper.KillCounts`; `BossesKilled` of the save) |
 
-More kinds come later (awakenings of the bloodline); the server keeps unknown kinds and does not check them.
+More kinds may come; the server keeps unknown kinds and does not check them.
 The server checks: the chain unbroken from its last acknowledged entry, the nonces of the entries matching the nonces it
 gave, game time never going back, realm against game years and real time (its own rules).
 
@@ -55,6 +60,7 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 | Answer | What the mod does |
 |---|---|
 | 200 `{ "acked": seq, "nonce": "...", "url": "...", "verified": bool }` | drops the entries up to `acked`, keeps the nonce, shows the url |
+| 200 with `"faction": { "id", "name", "title"?, "races": [...], "members" }` or `"faction": null` (phase 3) | the faction of the character kept (`WebsiteEvent.Faction`), shown in the website and bloodline windows, a tip when it changed (joined, left, a new title), the achievement `faction`; no key `faction` (an older website): nothing changes. Name and title cut to 40 characters; cosmetic only, never power |
 | 409 `{ "error": "journal_gap", "acked": seq }` | sends again from `acked` + 1, once, at once (it keeps every entry not acknowledged; when the website lost entries the mod dropped already, the character cannot be synced any more: told) |
 | 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player |
 | 400 `{ "error": "invalid_code", "reason": "..." }` (format: `prefix`, `unreadable`, `too_big`, `format`, `save_id`, `linked`, `text`, `race`, `realm`, `time`, `mods`, `journal`; checks: `chain`, `nonce`) | shown to the player, the reason in the log |

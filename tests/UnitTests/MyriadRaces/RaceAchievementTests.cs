@@ -28,7 +28,7 @@ namespace UnitTests.MyriadRaces
             {
                 Check.True(s.Level >= 1 && s.Level <= 6, $"{s.Id}: level 1-6");
                 Check.True(RaceAchievements.PER_LEVEL.ContainsKey(s.Stat), $"{s.Id}: known stat {s.Stat}");
-                Check.True(new[] { RaceAchievements.RACE, RaceAchievements.SOCIETY, RaceAchievements.CONFLICT }.Contains(s.Group), $"{s.Id}: group");
+                Check.True(new[] { RaceAchievements.RACE, RaceAchievements.SOCIETY, RaceAchievements.CONFLICT, RaceAchievements.BLOOD }.Contains(s.Group), $"{s.Id}: group");
             }
             var races = JObject.Parse(File.ReadAllText(Path.Combine(ModConf, RaceConfigs.FILE)))["Races"].Select(x => (string)x["Id"]).ToList();
             CollectionAssert.AreEquivalent(races, RaceAchievements.RACES.ToList(), "the races of races_configs.json");
