@@ -44,7 +44,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Title
                 }, 800)
                 .Step("error reports window", c =>
                 {
-                    // the consent window of ModLib (BugSplat): Myriad Races listed (ModConf/crash_reports.json); the answer of
+                    // the consent window of ModLib (error reports): Myriad Races listed (ModConf/crash_reports.json); the answer of
                     // the player is put back afterwards
                     var t = ModTitleEvent.Instance;
                     if (!c.Assert(t != null, "ModLib title event")) return;
@@ -57,7 +57,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Title
                     c.Info(text.Replace("\n", " | "));
                     c.Assert(Static("ConsentWindow")?.GetValue(null) != null, "the window is open");
                     c.Assert(text.Contains("Myriad Races"), "Myriad Races is listed among the mods sending reports");
-                    c.Assert(text.Contains("BugSplat"), "the service is named");
+                    c.Assert(text.Contains("fpage.site"), "where the reports go is named (the host of the Endpoint)");
                 }, 1500)
                 .Step("error reports answer kept", c =>
                 {
