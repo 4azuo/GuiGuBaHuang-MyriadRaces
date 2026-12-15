@@ -105,6 +105,10 @@ namespace MOD_tzPClH.Helper
             Part("skills", () =>
             {
                 LastSkillIcons.Clear();
+                var ud = w.data.unitData;
+                var hearts = ud.abilitys == null ? new string[0] : Enumerable.Range(0, ud.abilitys.Length).Select(i => (string)ud.abilitys[i]).ToArray();
+                var single = new[] { (string)ud.skillLeft, ud.skillRight, ud.step, ud.ultimate };
+                s.HeartSlots = hearts.Length;
                 foreach (var kv in w.GetActionMartials())
                 {
                     var data = kv.Value?.data;
@@ -119,9 +123,11 @@ namespace MOD_tzPClH.Helper
                         Kind = CharacterState.KindOf(martial.martialType.ToString()),
                         Grade = CharacterState.GradeOf(info.grade),
                         Level = info.level,
+                        Slot = SlotOf(single, hearts, kv.Key),
                     });
                 }
             });
+            Part("taoist", () => s.Taoist = CharacterState.TaoistProfile.Parse(TaoistBridge.ProfileJson(w.GetUnitId())));
             Part("bag", () =>
             {
                 foreach (var grp in w.GetUnitProps().Where(x => x?.propsItem != null).GroupBy(x => x.propsID))
@@ -142,6 +148,16 @@ namespace MOD_tzPClH.Helper
 
         //a text of the game ("" key or no text: null)
         private static string Text(string key) => string.IsNullOrEmpty(key) || key == "0" ? null : GameTool.LS(key);
+
+        //the slot a learned martial art is equipped in: 0 for the kinds of one slot, the index of a heart-method slot; null:
+        //not equipped
+        internal static int? SlotOf(string[] single, string[] hearts, string soleId)
+        {
+            if (string.IsNullOrEmpty(soleId)) return null;
+            if (single.Contains(soleId)) return 0;
+            var i = Array.IndexOf(hearts, soleId);
+            return i < 0 ? (int?)null : i;
+        }
 
         //the slot of an equipped item for the website
         private static string SlotOf(DataProps.PropsData p)

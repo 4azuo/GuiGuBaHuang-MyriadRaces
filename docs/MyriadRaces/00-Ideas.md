@@ -25,7 +25,7 @@ First notes (2026-12-01). Everything here is a **proposal** and may change.
 
 - **ModLib** (required, as for Dao of Creation): the `GuiGuBaHuang-ModLib` submodule.
 - **Dao of Creation** (required): the players make their own arts with its Dao Insight system (the mod gives no race art, section 3); the races resist its statuses.
-  - Called through `MOD_rLvJjS.Helper.DocApi` (reflection, plain types). It has `IsReady`, `NpcForge`, `GiveCopy`, `BookName`, `IsForged`, `ArtsOf`, `GetEssence`, `AddEssence`; version 3 (Dao of Creation 1.1.6): `StatusNames`, `SetStatusResist` by source, `RegisterStatusResistProvider`, `GetStatusResist`, `Inflict` (the resistances of the races); version 4 (Dao of Creation 1.2.0): `IsSummoning`. Myriad Races needs version 3 (`DOC_API_REQUIRED_VERSION`).
+  - Called through `MOD_rLvJjS.Helper.DocApi` (reflection, plain types). It has `IsReady`, `NpcForge`, `GiveCopy`, `BookName`, `IsForged`, `ArtsOf`, `GetEssence`, `AddEssence`; version 3 (Dao of Creation 1.1.6): `StatusNames`, `SetStatusResist` by source, `RegisterStatusResistProvider`, `GetStatusResist`, `Inflict` (the resistances of the races); version 4 (Dao of Creation 1.2.0): `IsSummoning`. Myriad Races needs version 4 (`DOC_API_REQUIRED_VERSION`; Dao of Creation 1.2.3, `DOC_REQUIRED_VERSION`).
   - Needed in DocApi (proposal, website phase): create a martial art **from a given design** (a `DOC1:` draft code or JSON) for a unit, for the in-game download of the website library.
   - Without Dao of Creation: a warning on the title screen (like the ModLib version warning).
 - **Taoist** (required, decided 2026-12-04): the races use its battle pipeline (layer C of section 4) through an API of Taoist; the reference mod for features, configs, texts and tests.

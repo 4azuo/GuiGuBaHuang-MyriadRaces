@@ -31,6 +31,9 @@ namespace MOD_tzPClH.Object
         /// <summary>The id of the character on the website (a newer website; null: not given).</summary>
         public string Id { get; set; }
         public bool Verified { get; set; }
+        /// <summary>The website keeps a portrait of the character now (false: none, or deleted after its year; null: an
+        /// older website that does not say).</summary>
+        public bool? Portrait { get; set; }
         /// <summary>Why the code was refused (400 invalid_code: prefix, format, chain, nonce...; null: not given).</summary>
         public string Reason { get; set; }
         /// <summary>The faction of the character on the website (phase 3: null when not given).</summary>
@@ -53,6 +56,7 @@ namespace MOD_tzPClH.Object
             a.Url = j?.Value<string>("url");
             a.Id = j?["id"]?.ToString();
             a.Verified = j?.Value<bool?>("verified") ?? false;
+            a.Portrait = j?.Value<bool?>("portrait");
             var error = j?.Value<string>("error");
             a.Reason = j?.Value<string>("reason");
             if (j != null && j.TryGetValue("faction", out var f))

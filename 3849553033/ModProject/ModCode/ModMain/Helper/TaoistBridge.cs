@@ -132,6 +132,10 @@ namespace MOD_tzPClH.Helper
         public static bool RegisterRebirthCallback(string source, Action<int, int> callback) =>
             ApiVersion >= 5 && Reg("RegisterRebirthCallback", Call<bool>("RegisterRebirthCallback", source, callback));
 
+        /// <summary>What Taoist adds to a unit, as JSON (TaoistApi 6: its paths, crafts, special stats, rebirths, family and
+        /// assets; CharacterState.TaoistProfile reads it). Null: no TaoistApi 6, or not ready.</summary>
+        public static string ProfileJson(string unitId) => ApiVersion >= 6 ? Call<string>("ProfileJson", unitId) : null;
+
         /// <summary>A public static property of TaoistApi (default: none or failed).</summary>
         private static T Prop<T>(string name)
         {

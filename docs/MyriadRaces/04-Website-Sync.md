@@ -20,7 +20,7 @@ website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows
 | `Grade`, `Phase` | realm (1..10) and its phase (the game's `roleGrade`: grade, phase) |
 | `Year`, `Month` | game time of the code (year from 1, month 1..12) |
 | `Mods` | the loaded mods: `[{ "Id": soleID, "Workshop": Workshop id or "", "Name": name (40), "Version": version (24) }]` (Name and Version from the mod editor's project, `g.mod.GetModProjectData`); the list is public on the character page (other players can pick the same mods) |
-| `State` | optional, not in the hash chain (absent: the website keeps the last one): `Stones`, `Age` / `Lifespan` (years), `Sect { Name, Position }`, `Stats [{ Key, Name, Value, Max? }]` (30, the character window), `Luck [{ Id, Name, Desc?, Grade? }]` (the hidden destinies left out), `Equipment [{ Id, Name, Slot?, Grade?, Level? }]`, `Skills [{ Id, Name, Kind?, Grade?, Level? }]` (Kind attack / step / ultimate / ability), `Bag [{ Id, Name, Count, Grade? }]` (kept by the website, not shown); names in the player's game language; bounds of the website cut by the mod (`Object/CharacterState.cs`, `Helper/CharacterStateReader.cs`). A website that refuses a code that big (`invalid_code` / `too_big`, an older one: 64 KiB) gets it again at once without the bag |
+| `State` | optional, not in the hash chain (absent: the website keeps the last one): `Stones`, `Age` / `Lifespan` (years), `HeartSlots` (the heart-method slots), `Sect { Name, Position }`, `Stats [{ Key, Name, Value, Max? }]` (30, the character window), `Luck [{ Id, Name, Desc?, Grade? }]` (the hidden destinies left out), `Equipment [{ Id, Name, Slot?, Grade?, Level? }]`, `Skills [{ Id, Name, Kind?, Grade?, Level?, Slot? }]` (every art learned; Kind attack (left click) / spell (right click) / step / ultimate / ability (a heart method); Slot: the slot it is equipped in, 0 for the kinds of one slot, the index of a heart-method slot; none: not equipped), `Bag [{ Id, Name, Count, Grade? }]` (kept by the website, not shown), `Taoist` (what Taoist adds, from TaoistApi 6 `ProfileJson`: `Paths` / `Crafts [{ Key, Name, Value, Level, Max, Exp?, Next? }]`, `Stats [{ Key, Name, Value, Unit }]`, `Rebirth { Count, Level }`, `Family { Spouse?, Children, Grown, Clan?, ClanMembers }`, `Assets { Houses, Debt, Team, TownMaster }`; absent with an older Taoist); names in the player's game language; bounds of the website cut by the mod (`Object/CharacterState.cs`, `Helper/CharacterStateReader.cs`). A website that refuses a code that big (`invalid_code` / `too_big`, an older one: 64 KiB) gets it again at once without the bag |
 | `Journal` | the entries the server has not acknowledged yet (all of them before the first sync) |
 | `Nonce` | the nonce the server gave at the last sync ("" before the first) |
 | `Arts` | the names of the martial arts the character forged or was given with Dao of Creation (at most 50, 64 characters each; empty: none or no Dao of Creation) |
@@ -123,7 +123,11 @@ data of the character.
 Portrait: when a sync answer gives the `id` of the character (a newer website), the portrait is drawn (the game's portrait
 art, `Helper/PortraitCapture.cs`, cropped to the figure, PNG 256 x 320, 4:5, about 30 KiB, at most 128 KiB) and sent
 `PUT tol/v1/characters/{id}/portrait` (`image/png`, the same token, `WebAccount.CallBytes`) when its hash changed since the
-last one the website took (`PortraitHash` of the save). Silent: a failure is only logged.
+last one the website took (`PortraitHash` of the save), or when the answer says the website has none (`portrait: false`:
+it keeps a portrait a year, then deletes it). Silent: a failure is only logged.
+
+The portrait and the icons are sent for a Verified character only (the answer's `verified`): the website refuses the
+others (`403 not_verified`, `not_yours`) and keeps an icon a month, a portrait a year; it asks for them again after.
 
 Icons (one shared icon per game id for the whole website): after that sync, `POST tol/v1/icons/missing {item, skill,
 luck}` (the ids of the state's equipment and bag, skills; at most 2000) asks which ones it lacks, then the missing ones

@@ -483,8 +483,10 @@ namespace MOD_tzPClH.Mod
                 if (a.FactionGiven) SetFaction(a.Faction);
                 // manifests of signed mods the website does not know yet: sent, then the character again (told then)
                 if (a.Manifests.Count > 0 && SendManifests(a.Manifests)) return;
-                // a newer website (it gives the id): the portrait when it changed, the icons it lacks
-                if (!string.IsNullOrEmpty(a.Id))
+                // a newer website (it gives the id): the portrait when it changed or the website has none (it keeps one a
+                // year), the icons it lacks; both of a Verified character only (the website refuses the others)
+                if (a.Portrait == false) PortraitHash = null;
+                if (!string.IsNullOrEmpty(a.Id) && a.Verified)
                 {
                     SendPortrait();
                     IconUpload.Start(_lastState, WEBSITE_CLIENT);

@@ -63,8 +63,8 @@ namespace MOD_tzPClH.Mod
                 // the relations of the races across the players' worlds: the same, pulled into the world every game month
                 RelationHelper.RefreshIfOld(ModMain.ModObj?.ModId ?? "tzPClH");
                 Kit.OnLogin(
-                    (() => !DocReady, () => LocalTextHelper.LSF("mr_ui_doc_missing", ModConst.MYRIAD_RACES_VERSION, DocBridge.ApiVersion, ModConst.DOC_API_REQUIRED_VERSION)),
-                    (() => !TaoistReady, () => LocalTextHelper.LSF("mr_ui_taoist_missing", ModConst.MYRIAD_RACES_VERSION, TaoistBridge.ApiVersion, ModConst.TAOIST_API_REQUIRED_VERSION)));
+                    (() => !DocReady, () => LocalTextHelper.LSF("mr_ui_doc_missing", ModConst.MYRIAD_RACES_VERSION, DocBridge.ApiVersion, ModConst.DOC_API_REQUIRED_VERSION, ModConst.DOC_REQUIRED_VERSION)),
+                    (() => !TaoistReady, () => LocalTextHelper.LSF("mr_ui_taoist_missing", ModConst.MYRIAD_RACES_VERSION, TaoistBridge.ApiVersion, ModConst.TAOIST_API_REQUIRED_VERSION, ModConst.TAOIST_REQUIRED_VERSION)));
             }
         }
 

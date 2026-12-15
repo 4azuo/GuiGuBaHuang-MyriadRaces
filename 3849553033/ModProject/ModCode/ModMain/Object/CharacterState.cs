@@ -13,24 +13,74 @@ namespace MOD_tzPClH.Object
     public class CharacterState
     {
         public const int MAX_NAME = 40, MAX_DESC = 200, MAX_KEY = 24;
-        public const int MAX_STATS = 40, MAX_LUCK = 60, MAX_EQUIPMENT = 30, MAX_SKILLS = 80, MAX_BAG = 1000;
+        public const int MAX_STATS = 40, MAX_LUCK = 60, MAX_EQUIPMENT = 30, MAX_SKILLS = 80, MAX_BAG = 1000, MAX_SLOTS = 20, MAX_TAOIST = 40;
 
         public int? Stones { get; set; }
         public int? Age { get; set; }
         public int? Lifespan { get; set; }
         public SectInfo Sect { get; set; }
+        /// <summary>The heart-method slots of the character (unitData.abilitys), the website draws the empty ones.</summary>
+        public int? HeartSlots { get; set; }
         public List<Stat> Stats { get; set; } = new List<Stat>();
         public List<LuckItem> Luck { get; set; } = new List<LuckItem>();
         public List<Item> Equipment { get; set; } = new List<Item>();
         public List<Skill> Skills { get; set; } = new List<Skill>();
         public List<BagItem> Bag { get; set; } = new List<BagItem>();
+        /// <summary>What Taoist adds to the character (TaoistApi 6, TaoistBridge.ProfileJson); null: a Taoist without TaoistApi 6.</summary>
+        public TaoistProfile Taoist { get; set; }
 
         public class SectInfo { public string Name { get; set; } public string Position { get; set; } }
         public class Stat { public string Key { get; set; } public string Name { get; set; } public int Value { get; set; } public int? Max { get; set; } }
         public class LuckItem { public string Id { get; set; } public string Name { get; set; } public string Desc { get; set; } public int? Grade { get; set; } }
         public class Item { public string Id { get; set; } public string Name { get; set; } public string Slot { get; set; } public int? Grade { get; set; } public int? Level { get; set; } }
-        public class Skill { public string Id { get; set; } public string Name { get; set; } public string Kind { get; set; } public int? Grade { get; set; } public int? Level { get; set; } }
+        /// <summary>A martial art learned. Slot: the slot it is equipped in (0 for the kinds of one slot, the index of a
+        /// heart-method slot); null: learned, not equipped.</summary>
+        public class Skill { public string Id { get; set; } public string Name { get; set; } public string Kind { get; set; } public int? Grade { get; set; } public int? Level { get; set; } public int? Slot { get; set; } }
         public class BagItem { public string Id { get; set; } public string Name { get; set; } public int Count { get; set; } public int? Grade { get; set; } }
+
+        /// <summary>
+        /// What Taoist adds to the character, as TaoistApi 6 gives it: the paths (merit, Dao heart, spirit sense, body
+        /// refining, qi) and crafts with their level, the special battle stats, the rebirths, the family, the assets.
+        /// Names in the player's game language.
+        /// </summary>
+        public class TaoistProfile
+        {
+            public List<Path> Paths { get; set; } = new List<Path>();
+            public List<Path> Crafts { get; set; } = new List<Path>();
+            public List<TaoistStat> Stats { get; set; } = new List<TaoistStat>();
+            public RebirthInfo Rebirth { get; set; }
+            public FamilyInfo Family { get; set; }
+            public AssetsInfo Assets { get; set; }
+
+            /// <summary>A path or a craft: its key, name, the name of its level, the level (merit: -3..6), its max, the exp
+            /// and the exp of the next level (null: none, or the last).</summary>
+            public class Path { public string Key { get; set; } public string Name { get; set; } public string Value { get; set; } public int Level { get; set; } public int Max { get; set; } public long? Exp { get; set; } public long? Next { get; set; } }
+            /// <summary>A special battle stat of Taoist: its unit "count", "percent", "multiplier" or "flat".</summary>
+            public class TaoistStat { public string Key { get; set; } public string Name { get; set; } public double Value { get; set; } public string Unit { get; set; } }
+            public class RebirthInfo { public int Count { get; set; } public int Level { get; set; } }
+            public class FamilyInfo { public string Spouse { get; set; } public int Children { get; set; } public int Grown { get; set; } public string Clan { get; set; } public int ClanMembers { get; set; } }
+            public class AssetsInfo { public int Houses { get; set; } public long Debt { get; set; } public int Team { get; set; } public bool TownMaster { get; set; } }
+
+            /// <summary>The profile of a JSON of TaoistApi 6 (null: none, or not readable).</summary>
+            public static TaoistProfile Parse(string json)
+            {
+                if (string.IsNullOrEmpty(json)) return null;
+                try { return Newtonsoft.Json.JsonConvert.DeserializeObject<TaoistProfile>(json); }
+                catch (System.Exception) { return null; }
+            }
+
+            /// <summary>The lists cut to MAX_TAOIST, the texts to their length (in place).</summary>
+            public TaoistProfile Bounded()
+            {
+                Paths = (Paths ?? new List<Path>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_TAOIST).ToList();
+                Crafts = (Crafts ?? new List<Path>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_TAOIST).ToList();
+                foreach (var x in Paths.Concat(Crafts)) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); x.Value = Cut(x.Value, MAX_NAME); }
+                Stats = (Stats ?? new List<TaoistStat>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_TAOIST).ToList();
+                foreach (var x in Stats) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); x.Unit = Cut(x.Unit, MAX_KEY); }
+                if (Family != null) { Family.Spouse = Cut(Family.Spouse, MAX_NAME); Family.Clan = Cut(Family.Clan, MAX_NAME); }
+                return this;
+            }
+        }
 
         /// <summary>A text cut to <paramref name="max"/> characters (null stays null).</summary>
         public static string Cut(string s, int max) => s == null ? null : s.Length <= max ? s : s.Substring(0, max);
@@ -44,6 +94,7 @@ namespace MOD_tzPClH.Object
             if (Stones < 0) Stones = null;
             if (Age < 0) Age = null;
             if (Lifespan < 0) Lifespan = null;
+            if (HeartSlots < 0 || HeartSlots > MAX_SLOTS) HeartSlots = null;
             if (Sect != null) { Sect.Name = Cut(Sect.Name, MAX_NAME); Sect.Position = Cut(Sect.Position, MAX_NAME); }
             Stats = (Stats ?? new List<Stat>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_STATS).ToList();
             foreach (var x in Stats) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); }
@@ -52,20 +103,21 @@ namespace MOD_tzPClH.Object
             Equipment = (Equipment ?? new List<Item>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id)).Take(MAX_EQUIPMENT).ToList();
             foreach (var x in Equipment) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Slot = Cut(x.Slot, MAX_KEY); }
             Skills = (Skills ?? new List<Skill>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id)).Take(MAX_SKILLS).ToList();
-            foreach (var x in Skills) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Kind = Cut(x.Kind, MAX_KEY); }
+            foreach (var x in Skills) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Kind = Cut(x.Kind, MAX_KEY); if (x.Slot < 0 || x.Slot > MAX_SLOTS) x.Slot = null; }
+            Taoist = Taoist?.Bounded();
             Bag = (Bag ?? new List<BagItem>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id) && x.Count > 0).Take(MAX_BAG).ToList();
             foreach (var x in Bag) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); }
             return this;
         }
 
-        /// <summary>The kind of a skill for the website from the game's MartialType name ("attack", "step", "ultimate",
-        /// "ability"; another: its name in lower case).</summary>
+        /// <summary>The kind of a skill for the website from the game's MartialType name ("attack": left click, "spell":
+        /// right click, "step", "ultimate", "ability": a heart method; another: its name in lower case).</summary>
         public static string KindOf(string martialType)
         {
             switch (martialType)
             {
-                case "SkillLeft":
-                case "SkillRight": return "attack";
+                case "SkillLeft": return "attack";
+                case "SkillRight": return "spell";
                 case "Step": return "step";
                 case "Ultimate": return "ultimate";
                 case "Ability": return "ability";
