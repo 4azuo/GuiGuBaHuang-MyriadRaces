@@ -52,6 +52,9 @@ namespace MOD_tzPClH.Object
         public BloodCode Bloodline { get; set; }
         /// <summary>The tier of the fortune of every race in the character's world (0..5; null: not counted yet).</summary>
         public Dictionary<string, int> Fortune { get; set; }
+        /// <summary>The checks of the signed mods loaded (ModLib ModSignatureHelper): the website marks the character Verified
+        /// only when every signed mod of the author it knows is confirmed, its manifest one it checked itself.</summary>
+        public List<SignatureRef> Signatures { get; set; }
 
         /// <summary>Most art names in one code.</summary>
         public const int MAX_ARTS = 50;
@@ -65,6 +68,18 @@ namespace MOD_tzPClH.Object
             public int Impurity { get; set; }
             public int Devoured { get; set; }
             public int Inherited { get; set; }
+        }
+
+        /// <summary>Verdicts of a signed mod (ModSignatureHelper.Verdict, lower case).</summary>
+        public const string VERDICT_CONFIRMED = "confirmed", VERDICT_WARNING = "warning", VERDICT_DANGER = "danger";
+
+        /// <summary>A mod checked by ModLib: its soleID, the verdict of its checks, the SHA-256 (lowercase hex) of the exact
+        /// bytes of its ModSignature.json ("" when it has none). The website asks the manifests it does not know yet.</summary>
+        public class SignatureRef
+        {
+            public string Id { get; set; }
+            public string Verdict { get; set; }
+            public string Manifest { get; set; } = string.Empty;
         }
 
         /// <summary>A loaded mod: its soleID and its Workshop id ("" when not from the Workshop).</summary>
@@ -138,6 +153,9 @@ namespace MOD_tzPClH.Object
         public const string BOSS = "boss";
         /// <summary>An awakening of the player's bloodline (levels 3, 6, 9): "&lt;race&gt;|&lt;level&gt;".</summary>
         public const string BLOODLINE = "bloodline";
+        /// <summary>A rebirth of the player (Taoist): "&lt;rebirth count&gt;|&lt;the grade before it&gt;"; the realm entry after it
+        /// goes back to grade 1.</summary>
+        public const string REBIRTH = "rebirth";
 
         public int Seq { get; set; }
         public int Year { get; set; }

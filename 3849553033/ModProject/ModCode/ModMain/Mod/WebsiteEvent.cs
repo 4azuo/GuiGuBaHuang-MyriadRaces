@@ -10,6 +10,7 @@ using ModLib.Object;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -40,6 +41,10 @@ namespace MOD_tzPClH.Mod
         /// <summary>Race and realm ("grade.phase") last written in the journal.</summary>
         public string LastRace { get; set; } = string.Empty;
         public string LastRealm { get; set; } = string.Empty;
+
+        /// <summary>The rebirths of Taoist last written in the journal (null: not read yet: an older save, the rebirths
+        /// before it are not written).</summary>
+        public int? LastRebirth { get; set; }
 
         /// <summary>The page of the character on the website (from the last sync).</summary>
         public string Url { get; set; }
@@ -142,9 +147,12 @@ namespace MOD_tzPClH.Mod
                 Linked = isNew ? CharacterCode.LINKED_BIRTH : CharacterCode.LINKED_LATE;
                 LastRace = RaceEvent.GetRaceId(player) ?? string.Empty;
                 LastRealm = RealmOf(player);
+                LastRebirth = TaoistBridge.RebirthCount;
                 Add(isNew ? JournalEntry.BORN : JournalEntry.LINKED, isNew ? LastRace : LastRealm);
                 DebugHelper.WriteLine($"MyriadRaces-Website: journal started ({Linked}), save {SaveId}");
             }
+            // a rebirth of Taoist written at once (its grade back to 1), not at the end of the month
+            TaoistBridge.RegisterRebirthCallback("MyriadRaces-Website", (count, grade) => Instance?.Track());
             Track();
         }
 
@@ -198,6 +206,15 @@ namespace MOD_tzPClH.Mod
             if (player == null || Journal.IsEmpty) return;
             var race = RaceEvent.GetRaceId(player) ?? string.Empty;
             if (race.Length > 0 && race != LastRace) { LastRace = race; Add(JournalEntry.RACE, race); }
+            // a rebirth of Taoist (the grade back to 1): written before the realm it brings
+            var rebirths = TaoistBridge.RebirthCount;
+            if (LastRebirth == null) LastRebirth = rebirths;
+            else if (rebirths > LastRebirth.Value)
+            {
+                var before = TaoistBridge.RebirthLevel;
+                LastRebirth = rebirths;
+                Add(JournalEntry.REBIRTH, RebirthValue(rebirths, before > 0 ? before : GradeOf(LastRealm)));
+            }
             var realm = RealmOf(player);
             if (realm != LastRealm) { LastRealm = realm; Add(JournalEntry.REALM, realm); }
         }
@@ -209,6 +226,16 @@ namespace MOD_tzPClH.Mod
         {
             if (Journal.IsEmpty || string.IsNullOrEmpty(race)) return;
             Add(JournalEntry.BLOODLINE, race + "|" + level);
+        }
+
+        /// <summary>The journal value of a rebirth: "&lt;rebirth count&gt;|&lt;the grade before it&gt;".</summary>
+        public static string RebirthValue(int count, int grade) => count + "|" + grade;
+
+        /// <summary>The grade of a realm "grade.phase" (0: none).</summary>
+        public static int GradeOf(string realm)
+        {
+            var dot = (realm ?? string.Empty).IndexOf('.');
+            return dot > 0 && int.TryParse(realm.Substring(0, dot), out var g) ? g : 0;
         }
 
         public static string RealmOf(WorldUnitBase wunit) => CharacterCode.Realm(wunit.GetGradeLvl(), wunit.GetPhaseLvl());
@@ -239,7 +266,84 @@ namespace MOD_tzPClH.Mod
                     .Select(d => RaceAchievements.ShortId(d.Id)).Where(x => x != null).ToList(),
                 Bloodline = BloodOf(player),
                 Fortune = RaceFortuneEvent.Instance == null || RaceFortuneEvent.Instance.Year < 0 ? null : RaceFortuneEvent.Tiers(),
+                Signatures = SignaturesOf(),
             };
+        }
+
+        //the folders of the manifests of the last code (SHA-256 -> folder of the mod): the ones the website asks are sent
+        private static readonly Dictionary<string, string> _manifestFolders = new Dictionary<string, string>();
+
+        /// <summary>The checks of the signed mods (ModLib ModSignatureHelper): verdict and the hash of the manifest of each.</summary>
+        public static List<CharacterCode.SignatureRef> SignaturesOf()
+        {
+            var rs = new List<CharacterCode.SignatureRef>();
+            try
+            {
+                foreach (var info in ModSignatureHelper.Mods.OrderBy(x => x.ModId, StringComparer.Ordinal))
+                {
+                    var sha = string.Empty;
+                    try
+                    {
+                        var path = string.IsNullOrEmpty(info.Folder) ? null : Path.Combine(info.Folder, ModSignatureHelper.MANIFEST_FILE);
+                        if (path != null && File.Exists(path))
+                        {
+                            sha = ModSignatureHelper.Sha256Hex(File.ReadAllBytes(path));
+                            lock (_manifestFolders) _manifestFolders[sha] = info.Folder;
+                        }
+                    }
+                    catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Website: manifest of {info.ModId} not read: {ex.Message}"); }
+                    rs.Add(new CharacterCode.SignatureRef
+                    {
+                        Id = info.ModId,
+                        Verdict = ModSignatureHelper.VerdictOf(info.ModId).ToString().ToLowerInvariant(),
+                        Manifest = sha,
+                    });
+                }
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Website: signatures not read: {ex.Message}"); }
+            return rs;
+        }
+
+        /// <summary>The path of the manifests of signed mods sent to the website (it checks their signature itself).</summary>
+        public const string MANIFESTS_PATH = "tol/v1/signatures";
+
+        //the manifests sent in this game session (each once), and a sync to make again once they were taken
+        private static readonly HashSet<string> _manifestsSent = new HashSet<string>();
+        private static volatile bool _resync;
+
+        /// <summary>
+        /// Sends the manifests the website asked (ModSignature.json as it is, in base64, with its ModSignature.sig), each
+        /// once a game session, on a thread; then the character is synced again (its signatures counted then). False:
+        /// nothing to send.
+        /// </summary>
+        public static bool SendManifests(IEnumerable<string> asked)
+        {
+            var list = new List<object>();
+            foreach (var sha in asked ?? Enumerable.Empty<string>())
+            {
+                if (!_manifestsSent.Add(sha)) continue;
+                string folder;
+                lock (_manifestFolders) if (!_manifestFolders.TryGetValue(sha, out folder)) continue;
+                try
+                {
+                    var bytes = File.ReadAllBytes(Path.Combine(folder, ModSignatureHelper.MANIFEST_FILE));
+                    var sig = Path.Combine(folder, ModSignatureHelper.SIGNATURE_FILE);
+                    if (ModSignatureHelper.Sha256Hex(bytes) != sha || !File.Exists(sig)) continue;
+                    list.Add(new { Manifest = Convert.ToBase64String(bytes), Signature = File.ReadAllText(sig).Trim() });
+                }
+                catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Website: manifest {sha} not sent: {ex.Message}"); }
+            }
+            if (list.Count == 0) return false;
+            var json = JsonConvert.SerializeObject(new { manifests = list });
+            DebugHelper.WriteLine($"MyriadRaces-Website: {list.Count} manifest(s) sent");
+            Task.Run(() =>
+            {
+                var r = FouruWebsite.Account.PostJson(MANIFESTS_PATH, json, WEBSITE_CLIENT);
+                DebugHelper.WriteLine($"MyriadRaces-Website: manifests HTTP {r.Status}");
+                // synced again even when refused: the website asks the same ones again, not sent twice, so the answer is told
+                _resync = true;
+            });
+            return true;
         }
 
         /// <summary>The names of the forged martial arts of a unit (Dao of Creation; empty: none or not ready).</summary>
@@ -353,6 +457,11 @@ namespace MOD_tzPClH.Mod
                 else LastPortrait = "http " + p.Status;
                 DebugHelper.WriteLine($"MyriadRaces-Website: portrait {LastPortrait}");
             }
+            if (_resync && !Syncing)
+            {
+                _resync = false;
+                Sync(_silent, _withBag);
+            }
             var a = _arrived;
             if (a == null) return;
             _arrived = null;
@@ -372,6 +481,8 @@ namespace MOD_tzPClH.Mod
                 Verified = a.Verified;
                 if (!string.IsNullOrEmpty(a.Id)) WebsiteId = a.Id;
                 if (a.FactionGiven) SetFaction(a.Faction);
+                // manifests of signed mods the website does not know yet: sent, then the character again (told then)
+                if (a.Manifests.Count > 0 && SendManifests(a.Manifests)) return;
                 // a newer website (it gives the id): the portrait when it changed, the icons it lacks
                 if (!string.IsNullOrEmpty(a.Id))
                 {

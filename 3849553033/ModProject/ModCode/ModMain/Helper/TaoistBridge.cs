@@ -11,7 +11,7 @@ namespace MOD_tzPClH.Helper
     /// public static members, plain types (VERSION 1: StatNames, StatUnit, StatCap, RegisterStatProvider, SetStatBonus,
     /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
     /// PregnantUntil; VERSION 3: TownMastersOf, RegisterPriceProvider, PriceMultiplier; VERSION 4:
-    /// RegisterRaceRelationProvider). The races give the special stats of Taoist's battle pipeline
+    /// RegisterRaceRelationProvider; VERSION 5: RebirthCount, RebirthLevel, RegisterRebirthCallback). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>
@@ -120,6 +120,24 @@ namespace MOD_tzPClH.Helper
         /// dragon, ghost. False: no TaoistApi 4.</summary>
         public static bool RegisterRaceRelationProvider(string source, Func<string, string, int> relation, Action<string, string, int> change) =>
             ApiVersion >= 4 && Reg("RegisterRaceRelationProvider", Call<bool>("RegisterRaceRelationProvider", source, relation, change));
+
+        /// <summary>The rebirths of the player in this save (TaoistApi 5; 0: none, or Taoist older or not loaded).</summary>
+        public static int RebirthCount => ApiVersion >= 5 ? Prop<int>("RebirthCount") : 0;
+
+        /// <summary>The grade the player had at the last rebirth (TaoistApi 5; 0: none or older Taoist).</summary>
+        public static int RebirthLevel => ApiVersion >= 5 ? Prop<int>("RebirthLevel") : 0;
+
+        /// <summary>A callback of a source for a rebirth of the player (TaoistApi 5): (rebirth count, the grade before it),
+        /// called once the grade is reset. False: no TaoistApi 5.</summary>
+        public static bool RegisterRebirthCallback(string source, Action<int, int> callback) =>
+            ApiVersion >= 5 && Reg("RegisterRebirthCallback", Call<bool>("RegisterRebirthCallback", source, callback));
+
+        /// <summary>A public static property of TaoistApi (default: none or failed).</summary>
+        private static T Prop<T>(string name)
+        {
+            try { return Api?.GetProperty(name, BindingFlags.Public | BindingFlags.Static)?.GetValue(null) is T v ? v : default; }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-TaoistBridge.{name}: {ex.Message}"); return default; }
+        }
 
         /// <summary>Notes a registration that Taoist accepted.</summary>
         private static bool Reg(string name, bool ok)

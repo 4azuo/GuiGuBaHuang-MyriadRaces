@@ -27,6 +27,7 @@ website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows
 | `Achievements` | the achievements of Myriad Races the character unlocked: short ids (`race_human`, `bl_devour`... [09-Achievements.md](09-Achievements.md)) |
 | `Bloodline` | optional (absent: no bloodline yet; not in the hash chain, its awakenings are): `{ "Level": 0..9, "Points", "Foreign": { race: tier 1..3 }, "Impurity", "Devoured", "Inherited" }` ([10-Bloodlines.md](10-Bloodlines.md)) |
 | `Fortune` | optional: the tier (0..5) of the fortune of every race in the character's world (`{ "human": 3, ... }`): the seasons of the factions are counted from it |
+| `Signatures` | the mods checked by ModLib (`ModSignatureHelper.Mods`): `[{ "Id": soleID, "Verdict": "confirmed" \| "warning" \| "danger", "Manifest": SHA-256 lowercase hex of the exact bytes of its ModSignature.json, "" when none }]` (`WebsiteEvent.SignaturesOf`). Verified needs Myriad Races and every loaded signed mod of the studio (ModLib, Taoist, Dao of Creation) `confirmed`, each manifest one the website checked itself; absent (a version before it): never Verified |
 
 More keys may come (a `Format` 1 reader ignores the keys it does not know).
 
@@ -46,10 +47,13 @@ entry of a new character before its race is chosen, `|1|1|1|born||`, has the has
 | `realm` | `grade.phase` | a breakthrough (grade or phase up) |
 | `bloodline` | `<race>\|<level>` | an awakening of the player's bloodline (levels 3, 6, 9: [10-Bloodlines.md](10-Bloodlines.md)) |
 | `boss` | `<BattleUnitAttr id>\|<name>` (the name in the language of the player, `\|` replaced, at most 40 characters) | the first kill of each boss of the game by the player, in a battle that counts (not a spar, the arena: `DungeonHelper.KillCounts`; `BossesKilled` of the save) |
+| `rebirth` | `<rebirth count>\|<the grade before it>` | a rebirth of Taoist (TaoistApi 5: `RebirthCount`, `RebirthLevel`; written at once by `RegisterRebirthCallback`, else at the next month), before the `realm` entry of grade 1 it brings; the rebirths before the journal started (or before this version: `LastRebirth` read once) are not written. An older Taoist: none, the grade going back is `realm_down` |
 
 More kinds may come; the server keeps unknown kinds and does not check them.
 The server checks: the chain unbroken from its last acknowledged entry, the nonces of the entries matching the nonces it
-gave, game time never going back, realm against game years and real time (its own rules).
+gave, game time never going back, realms one grade at a time (from grade 1 again after a `rebirth`: one more than the
+last, from a grade above the last one's, else `rebirth_bad`), realm against game years (`realm_early`, review) and real
+time (`too_fast`, review).
 
 ## Sync
 
@@ -60,6 +64,7 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 | Answer | What the mod does |
 |---|---|
 | 200 `{ "acked": seq, "nonce": "...", "url": "...", "verified": bool }` | drops the entries up to `acked`, keeps the nonce, shows the url |
+| 200 with `"manifests": [sha256...]` | the manifests the website has not checked yet: sent (`POST tol/v1/signatures {manifests: [{Manifest: base64 of ModSignature.json, Signature: ModSignature.sig}]}`, each once a game session: `WebsiteEvent.SendManifests`), then the code again at once (the player told by that answer) |
 | 200 with `"faction": { "id", "name", "title"?, "races": [...], "members" }` or `"faction": null` (phase 3) | the faction of the character kept (`WebsiteEvent.Faction`), shown in the website and bloodline windows, a tip when it changed (joined, left, a new title), the achievement `faction`; no key `faction` (an older website): nothing changes. Name and title cut to 40 characters; cosmetic only, never power |
 | 409 `{ "error": "journal_gap", "acked": seq }` | sends again from `acked` + 1, once, at once (it keeps every entry not acknowledged; when the website lost entries the mod dropped already, the character cannot be synced any more: told) |
 | 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player |
@@ -72,7 +77,7 @@ The website reads the code strictly: `SaveId` 32 lowercase hex, `Race` "" or one
 or 64 hex, at most 500 entries and 300 mods. An entry it acknowledged already, sent again, is accepted; an older save
 loaded again (its journal branching off an acknowledged `Seq`) replaces the entries after the branch (flag `reload`:
 not Verified). Verified: `Linked` = `birth`, entry 1 `born`, no flag `reload`, `realm_down`, `realm_skip` (more than one
-grade in an entry), `cheat_mod`, `not_born`. The page of the character is `<site>/tol/characters/view?id=<n>`; a code
+grade in an entry), `rebirth_bad`, `cheat_mod`, `fake_mod`, `not_born`, and every signed mod `ok` at this sync (`Signatures`). The page of the character is `<site>/tol/characters/view?id=<n>`; a code
 can also be pasted by hand on `/tol/characters/sync` (its nonce does not come back to the mod: the next sync of the mod
 still works).
 

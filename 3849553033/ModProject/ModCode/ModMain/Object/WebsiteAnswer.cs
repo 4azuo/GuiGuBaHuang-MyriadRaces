@@ -37,6 +37,8 @@ namespace MOD_tzPClH.Object
         public Faction Faction { get; set; }
         /// <summary>The website told whether the character is in a faction (the key "faction" in the answer: null = none).</summary>
         public bool FactionGiven { get; set; }
+        /// <summary>The manifests of signed mods the website asks for (SHA-256 of ModSignature.json): sent, then the code again.</summary>
+        public List<string> Manifests { get; set; } = new List<string>();
         /// <summary>The HTTP status (0: no answer).</summary>
         public int Status { get; set; }
 
@@ -58,6 +60,8 @@ namespace MOD_tzPClH.Object
                 a.FactionGiven = true;
                 a.Faction = Faction.Read(f as JObject);
             }
+            a.Manifests = (j?["manifests"] as JArray)?.Select(x => x?.ToString()).Where(x => x != null && x.Length == 64).Distinct().Take(16).ToList()
+                ?? new List<string>();
             if (status == 0) a.Result = UNREACHABLE;
             else if (status == 200 && a.Acked >= 0 && !string.IsNullOrEmpty(a.Nonce)) a.Result = OK;
             else if (status == 403 && j?.Value<string>("reason") == PERMISSION) a.Result = PERMISSION;

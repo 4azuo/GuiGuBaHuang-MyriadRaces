@@ -76,6 +76,45 @@ namespace UnitTests.MyriadRaces
             Assert.AreEqual(CharacterCode.MAX_TEXT, CharacterCode.Cut(new string('x', 200)).Length);
         }
 
+        [TestMethod, Description("The rebirth of Taoist and the checks of the signed mods go in the code: read back the same")]
+        public void Code_RebirthAndSignatures()
+        {
+            var j = new CharacterJournal();
+            j.Add(1, 1, JournalEntry.BORN, string.Empty);
+            j.Add(30, 2, JournalEntry.REALM, "5.1");
+            j.Add(31, 1, JournalEntry.REBIRTH, "1|5");
+            j.Add(31, 1, JournalEntry.REALM, "1.1");
+            Assert.IsTrue(JournalEntry.IsChain(j.Entries, string.Empty));
+            var c = new CharacterCode
+            {
+                Mod = "1.0.0", SaveId = new string('b', 32), Linked = CharacterCode.LINKED_BIRTH, Name = "x",
+                Race = "human", Grade = 1, Phase = 1, Year = 31, Month = 1, Journal = j.Pending(), Nonce = "",
+                Signatures = new System.Collections.Generic.List<CharacterCode.SignatureRef>
+                {
+                    new CharacterCode.SignatureRef { Id = "tzPClH", Verdict = CharacterCode.VERDICT_CONFIRMED, Manifest = new string('a', 64) },
+                    new CharacterCode.SignatureRef { Id = "flQrxq", Verdict = CharacterCode.VERDICT_WARNING },
+                },
+            };
+            var back = CharacterCode.Decode(c.Encode());
+            Assert.AreEqual("rebirth", back.Journal[2].Kind);
+            Assert.AreEqual("1|5", back.Journal[2].Value);
+            Assert.AreEqual(2, back.Signatures.Count);
+            Assert.AreEqual("confirmed", back.Signatures[0].Verdict);
+            Assert.AreEqual(new string('a', 64), back.Signatures[0].Manifest);
+            Assert.AreEqual(string.Empty, back.Signatures[1].Manifest, "no manifest: empty");
+            Assert.IsNull(CharacterCode.Decode(new CharacterCode { SaveId = new string('c', 32) }.Encode()).Signatures, "an older mod sends none");
+        }
+
+        [TestMethod, Description("The manifests the website asks: 64 hex each, kept once")]
+        public void Answer_Manifests()
+        {
+            var sha = new string('d', 64);
+            var a = WebsiteAnswer.Read(200, "{\"acked\":1,\"nonce\":\"n\",\"manifests\":[\"" + sha + "\",\"" + sha + "\",\"short\"]}");
+            Assert.AreEqual(WebsiteAnswer.OK, a.Result);
+            CollectionAssert.AreEqual(new[] { sha }, a.Manifests);
+            Assert.AreEqual(0, WebsiteAnswer.Read(200, "{\"acked\":1,\"nonce\":\"n\"}").Manifests.Count, "an older website asks none");
+        }
+
         [TestMethod, Description("The answers of the website by status and body")]
         public void Answer_Read()
         {

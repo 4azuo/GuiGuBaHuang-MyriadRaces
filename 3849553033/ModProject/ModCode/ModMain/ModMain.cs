@@ -28,7 +28,11 @@ namespace MOD_tzPClH
 
         /// <summary>The mods whose signature Myriad Races checks (ModLib ModSignatureHelper): ModLib (flQrxq) by the public
         /// key of its author; other anchors separated by ';'. An unsigned ModLib shows "ModLib !" on the title screen.</summary>
-        public const string SIGNATURE_TRUSTS = "flQrxq=key:prtuJXb-f6R53OvIMtdMV_aRWw6rsaWZGfLBlhDpJCTzhbAcUGwiUvabu9HcBJyFgCtluBaJ620Hs6-g18Qdemsabxu_SiHeqHvRbuyu7dluFJaP-nPqOpZ4T5TJyY3EPiOtITfYl4MBgclNbV6UpTrhITDrWY7Q8R5xuKgKouqAaPuVSb7UHh9A5gUT6U8WGOUpdYhIr_li7_ysHSAAsxVoEZMLU9dKlgXQOi3-zuUcVAWi7YEQs88SMuNSV4ZXjim9TUmkOMy8C1fuiXIf16D0eP0suRh-kOKakXbQl4gTseSlTnQg70MVJIE_2ADjhloPbaUravbS4GoGfdB3nQ";
+        //and the other mods of the same author, each by its author's key, else (not signed yet) by the Steam publisher of its Workshop item (cross-check): Taoist (nE7UL2), Dao of Creation (rLvJjS)
+        public const string SIGNATURE_TRUSTS =
+            "flQrxq=key:prtuJXb-f6R53OvIMtdMV_aRWw6rsaWZGfLBlhDpJCTzhbAcUGwiUvabu9HcBJyFgCtluBaJ620Hs6-g18Qdemsabxu_SiHeqHvRbuyu7dluFJaP-nPqOpZ4T5TJyY3EPiOtITfYl4MBgclNbV6UpTrhITDrWY7Q8R5xuKgKouqAaPuVSb7UHh9A5gUT6U8WGOUpdYhIr_li7_ysHSAAsxVoEZMLU9dKlgXQOi3-zuUcVAWi7YEQs88SMuNSV4ZXjim9TUmkOMy8C1fuiXIf16D0eP0suRh-kOKakXbQl4gTseSlTnQg70MVJIE_2ADjhloPbaUravbS4GoGfdB3nQ;" +
+            "nE7UL2=key:osJtXQkkLsTiW4AqFH7OsMYjk9YGQ4UbwHy4ScBkbS6p5qp-dAVnWFBua5WtTtLn7xgTtdYTBrfYRSYPaIYArBMNGrTarOltgiAqaeS-mzIARcFeKkRWtePzyFT4pnUJwYMuW5Tpup1N7JgrEvb1x7CM1gG3AgksXINsNGkTSEWzfbkCWdkW0CrgiV8mC8A11Ma3Fck2BzvFfKZn4FsZ7Qpzxn1TdQboVxV9Z0lBPM4ZWq0dKWKNZ72J_FmC6tpfsZUPmacN-gvzOtnLDvruAv60cfskV0pS2w1C0QC6EXBO4BmRG3a2tdoPP1kyeg9F1bdIxIa5VNN6Wv1-RboNJQ,steam:76561198246281528;" +
+            "rLvJjS=key:tGfupXrNXCDP7FyzAKWhDrelxnc6chROFoS2d3NSTkeRY8W9g7Iq2L7OMsVJltlRBzpdz87EJEBKQ8OinB0T9ejgeviRU4rgaT3crYGnIkBJ5ZNomPdO8rpXUwlE7hr85dffgJk88gZtiYVaCh7WYzuGQT7qQ91Bck6RG1RgLT3MioPSCQf1JzI5AO70IyxXRgZxNhEgrfzAWRQ1Lay9NuGa5-WrsARsGvQ7H2bASobD_WpOy2VHfob9ExHcHp1FnAVE8Tn2xLdgXjx3Z_GeIk7NxpOhiAQKADJrQGKUcU50q0ZbIOllRFlrZ_VhbFoWLuBLT5asPERIGoj7s19yxQ,steam:76561198246281528;";
 
         /// <summary>Settings of ModConf/mod_configs.json.</summary>
         public ModStts ModSettings { get; private set; }

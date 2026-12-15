@@ -13,7 +13,7 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Signing (ModLib `docs/guide/10-Signing.md`): `ModMain.SIGNATURE_KEY_URL` set (fpage.site/keys/tzPClH.json, no key yet).
   The user makes the key (VS Code task "Release: New Signing Key"), puts the public key on FPage and the secrets in the
   repository ("Release: Set Signing Secrets"); the CI then signs the releases (`package-release.ps1 -Sign`).
-  `ModMain.SIGNATURE_TRUSTS` holds the key of ModLib (flQrxq): deploy or release Myriad Races with it only after ModLib
+  `ModMain.SIGNATURE_TRUSTS` also cross-checks Taoist (nE7UL2) and Dao of Creation (rLvJjS), whose APIs it calls, each by the key of its author, else (not signed yet: a release before the signed ones) by the Steam publisher of its Workshop item `76561198246281528`; a signature by another key, a changed file: **Cross-check by** red. It holds the key of ModLib (flQrxq): deploy or release Myriad Races with it only after ModLib
   2.4.8 is released **signed** on the Workshop (else every player sees "ModLib !": not from its author).
 - Steam Workshop page: make it **public** (2026-12-12 the Steam API answers `result 9` for 3849553033: hidden, so the game
   cannot download the description and TT-01-14 is NG), paste the description (`marketing/workshop-description-mr.bbcode`), required items (ModLib 3385996759, Dao of Creation 3844723387); the pictures: take them
