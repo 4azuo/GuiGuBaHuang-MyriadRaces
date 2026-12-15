@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Manusia"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Ras: Manusia. Wawasan +15, EXP +10%, Keberuntungan +10, keakraban tumbuh 15% lebih cepat; HP maks. -5%, ATK -5%. Dengan Taoist: cooldown -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Lemah tubuhnya namun cepat pikirannya, manusia dapat mempelajari seni apa pun dan menempuh Dao apa pun."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Binatang Siluman"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Ras: Binatang Siluman. HP maks. +20%, DEF +15%, dasar bela diri +8%, RES bela diri +10%, pemulihan HP +20%, RES Racun dan Pendarahan 25%, umur tiap ranah +10%; Wawasan -15, dasar spiritual -8%, MP maks. -10%, RES spiritual -10%. Dengan Taoist: peluang blok dan kerusakan yang diblok naik, menghindar turun."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Binatang yang meminum qi langit dan bumi: tubuh sekeras besi, wujud manusia hanya datang bersama ranah."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Iblis"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Ras: Iblis. ATK +15%, Kritis +15%, Kerusakan kritis +20; DEF -15%, HP maks. -10%, kebencian tumbuh 20% lebih cepat. Dengan Taoist: curi nyawa, peluang super kritis; perisai mana lebih kecil."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Iblis menukar darahnya sendiri dengan kekuatan: mereka menyerang lebih dulu dan paling keras, dan berdarah karenanya."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Roh"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Ras: Roh. MP maks. +25%, dasar spiritual +10%, RES spiritual +10%, pemulihan MP +20%, RES Dingin, Beku, dan Lumpuh 20%, umur tiap ranah +5%; HP maks. -15%, DEF -10%, dasar bela diri -8%, RES bela diri -10%. Dengan Taoist: perisai mana, regenerasi MP; peluang blok turun."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Lahir dari unsur-unsur, roh menguasai mantra dengan mudah, tetapi tubuh mereka setipis kabut."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Naga"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Ras: Naga. ATK, DEF, HP maks. +10%, RES bela diri dan spiritual +15%, RES kritis +15%, RES Setrum, Dorongan, dan Akar 30%, umur tiap ranah +30%; EXP -30%, Wawasan -10, kebencian tumbuh 10% lebih cepat. Dengan Taoist: sisiknya menetralisir serangan pertama dalam pertempuran."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Langka dan angkuh, naga kuat dalam segala hal, tetapi darah purba mereka menapaki ranah dengan lambat."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Hantu"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Ras: Hantu. Kecepatan gerak +25%, RES Racun dan Pendarahan 50%; HP maks. -10%, DEF -10%, pemulihan HP -20%, RES spiritual -10%, umur tiap ranah -15%. Dengan Taoist: menghindar dan batasnya, kerusakan super kritis; kerusakan yang diblok turun."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Setengah berada di dunia orang mati, hantu bergerak tak terlihat dan menyerang dari bayang-bayang, tetapi pertarungan jarak dekat mengikis mereka."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Setiap makhluk di bawah langit termasuk dalam suatu ras, dan darahnya membentuk Dao-nya. Darah apa yang mengalir dalam dirimu?\n(Rasmu tidak dapat diubah nanti.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Tempuh Dao sebagai {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Lihat ras lain"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Darah {0} bangkit dalam dirimu. Rasmu tampil di antara takdirmu."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Ras lain..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Ras"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Lanjutkan"
+	}
+]

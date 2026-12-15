@@ -1,0 +1,292 @@
+[
+	{
+		"id": "-1300006000",
+		"key": "mr_ach_group_race",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300006001",
+		"key": "mr_ach_group_society",
+		"en|ch|tc|kr": "Myriad Races - Seitas e duelos"
+	},
+	{
+		"id": "-1300006002",
+		"key": "mr_ach_group_conflict",
+		"en|ch|tc|kr": "Myriad Races - Conflitos"
+	},
+	{
+		"id": "-1300006003",
+		"key": "mr_ach_race_n",
+		"en|ch|tc|kr": "Ascensão dos {0}"
+	},
+	{
+		"id": "-1300006004",
+		"key": "mr_ach_race_c",
+		"en|ch|tc|kr": "Alcance o reino do Núcleo Dourado com a raça {0}."
+	},
+	{
+		"id": "-1300006005",
+		"key": "mr_ach_race_all_n",
+		"en|ch|tc|kr": "Todas as Linhagens Ascendidas"
+	},
+	{
+		"id": "-1300006006",
+		"key": "mr_ach_race_all_c",
+		"en|ch|tc|kr": "Obtenha a conquista de reino das seis raças."
+	},
+	{
+		"id": "-1300006007",
+		"key": "mr_ach_race_peak_n",
+		"en|ch|tc|kr": "Ápice das Raças"
+	},
+	{
+		"id": "-1300006008",
+		"key": "mr_ach_race_peak_c",
+		"en|ch|tc|kr": "Alcance o reino da Formação da Alma com qualquer raça."
+	},
+	{
+		"id": "-1300006009",
+		"key": "mr_ach_duel_first_n",
+		"en|ch|tc|kr": "Primeiro Duelo Vencido"
+	},
+	{
+		"id": "-1300006010",
+		"key": "mr_ach_duel_first_c",
+		"en|ch|tc|kr": "Vença um duelo contra um rival de uma raça hostil (ou alguém que o emboscou)."
+	},
+	{
+		"id": "-1300006011",
+		"key": "mr_ach_duel_spare_n",
+		"en|ch|tc|kr": "Misericórdia"
+	},
+	{
+		"id": "-1300006012",
+		"key": "mr_ach_duel_spare_c",
+		"en|ch|tc|kr": "Poupe um rival que se rendeu em um duelo."
+	},
+	{
+		"id": "-1300006013",
+		"key": "mr_ach_duel_death_n",
+		"en|ch|tc|kr": "Até o Fim"
+	},
+	{
+		"id": "-1300006014",
+		"key": "mr_ach_duel_death_c",
+		"en|ch|tc|kr": "Vença um duelo até a morte."
+	},
+	{
+		"id": "-1300006015",
+		"key": "mr_ach_duel_ten_n",
+		"en|ch|tc|kr": "Duelista"
+	},
+	{
+		"id": "-1300006016",
+		"key": "mr_ach_duel_ten_c",
+		"en|ch|tc|kr": "Vença {0} duelos em um mesmo save."
+	},
+	{
+		"id": "-1300006017",
+		"key": "mr_ach_sect_master_n",
+		"en|ch|tc|kr": "Mestre de uma Seita Fechada"
+	},
+	{
+		"id": "-1300006018",
+		"key": "mr_ach_sect_master_c",
+		"en|ch|tc|kr": "Seja o mestre de uma seita fechada a todas as raças, exceto a sua."
+	},
+	{
+		"id": "-1300006019",
+		"key": "mr_ach_sect_calm_n",
+		"en|ch|tc|kr": "Muitas Raças, Uma Seita"
+	},
+	{
+		"id": "-1300006020",
+		"key": "mr_ach_sect_calm_c",
+		"en|ch|tc|kr": "Pertença a uma seita de pelo menos {0} raças cuja tensão fique abaixo de {1} por {2} anos seguidos."
+	},
+	{
+		"id": "-1300006021",
+		"key": "mr_ach_town_kin_n",
+		"en|ch|tc|kr": "Entre os Seus"
+	},
+	{
+		"id": "-1300006022",
+		"key": "mr_ach_town_kin_c",
+		"en|ch|tc|kr": "Esteja em uma cidade cujo senhor é da sua raça."
+	},
+	{
+		"id": "-1300006023",
+		"key": "mr_ach_ambush_won_n",
+		"en|ch|tc|kr": "Emboscada Repelida"
+	},
+	{
+		"id": "-1300006024",
+		"key": "mr_ach_ambush_won_c",
+		"en|ch|tc|kr": "Vença um cultivador de uma raça inimiga que o emboscou."
+	},
+	{
+		"id": "-1300006025",
+		"key": "mr_ach_war_duel_n",
+		"en|ch|tc|kr": "Herói de Guerra"
+	},
+	{
+		"id": "-1300006026",
+		"key": "mr_ach_war_duel_c",
+		"en|ch|tc|kr": "Vença um duelo ou uma emboscada contra uma raça em guerra com a sua."
+	},
+	{
+		"id": "-1300006027",
+		"key": "mr_ach_alliance_n",
+		"en|ch|tc|kr": "Raças Aliadas"
+	},
+	{
+		"id": "-1300006028",
+		"key": "mr_ach_alliance_c",
+		"en|ch|tc|kr": "Veja sua raça formar uma aliança com outra."
+	},
+	{
+		"id": "-1300006029",
+		"key": "mr_ach_stat_SkillCD",
+		"en|ch|tc|kr": "Redução de recarga de habilidades +{0}%"
+	},
+	{
+		"id": "-1300006030",
+		"key": "mr_ach_stat_ItemCD",
+		"en|ch|tc|kr": "Redução de recarga de itens +{0}%"
+	},
+	{
+		"id": "-1300006031",
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en|ch|tc|kr": "Chance máx. de bloqueio +{0}%"
+	},
+	{
+		"id": "-1300006032",
+		"key": "mr_ach_stat_EvadeChance",
+		"en|ch|tc|kr": "Chance de esquiva +{0}%"
+	},
+	{
+		"id": "-1300006033",
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en|ch|tc|kr": "Chance máx. de esquiva +{0}%"
+	},
+	{
+		"id": "-1300006034",
+		"key": "mr_ach_stat_SCritChance",
+		"en|ch|tc|kr": "Chance de supercrítico +{0}%"
+	},
+	{
+		"id": "-1300006035",
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en|ch|tc|kr": "Chance máx. de supercrítico +{0}%"
+	},
+	{
+		"id": "-1300006036",
+		"key": "mr_ach_stat_SCritDamage",
+		"en|ch|tc|kr": "Dano de supercrítico +{0}"
+	},
+	{
+		"id": "-1300006037",
+		"key": "mr_ach_stat_StealHp",
+		"en|ch|tc|kr": "Roubo de PV +{0}%"
+	},
+	{
+		"id": "-1300006038",
+		"key": "mr_ach_stat_Nullify",
+		"en|ch|tc|kr": "Anulação +{0}"
+	},
+	{
+		"id": "-1300006039",
+		"key": "mr_ach_stat_intim",
+		"en|ch|tc|kr": "Ganho de intimidade +{0}%"
+	},
+	{
+		"id": "-1300006040",
+		"key": "mr_ach_unlocked",
+		"en|ch|tc|kr": "Conquista: {0}"
+	},
+	{
+		"id": "-1300006041",
+		"key": "mr_ach_group_bloodline",
+		"en|ch|tc|kr": "Myriad Races - Linhagens"
+	},
+	{
+		"id": "-1300006042",
+		"key": "mr_ach_bl_awaken_n",
+		"en|ch|tc|kr": "Primeiro Despertar"
+	},
+	{
+		"id": "-1300006043",
+		"key": "mr_ach_bl_awaken_c",
+		"en|ch|tc|kr": "Alcance o nível de linhagem {0}."
+	},
+	{
+		"id": "-1300006045",
+		"key": "mr_ach_bl_six_c",
+		"en|ch|tc|kr": "Alcance o nível de linhagem {0}."
+	},
+	{
+		"id": "-1300006047",
+		"key": "mr_ach_bl_pure_c",
+		"en|ch|tc|kr": "Alcance o nível de linhagem {0}."
+	},
+	{
+		"id": "-1300006044",
+		"key": "mr_ach_bl_six_n",
+		"en|ch|tc|kr": "Ascendente de Sangue"
+	},
+	{
+		"id": "-1300006046",
+		"key": "mr_ach_bl_pure_n",
+		"en|ch|tc|kr": "Sangue Ancestral Puro"
+	},
+	{
+		"id": "-1300006048",
+		"key": "mr_ach_bl_devour_n",
+		"en|ch|tc|kr": "Devorador de Sangue"
+	},
+	{
+		"id": "-1300006049",
+		"key": "mr_ach_bl_devour_c",
+		"en|ch|tc|kr": "Devore uma essência de sangue."
+	},
+	{
+		"id": "-1300006050",
+		"key": "mr_ach_bl_foreign_n",
+		"en|ch|tc|kr": "Sangue Mestiço"
+	},
+	{
+		"id": "-1300006051",
+		"key": "mr_ach_bl_foreign_c",
+		"en|ch|tc|kr": "Leve o sangue estrangeiro de uma raça ao grau {0}."
+	},
+	{
+		"id": "-1300006052",
+		"key": "mr_ach_bl_inherit_n",
+		"en|ch|tc|kr": "Herdeiro dos Anciões"
+	},
+	{
+		"id": "-1300006053",
+		"key": "mr_ach_bl_inherit_c",
+		"en|ch|tc|kr": "Aceite a herança de um ancião da sua raça."
+	},
+	{
+		"id": "-1300006054",
+		"key": "mr_ach_fortune_top_n",
+		"en|ch|tc|kr": "Favorecido pelos Céus"
+	},
+	{
+		"id": "-1300006055",
+		"key": "mr_ach_fortune_top_c",
+		"en|ch|tc|kr": "Sua raça alcança o grau de fortuna {0}."
+	},
+	{
+		"id": "-1300006056",
+		"key": "mr_ach_faction_n",
+		"en|ch|tc|kr": "Irmãos Juramentados"
+	},
+	{
+		"id": "-1300006057",
+		"key": "mr_ach_faction_c",
+		"en|ch|tc|kr": "Pertença a uma facção no site (sincronizado)."
+	}
+]

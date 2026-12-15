@@ -1,0 +1,157 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Collega"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - sito"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Il tuo personaggio sul sito Fouru: razza, regno e diario dei progressi (mai il file di salvataggio). Viene inviato col tuo account Fouru: la prima volta che premi \"Sincronizza ora\", il browser si apre per collegarlo."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Personaggio {0} ({1}), {2} voci del diario in attesa"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "collegato dalla nascita"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "collegato in ritardo"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Pagina: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Verificato"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Non verificato"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Copia codice"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Il codice è negli appunti."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Sincronizza ora"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Invio..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Impossibile sincronizzare: collega il tuo account nella finestra del sito Fouru e attiva la sincronizzazione (oppure una sincronizzazione è già in corso)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Sincronizzato ({0}). La tua pagina: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Al sito mancano voci più vecchie del diario di questo personaggio: non può più essere sincronizzato."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Questo salvataggio è già il personaggio di un altro account."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Il sito ha rifiutato il codice di questo personaggio."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Il sito ha rifiutato l'account (disconnesso o revocato sul sito): collegalo di nuovo nella finestra del sito Fouru."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Impossibile raggiungere il sito."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Il sito ha risposto con un errore."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Il tuo account ha il massimo di personaggi che il sito conserva (200): rimuovine prima uno sul sito."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Il sito non consente a Myriad Races di sincronizzare personaggi per questo account."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Questa versione di Myriad Races (o di ModLib) è troppo vecchia per il sito: aggiorna le mod."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Troppe sincronizzazioni in poco tempo: riprova tra un minuto."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Il browser ha aperto il sito Fouru: accedi o crea un account lì e autorizza il codice; il personaggio viene inviato appena l'account è collegato."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Sito Fouru"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Il sito Fouru: la biblioteca delle arti di Dao of Creation, le pagine dei tuoi personaggi di Myriad Races, la wiki e il forum delle mod di Fouru. Collega qui il tuo account una volta: tutte le mod di Fouru lo usano."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Fazione: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Fazione sul sito: {0}, titolo: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Non sei più nella fazione {0}."
+	}
+]

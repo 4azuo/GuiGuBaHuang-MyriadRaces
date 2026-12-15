@@ -1,0 +1,152 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Le opzioni valgono al prossimo caricamento del mondo. Chi ha già una razza la mantiene; le probabilità valgono per i nuovi PNG."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Giocatore"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Razze dei nuovi PNG"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Forza delle razze"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Relazioni"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Scegli la mia razza"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Attivo: dopo l'ingresso nel gioco una finestra ti fa scegliere la razza. Disattivo: ricevi una razza casuale, come un PNG."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Umani"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Bestie Demoniache"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diavoli"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Spiriti"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Draghi"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Spettri"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Peso di questa razza tra i nuovi PNG (i pesi non devono sommare 100; 0: nessuno)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Tratti di battaglia (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Moltiplica le statistiche speciali di battaglia che le razze danno tramite Taoist (schivata, parata, super critico, furto di vita, scudo di mana, annullamento...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Resistenze agli stati (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Moltiplica le resistenze delle razze agli stati delle arti forgiate (veleno, sanguinamento, gelo, stordimento...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Longevità dei regni"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Moltiplica la longevità che le razze danno (o tolgono) a ogni regno."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Intimità e odio"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Moltiplica quanto più in fretta le razze si fanno amici (umani) o nemici (diavoli, draghi)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Inerzia delle relazioni"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Peso delle relazioni iniziali tra le razze rispetto a ciò che i loro coltivatori pensano gli uni degli altri: più è alto, più lentamente cambiano le relazioni."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Sito"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Invia il personaggio ogni anno"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Una volta per anno di gioco il tuo personaggio viene inviato da solo al sito Fouru, senza messaggi (un errore viene segnalato). Attivandolo si apre il browser per collegare il tuo account Fouru, se non è ancora collegato."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Usa le politiche del mondo del sito"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "I giocatori votano sul sito Fouru le regole del mondo (più draghi, sette più tranquille...). Disattivo: i tuoi mondi mantengono i valori della mod. Vale al prossimo caricamento del mondo."
+	}
+]

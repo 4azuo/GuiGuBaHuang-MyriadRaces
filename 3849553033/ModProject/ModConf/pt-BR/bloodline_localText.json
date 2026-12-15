@@ -1,0 +1,242 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Essência de Sangue Fantasma"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Essência de Sangue de Dragão"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Essência de Sangue Espiritual"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Essência de Sangue Diabólico"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Essência de Sangue de Besta Demoníaca"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Essência de Sangue Humano"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "A essência de sangue de um cultivador de uma raça. Devore-a na janela de Linhagem (janela do personagem): da sua própria raça, purifica sua linhagem; de outra raça, dá sangue estrangeiro e impureza."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Linhagem"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Sua linhagem {0} desperta: nível {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Sua linhagem fica mais forte: nível {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Seu sangue se agita: a linhagem cresce este ano."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Retorno ancestral! O sangue dos seus ancestrais pulsa em você."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{0} x {1} obtido."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Você devora a essência da sua própria raça: a linhagem fica mais pura (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Você devora a essência: sangue {0} +{1} (grau {2}), impureza +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Reação! O sangue estrangeiro impuro dilacera seu corpo e desperta um demônio interior."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Pedras espirituais insuficientes."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, um ancião da raça {1}, ouviu falar de você: \"O sangue da nossa raça corre em você. Aceite minha herança e leve-a adiante.\""
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Aceitar a herança"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Recusar educadamente"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} transmite a você sua compreensão da linhagem (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} transmite a você sua compreensão da linhagem (+{1}) e uma cópia da arte \"{2}\" (na sua bolsa)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Linhagem da raça {0}: nível {1} ({2} pontos, próximo nível em {3}); forças da raça +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Sangue estrangeiro: nenhum."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Sangue estrangeiro (pontos, grau, parcela das forças): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Impureza: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Impureza: {0} / {1} - o sangue estrangeiro revida todo mês!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Fortuna da raça {0}: grau {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Facção: {0}, título: {1}."
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Purificar impureza ({0} pedras espirituais: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Fechar"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Qual essência você devora? A da sua raça purifica a linhagem; a de outra raça dá parte das forças dela, com impureza (mais de uma raça hostil)."
+	},
+	{
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Linhagem da raça {0}"
+	},
+	{
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Nível {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} pontos"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Linhagem completa: {0} pontos"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Forças da sua raça +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Próximo despertar no nível {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Impureza"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Diminui {0} por mês; em {1} o sangue estrangeiro revida todo mês."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "O sangue estrangeiro revida todo mês!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Fortuna e facção"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Sangue estrangeiro"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Grau {0}: {1}% das forças dela"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Essências de sangue"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Nenhuma essência na bolsa: os seres de uma raça que você mata podem deixar essências de sangue."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Devorar"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Sua raça"
+	}
+]

@@ -1,0 +1,192 @@
+[
+	{
+		"id": "-1300003011",
+		"key": "mr_soc_poor",
+		"en|ch|tc|kr": "Yeterli ruh taşı yok."
+	},
+	{
+		"id": "-1300003000",
+		"key": "mr_soc_opened",
+		"en|ch|tc|kr": "{0} yeniden tüm ırkları kabul ediyor."
+	},
+	{
+		"id": "-1300003001",
+		"key": "mr_soc_left",
+		"en|ch|tc|kr": "{0} ({1}) tarikattan ayrıldı."
+	},
+	{
+		"id": "-1300003002",
+		"key": "mr_soc_quarrel",
+		"en|ch|tc|kr": "{0} ile {1} ırkları yüzünden tartıştı."
+	},
+	{
+		"id": "-1300003003",
+		"key": "mr_soc_insult",
+		"en|ch|tc|kr": "{0}, ırkı yüzünden {1} kişisine hakaret etti."
+	},
+	{
+		"id": "-1300003004",
+		"key": "mr_soc_duel",
+		"en|ch|tc|kr": "{0}, ırklar arası bir düelloda {1} kişisini yendi."
+	},
+	{
+		"id": "-1300003005",
+		"key": "mr_soc_death",
+		"en|ch|tc|kr": "{0}, ırklar arası bir düelloda {1} kişisini öldürdü."
+	},
+	{
+		"id": "-1300003006",
+		"key": "mr_soc_infighting",
+		"en|ch|tc|kr": "Tarikatta iç çekişme: {0}, {1} karşısında."
+	},
+	{
+		"id": "-1300003007",
+		"key": "mr_soc_ask",
+		"en|ch|tc|kr": "Tarikattaki {0} ile {1} birbirleriyle dövüşüyor (gerginlik {2}). Ne yaparsın?"
+	},
+	{
+		"id": "-1300003008",
+		"key": "mr_soc_mediate",
+		"en|ch|tc|kr": "Arabuluculuk yap ({0} ruh taşı)"
+	},
+	{
+		"id": "-1300003009",
+		"key": "mr_soc_side",
+		"en|ch|tc|kr": "{0} tarafını tut"
+	},
+	{
+		"id": "-1300003010",
+		"key": "mr_soc_let",
+		"en|ch|tc|kr": "Bırak gitsin"
+	},
+	{
+		"id": "-1300003012",
+		"key": "mr_soc_mediated",
+		"en|ch|tc|kr": "Tarikat sakinleşiyor."
+	},
+	{
+		"id": "-1300003013",
+		"key": "mr_soc_sided",
+		"en|ch|tc|kr": "{0} tarafını tutuyorsun: diğerleri bunu unutmayacak."
+	},
+	{
+		"id": "-1300003014",
+		"key": "mr_soc_refused",
+		"en|ch|tc|kr": "Bu tarikat yalnızca {0} kabul ediyor."
+	},
+	{
+		"id": "-1300003015",
+		"key": "mr_soc_line",
+		"en|ch|tc|kr": "Irklar: {0}. {1}. Gerginlik: {2}."
+	},
+	{
+		"id": "-1300003016",
+		"key": "mr_soc_open",
+		"en|ch|tc|kr": "Tüm ırklara açık"
+	},
+	{
+		"id": "-1300003018",
+		"key": "mr_soc_open_btn",
+		"en|ch|tc|kr": "Tüm ırklara açık"
+	},
+	{
+		"id": "-1300003017",
+		"key": "mr_soc_closed_to",
+		"en|ch|tc|kr": "Yalnızca {0}"
+	},
+	{
+		"id": "-1300003019",
+		"key": "mr_soc_close_btn",
+		"en|ch|tc|kr": "Yalnızca {0} kabul et"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0} ({1}) tüm tarikatın önünde seni düelloya davet ediyor."
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "Düelloyu kabul et"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "Reddet (itibar -{0})"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "{0} ile düelloyu reddediyorsun: tarikat bunu konuşuyor."
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0} teslim olmayacak: ölümüne bir dövüş!"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0} teslim oluyor."
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "{0} karşısında gücünün sonuna geldin."
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "Teslim ol (itibar -{0})"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "Ölümüne dövüş"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "Ölümüne bir dövüş!"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0} teslim oluyor ve kararını bekliyor."
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "Bağışla"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "Öldür (dostları ve ırkı senden nefret edecek)"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "{0} kişisini bağışlıyorsun: tarikat biraz sakinleşiyor."
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "{0} karşısındaki düelloyu kaybettin."
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "Bir rakibe meydan oku"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "Düşman ırktan hangi üyeye meydan okuyorsun?"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "Tarikatta alemine yakın düşman ırktan üye yok."
+	}
+]

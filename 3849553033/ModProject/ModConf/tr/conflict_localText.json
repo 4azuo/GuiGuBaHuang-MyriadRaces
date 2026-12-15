@@ -1,0 +1,57 @@
+[
+	{
+		"id": "-1300005000",
+		"key": "mr_conf_feud_start",
+		"en|ch|tc|kr": "{0} ile {1} arasında bir kan davası başlıyor."
+	},
+	{
+		"id": "-1300005001",
+		"key": "mr_conf_feud_end",
+		"en|ch|tc|kr": "{0} ile {1} arasındaki kan davası yatıştı."
+	},
+	{
+		"id": "-1300005002",
+		"key": "mr_conf_war_start",
+		"en|ch|tc|kr": "Savaş! {0} ile {1} savaşta."
+	},
+	{
+		"id": "-1300005003",
+		"key": "mr_conf_war_end",
+		"en|ch|tc|kr": "{0} ile {1} arasındaki savaş ateşkesle bitiyor."
+	},
+	{
+		"id": "-1300005004",
+		"key": "mr_conf_truce_feud",
+		"en|ch|tc|kr": "{0} ile {1} arasındaki savaş ateşkesle bitiyor, ama kan davası sürüyor."
+	},
+	{
+		"id": "-1300005005",
+		"key": "mr_conf_alliance_start",
+		"en|ch|tc|kr": "{0} ile {1} ittifak kuruyor."
+	},
+	{
+		"id": "-1300005006",
+		"key": "mr_conf_alliance_end",
+		"en|ch|tc|kr": "{0} ile {1} ittifakı sona erdi."
+	},
+	{
+		"id": "-1300005007",
+		"key": "mr_conf_clash",
+		"en|ch|tc|kr": "{0}, ırkları arasındaki bir çatışmada {1} kişisini yendi."
+	},
+	{
+		"id": "-1300005008",
+		"key": "mr_conf_clash_death",
+		"en|ch|tc|kr": "{0}, ırkları arasındaki bir çatışmada {1} kişisini öldürdü."
+	},
+	{
+		"id": "-1300005009",
+		"key": "mr_conf_ambush",
+		"en|ch|tc|kr": "{1} ırkından {0} seni pusuya düşürüyor!"
+	},
+	{
+		"id": "-1300005010",
+		"key": "mr_conf_ambush_fight",
+		"en|ch|tc|kr": "Savaş"
+	}
+]

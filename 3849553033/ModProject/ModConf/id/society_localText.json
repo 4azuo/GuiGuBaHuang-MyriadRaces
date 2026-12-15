@@ -1,0 +1,192 @@
+[
+	{
+		"id": "-1300003011",
+		"key": "mr_soc_poor",
+		"en|ch|tc|kr": "Batu roh tidak cukup."
+	},
+	{
+		"id": "-1300003000",
+		"key": "mr_soc_opened",
+		"en|ch|tc|kr": "{0} kembali menerima semua ras."
+	},
+	{
+		"id": "-1300003001",
+		"key": "mr_soc_left",
+		"en|ch|tc|kr": "{0} ({1}) meninggalkan sekte."
+	},
+	{
+		"id": "-1300003002",
+		"key": "mr_soc_quarrel",
+		"en|ch|tc|kr": "{0} dan {1} bertengkar soal ras mereka."
+	},
+	{
+		"id": "-1300003003",
+		"key": "mr_soc_insult",
+		"en|ch|tc|kr": "{0} menghina {1} karena rasnya."
+	},
+	{
+		"id": "-1300003004",
+		"key": "mr_soc_duel",
+		"en|ch|tc|kr": "{0} mengalahkan {1} dalam duel antar ras."
+	},
+	{
+		"id": "-1300003005",
+		"key": "mr_soc_death",
+		"en|ch|tc|kr": "{0} membunuh {1} dalam duel antar ras."
+	},
+	{
+		"id": "-1300003006",
+		"key": "mr_soc_infighting",
+		"en|ch|tc|kr": "Pertikaian dalam sekte: {0} melawan {1}."
+	},
+	{
+		"id": "-1300003007",
+		"key": "mr_soc_ask",
+		"en|ch|tc|kr": "{0} dan {1} di sekte saling bertarung (ketegangan {2}). Apa yang kamu lakukan?"
+	},
+	{
+		"id": "-1300003008",
+		"key": "mr_soc_mediate",
+		"en|ch|tc|kr": "Menengahi ({0} batu roh)"
+	},
+	{
+		"id": "-1300003009",
+		"key": "mr_soc_side",
+		"en|ch|tc|kr": "Memihak {0}"
+	},
+	{
+		"id": "-1300003010",
+		"key": "mr_soc_let",
+		"en|ch|tc|kr": "Biarkan saja"
+	},
+	{
+		"id": "-1300003012",
+		"key": "mr_soc_mediated",
+		"en|ch|tc|kr": "Sekte menjadi tenang."
+	},
+	{
+		"id": "-1300003013",
+		"key": "mr_soc_sided",
+		"en|ch|tc|kr": "Kamu memihak {0}: yang lain akan mengingatnya."
+	},
+	{
+		"id": "-1300003014",
+		"key": "mr_soc_refused",
+		"en|ch|tc|kr": "Sekte ini hanya menerima {0}."
+	},
+	{
+		"id": "-1300003015",
+		"key": "mr_soc_line",
+		"en|ch|tc|kr": "Ras: {0}. {1}. Ketegangan: {2}."
+	},
+	{
+		"id": "-1300003016",
+		"key": "mr_soc_open",
+		"en|ch|tc|kr": "Terbuka untuk semua ras"
+	},
+	{
+		"id": "-1300003018",
+		"key": "mr_soc_open_btn",
+		"en|ch|tc|kr": "Terbuka untuk semua ras"
+	},
+	{
+		"id": "-1300003017",
+		"key": "mr_soc_closed_to",
+		"en|ch|tc|kr": "Hanya {0}"
+	},
+	{
+		"id": "-1300003019",
+		"key": "mr_soc_close_btn",
+		"en|ch|tc|kr": "Hanya terima {0}"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0} ({1}) menantangmu berduel di hadapan seluruh sekte."
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "Terima duel"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "Tolak (reputasi -{0})"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "Kamu menolak duel dari {0}: sekte membicarakannya."
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0} tidak mau menyerah: bertarung sampai mati!"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0} menyerah."
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "Kekuatanmu hampir habis melawan {0}."
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "Menyerah (reputasi -{0})"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "Bertarung sampai mati"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "Pertarungan sampai mati!"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0} menyerah dan menunggu keputusanmu."
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "Ampuni"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "Bunuh (teman dan rasnya akan membencimu)"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "Kamu mengampuni {0}: sekte sedikit tenang."
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "Kamu kalah dalam duel melawan {0}."
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "Tantang rival"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "Anggota ras bermusuhan mana yang kamu tantang?"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "Tidak ada anggota ras bermusuhan di dekat ranahmu dalam sekte."
+	}
+]

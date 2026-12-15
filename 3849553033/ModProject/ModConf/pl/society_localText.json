@@ -1,0 +1,192 @@
+[
+	{
+		"id": "-1300003011",
+		"key": "mr_soc_poor",
+		"en|ch|tc|kr": "Za mało kamieni duchowych."
+	},
+	{
+		"id": "-1300003000",
+		"key": "mr_soc_opened",
+		"en|ch|tc|kr": "{0} znów przyjmuje wszystkie rasy."
+	},
+	{
+		"id": "-1300003001",
+		"key": "mr_soc_left",
+		"en|ch|tc|kr": "{0} ({1}) opuścił(a) sektę."
+	},
+	{
+		"id": "-1300003002",
+		"key": "mr_soc_quarrel",
+		"en|ch|tc|kr": "{0} i {1} pokłócili się o swoje rasy."
+	},
+	{
+		"id": "-1300003003",
+		"key": "mr_soc_insult",
+		"en|ch|tc|kr": "{0} obraził(a) {1} z powodu rasy."
+	},
+	{
+		"id": "-1300003004",
+		"key": "mr_soc_duel",
+		"en|ch|tc|kr": "{0} pokonał(a) {1} w pojedynku między rasami."
+	},
+	{
+		"id": "-1300003005",
+		"key": "mr_soc_death",
+		"en|ch|tc|kr": "{0} zabił(a) {1} w pojedynku między rasami."
+	},
+	{
+		"id": "-1300003006",
+		"key": "mr_soc_infighting",
+		"en|ch|tc|kr": "Waśnie w sekcie: rasa {0} przeciw rasie {1}."
+	},
+	{
+		"id": "-1300003007",
+		"key": "mr_soc_ask",
+		"en|ch|tc|kr": "Rasy {0} i {1} w sekcie walczą ze sobą (napięcie {2}). Co robisz?"
+	},
+	{
+		"id": "-1300003008",
+		"key": "mr_soc_mediate",
+		"en|ch|tc|kr": "Mediuj ({0} kamieni duchowych)"
+	},
+	{
+		"id": "-1300003009",
+		"key": "mr_soc_side",
+		"en|ch|tc|kr": "Stań po stronie rasy {0}"
+	},
+	{
+		"id": "-1300003010",
+		"key": "mr_soc_let",
+		"en|ch|tc|kr": "Zostaw to"
+	},
+	{
+		"id": "-1300003012",
+		"key": "mr_soc_mediated",
+		"en|ch|tc|kr": "Sekta się uspokaja."
+	},
+	{
+		"id": "-1300003013",
+		"key": "mr_soc_sided",
+		"en|ch|tc|kr": "Stajesz po stronie rasy {0}: inni to zapamiętają."
+	},
+	{
+		"id": "-1300003014",
+		"key": "mr_soc_refused",
+		"en|ch|tc|kr": "Ta sekta przyjmuje tylko rasę {0}."
+	},
+	{
+		"id": "-1300003015",
+		"key": "mr_soc_line",
+		"en|ch|tc|kr": "Rasy: {0}. {1}. Napięcie: {2}."
+	},
+	{
+		"id": "-1300003016",
+		"key": "mr_soc_open",
+		"en|ch|tc|kr": "Otwarta dla wszystkich ras"
+	},
+	{
+		"id": "-1300003018",
+		"key": "mr_soc_open_btn",
+		"en|ch|tc|kr": "Otwarta dla wszystkich ras"
+	},
+	{
+		"id": "-1300003017",
+		"key": "mr_soc_closed_to",
+		"en|ch|tc|kr": "Tylko rasa {0}"
+	},
+	{
+		"id": "-1300003019",
+		"key": "mr_soc_close_btn",
+		"en|ch|tc|kr": "Przyjmuj tylko rasę {0}"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0} ({1}) wyzywa cię na pojedynek przed całą sektą."
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "Przyjmij pojedynek"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "Odmów (reputacja -{0})"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "Odmawiasz pojedynku z {0}: sekta o tym mówi."
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0} się nie podda: walka na śmierć i życie!"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0} się poddaje."
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "Jesteś u kresu sił w walce z {0}."
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "Poddaj się (reputacja -{0})"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "Walcz na śmierć i życie"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "Walka na śmierć i życie!"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0} się poddaje i czeka na twoją decyzję."
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "Oszczędź"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "Zabij (przyjaciele i rasa cię znienawidzą)"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "Oszczędzasz {0}: sekta nieco się uspokaja."
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "Przegrałeś(-aś) pojedynek z {0}."
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "Wyzwij rywala"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "Którego członka wrogiej rasy wyzywasz?"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "W sekcie nie ma członka wrogiej rasy bliskiego twojemu królestwu."
+	}
+]

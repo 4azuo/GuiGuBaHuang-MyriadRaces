@@ -1,0 +1,27 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Myriad Races {0} non è supportato in ModLib {1}!\nInstalla ModLib {2} o successivo."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Avviso"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Ogni razza percorre il proprio Dao: i suoi punti di forza, le sue debolezze, la sua longevità, i suoi amici e nemici. Il tuo sostegno porta nuove razze e il sito della comunità."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Myriad Races {0} richiede Dao of Creation (la sua API {2} o successiva; trovata: {1})!\nIscriviti a Dao of Creation nel Workshop di Steam e attivalo."
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} richiede Taoist (la sua API {2} o successiva; trovata: {1})!\nIscriviti a Taoist nel Workshop di Steam e attivalo."
+	}
+]

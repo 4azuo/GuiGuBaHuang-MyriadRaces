@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Człowiek"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Rasa: Człowiek. Wnikliwość +15, PD +10%, Szczęście +10, zażyłość rośnie o 15% szybciej; maks. PŻ -5%, ATK -5%. Z Taoist: odnowienia -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Słabi ciałem, lecz bystrzy umysłem, ludzie uczą się każdej sztuki i kroczą każdym Dao."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Demoniczna Bestia"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Rasa: Demoniczna Bestia. Maks. PŻ +20%, DEF +15%, podstawy walki +8%, odp. walki +10%, regeneracja PŻ +20%, odp. na Truciznę i Krwawienie 25%, długość życia w każdym królestwie +10%; Wnikliwość -15, podstawy duchowe -8%, maks. PM -10%, odp. duchowa -10%. Z Taoist: większa szansa na blok i blokowane obrażenia, mniej uników."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Bestie, które piły qi nieba i ziemi: ciało z żelaza, ludzka postać dopiero z królestwem."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Diabeł"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Rasa: Diabeł. ATK +15%, Kryt. +15%, obrażenia kryt. +20; DEF -15%, maks. PŻ -10%, nienawiść rośnie o 20% szybciej. Z Taoist: kradzież życia, szansa na superkrytyk; mniejsza tarcza many."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Diabły oddają własną krew za moc: uderzają pierwsze i najmocniej, i za to krwawią."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Duszek"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Rasa: Duszek. Maks. PM +25%, podstawy duchowe +10%, odp. duchowa +10%, regeneracja PM +20%, odp. na Chłód, Zamrożenie i Paraliż 20%, długość życia w każdym królestwie +5%; maks. PŻ -15%, DEF -10%, podstawy walki -8%, odp. walki -10%. Z Taoist: tarcza many, regeneracja PM; mniejsza szansa na blok."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Zrodzone z żywiołów duszki z łatwością władają czarami, lecz ich ciała są cienkie jak mgła."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Smok"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Rasa: Smok. ATK, DEF, maks. PŻ +10%, odp. walki i duchowa +15%, odp. na kryt. +15%, odp. na Ogłuszenie, Odrzut i Unieruchomienie 30%, długość życia w każdym królestwie +30%; PD -30%, Wnikliwość -10, nienawiść rośnie o 10% szybciej. Z Taoist: jego łuski niwelują pierwsze ciosy w walce."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Rzadkie i dumne smoki są silne we wszystkim, lecz ich prastara krew wolno wspina się po królestwach."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Duch zmarłego"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Rasa: Duch zmarłego. Szybkość ruchu +25%, odp. na Truciznę i Krwawienie 50%; maks. PŻ -10%, DEF -10%, regeneracja PŻ -20%, odp. duchowa -10%, długość życia w każdym królestwie -15%. Z Taoist: unik i jego limit, obrażenia superkrytyczne; mniej blokowanych obrażeń."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "W połowie w świecie umarłych duchy poruszają się niewidzialnie i uderzają z cienia, lecz walka wręcz je wyniszcza."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Każda istota pod niebem należy do jakiejś rasy, a jej krew kształtuje jej Dao. Jaka krew płynie w tobie?\n(Rasy nie można później zmienić.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Kroczyć Dao jako {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Zobacz inne rasy"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Krew rasy {0} budzi się w tobie. Twoja rasa widnieje wśród twoich przeznaczeń."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Inne rasy..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Rasa"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Dalej"
+	}
+]

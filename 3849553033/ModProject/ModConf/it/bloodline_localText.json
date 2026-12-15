@@ -1,0 +1,242 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Essenza di Sangue Spettrale"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Essenza di Sangue di Drago"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Essenza di Sangue di Spirito"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Essenza di Sangue di Diavolo"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Essenza di Sangue di Bestia Demoniaca"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Essenza di Sangue Umano"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "L'essenza di sangue di un coltivatore di una razza. Divorala nella finestra Stirpe (finestra del personaggio): della tua razza purifica la stirpe, di un'altra razza dà sangue straniero e impurità."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Stirpe"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "La tua stirpe {0} si risveglia: livello {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "La tua stirpe si rafforza: livello {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Il tuo sangue si agita: la stirpe cresce quest'anno."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Ritorno ancestrale! Il sangue dei tuoi antenati ribolle in te."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "Ottenuto: {0} x {1}."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Divori l'essenza della tua razza: la stirpe è più pura (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Divori l'essenza: sangue {0} +{1} (grado {2}), impurità +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Contraccolpo! Il sangue straniero impuro ti lacera il corpo e risveglia un demone del cuore."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Pietre spirituali insufficienti."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, un anziano della razza {1}, ha sentito parlare di te: \"Il sangue della nostra razza scorre in te. Accetta la mia eredità e portala avanti.\""
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Accetta l'eredità"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Rifiuta con garbo"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} ti trasmette la sua comprensione della stirpe (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} ti trasmette la sua comprensione della stirpe (+{1}) e una copia della sua arte \"{2}\" (nella borsa)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Stirpe della razza {0}: livello {1} ({2} punti, livello successivo a {3}); punti di forza della razza +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Sangue straniero: nessuno."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Sangue straniero (punti, grado, quota dei punti di forza): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Impurità: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Impurità: {0} / {1} - il sangue straniero contrattacca ogni mese!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Fortuna della razza {0}: grado {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Fazione: {0}, titolo: {1}."
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Purifica l'impurità ({0} pietre spirituali: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Chiudi"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Quale essenza divori? Quella della tua razza purifica la stirpe; quella di un'altra razza dà parte dei suoi punti di forza, con impurità (di più da una razza ostile)."
+	},
+	{
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Stirpe della razza {0}"
+	},
+	{
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Livello {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} punti"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Stirpe completa: {0} punti"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Punti di forza della tua razza +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Prossimo risveglio al livello {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Impurità"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Cala di {0} al mese; a {1} il sangue straniero contrattacca ogni mese."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "Il sangue straniero contrattacca ogni mese!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Fortuna e fazione"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Sangue straniero"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Grado {0}: {1}% dei suoi punti di forza"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Essenze di sangue"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Nessuna essenza nella borsa: gli esseri di una razza che uccidi possono lasciare essenze di sangue."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Divora"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Tua razza"
+	}
+]

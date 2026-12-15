@@ -1,0 +1,292 @@
+[
+	{
+		"id": "-1300006000",
+		"key": "mr_ach_group_race",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300006001",
+		"key": "mr_ach_group_society",
+		"en|ch|tc|kr": "Myriad Races - Sekty i pojedynki"
+	},
+	{
+		"id": "-1300006002",
+		"key": "mr_ach_group_conflict",
+		"en|ch|tc|kr": "Myriad Races - Konflikty"
+	},
+	{
+		"id": "-1300006003",
+		"key": "mr_ach_race_n",
+		"en|ch|tc|kr": "Wzlot rasy {0}"
+	},
+	{
+		"id": "-1300006004",
+		"key": "mr_ach_race_c",
+		"en|ch|tc|kr": "Osiągnij królestwo Złotego Rdzenia rasą {0}."
+	},
+	{
+		"id": "-1300006005",
+		"key": "mr_ach_race_all_n",
+		"en|ch|tc|kr": "Wszystkie Rody Powstały"
+	},
+	{
+		"id": "-1300006006",
+		"key": "mr_ach_race_all_c",
+		"en|ch|tc|kr": "Zdobądź osiągnięcie królestwa wszystkich sześciu ras."
+	},
+	{
+		"id": "-1300006007",
+		"key": "mr_ach_race_peak_n",
+		"en|ch|tc|kr": "Szczyt Ras"
+	},
+	{
+		"id": "-1300006008",
+		"key": "mr_ach_race_peak_c",
+		"en|ch|tc|kr": "Osiągnij królestwo Formowania Duszy dowolną rasą."
+	},
+	{
+		"id": "-1300006009",
+		"key": "mr_ach_duel_first_n",
+		"en|ch|tc|kr": "Pierwszy Wygrany Pojedynek"
+	},
+	{
+		"id": "-1300006010",
+		"key": "mr_ach_duel_first_c",
+		"en|ch|tc|kr": "Wygraj pojedynek z rywalem wrogiej rasy (lub kimś, kto cię napadł)."
+	},
+	{
+		"id": "-1300006011",
+		"key": "mr_ach_duel_spare_n",
+		"en|ch|tc|kr": "Litość"
+	},
+	{
+		"id": "-1300006012",
+		"key": "mr_ach_duel_spare_c",
+		"en|ch|tc|kr": "Oszczędź rywala, który poddał się w pojedynku."
+	},
+	{
+		"id": "-1300006013",
+		"key": "mr_ach_duel_death_n",
+		"en|ch|tc|kr": "Do Gorzkiego Końca"
+	},
+	{
+		"id": "-1300006014",
+		"key": "mr_ach_duel_death_c",
+		"en|ch|tc|kr": "Wygraj pojedynek na śmierć i życie."
+	},
+	{
+		"id": "-1300006015",
+		"key": "mr_ach_duel_ten_n",
+		"en|ch|tc|kr": "Pojedynkowicz"
+	},
+	{
+		"id": "-1300006016",
+		"key": "mr_ach_duel_ten_c",
+		"en|ch|tc|kr": "Wygraj {0} pojedynków w jednym zapisie."
+	},
+	{
+		"id": "-1300006017",
+		"key": "mr_ach_sect_master_n",
+		"en|ch|tc|kr": "Mistrz Zamkniętej Sekty"
+	},
+	{
+		"id": "-1300006018",
+		"key": "mr_ach_sect_master_c",
+		"en|ch|tc|kr": "Zostań mistrzem sekty zamkniętej dla wszystkich ras poza twoją."
+	},
+	{
+		"id": "-1300006019",
+		"key": "mr_ach_sect_calm_n",
+		"en|ch|tc|kr": "Wiele Ras, Jedna Sekta"
+	},
+	{
+		"id": "-1300006020",
+		"key": "mr_ach_sect_calm_c",
+		"en|ch|tc|kr": "Należ do sekty co najmniej {0} ras, której napięcie pozostaje poniżej {1} przez {2} lat z rzędu."
+	},
+	{
+		"id": "-1300006021",
+		"key": "mr_ach_town_kin_n",
+		"en|ch|tc|kr": "Wśród Swoich"
+	},
+	{
+		"id": "-1300006022",
+		"key": "mr_ach_town_kin_c",
+		"en|ch|tc|kr": "Stań w mieście, którego władca jest twojej rasy."
+	},
+	{
+		"id": "-1300006023",
+		"key": "mr_ach_ambush_won_n",
+		"en|ch|tc|kr": "Odparta Zasadzka"
+	},
+	{
+		"id": "-1300006024",
+		"key": "mr_ach_ambush_won_c",
+		"en|ch|tc|kr": "Pokonaj kultywatora wrogiej rasy, który cię napadł."
+	},
+	{
+		"id": "-1300006025",
+		"key": "mr_ach_war_duel_n",
+		"en|ch|tc|kr": "Bohater Wojenny"
+	},
+	{
+		"id": "-1300006026",
+		"key": "mr_ach_war_duel_c",
+		"en|ch|tc|kr": "Wygraj pojedynek lub zasadzkę z rasą, która toczy wojnę z twoją."
+	},
+	{
+		"id": "-1300006027",
+		"key": "mr_ach_alliance_n",
+		"en|ch|tc|kr": "Sprzymierzone Rasy"
+	},
+	{
+		"id": "-1300006028",
+		"key": "mr_ach_alliance_c",
+		"en|ch|tc|kr": "Zobacz, jak twoja rasa zawiera sojusz z inną."
+	},
+	{
+		"id": "-1300006029",
+		"key": "mr_ach_stat_SkillCD",
+		"en|ch|tc|kr": "Skrócenie odnowienia umiejętności +{0}%"
+	},
+	{
+		"id": "-1300006030",
+		"key": "mr_ach_stat_ItemCD",
+		"en|ch|tc|kr": "Skrócenie odnowienia przedmiotów +{0}%"
+	},
+	{
+		"id": "-1300006031",
+		"key": "mr_ach_stat_BlockChanceMax",
+		"en|ch|tc|kr": "Maks. szansa na blok +{0}%"
+	},
+	{
+		"id": "-1300006032",
+		"key": "mr_ach_stat_EvadeChance",
+		"en|ch|tc|kr": "Szansa na unik +{0}%"
+	},
+	{
+		"id": "-1300006033",
+		"key": "mr_ach_stat_EvadeChanceMax",
+		"en|ch|tc|kr": "Maks. szansa na unik +{0}%"
+	},
+	{
+		"id": "-1300006034",
+		"key": "mr_ach_stat_SCritChance",
+		"en|ch|tc|kr": "Szansa na superkrytyk +{0}%"
+	},
+	{
+		"id": "-1300006035",
+		"key": "mr_ach_stat_SCritChanceMax",
+		"en|ch|tc|kr": "Maks. szansa na superkrytyk +{0}%"
+	},
+	{
+		"id": "-1300006036",
+		"key": "mr_ach_stat_SCritDamage",
+		"en|ch|tc|kr": "Obrażenia superkrytyczne +{0}"
+	},
+	{
+		"id": "-1300006037",
+		"key": "mr_ach_stat_StealHp",
+		"en|ch|tc|kr": "Kradzież PŻ +{0}%"
+	},
+	{
+		"id": "-1300006038",
+		"key": "mr_ach_stat_Nullify",
+		"en|ch|tc|kr": "Zniwelowanie +{0}"
+	},
+	{
+		"id": "-1300006039",
+		"key": "mr_ach_stat_intim",
+		"en|ch|tc|kr": "Tempo zażyłości +{0}%"
+	},
+	{
+		"id": "-1300006040",
+		"key": "mr_ach_unlocked",
+		"en|ch|tc|kr": "Osiągnięcie: {0}"
+	},
+	{
+		"id": "-1300006041",
+		"key": "mr_ach_group_bloodline",
+		"en|ch|tc|kr": "Myriad Races - Rody krwi"
+	},
+	{
+		"id": "-1300006042",
+		"key": "mr_ach_bl_awaken_n",
+		"en|ch|tc|kr": "Pierwsze Przebudzenie"
+	},
+	{
+		"id": "-1300006043",
+		"key": "mr_ach_bl_awaken_c",
+		"en|ch|tc|kr": "Osiągnij poziom rodu krwi {0}."
+	},
+	{
+		"id": "-1300006045",
+		"key": "mr_ach_bl_six_c",
+		"en|ch|tc|kr": "Osiągnij poziom rodu krwi {0}."
+	},
+	{
+		"id": "-1300006047",
+		"key": "mr_ach_bl_pure_c",
+		"en|ch|tc|kr": "Osiągnij poziom rodu krwi {0}."
+	},
+	{
+		"id": "-1300006044",
+		"key": "mr_ach_bl_six_n",
+		"en|ch|tc|kr": "Wzniesiona Krew"
+	},
+	{
+		"id": "-1300006046",
+		"key": "mr_ach_bl_pure_n",
+		"en|ch|tc|kr": "Czysta Krew Przodków"
+	},
+	{
+		"id": "-1300006048",
+		"key": "mr_ach_bl_devour_n",
+		"en|ch|tc|kr": "Pożeracz Krwi"
+	},
+	{
+		"id": "-1300006049",
+		"key": "mr_ach_bl_devour_c",
+		"en|ch|tc|kr": "Pożryj esencję krwi."
+	},
+	{
+		"id": "-1300006050",
+		"key": "mr_ach_bl_foreign_n",
+		"en|ch|tc|kr": "Mieszana Krew"
+	},
+	{
+		"id": "-1300006051",
+		"key": "mr_ach_bl_foreign_c",
+		"en|ch|tc|kr": "Doprowadź obcą krew jednej rasy do stopnia {0}."
+	},
+	{
+		"id": "-1300006052",
+		"key": "mr_ach_bl_inherit_n",
+		"en|ch|tc|kr": "Dziedzic Starszych"
+	},
+	{
+		"id": "-1300006053",
+		"key": "mr_ach_bl_inherit_c",
+		"en|ch|tc|kr": "Przyjmij dziedzictwo starszego twojej rasy."
+	},
+	{
+		"id": "-1300006054",
+		"key": "mr_ach_fortune_top_n",
+		"en|ch|tc|kr": "Ulubieniec Niebios"
+	},
+	{
+		"id": "-1300006055",
+		"key": "mr_ach_fortune_top_c",
+		"en|ch|tc|kr": "Twoja rasa osiąga stopień fortuny {0}."
+	},
+	{
+		"id": "-1300006056",
+		"key": "mr_ach_faction_n",
+		"en|ch|tc|kr": "Zaprzysiężeni Bracia"
+	},
+	{
+		"id": "-1300006057",
+		"key": "mr_ach_faction_c",
+		"en|ch|tc|kr": "Należ do frakcji na stronie (zsynchronizowane)."
+	}
+]

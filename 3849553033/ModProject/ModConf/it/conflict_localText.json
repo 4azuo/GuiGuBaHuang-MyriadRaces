@@ -1,0 +1,57 @@
+[
+	{
+		"id": "-1300005000",
+		"key": "mr_conf_feud_start",
+		"en|ch|tc|kr": "Scoppia una faida tra {0} e {1}."
+	},
+	{
+		"id": "-1300005001",
+		"key": "mr_conf_feud_end",
+		"en|ch|tc|kr": "La faida tra {0} e {1} si è placata."
+	},
+	{
+		"id": "-1300005002",
+		"key": "mr_conf_war_start",
+		"en|ch|tc|kr": "Guerra! {0} e {1} sono in guerra."
+	},
+	{
+		"id": "-1300005003",
+		"key": "mr_conf_war_end",
+		"en|ch|tc|kr": "La guerra tra {0} e {1} finisce con una tregua."
+	},
+	{
+		"id": "-1300005004",
+		"key": "mr_conf_truce_feud",
+		"en|ch|tc|kr": "La guerra tra {0} e {1} finisce con una tregua, ma la faida continua."
+	},
+	{
+		"id": "-1300005005",
+		"key": "mr_conf_alliance_start",
+		"en|ch|tc|kr": "{0} e {1} stringono un'alleanza."
+	},
+	{
+		"id": "-1300005006",
+		"key": "mr_conf_alliance_end",
+		"en|ch|tc|kr": "L'alleanza tra {0} e {1} è finita."
+	},
+	{
+		"id": "-1300005007",
+		"key": "mr_conf_clash",
+		"en|ch|tc|kr": "{0} ha sconfitto {1} in uno scontro tra le loro razze."
+	},
+	{
+		"id": "-1300005008",
+		"key": "mr_conf_clash_death",
+		"en|ch|tc|kr": "{0} ha ucciso {1} in uno scontro tra le loro razze."
+	},
+	{
+		"id": "-1300005009",
+		"key": "mr_conf_ambush",
+		"en|ch|tc|kr": "{0} della razza {1} ti tende un agguato!"
+	},
+	{
+		"id": "-1300005010",
+		"key": "mr_conf_ambush_fight",
+		"en|ch|tc|kr": "Combatti"
+	}
+]

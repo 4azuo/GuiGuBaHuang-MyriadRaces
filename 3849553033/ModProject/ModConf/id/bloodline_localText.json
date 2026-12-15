@@ -1,0 +1,242 @@
+[
+	{
+		"id": "-1300007000",
+		"key": "mr_blood_item_ghost",
+		"en|ch|tc|kr": "Sari Darah Hantu"
+	},
+	{
+		"id": "-1300007001",
+		"key": "mr_blood_item_dragon",
+		"en|ch|tc|kr": "Sari Darah Naga"
+	},
+	{
+		"id": "-1300007002",
+		"key": "mr_blood_item_spirit",
+		"en|ch|tc|kr": "Sari Darah Roh"
+	},
+	{
+		"id": "-1300007003",
+		"key": "mr_blood_item_devil",
+		"en|ch|tc|kr": "Sari Darah Iblis"
+	},
+	{
+		"id": "-1300007004",
+		"key": "mr_blood_item_demon",
+		"en|ch|tc|kr": "Sari Darah Binatang Siluman"
+	},
+	{
+		"id": "-1300007005",
+		"key": "mr_blood_item_human",
+		"en|ch|tc|kr": "Sari Darah Manusia"
+	},
+	{
+		"id": "-1300007006",
+		"key": "mr_blood_item_desc",
+		"en|ch|tc|kr": "Sari darah dari seorang kultivator suatu ras. Telan di jendela Garis Darah (jendela karakter): dari rasmu sendiri ia memurnikan garis darahmu, dari ras lain ia memberi darah asing dan ketidakmurnian."
+	},
+	{
+		"id": "-1300007007",
+		"key": "mr_blood_btn",
+		"en|ch|tc|kr": "Garis Darah"
+	},
+	{
+		"id": "-1300007008",
+		"key": "mr_blood_awakened",
+		"en|ch|tc|kr": "Garis darah {0}-mu bangkit: tingkat {1}!"
+	},
+	{
+		"id": "-1300007009",
+		"key": "mr_blood_level_up",
+		"en|ch|tc|kr": "Garis darahmu semakin kuat: tingkat {0}."
+	},
+	{
+		"id": "-1300007010",
+		"key": "mr_blood_stirs",
+		"en|ch|tc|kr": "Darahmu bergejolak: garis darah tumbuh tahun ini."
+	},
+	{
+		"id": "-1300007011",
+		"key": "mr_blood_ancestral",
+		"en|ch|tc|kr": "Kembalinya leluhur! Darah para leluhurmu bergelora dalam dirimu."
+	},
+	{
+		"id": "-1300007012",
+		"key": "mr_blood_dropped",
+		"en|ch|tc|kr": "{0} x {1} didapat."
+	},
+	{
+		"id": "-1300007013",
+		"key": "mr_blood_devour_own",
+		"en|ch|tc|kr": "Kamu menelan sari rasmu sendiri: garis darah lebih murni (+{0})."
+	},
+	{
+		"id": "-1300007014",
+		"key": "mr_blood_devour_foreign",
+		"en|ch|tc|kr": "Kamu menelan sari itu: darah {0} +{1} (tingkat {2}), ketidakmurnian +{3}."
+	},
+	{
+		"id": "-1300007015",
+		"key": "mr_blood_backlash",
+		"en|ch|tc|kr": "Serangan balik! Darah asing yang tidak murni mengoyak tubuhmu dan membangkitkan iblis hati."
+	},
+	{
+		"id": "-1300007016",
+		"key": "mr_blood_no_stones",
+		"en|ch|tc|kr": "Batu roh tidak cukup."
+	},
+	{
+		"id": "-1300007017",
+		"key": "mr_blood_elder",
+		"en|ch|tc|kr": "{0}, seorang tetua ras {1}, telah mendengar tentangmu: \"Darah ras kita mengalir dalam dirimu. Terimalah warisanku dan teruskanlah.\""
+	},
+	{
+		"id": "-1300007018",
+		"key": "mr_blood_elder_accept",
+		"en|ch|tc|kr": "Terima warisan"
+	},
+	{
+		"id": "-1300007019",
+		"key": "mr_blood_elder_decline",
+		"en|ch|tc|kr": "Tolak dengan sopan"
+	},
+	{
+		"id": "-1300007020",
+		"key": "mr_blood_inherited",
+		"en|ch|tc|kr": "{0} mewariskan pemahaman garis darahnya kepadamu (+{1})."
+	},
+	{
+		"id": "-1300007021",
+		"key": "mr_blood_inherited_art",
+		"en|ch|tc|kr": "{0} mewariskan pemahaman garis darahnya kepadamu (+{1}) dan salinan seninya \"{2}\" (di tasmu)."
+	},
+	{
+		"id": "-1300007022",
+		"key": "mr_blood_w_level",
+		"en|ch|tc|kr": "Garis darah ras {0}: tingkat {1} ({2} poin, tingkat berikutnya di {3}); kekuatan ras +{4}%."
+	},
+	{
+		"id": "-1300007023",
+		"key": "mr_blood_w_no_foreign",
+		"en|ch|tc|kr": "Darah asing: tidak ada."
+	},
+	{
+		"id": "-1300007024",
+		"key": "mr_blood_w_foreign",
+		"en|ch|tc|kr": "Darah asing (poin, tingkat, bagian kekuatan): {0}."
+	},
+	{
+		"id": "-1300007025",
+		"key": "mr_blood_w_impurity",
+		"en|ch|tc|kr": "Ketidakmurnian: {0} / {1}."
+	},
+	{
+		"id": "-1300007026",
+		"key": "mr_blood_w_impurity_high",
+		"en|ch|tc|kr": "Ketidakmurnian: {0} / {1} - darah asing menyerang balik setiap bulan!"
+	},
+	{
+		"id": "-1300007027",
+		"key": "mr_blood_w_fortune",
+		"en|ch|tc|kr": "Keberuntungan ras {0}: tingkat {1} ({2})."
+	},
+	{
+		"id": "-1300007028",
+		"key": "mr_blood_w_faction",
+		"en|ch|tc|kr": "Faksi: {0}, gelar: {1}."
+	},
+	{
+		"id": "-1300007030",
+		"key": "mr_blood_w_cleanse",
+		"en|ch|tc|kr": "Bersihkan ketidakmurnian ({0} batu roh: -{1})"
+	},
+	{
+		"id": "-1300007031",
+		"key": "mr_blood_w_close",
+		"en|ch|tc|kr": "Tutup"
+	},
+	{
+		"id": "-1300007032",
+		"key": "mr_blood_w_devour_text",
+		"en|ch|tc|kr": "Sari mana yang kamu telan? Rasmu sendiri memurnikan garis darah; ras lain memberi sebagian kekuatannya, dengan ketidakmurnian (lebih banyak dari ras yang bermusuhan)."
+	},
+	{
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Garis darah ras {0}"
+	},
+	{
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Tingkat {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} poin"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Garis darah penuh: {0} poin"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Kekuatan rasmu +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Kebangkitan berikutnya di tingkat {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Ketidakmurnian"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Berkurang {0} per bulan; pada {1} darah asing menyerang balik setiap bulan."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "Darah asing menyerang balik setiap bulan!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Keberuntungan dan faksi"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Darah asing"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Tingkat {0}: {1}% kekuatannya"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Sari darah"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Tidak ada sari di tas: makhluk dari suatu ras yang kamu bunuh dapat meninggalkan sari darah."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Telan"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Ras sendiri"
+	}
+]

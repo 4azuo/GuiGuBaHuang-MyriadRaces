@@ -1,0 +1,152 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "As opções valem no próximo carregamento do mundo. Quem já tem raça a mantém; as chances valem para os novos NPCs."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Jogador"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Raças dos novos NPCs"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Força das raças"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Relações"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Escolher minha raça"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Ligado: uma janela permite escolher sua raça ao entrar no jogo. Desligado: você recebe uma raça aleatória, como um NPC."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Humanos"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Bestas Demoníacas"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diabos"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Espíritos"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Dragões"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Fantasmas"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Peso desta raça entre os novos NPCs (os pesos não precisam somar 100; 0: nenhum)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Traços de batalha (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Multiplica os atributos especiais de batalha que as raças dão pelo Taoist (esquiva, bloqueio, supercrítico, roubo de vida, escudo de mana, anulação...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Resistências a estados (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Multiplica as resistências das raças aos estados das artes forjadas (veneno, sangramento, frio, atordoamento...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Longevidade dos reinos"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Multiplica a longevidade que as raças dão (ou tiram) a cada reino."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Intimidade e ódio"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Multiplica quão mais rápido as raças fazem amigos (humanos) ou inimigos (diabos, dragões)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Inércia das relações"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Peso das relações iniciais das raças frente ao que seus cultivadores pensam uns dos outros: quanto maior, mais devagar as relações mudam."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Site"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Enviar o personagem todo ano"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Uma vez por ano no jogo, seu personagem é enviado sozinho ao site Fouru, sem mensagem (uma falha é avisada). Ao ligar, o navegador abre para vincular sua conta Fouru, se ainda não estiver vinculada."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Usar as políticas de mundo do site"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Os jogadores votam no site Fouru em regras do mundo (mais dragões, seitas mais calmas...). Desligado: seus mundos mantêm os números do mod. Vale no próximo carregamento do mundo."
+	}
+]

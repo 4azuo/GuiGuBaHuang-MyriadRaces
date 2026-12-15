@@ -1,0 +1,157 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Hubungkan"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - situs"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Karaktermu di situs Fouru: ras, ranah, dan jurnal kemajuannya (bukan file save). Karakter dikirim dengan akun Fouru-mu: saat pertama kali kamu menekan \"Sinkron sekarang\", browser terbuka untuk menautkannya."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Karakter {0} ({1}), {2} entri jurnal menunggu"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "ditautkan sejak lahir"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "ditautkan belakangan"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Halaman: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Terverifikasi"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Belum terverifikasi"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Salin kode"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Kode ada di papan klip."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Sinkron sekarang"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Mengirim..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Tidak bisa sinkron: tautkan akunmu di jendela situs Fouru dan aktifkan sinkron (atau sinkron sedang berjalan)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Tersinkron ({0}). Halamanmu: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Situs kehilangan entri jurnal lama karakter ini: karakter tidak bisa disinkron lagi."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Save ini sudah menjadi karakter akun lain."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Situs menolak kode karakter ini."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Situs menolak akun (keluar, atau dicabut di situs): tautkan lagi di jendela situs Fouru."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Situs tidak dapat dijangkau."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Situs menjawab dengan galat."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Akunmu sudah memiliki jumlah karakter maksimum yang disimpan situs (200): hapus satu di situs terlebih dahulu."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Situs tidak mengizinkan Myriad Races menyinkronkan karakter untuk akun ini."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Versi Myriad Races (atau ModLib) ini terlalu lama untuk situs: perbarui mod."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Terlalu banyak sinkron dalam waktu singkat: coba lagi dalam satu menit."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Browsermu membuka situs Fouru: masuk atau buat akun di sana dan izinkan kode; karakter dikirim setelah akun ditautkan."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Situs Fouru"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Situs Fouru: perpustakaan seni Dao of Creation, halaman karakter Myriad Races-mu, wiki, dan forum mod Fouru. Tautkan akunmu sekali di sini: semua mod Fouru memakainya."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Faksi: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Faksi di situs: {0}, gelar: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Kamu tidak lagi berada di faksi {0}."
+	}
+]

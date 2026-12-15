@@ -1,0 +1,152 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Opsi berlaku saat dunia dimuat berikutnya. Yang sudah punya ras tetap dengan rasnya; peluang berlaku untuk NPC baru."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Pemain"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Ras NPC baru"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Kekuatan ras"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Hubungan"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Pilih rasku"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Aktif: sebuah jendela memungkinkanmu memilih ras setelah masuk game. Nonaktif: kamu mendapat ras acak, seperti NPC."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Manusia"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Binatang Siluman"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Iblis"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Roh"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Naga"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Hantu"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Bobot ras ini di antara NPC baru (jumlah bobot tidak harus 100; 0: tidak ada)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Sifat tempur (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Mengalikan statistik tempur khusus yang diberikan ras melalui Taoist (menghindar, blok, super kritis, curi nyawa, perisai mana, netralisir...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Resistansi status (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Mengalikan resistansi ras terhadap status dari seni tempaan (racun, pendarahan, dingin, setrum...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Umur ranah"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Mengalikan umur yang diberikan (atau diambil) ras di setiap ranah."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Keakraban dan kebencian"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Mengalikan seberapa cepat ras mendapat teman (manusia) atau musuh (iblis, naga)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Kelembaman hubungan"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Bobot hubungan awal antar ras dibandingkan pendapat para kultivatornya satu sama lain: makin tinggi, hubungan makin lambat berubah."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Situs"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Kirim karakter setiap tahun"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Sekali setahun dalam game, karaktermu dikirim otomatis ke situs Fouru tanpa pesan (kegagalan akan diberitahukan). Mengaktifkannya membuka browser untuk menautkan akun Fouru-mu jika belum ditautkan."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Gunakan kebijakan dunia dari situs"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Para pemain memilih aturan dunia di situs Fouru (lebih banyak naga, sekte lebih tenang...). Nonaktif: duniamu memakai angka bawaan mod. Berlaku saat dunia dimuat berikutnya."
+	}
+]

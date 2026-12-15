@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Humano"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Raça: Humano. Percepção +15, EXP +10%, Sorte +10, a intimidade cresce 15% mais rápido; PV máx. -5%, ATQ -5%. Com Taoist: recargas -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Frágeis de corpo mas ágeis de mente, os humanos aprendem qualquer arte e trilham qualquer Dao."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Besta Demoníaca"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Raça: Besta Demoníaca. PV máx. +20%, DEF +15%, bases marciais +8%, RES marcial +10%, recuperação de PV +20%, RES a Veneno e Sangramento 25%, longevidade de cada reino +10%; Percepção -15, bases espirituais -8%, PM máx. -10%, RES espiritual -10%. Com Taoist: mais chance de bloqueio e dano bloqueado, menos esquiva."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Feras que beberam o qi do céu e da terra: corpo de ferro, forma humana só com o reino."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Diabo"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Raça: Diabo. ATQ +15%, Crítico +15%, Dano crítico +20; DEF -15%, PV máx. -10%, o ódio cresce 20% mais rápido. Com Taoist: roubo de vida, chance de supercrítico; escudo de mana menor."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Os diabos trocam o próprio sangue por poder: atacam primeiro e com mais força, e sangram por isso."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Espírito"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Raça: Espírito. PM máx. +25%, bases espirituais +10%, RES espiritual +10%, recuperação de PM +20%, RES a Frio, Congelamento e Paralisia 20%, longevidade de cada reino +5%; PV máx. -15%, DEF -10%, bases marciais -8%, RES marcial -10%. Com Taoist: escudo de mana, regeneração de PM; menos chance de bloqueio."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Nascidos dos elementos, os espíritos dominam feitiços com facilidade, mas seus corpos são finos como névoa."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Dragão"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Raça: Dragão. ATQ, DEF, PV máx. +10%, RES marcial e espiritual +15%, RES crítica +15%, RES a Atordoamento, Repulsão e Enraizamento 30%, longevidade de cada reino +30%; EXP -30%, Percepção -10, o ódio cresce 10% mais rápido. Com Taoist: suas escamas anulam os primeiros golpes de uma batalha."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Raros e orgulhosos, os dragões são fortes em tudo, mas seu sangue antigo sobe os reinos devagar."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Fantasma"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Raça: Fantasma. Velocidade +25%, RES a Veneno e Sangramento 50%; PV máx. -10%, DEF -10%, recuperação de PV -20%, RES espiritual -10%, longevidade de cada reino -15%. Com Taoist: esquiva e seu limite, dano de supercrítico; menos dano bloqueado."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Meio no mundo dos mortos, os fantasmas se movem sem ser vistos e atacam das sombras, mas o combate corpo a corpo os desgasta."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Todo ser sob o céu pertence a uma raça, e seu sangue molda seu Dao. Que sangue corre em você?\n(Sua raça não pode ser mudada depois.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Trilhar o Dao como {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Ver as outras raças"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "O sangue dos {0} desperta em você. Sua raça aparece entre seus destinos."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Outras raças..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Raça"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Continuar"
+	}
+]

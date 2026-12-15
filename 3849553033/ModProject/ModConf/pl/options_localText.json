@@ -1,0 +1,152 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Opcje działają przy następnym wczytaniu świata. Kto ma już rasę, ten ją zachowuje; szanse dotyczą nowych NPC."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Gracz"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Rasy nowych NPC"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Siła ras"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "Relacje"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Wybierz moją rasę"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Wł.: po wejściu do gry okno pozwala wybrać rasę. Wył.: dostajesz losową rasę, jak NPC."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "Ludzie"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "Demoniczne Bestie"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Diabły"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Duszki"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Smoki"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Duchy zmarłych"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Waga tej rasy wśród nowych NPC (wagi nie muszą sumować się do 100; 0: brak)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Cechy bojowe (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Mnoży specjalne statystyki bojowe, które rasy dają przez Taoist (unik, blok, superkrytyk, kradzież życia, tarcza many, zniwelowanie...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Odporności na stany (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Mnoży odporności ras na stany wykutych sztuk (trucizna, krwawienie, chłód, ogłuszenie...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Długość życia królestw"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Mnoży długość życia, którą rasy dają (lub odbierają) w każdym królestwie."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Zażyłość i nienawiść"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Mnoży, o ile szybciej rasy zyskują przyjaciół (ludzie) lub wrogów (diabły, smoki)."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "Bezwładność relacji"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Waga początkowych relacji ras wobec tego, co ich kultywatorzy myślą o sobie nawzajem: im wyżej, tym wolniej zmieniają się relacje."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Strona"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Wysyłaj postać co roku"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Raz na rok w grze twoja postać jest sama wysyłana na stronę Fouru, bez komunikatu (błąd zostanie zgłoszony). Włączenie otwiera przeglądarkę, by połączyć konto Fouru, jeśli nie jest jeszcze połączone."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Używaj zasad świata ze strony"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Gracze głosują na stronie Fouru nad zasadami świata (więcej smoków, spokojniejsze sekty...). Wył.: twoje światy zachowują wartości moda. Działa przy następnym wczytaniu świata."
+	}
+]

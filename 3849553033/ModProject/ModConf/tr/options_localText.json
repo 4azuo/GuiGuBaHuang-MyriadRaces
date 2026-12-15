@@ -1,0 +1,152 @@
+[
+	{
+		"id": "-1300002000",
+		"key": "mr_opt_title",
+		"en|ch|tc|kr": "Myriad Races"
+	},
+	{
+		"id": "-1300002001",
+		"key": "mr_opt_note",
+		"en|ch|tc|kr": "Seçenekler dünya bir sonraki yüklendiğinde geçerli olur. Zaten ırkı olanlar ırkını korur; şanslar yeni NPC'ler için geçerlidir."
+	},
+	{
+		"id": "-1300002002",
+		"key": "mr_opt_g_player",
+		"en|ch|tc|kr": "Oyuncu"
+	},
+	{
+		"id": "-1300002003",
+		"key": "mr_opt_g_npcs",
+		"en|ch|tc|kr": "Yeni NPC'lerin ırkları"
+	},
+	{
+		"id": "-1300002004",
+		"key": "mr_opt_g_strength",
+		"en|ch|tc|kr": "Irkların gücü"
+	},
+	{
+		"id": "-1300002005",
+		"key": "mr_opt_g_world",
+		"en|ch|tc|kr": "İlişkiler"
+	},
+	{
+		"id": "-1300002006",
+		"key": "mr_opt_ask",
+		"en|ch|tc|kr": "Irkımı seç"
+	},
+	{
+		"id": "-1300002007",
+		"key": "mr_opt_ask_desc",
+		"en|ch|tc|kr": "Açık: oyuna girdikten sonra bir pencere ırkını seçmeni sağlar. Kapalı: bir NPC gibi rastgele bir ırk alırsın."
+	},
+	{
+		"id": "-1300002008",
+		"key": "mr_opt_chance_human",
+		"en|ch|tc|kr": "İnsanlar"
+	},
+	{
+		"id": "-1300002009",
+		"key": "mr_opt_chance_demon",
+		"en|ch|tc|kr": "İblis Canavarlar"
+	},
+	{
+		"id": "-1300002010",
+		"key": "mr_opt_chance_devil",
+		"en|ch|tc|kr": "Şeytanlar"
+	},
+	{
+		"id": "-1300002011",
+		"key": "mr_opt_chance_spirit",
+		"en|ch|tc|kr": "Ruhlar"
+	},
+	{
+		"id": "-1300002012",
+		"key": "mr_opt_chance_dragon",
+		"en|ch|tc|kr": "Ejderhalar"
+	},
+	{
+		"id": "-1300002013",
+		"key": "mr_opt_chance_ghost",
+		"en|ch|tc|kr": "Hayaletler"
+	},
+	{
+		"id": "-1300002014",
+		"key": "mr_opt_chance_desc",
+		"en|ch|tc|kr": "Bu ırkın yeni NPC'ler arasındaki ağırlığı (ağırlıkların toplamı 100 olmak zorunda değil; 0: hiç)."
+	},
+	{
+		"id": "-1300002015",
+		"key": "mr_opt_stats",
+		"en|ch|tc|kr": "Savaş özellikleri (Taoist)"
+	},
+	{
+		"id": "-1300002016",
+		"key": "mr_opt_stats_desc",
+		"en|ch|tc|kr": "Irkların Taoist aracılığıyla verdiği özel savaş değerlerini çarpar (kaçınma, blok, süper kritik, can çalma, mana kalkanı, etkisiz kılma...)."
+	},
+	{
+		"id": "-1300002017",
+		"key": "mr_opt_resist",
+		"en|ch|tc|kr": "Durum dirençleri (Dao of Creation)"
+	},
+	{
+		"id": "-1300002018",
+		"key": "mr_opt_resist_desc",
+		"en|ch|tc|kr": "Irkların dövülmüş sanatların durumlarına karşı dirençlerini çarpar (zehir, kanama, üşüme, sersemletme...)."
+	},
+	{
+		"id": "-1300002019",
+		"key": "mr_opt_life",
+		"en|ch|tc|kr": "Alemlerin ömrü"
+	},
+	{
+		"id": "-1300002020",
+		"key": "mr_opt_life_desc",
+		"en|ch|tc|kr": "Irkların her alemde verdiği (ya da aldığı) ömrü çarpar."
+	},
+	{
+		"id": "-1300002021",
+		"key": "mr_opt_social",
+		"en|ch|tc|kr": "Yakınlık ve nefret"
+	},
+	{
+		"id": "-1300002022",
+		"key": "mr_opt_social_desc",
+		"en|ch|tc|kr": "Irkların ne kadar hızlı dost (insanlar) ya da düşman (şeytanlar, ejderhalar) edindiğini çarpar."
+	},
+	{
+		"id": "-1300002023",
+		"key": "mr_opt_relweight",
+		"en|ch|tc|kr": "İlişkilerin ataleti"
+	},
+	{
+		"id": "-1300002024",
+		"key": "mr_opt_relweight_desc",
+		"en|ch|tc|kr": "Irkların başlangıç ilişkilerinin, yetiştiricilerinin birbiri hakkında düşündüklerine karşı ağırlığı: ne kadar yüksekse ilişkiler o kadar yavaş değişir."
+	},
+	{
+		"id": "-1300002025",
+		"key": "mr_opt_g_website",
+		"en|ch|tc|kr": "Web sitesi"
+	},
+	{
+		"id": "-1300002026",
+		"key": "mr_opt_yearly_sync",
+		"en|ch|tc|kr": "Karakteri her yıl gönder"
+	},
+	{
+		"id": "-1300002027",
+		"key": "mr_opt_yearly_sync_desc",
+		"en|ch|tc|kr": "Oyun içinde yılda bir kez karakterin kendiliğinden, mesajsız Fouru web sitesine gönderilir (bir hata bildirilir). Açmak, Fouru hesabın henüz bağlı değilse bağlaman için tarayıcını açar."
+	},
+	{
+		"id": "-1300002028",
+		"key": "mr_opt_policies",
+		"en|ch|tc|kr": "Web sitesinin dünya politikalarını kullan"
+	},
+	{
+		"id": "-1300002029",
+		"key": "mr_opt_policies_desc",
+		"en|ch|tc|kr": "Oyuncular Fouru web sitesinde dünya kuralları için oy verir (daha çok ejderha, daha sakin tarikatlar...). Kapalı: dünyaların modun değerlerini korur. Dünya bir sonraki yüklendiğinde geçerli olur."
+	}
+]

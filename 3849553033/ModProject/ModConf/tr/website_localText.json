@@ -1,0 +1,157 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Bağlan"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - web sitesi"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Fouru web sitesindeki karakterin: ırkı, alemi ve ilerleme günlüğü (asla kayıt dosyası değil). Fouru hesabınla gönderilir: \"Şimdi eşitle\"ye ilk bastığında tarayıcın onu bağlamak için açılır."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Karakter {0} ({1}), bekleyen {2} günlük kaydı"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "doğumdan beri bağlı"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "sonradan bağlandı"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Sayfa: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Doğrulandı"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Doğrulanmadı"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Kodu kopyala"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Kod panoda."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Şimdi eşitle"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Gönderiliyor..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Eşitlenemiyor: hesabını Fouru web sitesi penceresinde bağla ve eşitlemeyi aç (ya da bir eşitleme zaten yolda)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Eşitlendi ({0}). Sayfan: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Web sitesinde bu karakterin günlüğünün eski kayıtları eksik: artık eşitlenemez."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Bu kayıt zaten başka bir hesabın karakteri."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Web sitesi bu karakterin kodunu reddetti."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Web sitesi hesabı reddetti (oturum kapatıldı ya da web sitesinde geri alındı): Fouru web sitesi penceresinde yeniden bağla."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Web sitesine ulaşılamıyor."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Web sitesi bir hatayla yanıt verdi."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Hesabın web sitesinin tuttuğu en fazla karakter sayısına sahip (200): önce web sitesinden birini sil."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Web sitesi, Myriad Races'in bu hesap için karakter eşitlemesine izin vermiyor."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Myriad Races'in (ya da ModLib'in) bu sürümü web sitesi için çok eski: modları güncelle."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Kısa sürede çok fazla eşitleme: bir dakika sonra yeniden dene."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Tarayıcın Fouru web sitesini açtı: orada giriş yap ya da hesap oluştur ve koda izin ver; hesap bağlanınca karakter gönderilir."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Fouru web sitesi"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Fouru web sitesi: Dao of Creation'ın sanat kütüphanesi, Myriad Races karakterlerinin sayfaları, Fouru modlarının wikisi ve forumu. Hesabını burada bir kez bağla: Fouru'nun tüm modları onu kullanır."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Hizip: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Web sitesindeki hizip: {0}, unvan: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Artık {0} hizbinde değilsin."
+	}
+]

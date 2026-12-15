@@ -1,0 +1,27 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Myriad Races {0}, ModLib {1} içinde desteklenmiyor!\nLütfen ModLib {2} veya üstünü kurun."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Uyarı"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Her ırk kendi Dao'sunda yürür: güçlü yanları, zayıflıkları, ömrü, dostları ve düşmanları. Desteğin yeni ırklar ve topluluk web sitesi getirir."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Myriad Races {0} için Dao of Creation gerekli (API {2} veya üstü; bulunan: {1})!\nLütfen Steam Atölyesi'nde Dao of Creation'a abone olun ve etkinleştirin."
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} için Taoist gerekli (API {2} veya üstü; bulunan: {1})!\nLütfen Steam Atölyesi'nde Taoist'e abone olun ve etkinleştirin."
+	}
+]

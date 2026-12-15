@@ -1,0 +1,192 @@
+[
+	{
+		"id": "-1300003011",
+		"key": "mr_soc_poor",
+		"en|ch|tc|kr": "Pietre spirituali insufficienti."
+	},
+	{
+		"id": "-1300003000",
+		"key": "mr_soc_opened",
+		"en|ch|tc|kr": "{0} accetta di nuovo ogni razza."
+	},
+	{
+		"id": "-1300003001",
+		"key": "mr_soc_left",
+		"en|ch|tc|kr": "{0} ({1}) ha lasciato la setta."
+	},
+	{
+		"id": "-1300003002",
+		"key": "mr_soc_quarrel",
+		"en|ch|tc|kr": "{0} e {1} hanno litigato per le loro razze."
+	},
+	{
+		"id": "-1300003003",
+		"key": "mr_soc_insult",
+		"en|ch|tc|kr": "{0} ha insultato {1} per la sua razza."
+	},
+	{
+		"id": "-1300003004",
+		"key": "mr_soc_duel",
+		"en|ch|tc|kr": "{0} ha sconfitto {1} in un duello tra razze."
+	},
+	{
+		"id": "-1300003005",
+		"key": "mr_soc_death",
+		"en|ch|tc|kr": "{0} ha ucciso {1} in un duello tra razze."
+	},
+	{
+		"id": "-1300003006",
+		"key": "mr_soc_infighting",
+		"en|ch|tc|kr": "Lotte interne nella setta: {0} contro {1}."
+	},
+	{
+		"id": "-1300003007",
+		"key": "mr_soc_ask",
+		"en|ch|tc|kr": "{0} e {1} della setta si combattono (tensione {2}). Cosa fai?"
+	},
+	{
+		"id": "-1300003008",
+		"key": "mr_soc_mediate",
+		"en|ch|tc|kr": "Media ({0} pietre spirituali)"
+	},
+	{
+		"id": "-1300003009",
+		"key": "mr_soc_side",
+		"en|ch|tc|kr": "Schierati con {0}"
+	},
+	{
+		"id": "-1300003010",
+		"key": "mr_soc_let",
+		"en|ch|tc|kr": "Lascia stare"
+	},
+	{
+		"id": "-1300003012",
+		"key": "mr_soc_mediated",
+		"en|ch|tc|kr": "La setta si calma."
+	},
+	{
+		"id": "-1300003013",
+		"key": "mr_soc_sided",
+		"en|ch|tc|kr": "Ti schieri con {0}: gli altri se ne ricorderanno."
+	},
+	{
+		"id": "-1300003014",
+		"key": "mr_soc_refused",
+		"en|ch|tc|kr": "Questa setta accetta solo {0}."
+	},
+	{
+		"id": "-1300003015",
+		"key": "mr_soc_line",
+		"en|ch|tc|kr": "Razze: {0}. {1}. Tensione: {2}."
+	},
+	{
+		"id": "-1300003016",
+		"key": "mr_soc_open",
+		"en|ch|tc|kr": "Aperta a ogni razza"
+	},
+	{
+		"id": "-1300003018",
+		"key": "mr_soc_open_btn",
+		"en|ch|tc|kr": "Aperta a ogni razza"
+	},
+	{
+		"id": "-1300003017",
+		"key": "mr_soc_closed_to",
+		"en|ch|tc|kr": "Solo {0}"
+	},
+	{
+		"id": "-1300003019",
+		"key": "mr_soc_close_btn",
+		"en|ch|tc|kr": "Accetta solo {0}"
+	},
+	{
+		"id": "-1300003020",
+		"key": "mr_duel_challenged",
+		"en|ch|tc|kr": "{0} ({1}) ti sfida a duello davanti a tutta la setta."
+	},
+	{
+		"id": "-1300003021",
+		"key": "mr_duel_accept",
+		"en|ch|tc|kr": "Accetta il duello"
+	},
+	{
+		"id": "-1300003022",
+		"key": "mr_duel_refuse",
+		"en|ch|tc|kr": "Rifiuta (reputazione -{0})"
+	},
+	{
+		"id": "-1300003023",
+		"key": "mr_duel_refused",
+		"en|ch|tc|kr": "Rifiuti il duello di {0}: la setta ne parla."
+	},
+	{
+		"id": "-1300003024",
+		"key": "mr_duel_npc_fights_on",
+		"en|ch|tc|kr": "{0} non si arrenderà: una lotta all'ultimo sangue!"
+	},
+	{
+		"id": "-1300003025",
+		"key": "mr_duel_npc_yields",
+		"en|ch|tc|kr": "{0} si arrende."
+	},
+	{
+		"id": "-1300003026",
+		"key": "mr_duel_player_down",
+		"en|ch|tc|kr": "Sei allo stremo delle forze contro {0}."
+	},
+	{
+		"id": "-1300003027",
+		"key": "mr_duel_yield",
+		"en|ch|tc|kr": "Arrenditi (reputazione -{0})"
+	},
+	{
+		"id": "-1300003028",
+		"key": "mr_duel_fight_on",
+		"en|ch|tc|kr": "Combatti all'ultimo sangue"
+	},
+	{
+		"id": "-1300003029",
+		"key": "mr_duel_to_death",
+		"en|ch|tc|kr": "Una lotta all'ultimo sangue!"
+	},
+	{
+		"id": "-1300003030",
+		"key": "mr_duel_yielded",
+		"en|ch|tc|kr": "{0} si arrende e attende la tua decisione."
+	},
+	{
+		"id": "-1300003031",
+		"key": "mr_duel_spare",
+		"en|ch|tc|kr": "Risparmia"
+	},
+	{
+		"id": "-1300003032",
+		"key": "mr_duel_kill",
+		"en|ch|tc|kr": "Uccidi (amici e razza ti odieranno)"
+	},
+	{
+		"id": "-1300003033",
+		"key": "mr_duel_spared",
+		"en|ch|tc|kr": "Risparmi {0}: la setta si calma un po'."
+	},
+	{
+		"id": "-1300003034",
+		"key": "mr_duel_lost",
+		"en|ch|tc|kr": "Hai perso il duello contro {0}."
+	},
+	{
+		"id": "-1300003035",
+		"key": "mr_duel_challenge_btn",
+		"en|ch|tc|kr": "Sfida un rivale"
+	},
+	{
+		"id": "-1300003036",
+		"key": "mr_duel_choose",
+		"en|ch|tc|kr": "Quale membro di una razza ostile sfidi?"
+	},
+	{
+		"id": "-1300003037",
+		"key": "mr_duel_no_rival",
+		"en|ch|tc|kr": "Nessun membro di una razza ostile vicino al tuo regno nella setta."
+	}
+]

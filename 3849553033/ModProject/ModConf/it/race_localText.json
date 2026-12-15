@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "Umano"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Razza: Umano. Intuito +15, EXP +10%, Fortuna +10, l'intimità cresce il 15% più in fretta; PV max -5%, ATT -5%. Con Taoist: ricariche -5%."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Fragili nel corpo ma svelti di mente, gli umani imparano ogni arte e percorrono ogni Dao."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "Bestia Demoniaca"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Razza: Bestia Demoniaca. PV max +20%, DIF +15%, basi marziali +8%, RES marziale +10%, recupero PV +20%, RES a Veleno e Sanguinamento 25%, longevità di ogni regno +10%; Intuito -15, basi spirituali -8%, PM max -10%, RES spirituale -10%. Con Taoist: più probabilità di parata e danno parato, meno schivata."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Bestie che hanno bevuto il qi del cielo e della terra: un corpo di ferro, una forma umana solo col regno."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Diavolo"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Razza: Diavolo. ATT +15%, Critico +15%, danno critico +20; DIF -15%, PV max -10%, l'odio cresce il 20% più in fretta. Con Taoist: furto di vita, probabilità di super critico; uno scudo di mana più piccolo."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "I diavoli barattano il proprio sangue col potere: colpiscono per primi e più forte, e ne sanguinano."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Spirito"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Razza: Spirito. PM max +25%, basi spirituali +10%, RES spirituale +10%, recupero PM +20%, RES a Gelo, Congelamento e Paralisi 20%, longevità di ogni regno +5%; PV max -15%, DIF -10%, basi marziali -8%, RES marziale -10%. Con Taoist: scudo di mana, rigenerazione PM; meno probabilità di parata."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Nati dagli elementi, gli spiriti dominano gli incantesimi con facilità, ma i loro corpi sono sottili come nebbia."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Drago"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Razza: Drago. ATT, DIF, PV max +10%, RES marziale e spirituale +15%, RES critica +15%, RES a Stordimento, Respinta e Radicamento 30%, longevità di ogni regno +30%; EXP -30%, Intuito -10, l'odio cresce il 10% più in fretta. Con Taoist: le sue scaglie annullano i primi colpi di una battaglia."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Rari e fieri, i draghi sono forti in tutto, ma il loro sangue antico sale i regni lentamente."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Spettro"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Razza: Spettro. Velocità di movimento +25%, RES a Veleno e Sanguinamento 50%; PV max -10%, DIF -10%, recupero PV -20%, RES spirituale -10%, longevità di ogni regno -15%. Con Taoist: schivata e il suo limite, danno super critico; meno danno parato."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Per metà nel mondo dei morti, gli spettri si muovono invisibili e colpiscono dall'ombra, ma il corpo a corpo li consuma."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Ogni essere sotto il cielo appartiene a una razza, e il suo sangue plasma il suo Dao. Quale sangue scorre in te?\n(La tua razza non potrà essere cambiata in seguito.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Percorri il Dao come {0}"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Vedi le altre razze"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "Il sangue dei {0} si risveglia in te. La tua razza appare tra i tuoi destini."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Altre razze..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Razza"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Continua"
+	}
+]

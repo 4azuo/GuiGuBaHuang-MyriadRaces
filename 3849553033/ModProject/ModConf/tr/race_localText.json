@@ -1,0 +1,132 @@
+[
+	{
+		"id": "-1300001000",
+		"key": "mr_race_human",
+		"en|ch|tc|kr": "İnsan"
+	},
+	{
+		"id": "-1300001001",
+		"key": "mr_race_human_tips",
+		"en|ch|tc|kr": "Irk: İnsan. Kavrayış +15, TP +%10, Şans +10, yakınlık %15 daha hızlı artar; azami Can -%5, SALDIRI -%5. Taoist ile: bekleme süreleri -%5."
+	},
+	{
+		"id": "-1300001002",
+		"key": "mr_race_human_lore",
+		"en|ch|tc|kr": "Bedence zayıf ama zihince çevik olan insanlar her sanatı öğrenir ve her Dao'da yürür."
+	},
+	{
+		"id": "-1300001010",
+		"key": "mr_race_demon",
+		"en|ch|tc|kr": "İblis Canavar"
+	},
+	{
+		"id": "-1300001011",
+		"key": "mr_race_demon_tips",
+		"en|ch|tc|kr": "Irk: İblis Canavar. Azami Can +%20, SAVUNMA +%15, dövüş temelleri +%8, dövüş DİR +%10, Can yenilenmesi +%20, Zehir ve Kanama DİR %25, her alemin ömrü +%10; Kavrayış -15, ruhsal temeller -%8, azami Mana -%10, ruhsal DİR -%10. Taoist ile: blok şansı ve bloklanan hasar artar, kaçınma azalır."
+	},
+	{
+		"id": "-1300001012",
+		"key": "mr_race_demon_lore",
+		"en|ch|tc|kr": "Göğün ve yerin qi'sini içmiş canavarlar: demirden bir beden, insan suretine ancak alemle kavuşurlar."
+	},
+	{
+		"id": "-1300001020",
+		"key": "mr_race_devil",
+		"en|ch|tc|kr": "Şeytan"
+	},
+	{
+		"id": "-1300001021",
+		"key": "mr_race_devil_tips",
+		"en|ch|tc|kr": "Irk: Şeytan. SALDIRI +%15, Kritik +%15, Kritik hasarı +20; SAVUNMA -%15, azami Can -%10, nefret %20 daha hızlı artar. Taoist ile: can çalma, süper kritik şansı; daha küçük bir mana kalkanı."
+	},
+	{
+		"id": "-1300001022",
+		"key": "mr_race_devil_lore",
+		"en|ch|tc|kr": "Şeytanlar kendi kanlarını güç karşılığında verir: önce ve en sert vururlar, bunun bedelini de kanla öderler."
+	},
+	{
+		"id": "-1300001030",
+		"key": "mr_race_spirit",
+		"en|ch|tc|kr": "Ruh"
+	},
+	{
+		"id": "-1300001031",
+		"key": "mr_race_spirit_tips",
+		"en|ch|tc|kr": "Irk: Ruh. Azami Mana +%25, ruhsal temeller +%10, ruhsal DİR +%10, Mana yenilenmesi +%20, Üşüme, Donma ve Felç DİR %20, her alemin ömrü +%5; azami Can -%15, SAVUNMA -%10, dövüş temelleri -%8, dövüş DİR -%10. Taoist ile: mana kalkanı, Mana yenilenmesi; blok şansı azalır."
+	},
+	{
+		"id": "-1300001032",
+		"key": "mr_race_spirit_lore",
+		"en|ch|tc|kr": "Elementlerden doğan ruhlar büyülere kolayca hükmeder, ama bedenleri sis kadar incedir."
+	},
+	{
+		"id": "-1300001040",
+		"key": "mr_race_dragon",
+		"en|ch|tc|kr": "Ejderha"
+	},
+	{
+		"id": "-1300001041",
+		"key": "mr_race_dragon_tips",
+		"en|ch|tc|kr": "Irk: Ejderha. SALDIRI, SAVUNMA, azami Can +%10, dövüş ve ruhsal DİR +%15, kritik DİR +%15, Sersemletme, Geri İtme ve Kök Salma DİR %30, her alemin ömrü +%30; TP -%30, Kavrayış -10, nefret %10 daha hızlı artar. Taoist ile: pulları bir savaşın ilk darbelerini etkisiz kılar."
+	},
+	{
+		"id": "-1300001042",
+		"key": "mr_race_dragon_lore",
+		"en|ch|tc|kr": "Nadir ve gururlu ejderhalar her şeyde güçlüdür, ama kadim kanları alemleri yavaş tırmanır."
+	},
+	{
+		"id": "-1300001050",
+		"key": "mr_race_ghost",
+		"en|ch|tc|kr": "Hayalet"
+	},
+	{
+		"id": "-1300001051",
+		"key": "mr_race_ghost_tips",
+		"en|ch|tc|kr": "Irk: Hayalet. Hareket hızı +%25, Zehir ve Kanama DİR %50; azami Can -%10, SAVUNMA -%10, Can yenilenmesi -%20, ruhsal DİR -%10, her alemin ömrü -%15. Taoist ile: kaçınma ve sınırı, süper kritik hasarı; bloklanan hasar azalır."
+	},
+	{
+		"id": "-1300001052",
+		"key": "mr_race_ghost_lore",
+		"en|ch|tc|kr": "Yarısı ölüler dünyasında olan hayaletler görünmeden hareket eder ve gölgelerden vurur, ama yakın dövüş onları yıpratır."
+	},
+	{
+		"id": "-1300001100",
+		"key": "mr_race_choose_text",
+		"en|ch|tc|kr": "Göğün altındaki her varlık bir ırka aittir ve kanı onun Dao'sunu şekillendirir. Senin içinde hangi kan akıyor?\n(Irkın daha sonra değiştirilemez.)"
+	},
+	{
+		"id": "-1300001101",
+		"key": "mr_race_detail",
+		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
+	},
+	{
+		"id": "-1300001102",
+		"key": "mr_race_confirm",
+		"en|ch|tc|kr": "Dao'da {0} olarak yürü"
+	},
+	{
+		"id": "-1300001103",
+		"key": "mr_race_back",
+		"en|ch|tc|kr": "Diğer ırkları gör"
+	},
+	{
+		"id": "-1300001104",
+		"key": "mr_race_chosen",
+		"en|ch|tc|kr": "{0} kanı içinde uyanıyor. Irkın kaderlerin arasında görünüyor."
+	},
+	{
+		"id": "-1300001106",
+		"key": "mr_race_more",
+		"en|ch|tc|kr": "Diğer ırklar..."
+	},
+	{
+		"id": "-1300001107",
+		"key": "mr_race",
+		"en|ch|tc|kr": "Irk"
+	},
+	{
+		"id": "-1300001105",
+		"key": "mr_race_ok",
+		"en|ch|tc|kr": "Devam"
+	}
+]

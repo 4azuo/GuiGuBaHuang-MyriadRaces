@@ -1,0 +1,157 @@
+[
+	{
+		"id": "-1300004000",
+		"key": "mr_web_btn",
+		"en|ch|tc|kr": "Połącz"
+	},
+	{
+		"id": "-1300004002",
+		"key": "mr_web_title",
+		"en|ch|tc|kr": "Myriad Races - strona"
+	},
+	{
+		"id": "-1300004004",
+		"key": "mr_web_intro",
+		"en|ch|tc|kr": "Twoja postać na stronie Fouru: jej rasa, królestwo i dziennik postępów (nigdy plik zapisu). Jest wysyłana z twoim kontem Fouru: gdy pierwszy raz naciśniesz \"Synchronizuj teraz\", przeglądarka otworzy się, by je połączyć."
+	},
+	{
+		"id": "-1300004010",
+		"key": "mr_web_character",
+		"en|ch|tc|kr": "Postać {0} ({1}), oczekujące wpisy dziennika: {2}"
+	},
+	{
+		"id": "-1300004011",
+		"key": "mr_web_linked_birth",
+		"en|ch|tc|kr": "połączona od narodzin"
+	},
+	{
+		"id": "-1300004012",
+		"key": "mr_web_linked_late",
+		"en|ch|tc|kr": "połączona później"
+	},
+	{
+		"id": "-1300004013",
+		"key": "mr_web_page",
+		"en|ch|tc|kr": "Strona: {0} ({1})"
+	},
+	{
+		"id": "-1300004014",
+		"key": "mr_web_verified",
+		"en|ch|tc|kr": "Zweryfikowana"
+	},
+	{
+		"id": "-1300004015",
+		"key": "mr_web_unverified",
+		"en|ch|tc|kr": "Niezweryfikowana"
+	},
+	{
+		"id": "-1300004016",
+		"key": "mr_web_copy",
+		"en|ch|tc|kr": "Kopiuj kod"
+	},
+	{
+		"id": "-1300004017",
+		"key": "mr_web_copied",
+		"en|ch|tc|kr": "Kod jest w schowku."
+	},
+	{
+		"id": "-1300004018",
+		"key": "mr_web_sync",
+		"en|ch|tc|kr": "Synchronizuj teraz"
+	},
+	{
+		"id": "-1300004019",
+		"key": "mr_web_sending",
+		"en|ch|tc|kr": "Wysyłanie..."
+	},
+	{
+		"id": "-1300004020",
+		"key": "mr_web_cannot",
+		"en|ch|tc|kr": "Nie można zsynchronizować: połącz konto w oknie strony Fouru i włącz synchronizację (albo synchronizacja już trwa)."
+	},
+	{
+		"id": "-1300004021",
+		"key": "mr_web_synced",
+		"en|ch|tc|kr": "Zsynchronizowano ({0}). Twoja strona: {1}"
+	},
+	{
+		"id": "-1300004022",
+		"key": "mr_web_err_journal_gap",
+		"en|ch|tc|kr": "Stronie brakuje starszych wpisów dziennika tej postaci: nie można jej już synchronizować."
+	},
+	{
+		"id": "-1300004023",
+		"key": "mr_web_err_save_taken",
+		"en|ch|tc|kr": "Ten zapis jest już postacią innego konta."
+	},
+	{
+		"id": "-1300004024",
+		"key": "mr_web_err_invalid_code",
+		"en|ch|tc|kr": "Strona odrzuciła kod tej postaci."
+	},
+	{
+		"id": "-1300004025",
+		"key": "mr_web_err_token",
+		"en|ch|tc|kr": "Strona odrzuciła konto (wylogowane lub cofnięte na stronie): połącz je ponownie w oknie strony Fouru."
+	},
+	{
+		"id": "-1300004026",
+		"key": "mr_web_err_unreachable",
+		"en|ch|tc|kr": "Nie można połączyć się ze stroną."
+	},
+	{
+		"id": "-1300004027",
+		"key": "mr_web_err_error",
+		"en|ch|tc|kr": "Strona odpowiedziała błędem."
+	},
+	{
+		"id": "-1300004028",
+		"key": "mr_web_err_too_many",
+		"en|ch|tc|kr": "Twoje konto ma już maksymalną liczbę postaci przechowywanych przez stronę (200): najpierw usuń jedną na stronie."
+	},
+	{
+		"id": "-1300004029",
+		"key": "mr_web_err_permission",
+		"en|ch|tc|kr": "Strona nie pozwala Myriad Races synchronizować postaci dla tego konta."
+	},
+	{
+		"id": "-1300004030",
+		"key": "mr_web_err_outdated",
+		"en|ch|tc|kr": "Ta wersja Myriad Races (lub ModLib) jest za stara dla strony: zaktualizuj mody."
+	},
+	{
+		"id": "-1300004031",
+		"key": "mr_web_err_busy",
+		"en|ch|tc|kr": "Za dużo synchronizacji w krótkim czasie: spróbuj ponownie za minutę."
+	},
+	{
+		"id": "-1300004032",
+		"key": "mr_web_linking",
+		"en|ch|tc|kr": "Przeglądarka otworzyła stronę Fouru: zaloguj się lub załóż tam konto i zezwól na kod; postać zostanie wysłana po połączeniu konta."
+	},
+	{
+		"id": "-1300004034",
+		"key": "mr_fouru_name",
+		"en|ch|tc|kr": "Strona Fouru"
+	},
+	{
+		"id": "-1300004036",
+		"key": "mr_fouru_intro",
+		"en|ch|tc|kr": "Strona Fouru: biblioteka sztuk Dao of Creation, strony twoich postaci z Myriad Races, wiki i forum modów Fouru. Połącz konto raz tutaj: używają go wszystkie mody Fouru."
+	},
+	{
+		"id": "-1300004037",
+		"key": "mr_web_faction",
+		"en|ch|tc|kr": "Frakcja: {0} ({1})"
+	},
+	{
+		"id": "-1300004038",
+		"key": "mr_web_faction_joined",
+		"en|ch|tc|kr": "Frakcja na stronie: {0}, tytuł: {1}."
+	},
+	{
+		"id": "-1300004039",
+		"key": "mr_web_faction_left",
+		"en|ch|tc|kr": "Nie należysz już do frakcji {0}."
+	}
+]

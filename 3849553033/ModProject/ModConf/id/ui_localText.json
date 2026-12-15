@@ -1,0 +1,27 @@
+[
+	{
+		"id": "-1300000000",
+		"key": "mr_ui_modlib_too_old",
+		"en|ch|tc|kr": "Myriad Races {0} tidak didukung di ModLib {1}!\nSilakan pasang ModLib {2} atau lebih baru."
+	},
+	{
+		"id": "-1300000001",
+		"key": "mr_ui_warning",
+		"en|ch|tc|kr": "Peringatan"
+	},
+	{
+		"id": "-1300000002",
+		"key": "mr_ui_support_info",
+		"en|ch|tc|kr": "Setiap ras menempuh Dao-nya sendiri: kekuatannya, kelemahannya, umurnya, teman dan musuhnya. Dukunganmu menghadirkan ras baru dan situs komunitas."
+	},
+	{
+		"id": "-1300000003",
+		"key": "mr_ui_doc_missing",
+		"en|ch|tc|kr": "Myriad Races {0} membutuhkan Dao of Creation (API {2} atau lebih baru; ditemukan: {1})!\nSilakan berlangganan Dao of Creation di Steam Workshop dan aktifkan."
+	},
+	{
+		"id": "-1300000004",
+		"key": "mr_ui_taoist_missing",
+		"en|ch|tc|kr": "Myriad Races {0} membutuhkan Taoist (API {2} atau lebih baru; ditemukan: {1})!\nSilakan berlangganan Taoist di Steam Workshop dan aktifkan."
+	}
+]
