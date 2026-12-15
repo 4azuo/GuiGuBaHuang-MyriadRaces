@@ -145,11 +145,6 @@
 		"en|ch|tc|kr": "Thế lực: {0}, danh hiệu: {1}."
 	},
 	{
-		"id": "-1300007029",
-		"key": "mr_blood_w_devour",
-		"en|ch|tc|kr": "Nuốt tinh huyết"
-	},
-	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
 		"en|ch|tc|kr": "Tẩy tạp chất ({0} linh thạch: -{1})"
@@ -165,13 +160,83 @@
 		"en|ch|tc|kr": "Nuốt tinh huyết nào? Cùng tộc thanh lọc huyết mạch; khác tộc cho một phần ưu thế của tộc đó, kèm tạp chất (tộc thù địch nhiều hơn)."
 	},
 	{
-		"id": "-1300007033",
-		"key": "mr_blood_w_essence",
-		"en|ch|tc|kr": "{0} ({1})"
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Huyết mạch {0}"
 	},
 	{
-		"id": "-1300007034",
-		"key": "mr_blood_w_essence_own",
-		"en|ch|tc|kr": "{0} ({1}) - cùng tộc"
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Cấp {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} điểm"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Huyết mạch viên mãn: {0} điểm"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Ưu thế của tộc +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Thức tỉnh kế tiếp ở cấp {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Tạp chất"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Giảm {0} mỗi tháng; đến {1} dị huyết phản phệ mỗi tháng."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "Dị huyết phản phệ mỗi tháng!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Tộc vận và thế lực"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Dị huyết"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Bậc {0}: {1}% ưu thế của tộc đó"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Tinh huyết"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Túi không có tinh huyết: hạ sinh linh của một tộc có thể rơi tinh huyết."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Nuốt"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Cùng tộc"
 	}
 ]

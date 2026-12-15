@@ -145,11 +145,6 @@
 		"en|ch|tc|kr": "Fraktion: {0}, Titel: {1}."
 	},
 	{
-		"id": "-1300007029",
-		"key": "mr_blood_w_devour",
-		"en|ch|tc|kr": "Eine Blutessenz verschlingen"
-	},
-	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
 		"en|ch|tc|kr": "Unreinheit reinigen ({0} Geiststeine: -{1})"
@@ -165,13 +160,83 @@
 		"en|ch|tc|kr": "Welche Essenz verschlingst du? Die eigene Rasse reinigt die Blutlinie; eine andere gibt einen Teil ihrer Stärken, mit Unreinheit (mehr von einer feindlichen Rasse)."
 	},
 	{
-		"id": "-1300007033",
-		"key": "mr_blood_w_essence",
-		"en|ch|tc|kr": "{0} ({1})"
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Blutlinie ({0})"
 	},
 	{
-		"id": "-1300007034",
-		"key": "mr_blood_w_essence_own",
-		"en|ch|tc|kr": "{0} ({1}) - eigene Rasse"
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Stufe {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} Punkte"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Volle Blutlinie: {0} Punkte"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Stärken deiner Rasse +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Nächstes Erwachen bei Stufe {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Unreinheit"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Sinkt um {0} pro Monat; bei {1} schlägt das fremde Blut jeden Monat zurück."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "Das fremde Blut schlägt jeden Monat zurück!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Glück und Fraktion"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Fremdes Blut"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Rang {0}: {1}% seiner Stärken"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Blutessenzen"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Keine Essenz im Beutel: Wesen einer Rasse, die du tötest, können Blutessenzen hinterlassen."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Verschlingen"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Eigene Rasse"
 	}
 ]

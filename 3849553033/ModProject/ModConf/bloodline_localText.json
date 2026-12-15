@@ -232,14 +232,6 @@
 		"kr": "세력: {0}, 칭호: {1}."
 	},
 	{
-		"id": -1300007029,
-		"key": "mr_blood_w_devour",
-		"en": "Devour a blood essence",
-		"ch": "吞噬精血",
-		"tc": "吞噬精血",
-		"kr": "정혈을 삼킨다"
-	},
-	{
 		"id": -1300007030,
 		"key": "mr_blood_w_cleanse",
 		"en": "Cleanse impurity ({0} spirit stones: -{1})",
@@ -264,19 +256,131 @@
 		"kr": "어떤 정혈을 삼킬까? 같은 종족은 혈맥을 정화하고, 다른 종족은 그 강점 일부와 불순물(적대 종족일수록 많음)을 준다."
 	},
 	{
-		"id": -1300007033,
-		"key": "mr_blood_w_essence",
-		"en": "{0} ({1})",
-		"ch": "{0}（{1}）",
-		"tc": "{0}（{1}）",
-		"kr": "{0} ({1})"
+		"id": -1300007035,
+		"key": "mr_blood_w_race",
+		"en": "Bloodline of the {0} race",
+		"ch": "{0}血脉",
+		"tc": "{0}血脈",
+		"kr": "{0} 혈맥"
 	},
 	{
-		"id": -1300007034,
-		"key": "mr_blood_w_essence_own",
-		"en": "{0} ({1}) - own race",
-		"ch": "{0}（{1}）——本族",
-		"tc": "{0}（{1}）——本族",
-		"kr": "{0} ({1}) - 같은 종족"
+		"id": -1300007036,
+		"key": "mr_blood_w_lv",
+		"en": "Level {0} / {1}",
+		"ch": "{0} / {1} 级",
+		"tc": "{0} / {1} 級",
+		"kr": "{0} / {1} 단계"
+	},
+	{
+		"id": -1300007037,
+		"key": "mr_blood_w_points",
+		"en": "{0} / {1} points",
+		"ch": "{0} / {1} 点",
+		"tc": "{0} / {1} 點",
+		"kr": "{0} / {1} 점"
+	},
+	{
+		"id": -1300007038,
+		"key": "mr_blood_w_max",
+		"en": "Full bloodline: {0} points",
+		"ch": "血脉圆满：{0}点",
+		"tc": "血脈圓滿：{0}點",
+		"kr": "혈맥 완성: {0}점"
+	},
+	{
+		"id": -1300007039,
+		"key": "mr_blood_w_own",
+		"en": "Strengths of your race +{0}%",
+		"ch": "本族优势 +{0}%",
+		"tc": "本族優勢 +{0}%",
+		"kr": "종족 강점 +{0}%"
+	},
+	{
+		"id": -1300007040,
+		"key": "mr_blood_w_next_awaken",
+		"en": "Next awakening at level {0}",
+		"ch": "下一次觉醒：{0}级",
+		"tc": "下一次覺醒：{0}級",
+		"kr": "다음 각성: {0}단계"
+	},
+	{
+		"id": -1300007041,
+		"key": "mr_blood_w_impurity_t",
+		"en": "Impurity",
+		"ch": "杂质",
+		"tc": "雜質",
+		"kr": "불순물"
+	},
+	{
+		"id": -1300007042,
+		"key": "mr_blood_w_fades",
+		"en": "Fades by {0} a month; at {1} the foreign blood strikes back every month.",
+		"ch": "每月消退{0}；达到{1}时异血每月反噬。",
+		"tc": "每月消退{0}；達到{1}時異血每月反噬。",
+		"kr": "매달 {0}씩 줄어든다. {1}에 이르면 이혈이 매달 반서한다."
+	},
+	{
+		"id": -1300007043,
+		"key": "mr_blood_w_backlash",
+		"en": "The foreign blood strikes back every month!",
+		"ch": "异血每月反噬！",
+		"tc": "異血每月反噬！",
+		"kr": "이혈이 매달 반서한다!"
+	},
+	{
+		"id": -1300007044,
+		"key": "mr_blood_w_fortune_t",
+		"en": "Fortune and faction",
+		"ch": "族运与势力",
+		"tc": "族運與勢力",
+		"kr": "족운과 세력"
+	},
+	{
+		"id": -1300007045,
+		"key": "mr_blood_w_foreign_t",
+		"en": "Foreign blood",
+		"ch": "异血",
+		"tc": "異血",
+		"kr": "이혈"
+	},
+	{
+		"id": -1300007046,
+		"key": "mr_blood_w_tier",
+		"en": "Tier {0}: {1}% of its strengths",
+		"ch": "{0}阶：其优势的{1}%",
+		"tc": "{0}階：其優勢的{1}%",
+		"kr": "{0}단: 강점의 {1}%"
+	},
+	{
+		"id": -1300007047,
+		"key": "mr_blood_w_essences_t",
+		"en": "Blood essences",
+		"ch": "精血",
+		"tc": "精血",
+		"kr": "정혈"
+	},
+	{
+		"id": -1300007048,
+		"key": "mr_blood_w_no_essence",
+		"en": "No essence in your bag: the units of a race you kill may leave blood essences.",
+		"ch": "背包中没有精血：击杀种族生灵可能掉落精血。",
+		"tc": "背包中沒有精血：擊殺種族生靈可能掉落精血。",
+		"kr": "가방에 정혈이 없다: 종족의 존재를 처치하면 정혈을 얻을 수 있다."
+	},
+	{
+		"id": -1300007049,
+		"key": "mr_blood_w_eat",
+		"en": "Devour",
+		"ch": "吞噬",
+		"tc": "吞噬",
+		"kr": "삼키기"
+	},
+	{
+		"id": -1300007050,
+		"key": "mr_blood_w_own_race",
+		"en": "Own race",
+		"ch": "本族",
+		"tc": "本族",
+		"kr": "같은 종족"
 	}
 ]

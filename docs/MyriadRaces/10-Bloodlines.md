@@ -75,10 +75,17 @@ seasons of the factions are counted from it on the website).
 
 ## The bloodline window
 
-A **Bloodline** button in the player's character window (left of the Website button) opens a drama: the race, the level
-and its points, the next level, the share of the strengths; the foreign blood (points, tier, share); the impurity; the
-fortune of the race; the faction of the website. Choices: devour an essence (a list of the essences in the bag: "own race"
-marked), cleanse the impurity, close.
+A **Bloodline** button in the player's character window (on the bottom edge of its scroll, at the right, left of the
+"Connect" button of the website) opens the bloodline window (`Mod/RaceBloodlineEvent.Window.cs`, a UICustom1 drawn with
+ModLib's `UIPanelHelper`):
+
+- left: the level of the bloodline (a pip a level, the awakenings 3, 6, 9 framed in red), a bar of the points to the next
+  level, the share of the strengths of the race, the next awakening; the impurity (a bar, red at the backlash; how much it
+  fades; the Cleanse button with its price); the fortune of the race (a pip a tier) and the faction of the website;
+- right: the foreign blood (a bar a race: its tier and the share of its strengths); the blood essences in the bag (a card
+  each: the game's icon of the item, its count, "own race" marked, a Devour button).
+
+Every action (devour, cleanse) draws the window again.
 
 ## Website
 

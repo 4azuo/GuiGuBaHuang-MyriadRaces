@@ -145,11 +145,6 @@
 		"en|ch|tc|kr": "Facción: {0}, título: {1}."
 	},
 	{
-		"id": "-1300007029",
-		"key": "mr_blood_w_devour",
-		"en|ch|tc|kr": "Devorar una esencia de sangre"
-	},
-	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
 		"en|ch|tc|kr": "Limpiar impureza ({0} piedras espirituales: -{1})"
@@ -165,13 +160,83 @@
 		"en|ch|tc|kr": "¿Qué esencia devoras? Tu raza purifica el linaje; otra raza da parte de sus fortalezas, con impureza (más de una raza hostil)."
 	},
 	{
-		"id": "-1300007033",
-		"key": "mr_blood_w_essence",
-		"en|ch|tc|kr": "{0} ({1})"
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Linaje {0}"
 	},
 	{
-		"id": "-1300007034",
-		"key": "mr_blood_w_essence_own",
-		"en|ch|tc|kr": "{0} ({1}): tu raza"
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Nivel {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} puntos"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Linaje completo: {0} puntos"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Fortalezas de tu raza +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Próximo despertar en el nivel {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Impureza"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Baja {0} al mes; en {1} la sangre ajena contraataca cada mes."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "¡La sangre ajena contraataca cada mes!"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Fortuna y facción"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Sangre ajena"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Rango {0}: {1}% de sus fortalezas"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Esencias de sangre"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "No hay esencias en tu bolsa: los seres de una raza que mates pueden dejar esencias de sangre."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Devorar"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Tu raza"
 	}
 ]

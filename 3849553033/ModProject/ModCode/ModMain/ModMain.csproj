@@ -51,6 +51,7 @@
     <Compile Include="Mod\RaceSocietyEvent.cs" />
     <Compile Include="Mod\RaceAchievementEvent.cs" />
     <Compile Include="Mod\RaceBloodlineEvent.cs" />
+    <Compile Include="Mod\RaceBloodlineEvent.Window.cs" />
     <Compile Include="Mod\RaceFortuneEvent.cs" />
     <Compile Include="Mod\RaceConflictEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.Duel.cs" />

@@ -27,10 +27,11 @@ namespace MOD_tzPClH.Mod
     ///   back every month (反噬) until it fades or is cleansed; the devoured race likes the devourer's less. NPCs devour too;
     /// - inheritance (传承): an elder of the player's race may offer a copy of one of their forged arts (Dao of Creation) and
     ///   points of the bloodline.
-    /// The player opens the bloodline window from their character window (a button left of the Website button).
+    /// The player opens the bloodline window from their character window (a button at its bottom right, left of the Website
+    /// button: RaceBloodlineEvent.Window.cs).
     /// </summary>
     [Cache(ModConst.RACE_BLOODLINE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
-    public class RaceBloodlineEvent : ModEvent
+    public partial class RaceBloodlineEvent : ModEvent
     {
         public static RaceBloodlineEvent Instance { get; set; }
 
@@ -400,92 +401,6 @@ namespace MOD_tzPClH.Mod
             RaceAchievementEvent.Unlock("bl_inherit");
             AchievementHelper.CheckAll();
             return copy;
-        }
-
-        // ------------------------------------------------------------------ the bloodline window
-
-        /// <summary>Place of the Bloodline button: left of the Website button of the character window (UI units).</summary>
-        public const float BLOOD_BUTTON_DX = WebsiteEvent.WEBSITE_BUTTON_DX - 150f;
-
-        /// <summary>The "Bloodline" button of the player's character window.</summary>
-        public override void OnOpenUIEnd(OpenUIEnd e)
-        {
-            base.OnOpenUIEnd(e);
-            if (e.uiType.uiName != UIType.PlayerInfo.uiName) return;
-            var cover = new UICover<UIPlayerInfo>(e.ui);
-            if (cover.UI?.unit == null || !cover.UI.unit.IsPlayer() || RaceEvent.GetRaceId(cover.UI.unit) == null) return;
-            var close = cover.UI.btnClose;
-            cover.AddButton(0, 0, () => { g.ui.CloseUI(UIType.PlayerInfo); OpenWindow(); }, GameTool.LS("mr_blood_btn")).Size(140, 32)
-                .SetParentTransform(close.transform.parent).Pos(close, BLOOD_BUTTON_DX, 0);
-        }
-
-        /// <summary>The text of the bloodline window: the race, the level and its points, the foreign blood, the impurity, the
-        /// fortune of the race.</summary>
-        public static string WindowText(WorldUnitBase p)
-        {
-            var id = p.GetUnitId();
-            var race = RaceEvent.GetRaceId(p);
-            var s = Of(id) ?? new BloodState();
-            var level = Conf.LevelOf(s.Points);
-            var next = Conf.NextPoints(s.Points);
-            var lines = new List<string>
-            {
-                LocalTextHelper.LSF("mr_blood_w_level", RaceEvent.RaceName(race), level, s.Points, next < 0 ? "-" : next.ToString(),
-                    ((Conf.OwnScale(level) - 1d) * 100d).ToString("0")),
-            };
-            var foreign = s.Foreign.Where(x => x.Value > 0f).ToList();
-            lines.Add(foreign.Count == 0 ? GameTool.LS("mr_blood_w_no_foreign")
-                : LocalTextHelper.LSF("mr_blood_w_foreign", string.Join(", ", foreign.Select(f =>
-                    $"{RaceEvent.RaceName(f.Key)} {f.Value:0} ({Conf.TierOf(f.Value)}, {Conf.ShareOf(f.Value) * 100d:0}%)"))));
-            lines.Add(LocalTextHelper.LSF(s.Impurity >= Conf.ImpurityMax ? "mr_blood_w_impurity_high" : "mr_blood_w_impurity", s.Impurity.ToString("0"), Conf.ImpurityMax.ToString("0")));
-            lines.Add(LocalTextHelper.LSF("mr_blood_w_fortune", RaceEvent.RaceName(race), RaceFortuneEvent.TierOf(race), RaceFortuneEvent.FortuneOf(race).ToString("0")));
-            var faction = WebsiteEvent.Instance?.Faction;
-            if (faction != null) lines.Add(LocalTextHelper.LSF("mr_blood_w_faction", faction.Name, faction.Title ?? "-"));
-            return string.Join("\n", lines);
-        }
-
-        /// <summary>The bloodline window (a drama): devour an essence, cleanse the impurity, close. Public: the tests.</summary>
-        public static void OpenWindow()
-        {
-            var p = g.world?.playerUnit;
-            if (p == null || RaceEvent.GetRaceId(p) == null) return;
-            var options = new List<string>();
-            var actions = new List<Action>();
-            if (EssencesOf(p).Count > 0) { options.Add(GameTool.LS("mr_blood_w_devour")); actions.Add(ChooseEssence); }
-            var s = Of(p.GetUnitId());
-            if (s != null && s.Impurity > 0f)
-            {
-                options.Add(LocalTextHelper.LSF("mr_blood_w_cleanse", Conf.CleanseCost(p.GetGradeLvl()), Conf.CleanseAmount.ToString("0")));
-                actions.Add(() =>
-                {
-                    if (!Cleanse(p)) UITipItem.AddTip(GameTool.LS("mr_blood_no_stones"));
-                    OpenWindow();
-                });
-            }
-            options.Add(GameTool.LS("mr_blood_w_close"));
-            actions.Add(null);
-            DramaHelper.OpenDrama1(WindowText(p), options, x =>
-            {
-                var i = x.id % 10;
-                if (i >= 0 && i < actions.Count) actions[i]?.Invoke();
-            });
-        }
-
-        /// <summary>The essences in the bag to devour (one a choice), then back to the window.</summary>
-        private static void ChooseEssence()
-        {
-            var p = g.world?.playerUnit;
-            var mine = RaceEvent.GetRaceId(p);
-            var list = EssencesOf(p).ToList();
-            if (p == null || list.Count == 0) { OpenWindow(); return; }
-            var options = list.Select(x => LocalTextHelper.LSF(x.Key == mine ? "mr_blood_w_essence_own" : "mr_blood_w_essence", GameTool.LS(RaceBloodline.EssenceKey(x.Key)), x.Value)).ToList();
-            options.Add(GameTool.LS("mr_race_back"));
-            DramaHelper.OpenDrama1(GameTool.LS("mr_blood_w_devour_text"), options, x =>
-            {
-                var i = x.id % 10;
-                if (i < list.Count) Devour(p, list[i].Key);
-                OpenWindow();
-            });
         }
 
         /// <summary>The result of an action of the player: a tip (the window opens again after it).</summary>

@@ -191,10 +191,10 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 }, 1500)
                 .Step("window shown", c =>
                 {
-                    c.Assert(g.ui.HasUI(UIType.DramaDialogue), "the bloodline window (a drama)");
+                    c.Assert(RaceBloodlineEvent.WindowOpen(), "the bloodline window");
                     c.Snap("bloodline");
                 }, 1000)
-                .Step("window closed", c => UIClickHelper.CloseAll(UIType.DramaDialogue))
+                .Step("window closed", c => UIClickHelper.CloseAll(UIType.TextInfoLong))
                 .Step("restore", c =>
                 {
                     var ev = RaceBloodlineEvent.Instance;

@@ -145,11 +145,6 @@
 		"en|ch|tc|kr": "Faction : {0}, titre : {1}."
 	},
 	{
-		"id": "-1300007029",
-		"key": "mr_blood_w_devour",
-		"en|ch|tc|kr": "Dévorer une essence de sang"
-	},
-	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
 		"en|ch|tc|kr": "Purifier l'impureté ({0} pierres spirituelles : -{1})"
@@ -165,13 +160,83 @@
 		"en|ch|tc|kr": "Quelle essence dévorez-vous ? Votre race purifie la lignée ; une autre race donne une part de ses forces, avec de l'impureté (plus d'une race hostile)."
 	},
 	{
-		"id": "-1300007033",
-		"key": "mr_blood_w_essence",
-		"en|ch|tc|kr": "{0} ({1})"
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "Lignée {0}"
 	},
 	{
-		"id": "-1300007034",
-		"key": "mr_blood_w_essence_own",
-		"en|ch|tc|kr": "{0} ({1}) - votre race"
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "Niveau {0} / {1}"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} points"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "Lignée complète : {0} points"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "Forces de votre race +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "Prochain éveil au niveau {0}"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "Impureté"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "Baisse de {0} par mois ; à {1} le sang étranger frappe en retour chaque mois."
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "Le sang étranger frappe en retour chaque mois !"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "Fortune et faction"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "Sang étranger"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "Rang {0} : {1}% de ses forces"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "Essences de sang"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "Aucune essence dans votre sac : les êtres d'une race que vous tuez peuvent laisser des essences de sang."
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "Dévorer"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "Votre race"
 	}
 ]

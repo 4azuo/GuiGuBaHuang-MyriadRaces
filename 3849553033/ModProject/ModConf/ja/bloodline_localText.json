@@ -145,11 +145,6 @@
 		"en|ch|tc|kr": "勢力：{0}、称号：{1}。"
 	},
 	{
-		"id": "-1300007029",
-		"key": "mr_blood_w_devour",
-		"en|ch|tc|kr": "精血を呑む"
-	},
-	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
 		"en|ch|tc|kr": "不純を洗い流す（霊石{0}：-{1}）"
@@ -165,13 +160,83 @@
 		"en|ch|tc|kr": "どの精血を呑む？ 同族は血脈を純化し、異族はその長所の一部と不純（敵対種族ほど多い）を与える。"
 	},
 	{
-		"id": "-1300007033",
-		"key": "mr_blood_w_essence",
-		"en|ch|tc|kr": "{0}（{1}）"
+		"id": "-1300007035",
+		"key": "mr_blood_w_race",
+		"en|ch|tc|kr": "{0}の血脈"
 	},
 	{
-		"id": "-1300007034",
-		"key": "mr_blood_w_essence_own",
-		"en|ch|tc|kr": "{0}（{1}）― 同族"
+		"id": "-1300007036",
+		"key": "mr_blood_w_lv",
+		"en|ch|tc|kr": "{0} / {1} 段階"
+	},
+	{
+		"id": "-1300007037",
+		"key": "mr_blood_w_points",
+		"en|ch|tc|kr": "{0} / {1} 点"
+	},
+	{
+		"id": "-1300007038",
+		"key": "mr_blood_w_max",
+		"en|ch|tc|kr": "血脈円満：{0}点"
+	},
+	{
+		"id": "-1300007039",
+		"key": "mr_blood_w_own",
+		"en|ch|tc|kr": "種族の長所 +{0}%"
+	},
+	{
+		"id": "-1300007040",
+		"key": "mr_blood_w_next_awaken",
+		"en|ch|tc|kr": "次の覚醒：{0}段階"
+	},
+	{
+		"id": "-1300007041",
+		"key": "mr_blood_w_impurity_t",
+		"en|ch|tc|kr": "不純"
+	},
+	{
+		"id": "-1300007042",
+		"key": "mr_blood_w_fades",
+		"en|ch|tc|kr": "毎月{0}ずつ減る。{1}に達すると異血が毎月反噬する。"
+	},
+	{
+		"id": "-1300007043",
+		"key": "mr_blood_w_backlash",
+		"en|ch|tc|kr": "異血が毎月反噬する！"
+	},
+	{
+		"id": "-1300007044",
+		"key": "mr_blood_w_fortune_t",
+		"en|ch|tc|kr": "族運と勢力"
+	},
+	{
+		"id": "-1300007045",
+		"key": "mr_blood_w_foreign_t",
+		"en|ch|tc|kr": "異血"
+	},
+	{
+		"id": "-1300007046",
+		"key": "mr_blood_w_tier",
+		"en|ch|tc|kr": "{0}段：長所の{1}%"
+	},
+	{
+		"id": "-1300007047",
+		"key": "mr_blood_w_essences_t",
+		"en|ch|tc|kr": "精血"
+	},
+	{
+		"id": "-1300007048",
+		"key": "mr_blood_w_no_essence",
+		"en|ch|tc|kr": "袋に精血がない：種族の者を倒すと精血を落とすことがある。"
+	},
+	{
+		"id": "-1300007049",
+		"key": "mr_blood_w_eat",
+		"en|ch|tc|kr": "呑む"
+	},
+	{
+		"id": "-1300007050",
+		"key": "mr_blood_w_own_race",
+		"en|ch|tc|kr": "同族"
 	}
 ]
