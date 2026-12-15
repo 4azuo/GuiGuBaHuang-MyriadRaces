@@ -28,6 +28,9 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # the signing key: secrets of the environment "release" (set-signing-secrets.ps1 -Environment release), read only
+    # after its required reviewer approved the run (GuiGuBaHuang-ModLib/docs/guide/10-Signing.md)
+    environment: release
     outputs:
       myriadraces_ml: ${{ steps.pkg.outputs.myriadraces_ml }}
     steps:
