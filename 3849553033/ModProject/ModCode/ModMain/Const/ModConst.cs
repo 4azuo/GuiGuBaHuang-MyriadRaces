@@ -6,9 +6,9 @@ namespace MOD_tzPClH.Const
     public static class ModConst
     {
         /// <summary>Version of the mod (release tag MyriadRaces-&lt;version&gt;, title screen button, autotest reports).</summary>
-        public const string MYRIAD_RACES_VERSION = "1.0.0";
+        public const string MYRIAD_RACES_VERSION = "1.0.1";
         /// <summary>Lowest ModLib version this mod is built for (warning on the title screen when older).</summary>
-        public const string MODLIB_REQUIRED_VERSION = "2.4.11";
+        public const string MODLIB_REQUIRED_VERSION = "2.4.13";
         /// <summary>Lowest version of Dao of Creation this mod needs: the one shown in the warning of the title screen
         /// (the check itself is by its API, DOC_API_REQUIRED_VERSION).</summary>
         public const string DOC_REQUIRED_VERSION = "1.2.3";
