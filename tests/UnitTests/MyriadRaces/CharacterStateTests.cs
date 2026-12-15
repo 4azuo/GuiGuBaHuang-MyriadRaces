@@ -36,7 +36,7 @@ namespace UnitTests.MyriadRaces
         public void Kinds_AndGrades()
         {
             Check.Eq("attack", CharacterState.KindOf("SkillLeft"), "left");
-            Check.Eq("attack", CharacterState.KindOf("SkillRight"), "right");
+            Check.Eq("spell", CharacterState.KindOf("SkillRight"), "right (a spell, right click)");
             Check.Eq("step", CharacterState.KindOf("Step"), "step");
             Check.Eq("ultimate", CharacterState.KindOf("Ultimate"), "ultimate");
             Check.Eq("ability", CharacterState.KindOf("Ability"), "ability");
