@@ -2,8 +2,8 @@
     "modVersion":  "1.0.0",
     "melonLoaderVersion":  "0.7.3",
     "modFolder":  "Mod_tzPClH",
-    "modLibVersion":  "2.4.8",
+    "modLibVersion":  "2.4.10",
     "files":  {
-                  "Mod_tzPClH/ModCode/dll/MOD_tzPClH.dll":  "1262c0c6a16cbb4e62dd40a9d2e4af4134b8127abcfd764561e11e03bcd2df88"
+                  "Mod_tzPClH/ModCode/dll/MOD_tzPClH.dll":  "c2342fe68bc5107500121568512a609b3aef002c5c0e6c7c8620830fb2cba8be"
               }
 }
