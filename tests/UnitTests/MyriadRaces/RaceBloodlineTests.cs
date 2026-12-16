@@ -101,6 +101,58 @@ namespace UnitTests.MyriadRaces
             Check.True(c.EssenceItems.Values.All(x => x >= 384955301 && x <= 384955399), "ids of Myriad Races (384955301..)");
         }
 
+        [TestMethod, Description("Monsters and bosses: drops by MonstType and realm, the race of the dungeon, of the boss, else of the beasts")]
+        public void MonsterEssences()
+        {
+            var c = Conf();
+            Check.True(c.EssenceItems.ContainsKey(c.MonsterRace), $"the race of the monsters has an essence ({c.MonsterRace})");
+            Check.Eq(0, c.MonsterDropOf("Common", 1, 0.999), "above the chance: none");
+            Check.Eq(1, c.MonsterDropOf("Common", 1, 0d), "a common monster: one");
+            Check.Eq(1, c.MonsterDropOf("Elite", 10, 0d), "an elite one: one");
+            Check.Eq(c.BossCount + 8 / c.DropCountGrades, c.MonsterDropOf(RaceBloodline.BOSS, 8, 0d), "a boss of realm 8: more");
+            Check.Eq(0, c.MonsterDropOf("NPC", 5, 0d), "human-like monsters: none");
+            Check.Eq(0, c.MonsterDropOf(null, 5, 0d), "no type: none");
+            Check.True(c.MonsterChance["Common"] < c.MonsterChance["Elite"] && c.MonsterChance["Elite"] < c.MonsterChance[RaceBloodline.BOSS], "common < elite < boss");
+            Check.True(c.MonsterChance["Common"] + c.MonsterPerGrade * 10 < c.DropChance, "a common monster drops less often than a cultivator of a race");
+            Check.Eq(c.MonsterRace, c.MonsterRaceOf(1, 2), "no dungeon nor boss race: the beasts");
+            var t = Conf();
+            t.DungeonRaces = new Dictionary<string, string> { { "8002", "ghost" } };
+            t.BossRaces = new Dictionary<string, string> { { "7821", "dragon" } };
+            Check.Eq("ghost", t.MonsterRaceOf(8002, 7821), "the race of the dungeon first");
+            Check.Eq("dragon", t.MonsterRaceOf(1, 7821), "then the race of the boss");
+            var races = JObject.Parse(File.ReadAllText(Path.Combine(ModConf, RaceConfigs.FILE)))["Races"].Select(x => (string)x["Id"]).ToList();
+            Check.None(c.DungeonRaces.Values.Concat(c.BossRaces.Values).Where(r => !races.Contains(r)).ToList(), "dungeon and boss races are races");
+        }
+
+        [TestMethod, Description("Traits of the bloodline: each race has some, levels within the bloodline, known stats and statuses, texts")]
+        public void Traits()
+        {
+            var c = Conf();
+            var races = JObject.Parse(File.ReadAllText(Path.Combine(ModConf, RaceConfigs.FILE)))["Races"].Select(x => (string)x["Id"]).ToList();
+            Check.Eq(c.Traits.Count, c.Traits.Select(t => t.Id).Distinct().Count(), "trait ids are unique");
+            Check.None(c.Traits.Where(t => !races.Contains(t.Race) || t.Level < 1 || t.Level > c.MaxLevel).Select(t => $"{t.Id}: {t.Race} {t.Level}").ToList(), "a known race, a level of the bloodline");
+            Check.None(races.Where(r => c.TraitsOf(r).Count == 0).ToList(), "every race has traits");
+            var stats = new HashSet<string> { "Nullify", "EvadeChance", "EvadeChanceMax", "BlockChanceMax", "BlockDmg", "SCritChance", "SCritChanceMax",
+                "SCritDamage", "StealHp", "StealMp", "StealSp", "Manashield", "SkillCD", "ItemCD", "MinDamage", "SkillDamage", "RHp", "RMp", "RSp", "RDp", "SummonPower" };
+            var src = File.ReadAllText(TestSetup.Repo("GuiGuBaHuang-DaoOfCreation", "3844723387", "ModProject", "ModCode", "ModMain", "Enum", "ForgeStatusEnum.cs"));
+            var statuses = new HashSet<string>(System.Text.RegularExpressions.Regex.Matches(src, @"^\s*(\w+)\s*=\s*\d+", System.Text.RegularExpressions.RegexOptions.Multiline)
+                .Cast<System.Text.RegularExpressions.Match>().Select(m => m.Groups[1].Value).Where(x => x != "None")) { "All" };
+            Check.None(c.Traits.SelectMany(t => (t.TaoistStats ?? new Dictionary<string, RaceConfigs.TaoistStat>()).Keys.Where(k => !stats.Contains(k)).Select(k => $"{t.Id}: {k}")).ToList(), "known special stats of Taoist");
+            Check.None(c.Traits.SelectMany(t => (t.StatusResist ?? new Dictionary<string, int>()).Where(s => !statuses.Contains(s.Key) || s.Value < 1 || s.Value > 100).Select(s => $"{t.Id}: {s.Key} {s.Value}")).ToList(), "known statuses, 1..100 %");
+            Check.None(c.Traits.Where(t => (t.TaoistStats?.Count ?? 0) == 0 && (t.StatusResist?.Count ?? 0) == 0 && t.IntimRate == 0f).Select(t => t.Id).ToList(), "every trait gives something");
+            var texts = JArray.Parse(File.ReadAllText(Path.Combine(ModConf, "bloodline_localText.json"))).Select(x => (string)x["key"]).ToList();
+            Check.None(c.Traits.SelectMany(t => new[] { RaceBloodline.TraitKey(t.Id), RaceBloodline.TraitKey(t.Id) + "_desc" }).Where(k => !texts.Contains(k)).ToList(), "name and description texts");
+            // opened by the levels
+            var human = c.TraitsOf("human");
+            Check.Eq(0, c.OpenTraits("human", human[0].Level - 1).Count, "below the first: none open");
+            Check.Eq(1, c.OpenTraits("human", human[0].Level).Count, "the first at its level");
+            Check.Eq(human.Count, c.OpenTraits("human", c.MaxLevel).Count, "all at the highest level");
+            var opened = c.TraitsOpened("human", 0, c.LevelPoints[human[0].Level]);
+            Check.Eq(human[0].Id, opened.Single().Id, "the trait opened by crossing its level");
+            Check.Eq(0, c.TraitsOpened("human", c.LevelPoints[human[0].Level], c.LevelPoints[human[0].Level] + 1).Count, "none opened twice");
+            Check.Eq(0, c.TraitsOf(null).Count, "no race: none");
+        }
+
         [TestMethod, Description("The fortune of the races: an average race settles at tier 3, the strengths by influence, tiers")]
         public void Fortune()
         {

@@ -20,9 +20,10 @@ namespace MOD_tzPClH.Mod
     /// - the bloodline (血脉) of every unit: a level 0..9 from points (the realms reached, a yearly awakening by chance, rarely
     ///   an ancestral return, the essences of its own race, an inheritance); each level adds a share of the strengths of its
     ///   race (RaceEvent.RaceStatOf, ResistsOf) and a little lifespan; the levels 3, 6, 9 are awakenings (a tip, the journal of
-    ///   the website, achievements);
+    ///   the website, achievements); each level may open a trait of its race (RaceBloodline.Traits: special stats, resistances,
+    ///   intimacy; RaceEvent applies them);
     /// - devouring blood essence (吞噬精血): a unit of a race killed by the player leaves essences of its race (items,
-    ///   blood_itemProps.json, sold as any item); devoured in the bloodline window, an essence of another race adds foreign
+    ///   blood_itemProps.json, sold as any item), a monster or a boss those of the beasts (or of its dungeon, its boss); devoured in the bloodline window, an essence of another race adds foreign
     ///   blood (a share of the strengths of that race by tier, never its weaknesses) and impurity; too much impurity strikes
     ///   back every month (反噬) until it fades or is cleansed; the devoured race likes the devourer's less. NPCs devour too;
     /// - inheritance (传承): an elder of the player's race may offer a copy of one of their forged arts (Dao of Creation) and
@@ -125,6 +126,17 @@ namespace MOD_tzPClH.Mod
         /// <summary>The lifespan (months) the bloodline of a unit gives at a realm.</summary>
         public static int LifeBonus(string unitId, int[] lifeByGrade, int grade) => Conf.LifeBonus(LevelOf(unitId), lifeByGrade, grade);
 
+        /// <summary>The traits of the bloodline of a unit open at its level (its own race only; none: no race or level).</summary>
+        public static List<BloodTrait> TraitsOf(string unitId)
+        {
+            if (unitId == null || RaceEvent.Instance == null || !RaceEvent.Instance.Races.TryGetValue(unitId, out var race)) return new List<BloodTrait>();
+            var level = LevelOf(unitId);
+            return level <= 0 ? new List<BloodTrait>() : Conf.OpenTraits(race, level);
+        }
+
+        /// <summary>The % of the rate of intimacy the traits of a unit give.</summary>
+        public static float TraitIntim(string unitId) => TraitsOf(unitId).Sum(t => t.IntimRate);
+
         /// <summary>The highest tier of the foreign blood of a unit (0: none).</summary>
         public static int TopTier(string unitId) => Of(unitId)?.Foreign?.Values.Select(Conf.TierOf).DefaultIfEmpty(0).Max() ?? 0;
 
@@ -152,6 +164,12 @@ namespace MOD_tzPClH.Mod
                         WebsiteEvent.Instance?.WriteBloodline(RaceEvent.GetRaceId(w), lv);
                     }
                     if (awakened.Count == 0) UITipItem.AddTip(LocalTextHelper.LSF("mr_blood_level_up", Conf.LevelOf(s.Points)));
+                    foreach (var t in Conf.TraitsOpened(RaceEvent.GetRaceId(w), before, s.Points))
+                    {
+                        var text = LocalTextHelper.LSF("mr_blood_trait_open", GameTool.LS(RaceBloodline.TraitKey(t.Id)), GameTool.LS(RaceBloodline.TraitKey(t.Id) + "_desc"));
+                        Note(text);
+                        UITipItem.AddTip(text);
+                    }
                     AchievementHelper.CheckAll();
                 }
             }
@@ -218,13 +236,40 @@ namespace MOD_tzPClH.Mod
             try
             {
                 var dead = e?.unit;
+                if (dead == null || !DungeonHelper.KillCounts(dead)) return;
                 var killer = e?.hitData?.attackUnit?.GetWorldUnit();
-                if (dead == null || killer == null || !killer.IsPlayer() || !dead.IsWorldUnit() || !DungeonHelper.KillCounts(dead)) return;
-                var w = dead.GetWorldUnit();
-                if (w == null || w.IsPlayer()) return;
-                Drop(killer, RaceEvent.GetRaceId(w), w.GetGradeLvl(), Rnd.NextDouble());
+                var byPlayer = killer != null && killer.IsPlayer();
+                if (dead.IsWorldUnit())
+                {
+                    var w = dead.GetWorldUnit();
+                    if (!byPlayer || w == null || w.IsPlayer()) return;
+                    Drop(killer, RaceEvent.GetRaceId(w), w.GetGradeLvl(), Rnd.NextDouble());
+                    return;
+                }
+                // a monster: a common or elite one killed by the player, a boss by anyone (the player in the battle)
+                var monst = dead.IsMonster() ? dead.data?.TryCast<UnitDataMonst>() : null;
+                var p = g.world?.playerUnit;
+                if (monst == null || dead.IsSummoned() || p == null || p.isDie) return;
+                var type = monst.monstType.ToString();
+                if (type != RaceBloodline.BOSS && !byPlayer) return;
+                var dungeon = g.world.battle?.data?.dungeonBaseItem?.id ?? 0;
+                MonsterDrop(p, type, dead.GetGradeLvl(), dungeon, monst.unitAttrItem?.id ?? 0, Rnd.NextDouble());
             }
             catch (Exception ex) { DebugHelper.WriteLine(ex); }
+        }
+
+        /// <summary>The essences a monster leaves in the player's bag (0: none): by its MonstType (Common, Elite, BOSS) and realm,
+        /// of the race of the dungeon or of the boss (RaceBloodline.MonsterRaceOf). Public: the tests.</summary>
+        public static int MonsterDrop(WorldUnitBase player, string monstType, int grade, int dungeonId, int attrId, double r)
+        {
+            var race = Conf.MonsterRaceOf(dungeonId, attrId);
+            if (player == null || race == null || !Conf.EssenceItems.TryGetValue(race, out var item)) return 0;
+            var n = Conf.MonsterDropOf(monstType, grade, r);
+            if (n <= 0) return 0;
+            player.AddUnitProp(item, n);
+            UITipItem.AddTip(LocalTextHelper.LSF("mr_blood_dropped", n, GameTool.LS(RaceBloodline.EssenceKey(race))));
+            DebugHelper.WriteLine($"MyriadRaces-Bloodline: {n} essences of {race} dropped by a monster ({monstType}, realm {grade}, dungeon {dungeonId}, unit {attrId})");
+            return n;
         }
 
         /// <summary>The essences a kill leaves in the player's bag (0: none). Public: the tests.</summary>

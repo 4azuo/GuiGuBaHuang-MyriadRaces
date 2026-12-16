@@ -238,5 +238,210 @@
 		"id": "-1300007050",
 		"key": "mr_blood_w_own_race",
 		"en|ch|tc|kr": "เผ่าเดียวกัน"
+	},
+	{
+		"id": "-1300007051",
+		"key": "mr_blood_trait_open",
+		"en|ch|tc|kr": "พรสวรรค์สายเลือดเปิดแล้ว: {0} ({1})"
+	},
+	{
+		"id": "-1300007052",
+		"key": "mr_blood_w_trait",
+		"en|ch|tc|kr": "ระดับ {0} · {1}: {2}"
+	},
+	{
+		"id": "-1300007053",
+		"key": "mr_blood_w_trait_locked",
+		"en|ch|tc|kr": "ระดับ {0} (ล็อก) · {1}: {2}"
+	},
+	{
+		"id": "-1300007054",
+		"key": "mr_blood_w_traits",
+		"en|ch|tc|kr": "พรสวรรค์สายเลือด: {0}"
+	},
+	{
+		"id": "-1300007055",
+		"key": "mr_blood_w_no_trait",
+		"en|ch|tc|kr": "ยังไม่มีพรสวรรค์สายเลือดที่เปิด"
+	},
+	{
+		"id": "-1300007056",
+		"key": "mr_blood_trait_human_learn",
+		"en|ch|tc|kr": "เรียนรู้รอบด้าน"
+	},
+	{
+		"id": "-1300007057",
+		"key": "mr_blood_trait_human_learn_desc",
+		"en|ch|tc|kr": "ความเสียหายสกิล +3%"
+	},
+	{
+		"id": "-1300007058",
+		"key": "mr_blood_trait_human_concord",
+		"en|ch|tc|kr": "ความสามัคคีของมนุษย์"
+	},
+	{
+		"id": "-1300007059",
+		"key": "mr_blood_trait_human_concord_desc",
+		"en|ch|tc|kr": "ความสนิทสนมเพิ่มเร็วขึ้น 10%"
+	},
+	{
+		"id": "-1300007060",
+		"key": "mr_blood_trait_human_heart",
+		"en|ch|tc|kr": "หัวใจหมื่นวิถี"
+	},
+	{
+		"id": "-1300007061",
+		"key": "mr_blood_trait_human_heart_desc",
+		"en|ch|tc|kr": "คูลดาวน์ -3%, ต้านทานทุกสถานะ +10%"
+	},
+	{
+		"id": "-1300007062",
+		"key": "mr_blood_trait_demon_hide",
+		"en|ch|tc|kr": "หนังเหล็ก"
+	},
+	{
+		"id": "-1300007063",
+		"key": "mr_blood_trait_demon_hide_desc",
+		"en|ch|tc|kr": "ความเสียหายที่ป้องกัน +20% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007064",
+		"key": "mr_blood_trait_demon_vigor",
+		"en|ch|tc|kr": "พลังป่าเถื่อน"
+	},
+	{
+		"id": "-1300007065",
+		"key": "mr_blood_trait_demon_vigor_desc",
+		"en|ch|tc|kr": "ฟื้นฟูพลังชีวิต +30% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007066",
+		"key": "mr_blood_trait_demon_king",
+		"en|ch|tc|kr": "กายราชาอสูร"
+	},
+	{
+		"id": "-1300007067",
+		"key": "mr_blood_trait_demon_king_desc",
+		"en|ch|tc|kr": "ต้านทานมึนงง กระเด็น และอ่อนแรง +20%"
+	},
+	{
+		"id": "-1300007068",
+		"key": "mr_blood_trait_devil_thirst",
+		"en|ch|tc|kr": "กระหายเลือด"
+	},
+	{
+		"id": "-1300007069",
+		"key": "mr_blood_trait_devil_thirst_desc",
+		"en|ch|tc|kr": "ดูดเลือด +20% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007070",
+		"key": "mr_blood_trait_devil_heart",
+		"en|ch|tc|kr": "หัวใจมาร"
+	},
+	{
+		"id": "-1300007071",
+		"key": "mr_blood_trait_devil_heart_desc",
+		"en|ch|tc|kr": "ความเสียหายคริติคอลขั้นสูง +20% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007072",
+		"key": "mr_blood_trait_devil_sky",
+		"en|ch|tc|kr": "มารสวรรค์"
+	},
+	{
+		"id": "-1300007073",
+		"key": "mr_blood_trait_devil_sky_desc",
+		"en|ch|tc|kr": "เพดานโอกาสคริติคอลขั้นสูง +30% ของค่าพื้นฐาน, ต้านทานผนึก +25%"
+	},
+	{
+		"id": "-1300007074",
+		"key": "mr_blood_trait_spirit_spring",
+		"en|ch|tc|kr": "น้ำพุวิญญาณ"
+	},
+	{
+		"id": "-1300007075",
+		"key": "mr_blood_trait_spirit_spring_desc",
+		"en|ch|tc|kr": "ฟื้นฟูมานา +30% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007076",
+		"key": "mr_blood_trait_spirit_ward",
+		"en|ch|tc|kr": "ปราการวิญญาณ"
+	},
+	{
+		"id": "-1300007077",
+		"key": "mr_blood_trait_spirit_ward_desc",
+		"en|ch|tc|kr": "โล่มานา +15% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007078",
+		"key": "mr_blood_trait_spirit_one",
+		"en|ch|tc|kr": "หนึ่งเดียวกับสวรรค์"
+	},
+	{
+		"id": "-1300007079",
+		"key": "mr_blood_trait_spirit_one_desc",
+		"en|ch|tc|kr": "คูลดาวน์ -3%, ต้านทานตาบอด +25%, อัมพาต +10%"
+	},
+	{
+		"id": "-1300007080",
+		"key": "mr_blood_trait_dragon_scale",
+		"en|ch|tc|kr": "เกล็ดมังกร"
+	},
+	{
+		"id": "-1300007081",
+		"key": "mr_blood_trait_dragon_scale_desc",
+		"en|ch|tc|kr": "เพดานโอกาสป้องกัน +20% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007082",
+		"key": "mr_blood_trait_dragon_might",
+		"en|ch|tc|kr": "อานุภาพมังกร"
+	},
+	{
+		"id": "-1300007083",
+		"key": "mr_blood_trait_dragon_might_desc",
+		"en|ch|tc|kr": "ความเสียหายสกิล +5%"
+	},
+	{
+		"id": "-1300007084",
+		"key": "mr_blood_trait_dragon_true",
+		"en|ch|tc|kr": "มังกรแท้"
+	},
+	{
+		"id": "-1300007085",
+		"key": "mr_blood_trait_dragon_true_desc",
+		"en|ch|tc|kr": "ลบล้างการโจมตีเพิ่มอีก 1 ครั้งในการต่อสู้, ต้านทานไฟไหม้ +20%"
+	},
+	{
+		"id": "-1300007086",
+		"key": "mr_blood_trait_ghost_shade",
+		"en|ch|tc|kr": "กายเงา"
+	},
+	{
+		"id": "-1300007087",
+		"key": "mr_blood_trait_ghost_shade_desc",
+		"en|ch|tc|kr": "หลบหลีก +15% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007088",
+		"key": "mr_blood_trait_ghost_siphon",
+		"en|ch|tc|kr": "ดูดวิญญาณ"
+	},
+	{
+		"id": "-1300007089",
+		"key": "mr_blood_trait_ghost_siphon_desc",
+		"en|ch|tc|kr": "ดูดมานา +30% ของค่าพื้นฐาน"
+	},
+	{
+		"id": "-1300007090",
+		"key": "mr_blood_trait_ghost_king",
+		"en|ch|tc|kr": "ราชาผี"
+	},
+	{
+		"id": "-1300007091",
+		"key": "mr_blood_trait_ghost_king_desc",
+		"en|ch|tc|kr": "โอกาสคริติคอลขั้นสูง +20% ของค่าพื้นฐาน, ต้านทานหนาวและแช่แข็ง +20%"
 	}
 ]

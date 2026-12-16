@@ -238,5 +238,210 @@
 		"id": "-1300007050",
 		"key": "mr_blood_w_own_race",
 		"en|ch|tc|kr": "Cùng tộc"
+	},
+	{
+		"id": "-1300007051",
+		"key": "mr_blood_trait_open",
+		"en|ch|tc|kr": "Mở thiên phú huyết mạch: {0} ({1})."
+	},
+	{
+		"id": "-1300007052",
+		"key": "mr_blood_w_trait",
+		"en|ch|tc|kr": "Cấp {0} · {1}: {2}"
+	},
+	{
+		"id": "-1300007053",
+		"key": "mr_blood_w_trait_locked",
+		"en|ch|tc|kr": "Cấp {0} (chưa mở) · {1}: {2}"
+	},
+	{
+		"id": "-1300007054",
+		"key": "mr_blood_w_traits",
+		"en|ch|tc|kr": "Thiên phú huyết mạch: {0}."
+	},
+	{
+		"id": "-1300007055",
+		"key": "mr_blood_w_no_trait",
+		"en|ch|tc|kr": "Chưa mở thiên phú huyết mạch nào."
+	},
+	{
+		"id": "-1300007056",
+		"key": "mr_blood_trait_human_learn",
+		"en|ch|tc|kr": "Bác Thái Chúng Trường"
+	},
+	{
+		"id": "-1300007057",
+		"key": "mr_blood_trait_human_learn_desc",
+		"en|ch|tc|kr": "Sát thương kỹ năng +3%"
+	},
+	{
+		"id": "-1300007058",
+		"key": "mr_blood_trait_human_concord",
+		"en|ch|tc|kr": "Nhân Hòa"
+	},
+	{
+		"id": "-1300007059",
+		"key": "mr_blood_trait_human_concord_desc",
+		"en|ch|tc|kr": "Hảo cảm tăng nhanh hơn 10%"
+	},
+	{
+		"id": "-1300007060",
+		"key": "mr_blood_trait_human_heart",
+		"en|ch|tc|kr": "Vạn Pháp Quy Tâm"
+	},
+	{
+		"id": "-1300007061",
+		"key": "mr_blood_trait_human_heart_desc",
+		"en|ch|tc|kr": "Hồi chiêu -3%, kháng mọi trạng thái +10%"
+	},
+	{
+		"id": "-1300007062",
+		"key": "mr_blood_trait_demon_hide",
+		"en|ch|tc|kr": "Thú Bì Thiết Cốt"
+	},
+	{
+		"id": "-1300007063",
+		"key": "mr_blood_trait_demon_hide_desc",
+		"en|ch|tc|kr": "Sát thương đỡ +20% giá trị gốc"
+	},
+	{
+		"id": "-1300007064",
+		"key": "mr_blood_trait_demon_vigor",
+		"en|ch|tc|kr": "Khí Huyết Cuồng Dã"
+	},
+	{
+		"id": "-1300007065",
+		"key": "mr_blood_trait_demon_vigor_desc",
+		"en|ch|tc|kr": "Hồi phục sinh lực +30% giá trị gốc"
+	},
+	{
+		"id": "-1300007066",
+		"key": "mr_blood_trait_demon_king",
+		"en|ch|tc|kr": "Yêu Vương Chi Khu"
+	},
+	{
+		"id": "-1300007067",
+		"key": "mr_blood_trait_demon_king_desc",
+		"en|ch|tc|kr": "Kháng choáng, đẩy lùi và suy yếu +20%"
+	},
+	{
+		"id": "-1300007068",
+		"key": "mr_blood_trait_devil_thirst",
+		"en|ch|tc|kr": "Thị Huyết"
+	},
+	{
+		"id": "-1300007069",
+		"key": "mr_blood_trait_devil_thirst_desc",
+		"en|ch|tc|kr": "Hút máu +20% giá trị gốc"
+	},
+	{
+		"id": "-1300007070",
+		"key": "mr_blood_trait_devil_heart",
+		"en|ch|tc|kr": "Ma Tâm"
+	},
+	{
+		"id": "-1300007071",
+		"key": "mr_blood_trait_devil_heart_desc",
+		"en|ch|tc|kr": "Sát thương siêu chí mạng +20% giá trị gốc"
+	},
+	{
+		"id": "-1300007072",
+		"key": "mr_blood_trait_devil_sky",
+		"en|ch|tc|kr": "Thiên Ma"
+	},
+	{
+		"id": "-1300007073",
+		"key": "mr_blood_trait_devil_sky_desc",
+		"en|ch|tc|kr": "Giới hạn tỉ lệ siêu chí mạng +30% giá trị gốc, kháng phong ấn +25%"
+	},
+	{
+		"id": "-1300007074",
+		"key": "mr_blood_trait_spirit_spring",
+		"en|ch|tc|kr": "Linh Tuyền"
+	},
+	{
+		"id": "-1300007075",
+		"key": "mr_blood_trait_spirit_spring_desc",
+		"en|ch|tc|kr": "Hồi phục linh lực +30% giá trị gốc"
+	},
+	{
+		"id": "-1300007076",
+		"key": "mr_blood_trait_spirit_ward",
+		"en|ch|tc|kr": "Linh Hộ"
+	},
+	{
+		"id": "-1300007077",
+		"key": "mr_blood_trait_spirit_ward_desc",
+		"en|ch|tc|kr": "Khiên linh lực +15% giá trị gốc"
+	},
+	{
+		"id": "-1300007078",
+		"key": "mr_blood_trait_spirit_one",
+		"en|ch|tc|kr": "Thiên Nhân Hợp Nhất"
+	},
+	{
+		"id": "-1300007079",
+		"key": "mr_blood_trait_spirit_one_desc",
+		"en|ch|tc|kr": "Hồi chiêu -3%, kháng mù +25%, tê liệt +10%"
+	},
+	{
+		"id": "-1300007080",
+		"key": "mr_blood_trait_dragon_scale",
+		"en|ch|tc|kr": "Long Lân"
+	},
+	{
+		"id": "-1300007081",
+		"key": "mr_blood_trait_dragon_scale_desc",
+		"en|ch|tc|kr": "Giới hạn tỉ lệ đỡ +20% giá trị gốc"
+	},
+	{
+		"id": "-1300007082",
+		"key": "mr_blood_trait_dragon_might",
+		"en|ch|tc|kr": "Long Uy"
+	},
+	{
+		"id": "-1300007083",
+		"key": "mr_blood_trait_dragon_might_desc",
+		"en|ch|tc|kr": "Sát thương kỹ năng +5%"
+	},
+	{
+		"id": "-1300007084",
+		"key": "mr_blood_trait_dragon_true",
+		"en|ch|tc|kr": "Chân Long"
+	},
+	{
+		"id": "-1300007085",
+		"key": "mr_blood_trait_dragon_true_desc",
+		"en|ch|tc|kr": "Vô hiệu thêm một đòn trong trận, kháng thiêu đốt +20%"
+	},
+	{
+		"id": "-1300007086",
+		"key": "mr_blood_trait_ghost_shade",
+		"en|ch|tc|kr": "Âm Thân"
+	},
+	{
+		"id": "-1300007087",
+		"key": "mr_blood_trait_ghost_shade_desc",
+		"en|ch|tc|kr": "Né tránh +15% giá trị gốc"
+	},
+	{
+		"id": "-1300007088",
+		"key": "mr_blood_trait_ghost_siphon",
+		"en|ch|tc|kr": "Nhiếp Hồn"
+	},
+	{
+		"id": "-1300007089",
+		"key": "mr_blood_trait_ghost_siphon_desc",
+		"en|ch|tc|kr": "Hút linh lực +30% giá trị gốc"
+	},
+	{
+		"id": "-1300007090",
+		"key": "mr_blood_trait_ghost_king",
+		"en|ch|tc|kr": "Quỷ Vương"
+	},
+	{
+		"id": "-1300007091",
+		"key": "mr_blood_trait_ghost_king_desc",
+		"en|ch|tc|kr": "Tỉ lệ siêu chí mạng +20% giá trị gốc, kháng lạnh và đóng băng +20%"
 	}
 ]

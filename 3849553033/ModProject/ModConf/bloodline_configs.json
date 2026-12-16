@@ -12,6 +12,29 @@
 	"SameRacePoints": 60,
 	"InheritPoints": 150,
 
+	//the traits of the bloodline: opened at a level of the bloodline of the race (own race only); TaoistStats as races_configs.json,
+	//StatusResist (%) of Dao of Creation, IntimRate (% of the rate of intimacy); texts mr_blood_trait_<Id>, mr_blood_trait_<Id>_desc
+	"Traits": [
+		{ "Id": "human_learn", "Race": "human", "Level": 3, "TaoistStats": { "SkillDamage": { "Flat": 3 } } },
+		{ "Id": "human_concord", "Race": "human", "Level": 6, "IntimRate": 10 },
+		{ "Id": "human_heart", "Race": "human", "Level": 9, "TaoistStats": { "SkillCD": { "Flat": 3 } }, "StatusResist": { "All": 10 } },
+		{ "Id": "demon_hide", "Race": "demon", "Level": 3, "TaoistStats": { "BlockDmg": { "Base": 0.2 } } },
+		{ "Id": "demon_vigor", "Race": "demon", "Level": 6, "TaoistStats": { "RHp": { "Base": 0.3 } } },
+		{ "Id": "demon_king", "Race": "demon", "Level": 9, "StatusResist": { "Stun": 20, "Knockback": 20, "Weaken": 20 } },
+		{ "Id": "devil_thirst", "Race": "devil", "Level": 3, "TaoistStats": { "StealHp": { "Base": 0.2 } } },
+		{ "Id": "devil_heart", "Race": "devil", "Level": 6, "TaoistStats": { "SCritDamage": { "Base": 0.2 } } },
+		{ "Id": "devil_sky", "Race": "devil", "Level": 9, "TaoistStats": { "SCritChanceMax": { "Base": 0.3 } }, "StatusResist": { "Seal": 25 } },
+		{ "Id": "spirit_spring", "Race": "spirit", "Level": 3, "TaoistStats": { "RMp": { "Base": 0.3 } } },
+		{ "Id": "spirit_ward", "Race": "spirit", "Level": 6, "TaoistStats": { "Manashield": { "Base": 0.15 } } },
+		{ "Id": "spirit_one", "Race": "spirit", "Level": 9, "TaoistStats": { "SkillCD": { "Flat": 3 } }, "StatusResist": { "Blind": 25, "Paralyze": 10 } },
+		{ "Id": "dragon_scale", "Race": "dragon", "Level": 3, "TaoistStats": { "BlockChanceMax": { "Base": 0.2 } } },
+		{ "Id": "dragon_might", "Race": "dragon", "Level": 6, "TaoistStats": { "SkillDamage": { "Flat": 5 } } },
+		{ "Id": "dragon_true", "Race": "dragon", "Level": 9, "TaoistStats": { "Nullify": { "Flat": 1, "Floor": true } }, "StatusResist": { "Burn": 20 } },
+		{ "Id": "ghost_shade", "Race": "ghost", "Level": 3, "TaoistStats": { "EvadeChance": { "Base": 0.15 } } },
+		{ "Id": "ghost_siphon", "Race": "ghost", "Level": 6, "TaoistStats": { "StealMp": { "Base": 0.3 } } },
+		{ "Id": "ghost_king", "Race": "ghost", "Level": 9, "TaoistStats": { "SCritChance": { "Base": 0.2 } }, "StatusResist": { "Chill": 20, "Freeze": 20 } }
+	],
+
 	//devouring blood essence
 	"DevourPoints": 40,
 	"DevourHalf": 300,
@@ -34,6 +57,14 @@
 	"DropChance": 0.15,
 	"DropPerGrade": 0.05,
 	"DropCountGrades": 4,
+	//the monsters: a common or elite one killed by the player, a boss by anyone; the race of the dungeon (DungeonBase id),
+	//else of the boss (BattleUnitAttr id), else MonsterRace (the beasts)
+	"MonsterRace": "demon",
+	"DungeonRaces": {},
+	"BossRaces": {},
+	"MonsterChance": { "Common": 0.02, "Elite": 0.1, "BOSS": 0.6 },
+	"MonsterPerGrade": 0.01,
+	"BossCount": 2,
 
 	//inheritance
 	"InheritChance": 0.12,

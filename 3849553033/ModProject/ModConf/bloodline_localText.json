@@ -382,5 +382,333 @@
 		"ch": "本族",
 		"tc": "本族",
 		"kr": "같은 종족"
+	},
+	{
+		"id": -1300007051,
+		"key": "mr_blood_trait_open",
+		"en": "Bloodline trait opened: {0} ({1}).",
+		"ch": "血脉天赋开启：{0}（{1}）。",
+		"tc": "血脈天賦開啟：{0}（{1}）。",
+		"kr": "혈맥 천부 개방: {0} ({1})."
+	},
+	{
+		"id": -1300007052,
+		"key": "mr_blood_w_trait",
+		"en": "Lv {0} · {1}: {2}",
+		"ch": "{0}级 · {1}：{2}",
+		"tc": "{0}級 · {1}：{2}",
+		"kr": "{0}단계 · {1}: {2}"
+	},
+	{
+		"id": -1300007053,
+		"key": "mr_blood_w_trait_locked",
+		"en": "Lv {0} (locked) · {1}: {2}",
+		"ch": "{0}级（未开启） · {1}：{2}",
+		"tc": "{0}級（未開啟） · {1}：{2}",
+		"kr": "{0}단계 (잠김) · {1}: {2}"
+	},
+	{
+		"id": -1300007054,
+		"key": "mr_blood_w_traits",
+		"en": "Traits of the bloodline: {0}.",
+		"ch": "血脉天赋：{0}。",
+		"tc": "血脈天賦：{0}。",
+		"kr": "혈맥 천부: {0}."
+	},
+	{
+		"id": -1300007055,
+		"key": "mr_blood_w_no_trait",
+		"en": "No trait of the bloodline open yet.",
+		"ch": "尚未开启血脉天赋。",
+		"tc": "尚未開啟血脈天賦。",
+		"kr": "아직 열린 혈맥 천부가 없다."
+	},
+	{
+		"id": -1300007056,
+		"key": "mr_blood_trait_human_learn",
+		"en": "Broad Learning",
+		"ch": "博采众长",
+		"tc": "博采眾長",
+		"kr": "박채중장"
+	},
+	{
+		"id": -1300007057,
+		"key": "mr_blood_trait_human_learn_desc",
+		"en": "Skill damage +3%",
+		"ch": "技能伤害+3%",
+		"tc": "技能傷害+3%",
+		"kr": "스킬 피해 +3%"
+	},
+	{
+		"id": -1300007058,
+		"key": "mr_blood_trait_human_concord",
+		"en": "Harmony of Men",
+		"ch": "人和",
+		"tc": "人和",
+		"kr": "인화"
+	},
+	{
+		"id": -1300007059,
+		"key": "mr_blood_trait_human_concord_desc",
+		"en": "Intimacy grows 10% faster",
+		"ch": "好感增长+10%",
+		"tc": "好感增長+10%",
+		"kr": "호감 증가 +10%"
+	},
+	{
+		"id": -1300007060,
+		"key": "mr_blood_trait_human_heart",
+		"en": "Heart of Myriad Ways",
+		"ch": "万法归心",
+		"tc": "萬法歸心",
+		"kr": "만법귀심"
+	},
+	{
+		"id": -1300007061,
+		"key": "mr_blood_trait_human_heart_desc",
+		"en": "Cooldowns -3%, resistance to every status +10%",
+		"ch": "冷却-3%，所有异常状态抗性+10%",
+		"tc": "冷卻-3%，所有異常狀態抗性+10%",
+		"kr": "재사용 대기 -3%, 모든 상태 이상 저항 +10%"
+	},
+	{
+		"id": -1300007062,
+		"key": "mr_blood_trait_demon_hide",
+		"en": "Iron Hide",
+		"ch": "兽皮铁骨",
+		"tc": "獸皮鐵骨",
+		"kr": "수피철골"
+	},
+	{
+		"id": -1300007063,
+		"key": "mr_blood_trait_demon_hide_desc",
+		"en": "Blocked damage +20% of the base",
+		"ch": "格挡伤害+20%（基础值）",
+		"tc": "格擋傷害+20%（基礎值）",
+		"kr": "막기 피해 +20% (기본값)"
+	},
+	{
+		"id": -1300007064,
+		"key": "mr_blood_trait_demon_vigor",
+		"en": "Wild Vigor",
+		"ch": "气血狂野",
+		"tc": "氣血狂野",
+		"kr": "야성의 기혈"
+	},
+	{
+		"id": -1300007065,
+		"key": "mr_blood_trait_demon_vigor_desc",
+		"en": "HP regeneration +30% of the base",
+		"ch": "生命回复+30%（基础值）",
+		"tc": "生命回復+30%（基礎值）",
+		"kr": "생명 재생 +30% (기본값)"
+	},
+	{
+		"id": -1300007066,
+		"key": "mr_blood_trait_demon_king",
+		"en": "Body of a Demon King",
+		"ch": "妖王之躯",
+		"tc": "妖王之軀",
+		"kr": "요왕지구"
+	},
+	{
+		"id": -1300007067,
+		"key": "mr_blood_trait_demon_king_desc",
+		"en": "Stun, Knockback and Weaken RES +20%",
+		"ch": "眩晕、击退与虚弱抗性+20%",
+		"tc": "暈眩、擊退與虛弱抗性+20%",
+		"kr": "기절·넉백·약화 저항 +20%"
+	},
+	{
+		"id": -1300007068,
+		"key": "mr_blood_trait_devil_thirst",
+		"en": "Bloodthirst",
+		"ch": "嗜血",
+		"tc": "嗜血",
+		"kr": "갈혈"
+	},
+	{
+		"id": -1300007069,
+		"key": "mr_blood_trait_devil_thirst_desc",
+		"en": "Life steal +20% of the base",
+		"ch": "吸血+20%（基础值）",
+		"tc": "吸血+20%（基礎值）",
+		"kr": "흡혈 +20% (기본값)"
+	},
+	{
+		"id": -1300007070,
+		"key": "mr_blood_trait_devil_heart",
+		"en": "Devil Heart",
+		"ch": "魔心",
+		"tc": "魔心",
+		"kr": "마심"
+	},
+	{
+		"id": -1300007071,
+		"key": "mr_blood_trait_devil_heart_desc",
+		"en": "Super crit damage +20% of the base",
+		"ch": "超级暴击伤害+20%（基础值）",
+		"tc": "超級暴擊傷害+20%（基礎值）",
+		"kr": "초치명 피해 +20% (기본값)"
+	},
+	{
+		"id": -1300007072,
+		"key": "mr_blood_trait_devil_sky",
+		"en": "Heavenly Devil",
+		"ch": "天魔",
+		"tc": "天魔",
+		"kr": "천마"
+	},
+	{
+		"id": -1300007073,
+		"key": "mr_blood_trait_devil_sky_desc",
+		"en": "Super crit chance cap +30% of the base, Seal RES +25%",
+		"ch": "超级暴击几率上限+30%（基础值），封印抗性+25%",
+		"tc": "超級暴擊幾率上限+30%（基礎值），封印抗性+25%",
+		"kr": "초치명 확률 상한 +30% (기본값), 봉인 저항 +25%"
+	},
+	{
+		"id": -1300007074,
+		"key": "mr_blood_trait_spirit_spring",
+		"en": "Spirit Spring",
+		"ch": "灵泉",
+		"tc": "靈泉",
+		"kr": "영천"
+	},
+	{
+		"id": -1300007075,
+		"key": "mr_blood_trait_spirit_spring_desc",
+		"en": "MP regeneration +30% of the base",
+		"ch": "灵力回复+30%（基础值）",
+		"tc": "靈力回復+30%（基礎值）",
+		"kr": "영력 재생 +30% (기본값)"
+	},
+	{
+		"id": -1300007076,
+		"key": "mr_blood_trait_spirit_ward",
+		"en": "Spirit Ward",
+		"ch": "灵护",
+		"tc": "靈護",
+		"kr": "영호"
+	},
+	{
+		"id": -1300007077,
+		"key": "mr_blood_trait_spirit_ward_desc",
+		"en": "Mana shield +15% of the base",
+		"ch": "灵力护盾+15%（基础值）",
+		"tc": "靈力護盾+15%（基礎值）",
+		"kr": "영력 보호막 +15% (기본값)"
+	},
+	{
+		"id": -1300007078,
+		"key": "mr_blood_trait_spirit_one",
+		"en": "One with Heaven",
+		"ch": "天人合一",
+		"tc": "天人合一",
+		"kr": "천인합일"
+	},
+	{
+		"id": -1300007079,
+		"key": "mr_blood_trait_spirit_one_desc",
+		"en": "Cooldowns -3%, Blind RES +25%, Paralyze RES +10%",
+		"ch": "冷却-3%，致盲抗性+25%，麻痹抗性+10%",
+		"tc": "冷卻-3%，致盲抗性+25%，麻痺抗性+10%",
+		"kr": "재사용 대기 -3%, 실명 저항 +25%, 마비 저항 +10%"
+	},
+	{
+		"id": -1300007080,
+		"key": "mr_blood_trait_dragon_scale",
+		"en": "Dragon Scales",
+		"ch": "龙鳞",
+		"tc": "龍鱗",
+		"kr": "용린"
+	},
+	{
+		"id": -1300007081,
+		"key": "mr_blood_trait_dragon_scale_desc",
+		"en": "Block chance cap +20% of the base",
+		"ch": "格挡几率上限+20%（基础值）",
+		"tc": "格擋幾率上限+20%（基礎值）",
+		"kr": "막기 확률 상한 +20% (기본값)"
+	},
+	{
+		"id": -1300007082,
+		"key": "mr_blood_trait_dragon_might",
+		"en": "Dragon Might",
+		"ch": "龙威",
+		"tc": "龍威",
+		"kr": "용위"
+	},
+	{
+		"id": -1300007083,
+		"key": "mr_blood_trait_dragon_might_desc",
+		"en": "Skill damage +5%",
+		"ch": "技能伤害+5%",
+		"tc": "技能傷害+5%",
+		"kr": "스킬 피해 +5%"
+	},
+	{
+		"id": -1300007084,
+		"key": "mr_blood_trait_dragon_true",
+		"en": "True Dragon",
+		"ch": "真龙",
+		"tc": "真龍",
+		"kr": "진룡"
+	},
+	{
+		"id": -1300007085,
+		"key": "mr_blood_trait_dragon_true_desc",
+		"en": "One more hit nullified in a battle, Burn RES +20%",
+		"ch": "战斗中多抵消一次攻击，灼烧抗性+20%",
+		"tc": "戰鬥中多抵消一次攻擊，灼燒抗性+20%",
+		"kr": "전투에서 공격 1회 추가 무효화, 화상 저항 +20%"
+	},
+	{
+		"id": -1300007086,
+		"key": "mr_blood_trait_ghost_shade",
+		"en": "Shade Body",
+		"ch": "阴身",
+		"tc": "陰身",
+		"kr": "음신"
+	},
+	{
+		"id": -1300007087,
+		"key": "mr_blood_trait_ghost_shade_desc",
+		"en": "Evasion +15% of the base",
+		"ch": "闪避+15%（基础值）",
+		"tc": "閃避+15%（基礎值）",
+		"kr": "회피 +15% (기본값)"
+	},
+	{
+		"id": -1300007088,
+		"key": "mr_blood_trait_ghost_siphon",
+		"en": "Soul Siphon",
+		"ch": "摄魂",
+		"tc": "攝魂",
+		"kr": "섭혼"
+	},
+	{
+		"id": -1300007089,
+		"key": "mr_blood_trait_ghost_siphon_desc",
+		"en": "Mana steal +30% of the base",
+		"ch": "吸取灵力+30%（基础值）",
+		"tc": "吸取靈力+30%（基礎值）",
+		"kr": "영력 흡수 +30% (기본값)"
+	},
+	{
+		"id": -1300007090,
+		"key": "mr_blood_trait_ghost_king",
+		"en": "Ghost King",
+		"ch": "鬼王",
+		"tc": "鬼王",
+		"kr": "귀왕"
+	},
+	{
+		"id": -1300007091,
+		"key": "mr_blood_trait_ghost_king_desc",
+		"en": "Super crit chance +20% of the base, Chill and Freeze RES +20%",
+		"ch": "超级暴击几率+20%（基础值），寒冷与冰冻抗性+20%",
+		"tc": "超級暴擊幾率+20%（基礎值），寒冷與冰凍抗性+20%",
+		"kr": "초치명 확률 +20% (기본값), 냉기·빙결 저항 +20%"
 	}
 ]

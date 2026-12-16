@@ -33,13 +33,37 @@ reached (any race). The weaknesses of the race do not grow. The levels 3, 6 and 
 The NPCs get their points every year (realms, awakenings); the player's realms count every month. The dead keep no
 bloodline (taken out of the save every year).
 
+## Traits of the bloodline (血脉天赋)
+
+A level of the bloodline may open a **trait** of the race (`Traits` of `bloodline_configs.json`: `Id`, `Race`, `Level`,
+`TaoistStats` as in `races_configs.json`, `StatusResist` (%), `IntimRate` (% of the rate of intimacy)). A trait is for
+the own race only (never from a foreign blood), for the player and the NPCs, not scaled by the level (the options
+`StatScale`, `ResistScale`, `SocialScale` do scale it). Opened: a tip with its name and what it gives
+(`mr_blood_trait_open`); the bloodline window lists the traits of the race, the open ones in color, the others with the
+level that opens them. Texts: `mr_blood_trait_<Id>` (name), `mr_blood_trait_<Id>_desc`.
+
+Three a race, at the awakenings (levels 3, 6, 9):
+
+| Race | Level 3 | Level 6 | Level 9 |
+|---|---|---|---|
+| Human | Broad Learning: SkillDamage +3 | Harmony of Men: intimacy +10 % | Heart of Myriad Ways: SkillCD 3, every status RES 10 % |
+| Demon Beast | Iron Hide: BlockDmg 0.2 x base | Wild Vigor: RHp 0.3 x base | Body of a Demon King: Stun, Knockback, Weaken RES 20 % |
+| Devil | Bloodthirst: StealHp 0.2 x base | Devil Heart: SCritDamage 0.2 x base | Heavenly Devil: SCritChanceMax 0.3 x base, Seal RES 25 % |
+| Spirit | Spirit Spring: RMp 0.3 x base | Spirit Ward: Manashield 0.15 x base | One with Heaven: SkillCD 3, Blind RES 25 %, Paralyze RES 10 % |
+| Dragon | Dragon Scales: BlockChanceMax 0.2 x base | Dragon Might: SkillDamage +5 | True Dragon: Nullify +1, Burn RES 20 % |
+| Ghost | Shade Body: EvadeChance 0.15 x base | Soul Siphon: StealMp 0.3 x base | Ghost King: SCritChance 0.2 x base, Chill, Freeze RES 20 % |
+
 ## Devouring blood essence (吞噬精血)
 
 The only way to take what another race can do (5.1 of the ideas).
 
 1. **Essences**: a unit of a race killed by the player in a battle that counts (not a spar) leaves essences of its race in
    the player's bag: chance `DropChance` (15 %) + `DropPerGrade` (5 %) x its realm, `1 + realm / DropCountGrades` (4) of
-   them. An essence is an item (sold for 1000 spirit stones, worth 2000; not dropped by the game itself).
+   them. **Monsters and bosses** leave essences too (not the human-like monsters of MonstType NPC): a common or elite
+   monster killed by the player, a boss whoever deals the last blow (the player in the battle); chance `MonsterChance` by
+   MonstType (Common 2 %, Elite 10 %, BOSS 60 %) + `MonsterPerGrade` (1 %) x its realm; one essence, a boss `BossCount` (2) plus
+   realm / `DropCountGrades`. Of the race of the battle's dungeon (`DungeonRaces`: DungeonBase id), else of the boss
+   (`BossRaces`: BattleUnitAttr id), else `MonsterRace` (Demon Beast: the beasts). An essence is an item (sold for 1000 spirit stones, worth 2000; not dropped by the game itself).
 2. **Devouring** (the bloodline window): an essence of another race adds **foreign blood** of that race: `DevourPoints` (40)
    / (1 + its points / `DevourHalf` 300), at most `ForeignCapPerGrade` (70) x the realm of the devourer.
 3. **Tiers** (`ForeignTiers` 100 / 300 / 600 points): tier 1..3 gives 15 / 30 / 50 % (`ForeignShares`) of the

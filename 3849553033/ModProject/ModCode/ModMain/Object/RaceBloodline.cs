@@ -67,6 +67,30 @@ namespace MOD_tzPClH.Object
             return AwakenLevels.Where(x => x > a && x <= b).OrderBy(x => x).ToList();
         }
 
+        // ------------------------------------------------------------------ the traits of the bloodline (血脉天赋)
+
+        /// <summary>The traits of the races, each opened by a level of the bloodline of its race (the own race only, never a
+        /// foreign blood): special stats of Taoist, resistances to the statuses of Dao of Creation, a share of the rate of
+        /// intimacy. Texts: mr_blood_trait_&lt;Id&gt; (name), mr_blood_trait_&lt;Id&gt;_desc (what it gives).</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)] public List<BloodTrait> Traits { get; set; } = new List<BloodTrait>();
+
+        /// <summary>The traits of a race, by level.</summary>
+        public List<BloodTrait> TraitsOf(string race) =>
+            race == null || Traits == null ? new List<BloodTrait>() : Traits.Where(t => t != null && t.Race == race).OrderBy(t => t.Level).ToList();
+
+        /// <summary>The traits of a race open at a level of its bloodline.</summary>
+        public List<BloodTrait> OpenTraits(string race, int level) => TraitsOf(race).Where(t => t.Level <= level).ToList();
+
+        /// <summary>The traits of a race opened from <paramref name="before"/> to <paramref name="after"/> points.</summary>
+        public List<BloodTrait> TraitsOpened(string race, int before, int after)
+        {
+            int a = LevelOf(before), b = LevelOf(after);
+            return TraitsOf(race).Where(t => t.Level > a && t.Level <= b).ToList();
+        }
+
+        /// <summary>The text key of the name of a trait (its description: + "_desc").</summary>
+        public static string TraitKey(string traitId) => "mr_blood_trait_" + traitId;
+
         /// <summary>x the strengths of the own race at a level (1 at level 0).</summary>
         public double OwnScale(int level) => 1d + Math.Max(0, level) * StatPerLevel;
 
@@ -184,6 +208,40 @@ namespace MOD_tzPClH.Object
             return 1 + Math.Max(0, grade) / Math.Max(1, DropCountGrades);
         }
 
+        /// <summary>The monsters killed in a battle that counts leave essences too (not the human-like monsters of MonstType NPC):
+        /// a common or elite one killed by the player, a boss whoever deals the last blow. Of the race of the battle's dungeon
+        /// (DungeonRaces: DungeonBase id -> race), else of the boss (BossRaces: BattleUnitAttr id -> race), else MonsterRace
+        /// (the beasts: Demon Beast).</summary>
+        public string MonsterRace { get; set; } = "demon";
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)] public Dictionary<string, string> DungeonRaces { get; set; } = new Dictionary<string, string>();
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)] public Dictionary<string, string> BossRaces { get; set; } = new Dictionary<string, string>();
+        /// <summary>The chance of a drop by the MonstType of the monster (Common, Elite, BOSS; missing: none) + MonsterPerGrade x
+        /// its realm...</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)] public Dictionary<string, float> MonsterChance { get; set; } = new Dictionary<string, float>();
+        public float MonsterPerGrade { get; set; } = 0.01f;
+        /// <summary>... one essence (a boss: BossCount + realm / DropCountGrades).</summary>
+        public int BossCount { get; set; } = 2;
+
+        /// <summary>The MonstType of a boss.</summary>
+        public const string BOSS = "BOSS";
+
+        /// <summary>The essences a monster leaves (0: none) from a draw in [0, 1); <paramref name="monstType"/>: its MonstType
+        /// (Common, Elite, BOSS).</summary>
+        public int MonsterDropOf(string monstType, int grade, double r)
+        {
+            if (monstType == null || MonsterChance == null || !MonsterChance.TryGetValue(monstType, out var chance) || chance <= 0f) return 0;
+            if (r >= Math.Min(1d, chance + MonsterPerGrade * Math.Max(0, grade))) return 0;
+            return monstType == BOSS ? Math.Max(1, BossCount) + Math.Max(0, grade) / Math.Max(1, DropCountGrades) : 1;
+        }
+
+        /// <summary>The race of the essences of a monster: of its dungeon, else of the boss, else MonsterRace.</summary>
+        public string MonsterRaceOf(int dungeonId, int attrId)
+        {
+            if (DungeonRaces != null && DungeonRaces.TryGetValue(dungeonId.ToString(), out var d) && !string.IsNullOrEmpty(d)) return d;
+            if (BossRaces != null && BossRaces.TryGetValue(attrId.ToString(), out var b) && !string.IsNullOrEmpty(b)) return b;
+            return MonsterRace;
+        }
+
         /// <summary>The text key of the name of the essence of a race.</summary>
         public static string EssenceKey(string race) => "mr_blood_item_" + race;
 
@@ -238,6 +296,19 @@ namespace MOD_tzPClH.Object
             var total = list.Sum(r => influence != null && influence.TryGetValue(r, out var v) ? Math.Max(0d, v) : 0d);
             return list.ToDictionary(r => r, r => total <= 0d ? 0d : (influence.TryGetValue(r, out var v) ? Math.Max(0d, v) : 0d) / total * list.Count);
         }
+    }
+
+    /// <summary>A trait of the bloodline of a race (RaceBloodline.Traits): opened at a level of the bloodline, it gives every
+    /// unit of that race special stats of Taoist (as RaceConfigs.Race.TaoistStats), resistances to the statuses of Dao of
+    /// Creation (%) and a share of its rate of intimacy (%).</summary>
+    public class BloodTrait
+    {
+        public string Id { get; set; }
+        public string Race { get; set; }
+        public int Level { get; set; }
+        public Dictionary<string, RaceConfigs.TaoistStat> TaoistStats { get; set; } = new Dictionary<string, RaceConfigs.TaoistStat>();
+        public Dictionary<string, int> StatusResist { get; set; } = new Dictionary<string, int>();
+        public float IntimRate { get; set; }
     }
 
     /// <summary>The bloodline of one unit (saved by RaceBloodlineEvent).</summary>

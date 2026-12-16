@@ -244,17 +244,20 @@ namespace MOD_tzPClH.Mod
         {
             if (Instance == null || unitId == null || !Instance.Races.TryGetValue(unitId, out var raceId)) return 0d;
             var grade = -1;
-            var v = StatOfRace(Conf.Get(raceId), unitId, stat, RaceBloodlineEvent.OwnScale(unitId), ref grade);
+            var v = StatOf(Conf.Get(raceId)?.TaoistStats, unitId, stat, RaceBloodlineEvent.OwnScale(unitId), ref grade);
             foreach (var f in RaceBloodlineEvent.ForeignShares(unitId))
-                if (f.Key != raceId) v += StatOfRace(Conf.Get(f.Key), unitId, stat, f.Value, ref grade);
+                if (f.Key != raceId) v += StatOf(Conf.Get(f.Key)?.TaoistStats, unitId, stat, f.Value, ref grade);
+            // the traits of its bloodline (RaceBloodlineEvent.TraitsOf)
+            foreach (var t in RaceBloodlineEvent.TraitsOf(unitId))
+                v += StatOf(t.TaoistStats, unitId, stat, 1d, ref grade);
             return v * Math.Max(0f, Options.StatScale) + RaceFortuneEvent.StatOf(raceId, stat);
         }
 
-        /// <summary>The special stat of Taoist a race gives a unit, x <paramref name="scale"/> (charges rounded down again);
-        /// <paramref name="grade"/>: the realm of the unit once read (-1: not yet).</summary>
-        private static double StatOfRace(RaceConfigs.Race race, string unitId, string stat, double scale, ref int grade)
+        /// <summary>A special stat of Taoist from the rules of a race or a trait, x <paramref name="scale"/> (charges rounded
+        /// down again); <paramref name="grade"/>: the realm of the unit once read (-1: not yet).</summary>
+        private static double StatOf(Dictionary<string, RaceConfigs.TaoistStat> stats, string unitId, string stat, double scale, ref int grade)
         {
-            if (scale <= 0d || race?.TaoistStats == null || !race.TaoistStats.TryGetValue(stat, out var s) || s == null) return 0d;
+            if (scale <= 0d || stats == null || !stats.TryGetValue(stat, out var s) || s == null) return 0d;
             if (s.PerRealm != 0d && grade < 0)
                 try { grade = g.world?.unit?.GetUnit(unitId)?.GetGradeLvl() ?? 0; } catch { grade = 0; }
             var v = RaceConfigs.TaoistValue(s, s.Base != 0d ? TaoistBridge.GetStatBase(unitId, stat) : 0d, Math.Max(0, grade)) * scale;
@@ -266,14 +269,16 @@ namespace MOD_tzPClH.Mod
         public static Dictionary<string, int> ResistsOf(string unitId, RaceConfigs.Race race)
         {
             var sum = new Dictionary<string, double>();
-            void Add(RaceConfigs.Race r, double scale)
+            void Add(Dictionary<string, int> resists, double scale)
             {
-                foreach (var s in r?.StatusResist ?? new Dictionary<string, int>())
+                foreach (var s in resists ?? new Dictionary<string, int>())
                     sum[s.Key] = (sum.TryGetValue(s.Key, out var v) ? v : 0d) + s.Value * scale;
             }
-            Add(race, RaceBloodlineEvent.OwnScale(unitId));
+            Add(race?.StatusResist, RaceBloodlineEvent.OwnScale(unitId));
             foreach (var f in RaceBloodlineEvent.ForeignShares(unitId))
-                if (f.Key != race?.Id) Add(Conf.Get(f.Key), f.Value);
+                if (f.Key != race?.Id) Add(Conf.Get(f.Key)?.StatusResist, f.Value);
+            foreach (var t in RaceBloodlineEvent.TraitsOf(unitId))
+                Add(t.StatusResist, 1d);
             return sum.ToDictionary(x => x.Key, x => Math.Max(0, Math.Min(100, (int)Math.Round(x.Value * Math.Max(0f, Options.ResistScale)))));
         }
 
@@ -386,7 +391,7 @@ namespace MOD_tzPClH.Mod
             {
                 var race = GetRace(wunit);
                 if (race == null) return 0;
-                var pct = (double)(intim ? race.IntimRate : race.HateRate) * Math.Max(0f, Options.SocialScale);
+                var pct = (double)(intim ? race.IntimRate + RaceBloodlineEvent.TraitIntim(wunit.GetUnitId()) : race.HateRate) * Math.Max(0f, Options.SocialScale);
                 // the player in a town: the relation of their race to the race of the town master (RaceSocietyEvent.Towns)
                 if (intim && wunit.IsPlayer()) pct += RaceSocietyEvent.TownIntimPct(wunit);
                 // and the achievements of Myriad Races achieved and on (RaceAchievementEvent)

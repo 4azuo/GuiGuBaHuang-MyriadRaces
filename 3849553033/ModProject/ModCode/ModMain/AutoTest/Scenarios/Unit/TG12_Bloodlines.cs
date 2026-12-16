@@ -12,7 +12,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
 {
     /// <summary>
     /// TG-12 (RaceBloodlineEvent, RaceFortuneEvent): how each race grows. The bloodline of the player rises to an awakening
-    /// (its share of the race's strengths), an essence of another race dropped by a kill and devoured (foreign blood,
+    /// (its share of the race's strengths) and a trait of its race, essences of monsters and bosses, an essence of another race dropped by a kill and devoured (foreign blood,
     /// impurity, its tiers), an essence of the own race, the backlash of the impurity and its cleansing, the fortune of the
     /// races and what its tier gives, an inheritance of an elder, the character code (bloodline, fortune, achievements, arts),
     /// the faction of the website, the Bloodline button and window. The state of the player is put back at the end.
@@ -31,7 +31,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
         /// <summary>Builds the scenario and its steps.</summary>
         public Scenario Create()
         {
-            return new Scenario { Id = "TG-12", Feature = "RaceBloodlineEvent", Title = "Bloodlines: awakening, devouring essences, impurity, race fortune, inheritance, code, window" }
+            return new Scenario { Id = "TG-12", Feature = "RaceBloodlineEvent", Title = "Bloodlines: awakening, traits, devouring essences, monster essences, impurity, race fortune, inheritance, code, window" }
                 .Step("state before", c =>
                 {
                     var ev = RaceBloodlineEvent.Instance;
@@ -71,6 +71,45 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     }
                     c.Assert(RaceAchievementEvent.Met("bl_awaken"), "bl_awaken met");
                     c.Assert(!RaceAchievementEvent.Met("bl_six"), "bl_six not yet");
+                })
+                .Step("a trait of the bloodline", c =>
+                {
+                    var traits = Conf.TraitsOf(Mine);
+                    var open = RaceBloodlineEvent.TraitsOf(Me);
+                    c.AssertEqual(traits.Count(t => t.Level <= 3), open.Count, "the traits up to level 3 open");
+                    if (open.Count > 0)
+                        c.Assert(RaceBloodlineEvent.LastEvents.Any(x => x.Contains(GameTool.LS(RaceBloodline.TraitKey(open[0].Id)))), "the trait opened told");
+                    // the special stat of a trait: on top of the race's
+                    var trait = traits.FirstOrDefault(t => t.TaoistStats != null && t.TaoistStats.Count > 0);
+                    if (trait == null) { c.Info($"no trait of {Mine} with a special stat"); return; }
+                    var stat = trait.TaoistStats.Keys.First();
+                    var s = RaceBloodlineEvent.Of(Me);
+                    var points = s.Points;
+                    s.Points = trait.Level <= 1 ? 0 : Conf.LevelPoints[trait.Level - 1];
+                    RaceEvent.Reapply(Player);
+                    var without = RaceEvent.TaoistStatOf(Me, stat);
+                    s.Points = Conf.LevelPoints[trait.Level];
+                    RaceEvent.Reapply(Player);
+                    var with = RaceEvent.TaoistStatOf(Me, stat);
+                    // a stat from the base of the unit may stay 0 (no base yet): only a flat one must grow
+                    if (trait.TaoistStats[stat].Flat > 0d) c.Assert(with > without, $"{trait.Id}: {stat} {without:0.##} -> {with:0.##}");
+                    else c.Assert(with >= without, $"{trait.Id}: {stat} {without:0.##} -> {with:0.##}");
+                    c.Info(RaceBloodlineEvent.WindowText(Player).Split('\n')[1]);
+                    s.Points = points;
+                    RaceEvent.Reapply(Player);
+                })
+                .Step("essences of monsters and bosses", c =>
+                {
+                    var race = Conf.MonsterRaceOf(0, 0);
+                    if (!c.Assert(race != null && Conf.EssenceItems.ContainsKey(race), $"the race of the monsters: {race}")) return;
+                    var item = Conf.EssenceItems[race];
+                    var had = Player.GetUnitPropCount(item);
+                    c.AssertEqual(0, RaceBloodlineEvent.MonsterDrop(Player, "Common", 3, 0, 0, 0.999), "a draw above the chance: nothing");
+                    c.AssertEqual(0, RaceBloodlineEvent.MonsterDrop(Player, "NPC", 3, 0, 0, 0d), "a human-like monster: nothing");
+                    c.AssertEqual(1, RaceBloodlineEvent.MonsterDrop(Player, "Elite", 3, 0, 0, 0d), "an elite monster: one");
+                    var n = RaceBloodlineEvent.MonsterDrop(Player, RaceBloodline.BOSS, 8, 0, 0, 0d);
+                    c.AssertEqual(Conf.BossCount + 8 / Conf.DropCountGrades, n, "a boss of realm 8: more");
+                    c.AssertEqual(had + 1 + n, Player.GetUnitPropCount(item), "in the bag");
                 })
                 .Step("an essence dropped and devoured", c =>
                 {

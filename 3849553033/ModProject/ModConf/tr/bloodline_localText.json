@@ -238,5 +238,210 @@
 		"id": "-1300007050",
 		"key": "mr_blood_w_own_race",
 		"en|ch|tc|kr": "Kendi ırkın"
+	},
+	{
+		"id": "-1300007051",
+		"key": "mr_blood_trait_open",
+		"en|ch|tc|kr": "Kan soyu yeteneği açıldı: {0} ({1})."
+	},
+	{
+		"id": "-1300007052",
+		"key": "mr_blood_w_trait",
+		"en|ch|tc|kr": "Sv. {0} · {1}: {2}"
+	},
+	{
+		"id": "-1300007053",
+		"key": "mr_blood_w_trait_locked",
+		"en|ch|tc|kr": "Sv. {0} (kilitli) · {1}: {2}"
+	},
+	{
+		"id": "-1300007054",
+		"key": "mr_blood_w_traits",
+		"en|ch|tc|kr": "Kan soyu yetenekleri: {0}."
+	},
+	{
+		"id": "-1300007055",
+		"key": "mr_blood_w_no_trait",
+		"en|ch|tc|kr": "Henüz açık kan soyu yeteneği yok."
+	},
+	{
+		"id": "-1300007056",
+		"key": "mr_blood_trait_human_learn",
+		"en|ch|tc|kr": "Geniş Bilgi"
+	},
+	{
+		"id": "-1300007057",
+		"key": "mr_blood_trait_human_learn_desc",
+		"en|ch|tc|kr": "Beceri hasarı +%3"
+	},
+	{
+		"id": "-1300007058",
+		"key": "mr_blood_trait_human_concord",
+		"en|ch|tc|kr": "İnsanların Uyumu"
+	},
+	{
+		"id": "-1300007059",
+		"key": "mr_blood_trait_human_concord_desc",
+		"en|ch|tc|kr": "Yakınlık %10 daha hızlı artar"
+	},
+	{
+		"id": "-1300007060",
+		"key": "mr_blood_trait_human_heart",
+		"en|ch|tc|kr": "Bin Yolun Kalbi"
+	},
+	{
+		"id": "-1300007061",
+		"key": "mr_blood_trait_human_heart_desc",
+		"en|ch|tc|kr": "Bekleme süreleri -%3, tüm durumlara direnç +%10"
+	},
+	{
+		"id": "-1300007062",
+		"key": "mr_blood_trait_demon_hide",
+		"en|ch|tc|kr": "Demir Post"
+	},
+	{
+		"id": "-1300007063",
+		"key": "mr_blood_trait_demon_hide_desc",
+		"en|ch|tc|kr": "Blok hasarı tabanın +%20'si"
+	},
+	{
+		"id": "-1300007064",
+		"key": "mr_blood_trait_demon_vigor",
+		"en|ch|tc|kr": "Vahşi Dirilik"
+	},
+	{
+		"id": "-1300007065",
+		"key": "mr_blood_trait_demon_vigor_desc",
+		"en|ch|tc|kr": "Can yenilenmesi tabanın +%30'u"
+	},
+	{
+		"id": "-1300007066",
+		"key": "mr_blood_trait_demon_king",
+		"en|ch|tc|kr": "İblis Kralın Bedeni"
+	},
+	{
+		"id": "-1300007067",
+		"key": "mr_blood_trait_demon_king_desc",
+		"en|ch|tc|kr": "Sersemletme, geri itme ve zayıflatmaya direnç +%20"
+	},
+	{
+		"id": "-1300007068",
+		"key": "mr_blood_trait_devil_thirst",
+		"en|ch|tc|kr": "Kan Susamışlığı"
+	},
+	{
+		"id": "-1300007069",
+		"key": "mr_blood_trait_devil_thirst_desc",
+		"en|ch|tc|kr": "Can çalma tabanın +%20'si"
+	},
+	{
+		"id": "-1300007070",
+		"key": "mr_blood_trait_devil_heart",
+		"en|ch|tc|kr": "Şeytan Kalbi"
+	},
+	{
+		"id": "-1300007071",
+		"key": "mr_blood_trait_devil_heart_desc",
+		"en|ch|tc|kr": "Süper kritik hasar tabanın +%20'si"
+	},
+	{
+		"id": "-1300007072",
+		"key": "mr_blood_trait_devil_sky",
+		"en|ch|tc|kr": "Göksel Şeytan"
+	},
+	{
+		"id": "-1300007073",
+		"key": "mr_blood_trait_devil_sky_desc",
+		"en|ch|tc|kr": "Süper kritik şans sınırı tabanın +%30'u, mühre direnç +%25"
+	},
+	{
+		"id": "-1300007074",
+		"key": "mr_blood_trait_spirit_spring",
+		"en|ch|tc|kr": "Ruh Pınarı"
+	},
+	{
+		"id": "-1300007075",
+		"key": "mr_blood_trait_spirit_spring_desc",
+		"en|ch|tc|kr": "Mana yenilenmesi tabanın +%30'u"
+	},
+	{
+		"id": "-1300007076",
+		"key": "mr_blood_trait_spirit_ward",
+		"en|ch|tc|kr": "Ruh Kalkanı"
+	},
+	{
+		"id": "-1300007077",
+		"key": "mr_blood_trait_spirit_ward_desc",
+		"en|ch|tc|kr": "Mana kalkanı tabanın +%15'i"
+	},
+	{
+		"id": "-1300007078",
+		"key": "mr_blood_trait_spirit_one",
+		"en|ch|tc|kr": "Gökle Bir"
+	},
+	{
+		"id": "-1300007079",
+		"key": "mr_blood_trait_spirit_one_desc",
+		"en|ch|tc|kr": "Bekleme süreleri -%3, körlüğe direnç +%25, felce +%10"
+	},
+	{
+		"id": "-1300007080",
+		"key": "mr_blood_trait_dragon_scale",
+		"en|ch|tc|kr": "Ejder Pulları"
+	},
+	{
+		"id": "-1300007081",
+		"key": "mr_blood_trait_dragon_scale_desc",
+		"en|ch|tc|kr": "Blok şansı sınırı tabanın +%20'si"
+	},
+	{
+		"id": "-1300007082",
+		"key": "mr_blood_trait_dragon_might",
+		"en|ch|tc|kr": "Ejder Kudreti"
+	},
+	{
+		"id": "-1300007083",
+		"key": "mr_blood_trait_dragon_might_desc",
+		"en|ch|tc|kr": "Beceri hasarı +%5"
+	},
+	{
+		"id": "-1300007084",
+		"key": "mr_blood_trait_dragon_true",
+		"en|ch|tc|kr": "Gerçek Ejder"
+	},
+	{
+		"id": "-1300007085",
+		"key": "mr_blood_trait_dragon_true_desc",
+		"en|ch|tc|kr": "Savaşta bir vuruş daha etkisiz, yanmaya direnç +%20"
+	},
+	{
+		"id": "-1300007086",
+		"key": "mr_blood_trait_ghost_shade",
+		"en|ch|tc|kr": "Gölge Beden"
+	},
+	{
+		"id": "-1300007087",
+		"key": "mr_blood_trait_ghost_shade_desc",
+		"en|ch|tc|kr": "Kaçınma tabanın +%15'i"
+	},
+	{
+		"id": "-1300007088",
+		"key": "mr_blood_trait_ghost_siphon",
+		"en|ch|tc|kr": "Ruh Emici"
+	},
+	{
+		"id": "-1300007089",
+		"key": "mr_blood_trait_ghost_siphon_desc",
+		"en|ch|tc|kr": "Mana çalma tabanın +%30'u"
+	},
+	{
+		"id": "-1300007090",
+		"key": "mr_blood_trait_ghost_king",
+		"en|ch|tc|kr": "Hayalet Kral"
+	},
+	{
+		"id": "-1300007091",
+		"key": "mr_blood_trait_ghost_king_desc",
+		"en|ch|tc|kr": "Süper kritik şans tabanın +%20'si, soğuk ve donmaya direnç +%20"
 	}
 ]

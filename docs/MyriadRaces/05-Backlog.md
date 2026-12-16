@@ -50,8 +50,11 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   (levels, awakenings, ancestral returns), the essences and devouring them (foreign blood, impurity, backlash, cleansing),
   the inheritance of an elder, the fortune of the races, the Bloodline window, 8 achievements. To check in play: how fast
   the levels come (realms, awakenings), how often essences drop and the NPCs devour, the backlash, the fortune of each race
-  in a real world, the place of the Bloodline button next to Taoist's buttons. Not made: mutation and mixed blood, traits
-  opened by a level, essences from the bosses and monsters, the essences in the town shops.
+  in a real world, the place of the Bloodline button next to Taoist's buttons. Done (2026-12-16): the traits of the
+  bloodline (three a race at the levels 3, 6, 9) and the essences of the monsters and bosses. To check in play: the
+  traits next to the other sources of Taoist, how often the monsters and bosses drop, which dungeons and bosses are of
+  another race than the beasts (`DungeonRaces`, `BossRaces` of `bloodline_configs.json`: empty yet). Not made: mutation
+  and mixed blood, the essences in the town shops.
 
 ## Later (ideas only)
 - NPC growth turns (postponed 2026-12-11: the monthly NPC work of Myriad Races is still small): follow the S&M

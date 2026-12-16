@@ -13,7 +13,7 @@ namespace MOD_tzPClH.Mod
     /// The bloodline window of the player (a UICustom1 drawn with UIPanelHelper), opened by the Bloodline button of the
     /// character window (its bottom right, left of the Website button):
     /// - left: the level of the bloodline (a pip a level, the awakenings framed), the points to the next level, the strengths
-    ///   of the race it gives; the impurity (a bar, its backlash, the Cleanse button); the fortune of the race, the faction;
+    ///   of the race it gives, the traits of the race (open or the level that opens them); the impurity (a bar, its backlash, the Cleanse button); the fortune of the race, the faction;
     /// - right: the foreign blood (a bar a race: its tier and share of the strengths); the blood essences in the bag (a card
     ///   each: the game's icon of the item, its count, a Devour button).
     /// Every action draws the window again.
@@ -50,6 +50,9 @@ namespace MOD_tzPClH.Mod
                 LocalTextHelper.LSF("mr_blood_w_level", RaceEvent.RaceName(race), level, s.Points, next < 0 ? "-" : next.ToString(),
                     ((Conf.OwnScale(level) - 1d) * 100d).ToString("0")),
             };
+            var traits = Conf.OpenTraits(race, level);
+            lines.Add(traits.Count == 0 ? GameTool.LS("mr_blood_w_no_trait")
+                : LocalTextHelper.LSF("mr_blood_w_traits", string.Join(", ", traits.Select(t => GameTool.LS(RaceBloodline.TraitKey(t.Id))))));
             var foreign = s.Foreign.Where(x => x.Value > 0f).ToList();
             lines.Add(foreign.Count == 0 ? GameTool.LS("mr_blood_w_no_foreign")
                 : LocalTextHelper.LSF("mr_blood_w_foreign", string.Join(", ", foreign.Select(f =>
@@ -147,11 +150,23 @@ namespace MOD_tzPClH.Mod
             y -= 30f;
             UIPanelHelper.Text(ui, left + 4f, y - 10f, LocalTextHelper.LSF("mr_blood_w_own", ((Conf.OwnScale(level) - 1d) * 100d).ToString("0")), c.Text, 14);
             y -= 24f;
-            var awakenNext = Conf.AwakenLevels.Where(a => a > level).DefaultIfEmpty(0).Min();
-            if (awakenNext > 0)
+            // the traits of the race: open ones in color, the others with the level that opens them
+            var traits = Conf.TraitsOf(race);
+            if (traits.Count == 0)
             {
-                UIPanelHelper.Text(ui, left + 4f, y - 10f, LocalTextHelper.LSF("mr_blood_w_next_awaken", awakenNext), c.Note, 13);
-                y -= 24f;
+                var awakenNext = Conf.AwakenLevels.Where(a => a > level).DefaultIfEmpty(0).Min();
+                if (awakenNext > 0)
+                {
+                    UIPanelHelper.Text(ui, left + 4f, y - 10f, LocalTextHelper.LSF("mr_blood_w_next_awaken", awakenNext), c.Note, 13);
+                    y -= 24f;
+                }
+            }
+            foreach (var t in traits)
+            {
+                var open = t.Level <= level;
+                var key = RaceBloodline.TraitKey(t.Id);
+                y = Para(left + 4f, y, lw - 8f, 34f, LocalTextHelper.LSF(open ? "mr_blood_w_trait" : "mr_blood_w_trait_locked", t.Level, GameTool.LS(key), GameTool.LS(key + "_desc")),
+                    open ? c.Highlight : c.Grey, 12, open ? FontStyle.Bold : FontStyle.Normal);
             }
             y -= 10f;
 

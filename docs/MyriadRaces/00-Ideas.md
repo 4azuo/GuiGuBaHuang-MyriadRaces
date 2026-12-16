@@ -79,9 +79,9 @@ chance for the NPCs, lifespan of the realms, social rates, relations), destinies
 ## 5. How each race grows
 
 **Done (2026-12-14):** the bloodline, the race fortune, the inheritance and devouring blood essence
-([10-Bloodlines.md](10-Bloodlines.md), `RaceBloodlineEvent`, `RaceFortuneEvent`, TG-12). Not made: mutation and mixed
-blood of two parents (a child takes the race of a parent), traits or arts opened by a level (a level adds a share of the
-race's strengths), manuals sold in the race's cities (the inheritance gives a copy of an elder's forged art).
+([10-Bloodlines.md](10-Bloodlines.md), `RaceBloodlineEvent`, `RaceFortuneEvent`, TG-12); the traits of the bloodline (three a race, opened at the levels 3, 6, 9) and the essences of the monsters and
+bosses (2026-12-16). Not made: mutation and mixed blood of two parents (a child takes the race of a parent), arts opened
+by a level, manuals sold in the race's cities (the inheritance gives a copy of an elder's forged art).
 
 - **Bloodline (血脉)**: a bloodline level that rises; each level opens traits or arts. Possible ancestral return, mutation, mixed blood of two races.
 - **Race fortune (族运)**: points shared by the whole race in a world (the player and the NPCs of the race). A stronger race helps all its members. Later it may be synced to the server (section 6).
@@ -93,13 +93,13 @@ race's strengths), manuals sold in the race's cities (the inheritance gives a co
 ### 5.1 Devouring blood essence (吞噬精血) - done 2026-12-14 ([10-Bloodlines.md](10-Bloodlines.md))
 
 Made as below except: no destiny "<Race> blood" (the tiers give a share of the strengths of the race instead of an
-extended feature of their own), no essence from the bosses and monsters, the NPCs do not dislike the devourer one by one
+extended feature of their own), the NPCs do not dislike the devourer one by one
 (the relation of the two races falls).
 
 The only way to change what a race can do. Ideas:
 
 1. **Blood essence item** (one per race): dropped when the player kills a unit of **another** race (chance by the realm of
-   the victim); later from race bosses and from monsters (beasts: Demon Beast essence...). Tradable, a price by realm.
+   the victim); from the monsters and bosses too (done 2026-12-16: Demon Beast essence, or the race of the dungeon / boss). Tradable, a price by realm.
 2. **Devouring** an essence adds points of that race to the devourer; the points give a share of the **strengths** of
    that race (not its weaknesses), with diminishing returns and a cap by the realm of the devourer.
 3. **Foreign blood tiers**: enough points of one race open a destiny "<Race> blood" (3 tiers) with an **extended feature**
