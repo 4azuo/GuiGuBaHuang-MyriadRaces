@@ -694,8 +694,9 @@ namespace MOD_tzPClH.Mod
         }
 
         /// <summary>Place of the Website button: on the bottom edge of the scroll of the character window, at its right (UI
-        /// units from the close button: under Taoist's stats, clear of its buttons on the top edge).</summary>
-        public const float WEBSITE_BUTTON_DX = -150f, WEBSITE_BUTTON_DY = -745f;
+        /// units from the close button: under Taoist's stats, clear of its buttons on the top edge). Same size and spacing
+        /// as Taoist's buttons on the top edge (170 x 32, 185 apart): under its Damage Calc button.</summary>
+        public const float WEBSITE_BUTTON_DX = -190f, WEBSITE_BUTTON_DY = -760f, BUTTON_W = 170f, BUTTON_H = 32f, BUTTON_STEP = 185f;
 
         /// <summary>The "Website" button of the player's character window.</summary>
         public override void OnOpenUIEnd(OpenUIEnd e)
@@ -706,7 +707,7 @@ namespace MOD_tzPClH.Mod
             if (cover.UI?.unit == null || !cover.UI.unit.IsPlayer()) return;
             // on the bottom edge of the scroll, at its right (the top edge holds Taoist's buttons)
             var close = cover.UI.btnClose;
-            cover.AddButton(0, 0, OpenWindow, GameTool.LS("mr_web_btn")).Size(140, 32)
+            cover.AddButton(0, 0, OpenWindow, GameTool.LS("mr_web_btn")).Size(BUTTON_W, BUTTON_H)
                 .SetParentTransform(close.transform.parent).Pos(close, WEBSITE_BUTTON_DX, WEBSITE_BUTTON_DY);
         }
     }

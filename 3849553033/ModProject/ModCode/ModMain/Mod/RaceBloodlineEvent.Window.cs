@@ -21,8 +21,8 @@ namespace MOD_tzPClH.Mod
     public partial class RaceBloodlineEvent
     {
         /// <summary>Place of the Bloodline button: left of the Website button, on the bottom edge of the scroll of the
-        /// character window (UI units from its close button).</summary>
-        public const float BLOOD_BUTTON_DX = WebsiteEvent.WEBSITE_BUTTON_DX - 150f;
+        /// character window (UI units from its close button): under Taoist's Rebirth button.</summary>
+        public const float BLOOD_BUTTON_DX = WebsiteEvent.WEBSITE_BUTTON_DX - WebsiteEvent.BUTTON_STEP;
 
         /// <summary>The "Bloodline" button of the player's character window.</summary>
         public override void OnOpenUIEnd(OpenUIEnd e)
@@ -32,7 +32,7 @@ namespace MOD_tzPClH.Mod
             var cover = new UICover<UIPlayerInfo>(e.ui);
             if (cover.UI?.unit == null || !cover.UI.unit.IsPlayer() || RaceEvent.GetRaceId(cover.UI.unit) == null) return;
             var close = cover.UI.btnClose;
-            cover.AddButton(0, 0, () => { g.ui.CloseUI(UIType.PlayerInfo); OpenWindow(); }, GameTool.LS("mr_blood_btn")).Size(140, 32)
+            cover.AddButton(0, 0, () => { g.ui.CloseUI(UIType.PlayerInfo); OpenWindow(); }, GameTool.LS("mr_blood_btn")).Size(WebsiteEvent.BUTTON_W, WebsiteEvent.BUTTON_H)
                 .SetParentTransform(close.transform.parent).Pos(close, BLOOD_BUTTON_DX, WebsiteEvent.WEBSITE_BUTTON_DY);
         }
 

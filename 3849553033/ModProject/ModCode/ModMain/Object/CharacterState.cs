@@ -51,6 +51,8 @@ namespace MOD_tzPClH.Object
             public RebirthInfo Rebirth { get; set; }
             public FamilyInfo Family { get; set; }
             public AssetsInfo Assets { get; set; }
+            /// <summary>The S&amp;M configs of the save (the player, TaoistApi 7; null before it).</summary>
+            public SMInfo SM { get; set; }
 
             /// <summary>A path or a craft: its key, name, the name of its level, the level (merit: -3..6), its max, the exp
             /// and the exp of the next level (null: none, or the last).</summary>
@@ -60,6 +62,9 @@ namespace MOD_tzPClH.Object
             public class RebirthInfo { public int Count { get; set; } public int Level { get; set; } }
             public class FamilyInfo { public string Spouse { get; set; } public int Children { get; set; } public int Grown { get; set; } public string Clan { get; set; } public int ClanMembers { get; set; } }
             public class AssetsInfo { public int Houses { get; set; } public long Debt { get; set; } public int Team { get; set; } public bool TownMaster { get; set; } }
+            /// <summary>The S&amp;M configs: the preset (-1 Default, 0..10 Level n, -2 Custom), its name in the player's language,
+            /// the score P of the save, its tier 0..5 and title.</summary>
+            public class SMInfo { public int Preset { get; set; } public string Name { get; set; } public int Score { get; set; } public int Tier { get; set; } public string Title { get; set; } }
 
             /// <summary>The profile of a JSON of TaoistApi 6 (null: none, or not readable).</summary>
             public static TaoistProfile Parse(string json)
@@ -78,6 +83,7 @@ namespace MOD_tzPClH.Object
                 Stats = (Stats ?? new List<TaoistStat>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_TAOIST).ToList();
                 foreach (var x in Stats) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); x.Unit = Cut(x.Unit, MAX_KEY); }
                 if (Family != null) { Family.Spouse = Cut(Family.Spouse, MAX_NAME); Family.Clan = Cut(Family.Clan, MAX_NAME); }
+                if (SM != null) { SM.Name = Cut(SM.Name, MAX_NAME); SM.Title = Cut(SM.Title, MAX_NAME); }
                 return this;
             }
         }
