@@ -1,0 +1,8 @@
+node_modules/
+out/
+public/steam/
+public/clips/
+public/fonts/
+public/web/
+public/ink/
+src/assets.generated.json
