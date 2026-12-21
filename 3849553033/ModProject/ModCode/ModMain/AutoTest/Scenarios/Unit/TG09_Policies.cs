@@ -4,6 +4,8 @@ using MOD_tzPClH.Mod;
 using MOD_tzPClH.Object;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using ModLib.Helper;
 
 namespace MOD_tzPClH.AutoTest.Scenarios.Unit
 {
@@ -11,7 +13,9 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
     /// TG-09 (PolicyHelper, WorldPolicies): the policies of the world voted on the website (docs/MyriadRaces/06-Policies.md)
     /// applied at a world load, without the website: a set of policies put by PolicyHelper.SetForTests changes the share
     /// of a race among the new NPCs, the starting relations (every pair, one pair), the numbers of the sects (a float, an
-    /// int, a share held in 0..1); an unknown key or op changes nothing. The policies kept by the game are put back at the end.
+    /// int, a share held in 0..1); an unknown key or op changes nothing. The mode off applies none. The offline mode: the
+    /// catalogue of the mod at the options of the world, a vote of its NPCs (PolicyEvent.Hold), the configs read again in
+    /// the month (PolicyEvent.ApplyIfChanged). The policies kept by the game and the world's own are put back at the end.
     /// </summary>
     public class TG09_Policies : IScenarioDefinition
     {
@@ -54,6 +58,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
             return new Scenario { Id = "TG-09", Feature = "PolicyHelper", Title = "Policies of the world applied at a world load (a test copy, no website)" }
                 .Step("no policy: the configs as they are", c =>
                 {
+                    PolicyHelper.ModeForTests = PolicyHelper.MODE_ONLINE;
                     PolicyHelper.SetForTests(new WorldPolicies());
                     var races = RaceEvent.LoadConf(ModId);
                     var society = RaceSocietyEvent.LoadConf(ModId);
@@ -91,24 +96,61 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(Near(before.Get("dragon").NpcChance * 2f, RaceEvent.Conf.Get("dragon").NpcChance), "RaceEvent.Prepare (the world load): the dragons of the policies");
                     c.Assert(Near(before.PriorOf("demon", "human") * 0.5f + 5f, RaceEvent.Conf.PriorOf("demon", "human")), "RaceEvent.Prepare: the starting relations of the policies");
                 })
-                .Step("the player's option off", c =>
+                .Step("the mode off", c =>
                 {
-                    var opt = ModMain.ModObj?.ModSettings?.Website;
-                    if (opt == null || !(c.Bag.TryGetValue("races", out var b) && b is RaceConfigs before) || before.Get("dragon") == null
-                        || !(c.Bag.TryGetValue("society", out var s) && s is RaceSociety societyBefore)) { c.Info("no settings"); return; }
-                    var was = opt.UsePolicies;
+                    if (!(c.Bag.TryGetValue("races", out var b) && b is RaceConfigs before) || before.Get("dragon") == null
+                        || !(c.Bag.TryGetValue("society", out var s) && s is RaceSociety societyBefore)) { c.Info("no configs"); return; }
                     PolicyHelper.SetForTests(TestPolicies());
-                    opt.UsePolicies = false;
+                    PolicyHelper.ModeForTests = PolicyHelper.MODE_OFF;
                     try
                     {
-                        c.Assert(Near(before.Get("dragon").NpcChance, RaceEvent.LoadConf(ModId).Get("dragon").NpcChance), "UsePolicies off: the share of the dragons of the configs");
-                        c.Assert(Near(societyBefore.TensionGain, RaceSocietyEvent.LoadConf(ModId).TensionGain), "UsePolicies off: the numbers of the sects of the configs");
+                        c.Assert(Near(before.Get("dragon").NpcChance, RaceEvent.LoadConf(ModId).Get("dragon").NpcChance), "off: the share of the dragons of the configs");
+                        c.Assert(Near(societyBefore.TensionGain, RaceSocietyEvent.LoadConf(ModId).TensionGain), "off: the numbers of the sects of the configs");
                     }
-                    finally { opt.UsePolicies = was; }
+                    finally { PolicyHelper.ModeForTests = PolicyHelper.MODE_ONLINE; }
+                })
+                .Step("offline: the catalogue at the options of the world", c =>
+                {
+                    var me = PolicyEvent.Instance;
+                    if (me == null || !(c.Bag.TryGetValue("races", out var b) && b is RaceConfigs before) || before.Get("dragon") == null) { c.Info("no PolicyEvent"); return; }
+                    var cat = PolicyHelper.Catalogue(ModId);
+                    c.Assert(cat.Policies.Count > 0 && cat.Get("births-dragon")?.Get("many") != null, $"policies_configs.json read ({cat.Policies.Count} policies, {cat.Version})");
+                    c.Bag["active"] = new Dictionary<string, string>(me.Active);
+                    c.Bag["votes"] = me.Votes.Count;
+                    c.Bag["next"] = me.NextVoteYear;
+                    PolicyHelper.ModeForTests = PolicyHelper.MODE_OFFLINE;
+                    me.Active.Clear();
+                    me.Active["births-dragon"] = "many";
+                    c.Assert(me.ApplyIfChanged(), "the policies in force changed: the configs read again");
+                    c.Assert(Near(before.Get("dragon").NpcChance * 2f, RaceEvent.Conf.Get("dragon").NpcChance), $"births-dragon=many: the dragons x2 in RaceEvent.Conf ({RaceEvent.Conf.Get("dragon").NpcChance})");
+                    c.Assert(!me.ApplyIfChanged(), "nothing changed since: not read again");
+                    c.Info(PolicyEvent.WindowText(ModId));
+                })
+                .Step("offline: a vote of the NPCs", c =>
+                {
+                    var me = PolicyEvent.Instance;
+                    if (me == null || !c.Bag.ContainsKey("active")) return;
+                    var year = GameHelper.GetGameYear();
+                    var vote = me.Hold(year);
+                    c.Assert(vote.Ballots.Count == PolicyHelper.Catalogue(ModId).Council.Proposals, $"{vote.Ballots.Count} policies put to the vote");
+                    c.Assert(vote.Voters > 0 && vote.Ballots.Sum(x => x.Total) == vote.Voters, $"{vote.Voters} NPCs voted, one vote each");
+                    c.Assert(vote.Ballots.Count(x => x.Changed) <= PolicyHelper.Catalogue(ModId).Council.MaxChanges, "at most MaxChanges policies changed");
+                    c.Assert(vote.Ballots.All(x => me.Active.TryGetValue(x.Id, out var o) && o == x.After), "the winners are active in the world");
+                    c.AssertEqual(year + PolicyHelper.Catalogue(ModId).Council.YearsBetween, me.NextVoteYear, "the next vote set");
+                    me.ApplyIfChanged();
+                    c.Info(PolicyEvent.WindowText(ModId));
                 })
                 .Step("restore", c =>
                 {
+                    var me = PolicyEvent.Instance;
+                    if (me != null && c.Bag.TryGetValue("active", out var a) && a is Dictionary<string, string> active)
+                    {
+                        me.Active = active;
+                        if (c.Bag.TryGetValue("votes", out var v) && v is int votes && me.Votes.Count > votes) me.Votes.RemoveRange(votes, me.Votes.Count - votes);
+                        if (c.Bag.TryGetValue("next", out var n) && n is int next) me.NextVoteYear = next;
+                    }
                     PolicyHelper.ResetForTests();
+                    me?.ApplyIfChanged();
                     RaceEvent.Instance.Prepare();
                     var kept = PolicyHelper.Current(ModId);
                     c.Assert(!PolicyHelper.Offline, $"back to the policies kept by the game ({(kept.Version.Length == 0 ? "none" : kept.Version)})");

@@ -1,4 +1,4 @@
-# Bloodlines, essences, inheritance, race fortune
+# Bloodlines, essences, inheritance, race fortune, cohesion, elders
 
 How each race grows (section 5 of [00-Ideas.md](00-Ideas.md); made 2026-12-14). Everything is in the game, for the
 player and the NPCs; the numbers are in `ModConf/bloodline_configs.json` (`Object/RaceBloodline.cs`, no game types: the
@@ -6,11 +6,13 @@ unit tests `RaceBloodlineTests` read it).
 
 - Code: `Mod/RaceBloodlineEvent.cs` (`MR_RaceBloodlineEvent`: the bloodline of every unit, the essences, the devouring,
   the impurity, the inheritance, the bloodline window), `Mod/RaceFortuneEvent.cs` (`MR_RaceFortuneEvent`: the fortune of
-  the races). What they give goes through the race: `RaceEvent.RaceStatOf` (special stats of Taoist), `RaceEvent.ResistsOf`
+  the races; `RaceFortuneEvent.Cohesion.cs`: the cohesion and the council of elders; `RaceFortuneEvent.Affairs.cs`: the Race
+  affairs window). The cohesion: `Object/RaceCohesion.cs` (`Cohesion` of `bloodline_configs.json`). What they give goes through the race: `RaceEvent.RaceStatOf` (special stats of Taoist), `RaceEvent.ResistsOf`
   (resistances to the statuses of Dao of Creation), `RaceEvent.ApplyRace` (lifespan), `RaceEvent.SocialBonus` (intimacy).
 - Items: `blood_itemProps.json` (the blood essence of each race, ids `384955301`..`384955306`).
-- Texts: `bloodline_localText.json` (`mr_blood_*`, ids `-1300007000`..`-1300007999`) and its 8 locales.
-- Tests: unit tests `RaceBloodlineTests`, autotest TG-12.
+- Texts: `bloodline_localText.json` (`mr_blood_*`, ids `-1300007000`..`-1300007999`), `cohesion_localText.json`
+  (`mr_coh_*`, ids `-1300009000`..`-1300009999`) and their locales.
+- Tests: unit tests `RaceBloodlineTests`, `RaceCohesionTests`; autotests TG-12, TG-13.
 
 ## Bloodline (血脉)
 
@@ -96,6 +98,63 @@ average race settles at 1000 (tier 3); a new world starts settled. Tiers 1..5 (`
 give **every member** of the race `FortuneStats` a tier (SCritChance 0.2, EvadeChance 0.2) and `FortuneIntim` (1 %) of the
 rate of intimacy a tier. Tier 5 of the player's race: `fortune_top`. The fortune is sent with the character code (the
 seasons of the factions are counted from it on the website).
+
+The tier counts the fortune **x the factor of the cohesion** of the race (below): `1 + cohesion / 100 x FortuneScale`
+(0.3), from x0.7 in a civil war to x1.3 when united (`RaceFortuneEvent.EffectiveFortuneOf`, `TierOf`).
+
+## Cohesion (内聚)
+
+The race against itself (the diagonal of the relations: Human x Human...), from -100 (civil war) to 100 (united); made
+2026-12-21. Kept per world (`RaceFortuneEvent.Cohesion`), never pulled towards the other worlds. Its labels: below -50
+civil war, below 0 divided, below 50 stable, else united (`Labels`).
+
+- **Drops:**
+  - a kinslaying, once per death (`RaceFortuneEvent.Kinslaying`): `Kill` (-4) when an NPC kills a member of its race,
+    `PlayerKill` (-8) when the player does (a tip).
+    - Seen in the battles (`OnBattleUnitDie`), in the duels of the player (`RaceSocietyEvent.Killed`), in the systems
+      of Taoist (TaoistApi 8 `killed`: clan brawls and wars, clan elders, hunts of traitors and of the wanted) and in the
+      world outside a battle of the player (`Mod/RaceCohesionPatches.cs`, Harmony: `UnitActionRoleDie.OnCreate`, a death
+      in the world and the unit blamed for it, `blamUnit` else `toUnit`; `UnitActionRoleKill.NPCToNPCAction`, an NPC
+      killing another; cause `mr_coh_c_world`). ModLib has no event for the deaths in the world.
+    - The NPC killer becomes a **kinslayer**, remembered `KinslayerYears` (10) while alive. A kinslayer killed is no
+      kinslaying.
+  - the endings of the storylines of Taoist that pit the race against itself (TaoistApi 8 `change`, its cause keys
+    `race_cause_*`): a clan brawl -3 (-5 with a death), a clan war -8, an elder turning traitor -3.
+- **Recovers:**
+  - every year it drifts `Drift` (15 %) of the way to its baseline: `Base` (20) `+ KinWeight` (0.5) `x` how much more the
+    members of the race like each other than the units of the world do (`RaceEvent.Kin`, counted with the relations);
+  - `ClashWon` (+0.5) a clash won by its NPCs against another race;
+  - the actions of an elder (below).
+- **Effects:**
+  - the tier of the fortune (above), so what every member gets from it;
+  - below 0 the race is born less: its chance among the new cultivators x `1 + cohesion / 100 x BirthScale` (0.5), x0.5 in
+    a full civil war (`RaceEvent.Ensure`, `RaceConfigs.Pick`).
+- **Log:** what moved it (year, month, cause, who, delta), `LogSize` (30) lines a race.
+- **Website:** the cohesion of every race is reported with the relations, under the key of the race with itself
+  ([07-Race-Relations.md](07-Race-Relations.md)).
+
+## Council of elders (族老)
+
+Every year (`RaceFortuneEvent.CountCouncil`) each race has a council of `Seats` (5): its strongest living members by realm,
+then bloodline level, then fame.
+
+- The player sits on it when they rank so. The other way: bloodline level `ElderBloodline` (6) and `ElderContribution`
+  (60) for the race (`FortunePlayer` 30 a realm reached, `ContributionClash` 3 a member of another race killed in a
+  battle); they then take the last seat.
+- A tip when the player gains or loses a seat (`PlayerSeat`).
+
+An elder sees a **Race affairs** button in the bloodline window. The window (`RaceFortuneEvent.Affairs.cs`):
+
+- left: the cohesion (a bar, its label, a year ago, what it does to the fortune and the births), the **Mediate** button;
+  the council (the player marked);
+- right: what moved it (the last 10 lines); the kinslayers of the race with two buttons:
+  - **Expel**: it loses `ExpelReputation` (50) fame, the cohesion `+Expel` (4);
+  - **Hunt**: a real duel (that of the sects); won (dead or yielded), the cohesion `+Hunt` (10).
+- **Mediate**: `MediatePrice` (1500) spirit stones x the realm of the player, `+MediateGain` (8), once in `MediateMonths`
+  (12).
+
+Non-elders see the bloodline window as before. In the offline vote of the policies an elder weighs `ElderWeight` (3)
+votes ([06-Policies.md](06-Policies.md)).
 
 ## The bloodline window
 

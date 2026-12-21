@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Web sitesinin dünya politikalarını kullan"
+		"en|ch|tc|kr": "Dünya politikaları"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Oyuncular Fouru web sitesinde dünya kuralları için oy verir (daha çok ejderha, daha sakin tarikatlar...). Kapalı: dünyaların modun değerlerini korur. Dünya bir sonraki yüklendiğinde geçerli olur."
+		"en|ch|tc|kr": "Dünyanın kuralları (daha çok ejderha, daha sakin tarikatlar...). Çevrimiçi: oyuncular Fouru sitesinde oylar, her dünyada aynıdır. Çevrimdışı: her dünyanın NPC'leri her 10 oyun yılında bir oylar. Kapalı: modun değerleri. Karakterinin Politikalar penceresinde görebilirsin."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Çevrimiçi (site)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Çevrimdışı (NPC'ler oylar)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Kapalı"
 	}
 ]

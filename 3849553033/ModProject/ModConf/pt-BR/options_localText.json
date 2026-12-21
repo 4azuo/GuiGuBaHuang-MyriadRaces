@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Usar as políticas de mundo do site"
+		"en|ch|tc|kr": "Políticas do mundo"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Os jogadores votam no site Fouru em regras do mundo (mais dragões, seitas mais calmas...). Desligado: seus mundos mantêm os números do mod. Vale no próximo carregamento do mundo."
+		"en|ch|tc|kr": "Regras do mundo (mais dragões, seitas mais calmas...). Online: votadas pelos jogadores no site Fouru, iguais em todos os mundos. Offline: os NPCs de cada mundo votam a cada 10 anos de jogo. Desligado: os valores do mod. Veja na janela Políticas do seu personagem."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (site)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (NPCs votam)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Desligado"
 	}
 ]

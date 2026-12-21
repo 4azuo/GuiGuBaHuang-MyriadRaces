@@ -58,7 +58,8 @@ namespace MOD_tzPClH.Mod
             base.OnOpenUIEnd(e);
             if (e.uiType.uiName == UIType.Login.uiName)
             {
-                // the policies of the world voted on the website: downloaded once a day, used by the next world load
+                // the policies of the world voted on the website (online mode): downloaded once a day, used by the next world
+                // load (in a game: PolicyEvent, every game month)
                 PolicyHelper.RefreshIfOld(ModMain.ModObj?.ModId ?? "tzPClH");
                 // the relations of the races across the players' worlds: the same, pulled into the world every game month
                 RelationHelper.RefreshIfOld(ModMain.ModObj?.ModId ?? "tzPClH");

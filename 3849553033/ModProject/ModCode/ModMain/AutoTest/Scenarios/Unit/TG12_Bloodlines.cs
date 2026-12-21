@@ -44,6 +44,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Bag["inherited"] = ev.Inherited;
                     c.Bag["elders"] = ev.ElderMet.ToList();
                     c.Bag["fortune"] = JsonConvert.SerializeObject(RaceFortuneEvent.Instance.Fortune);
+                    c.Bag["cohesion"] = JsonConvert.SerializeObject(RaceFortuneEvent.Instance.Cohesion);
                     c.Bag["money"] = Player.GetUnitMoney();
                     c.Bag["health"] = Player.GetProperty<int>(UnitPropertyEnum.Health);
                     c.Bag["bag"] = Conf.EssenceItems.ToDictionary(x => x.Key, x => Player.GetUnitPropCount(x.Value));
@@ -163,6 +164,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     fe.Count(false);
                     c.AssertEqual(RaceEvent.Conf.Races.Count, fe.Fortune.Count, "every race has a fortune");
                     c.Info(string.Join(", ", fe.Fortune.Select(x => $"{x.Key} {x.Value:0} (tier {RaceFortuneEvent.TierOf(x.Key)})")));
+                    // the cohesion scales the fortune for the tier (TG-13): none here
+                    fe.Cohesion[Mine] = 0f;
                     fe.Fortune[Mine] = Conf.FortuneTiers.Last() + 1f;
                     c.AssertEqual(5, RaceFortuneEvent.TierOf(Mine), "the top tier");
                     var stat = Conf.FortuneStats.Keys.FirstOrDefault();
@@ -242,6 +245,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     ev.Inherited = (int)c.Bag["inherited"];
                     ev.ElderMet = (List<string>)c.Bag["elders"];
                     RaceFortuneEvent.Instance.Fortune = JsonConvert.DeserializeObject<Dictionary<string, float>>((string)c.Bag["fortune"]) ?? new Dictionary<string, float>();
+                    RaceFortuneEvent.Instance.Cohesion = JsonConvert.DeserializeObject<Dictionary<string, float>>((string)c.Bag["cohesion"]) ?? new Dictionary<string, float>();
                     Player.AddUnitMoney((int)c.Bag["money"] - Player.GetUnitMoney());
                     Player.SetProperty<int>(UnitPropertyEnum.Health, (int)c.Bag["health"]);
                     foreach (var kv in (Dictionary<string, int>)c.Bag["bag"])

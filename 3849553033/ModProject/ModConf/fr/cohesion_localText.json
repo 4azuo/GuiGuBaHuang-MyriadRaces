@@ -1,0 +1,202 @@
+[
+	{
+		"id": "-1300009000",
+		"key": "mr_coh_btn",
+		"en|ch|tc|kr": "Affaires de la race"
+	},
+	{
+		"id": "-1300009001",
+		"key": "mr_coh_title",
+		"en|ch|tc|kr": "Affaires de la race : {0}"
+	},
+	{
+		"id": "-1300009002",
+		"key": "mr_coh_close",
+		"en|ch|tc|kr": "Fermer"
+	},
+	{
+		"id": "-1300009003",
+		"key": "mr_coh_cohesion_t",
+		"en|ch|tc|kr": "Cohésion"
+	},
+	{
+		"id": "-1300009004",
+		"key": "mr_coh_value",
+		"en|ch|tc|kr": "{0} : {1} ({2})"
+	},
+	{
+		"id": "-1300009005",
+		"key": "mr_coh_label_war",
+		"en|ch|tc|kr": "Guerre civile"
+	},
+	{
+		"id": "-1300009006",
+		"key": "mr_coh_label_divided",
+		"en|ch|tc|kr": "Divisée"
+	},
+	{
+		"id": "-1300009007",
+		"key": "mr_coh_label_stable",
+		"en|ch|tc|kr": "Stable"
+	},
+	{
+		"id": "-1300009008",
+		"key": "mr_coh_label_united",
+		"en|ch|tc|kr": "Unie"
+	},
+	{
+		"id": "-1300009009",
+		"key": "mr_coh_trend",
+		"en|ch|tc|kr": "Il y a un an : {0} ({1})"
+	},
+	{
+		"id": "-1300009010",
+		"key": "mr_coh_effects",
+		"en|ch|tc|kr": "Sa fortune compte x{0} pour son palier (palier {1}) ; sa part des nouveaux cultivateurs x{2}."
+	},
+	{
+		"id": "-1300009011",
+		"key": "mr_coh_mediate",
+		"en|ch|tc|kr": "Arbitrer : {0} pierres spirituelles, cohésion +{1}"
+	},
+	{
+		"id": "-1300009012",
+		"key": "mr_coh_mediate_wait",
+		"en|ch|tc|kr": "Arbitré : à nouveau dans {0} mois"
+	},
+	{
+		"id": "-1300009013",
+		"key": "mr_coh_wait",
+		"en|ch|tc|kr": "La race a été arbitrée récemment."
+	},
+	{
+		"id": "-1300009014",
+		"key": "mr_coh_no_stones",
+		"en|ch|tc|kr": "Pas assez de pierres spirituelles."
+	},
+	{
+		"id": "-1300009015",
+		"key": "mr_coh_not_elder",
+		"en|ch|tc|kr": "Seul un ancien de la race peut le faire."
+	},
+	{
+		"id": "-1300009016",
+		"key": "mr_coh_council_t",
+		"en|ch|tc|kr": "Conseil des anciens"
+	},
+	{
+		"id": "-1300009017",
+		"key": "mr_coh_member",
+		"en|ch|tc|kr": "{0}. {1} - royaume {2}, lignée {3}"
+	},
+	{
+		"id": "-1300009018",
+		"key": "mr_coh_you",
+		"en|ch|tc|kr": "(vous)"
+	},
+	{
+		"id": "-1300009019",
+		"key": "mr_coh_log_t",
+		"en|ch|tc|kr": "Ce qui l'a fait bouger"
+	},
+	{
+		"id": "-1300009020",
+		"key": "mr_coh_log_line",
+		"en|ch|tc|kr": "Année {0}, mois {1} : {2} ({3})"
+	},
+	{
+		"id": "-1300009021",
+		"key": "mr_coh_no_log",
+		"en|ch|tc|kr": "Rien pour l'instant."
+	},
+	{
+		"id": "-1300009022",
+		"key": "mr_coh_kin_t",
+		"en|ch|tc|kr": "Tueurs des leurs"
+	},
+	{
+		"id": "-1300009023",
+		"key": "mr_coh_kin_line",
+		"en|ch|tc|kr": "{0} : {1} des leurs tués (dernier : {2}, année {3})"
+	},
+	{
+		"id": "-1300009024",
+		"key": "mr_coh_no_kin",
+		"en|ch|tc|kr": "Aucun tueur des siens connu."
+	},
+	{
+		"id": "-1300009025",
+		"key": "mr_coh_expel",
+		"en|ch|tc|kr": "Bannir"
+	},
+	{
+		"id": "-1300009026",
+		"key": "mr_coh_hunt",
+		"en|ch|tc|kr": "Traquer"
+	},
+	{
+		"id": "-1300009027",
+		"key": "mr_coh_hunt_no",
+		"en|ch|tc|kr": "Vous ne pouvez pas le traquer maintenant."
+	},
+	{
+		"id": "-1300009028",
+		"key": "mr_coh_c_year",
+		"en|ch|tc|kr": "Les années ont passé"
+	},
+	{
+		"id": "-1300009029",
+		"key": "mr_coh_c_battle",
+		"en|ch|tc|kr": "{0} a tué l'un des siens au combat"
+	},
+	{
+		"id": "-1300009030",
+		"key": "mr_coh_c_duel",
+		"en|ch|tc|kr": "{0} a tué l'un des siens en duel"
+	},
+	{
+		"id": "-1300009031",
+		"key": "mr_coh_c_taoist",
+		"en|ch|tc|kr": "Une querelle au sein de la race"
+	},
+	{
+		"id": "-1300009032",
+		"key": "mr_coh_c_taoist_kill",
+		"en|ch|tc|kr": "{0} a tué l'un des siens"
+	},
+	{
+		"id": "-1300009033",
+		"key": "mr_coh_c_mediate",
+		"en|ch|tc|kr": "{0} a arbitré"
+	},
+	{
+		"id": "-1300009034",
+		"key": "mr_coh_c_expel",
+		"en|ch|tc|kr": "{0} a été banni"
+	},
+	{
+		"id": "-1300009035",
+		"key": "mr_coh_c_hunt",
+		"en|ch|tc|kr": "{0} a été traqué et abattu"
+	},
+	{
+		"id": "-1300009036",
+		"key": "mr_coh_tip_seat",
+		"en|ch|tc|kr": "Vous siégez désormais au conseil des anciens de la race {0} (Affaires de la race dans la fenêtre Lignée)."
+	},
+	{
+		"id": "-1300009037",
+		"key": "mr_coh_tip_unseat",
+		"en|ch|tc|kr": "Vous avez perdu votre siège au conseil des anciens de la race {0}."
+	},
+	{
+		"id": "-1300009038",
+		"key": "mr_coh_tip_kin",
+		"en|ch|tc|kr": "Vous avez tué l'un des vôtres : la cohésion de la race {0} baisse ({1})."
+	},
+	{
+		"id": "-1300009039",
+		"key": "mr_coh_c_world",
+		"en|ch|tc|kr": "{0} a tué l'un des siens dans le monde"
+	}
+]

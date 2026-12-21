@@ -47,7 +47,7 @@
 	{
 		"id": "-1300003008",
 		"key": "mr_soc_mediate",
-		"en|ch|tc|kr": "Mediuj ({0} kamieni duchowych)"
+		"en|ch|tc|kr": "Mediuj ({0:#,##0} [icon:zm_lingshi])"
 	},
 	{
 		"id": "-1300003009",

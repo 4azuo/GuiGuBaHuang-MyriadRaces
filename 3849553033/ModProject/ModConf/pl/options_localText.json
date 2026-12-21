@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Używaj zasad świata ze strony"
+		"en|ch|tc|kr": "Prawa świata"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Gracze głosują na stronie Fouru nad zasadami świata (więcej smoków, spokojniejsze sekty...). Wył.: twoje światy zachowują wartości moda. Działa przy następnym wczytaniu świata."
+		"en|ch|tc|kr": "Zasady świata (więcej smoków, spokojniejsze sekty...). Online: głosują gracze na stronie Fouru, takie same w każdym świecie. Offline: NPC każdego świata głosują co 10 lat gry. Wył.: wartości moda. Zobacz je w oknie Prawa swojej postaci."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (strona)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (głosują NPC)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Wył."
 	}
 ]

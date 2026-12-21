@@ -1,0 +1,322 @@
+[
+	{
+		"id": -1300009000,
+		"key": "mr_coh_btn",
+		"en": "Race affairs",
+		"ch": "族务",
+		"tc": "族務",
+		"kr": "종족 사무"
+	},
+	{
+		"id": -1300009001,
+		"key": "mr_coh_title",
+		"en": "Race affairs: {0}",
+		"ch": "族务：{0}",
+		"tc": "族務：{0}",
+		"kr": "종족 사무: {0}"
+	},
+	{
+		"id": -1300009002,
+		"key": "mr_coh_close",
+		"en": "Close",
+		"ch": "关闭",
+		"tc": "關閉",
+		"kr": "닫기"
+	},
+	{
+		"id": -1300009003,
+		"key": "mr_coh_cohesion_t",
+		"en": "Cohesion",
+		"ch": "内聚",
+		"tc": "內聚",
+		"kr": "결속"
+	},
+	{
+		"id": -1300009004,
+		"key": "mr_coh_value",
+		"en": "{0}: {1} ({2})",
+		"ch": "{0}：{1}（{2}）",
+		"tc": "{0}：{1}（{2}）",
+		"kr": "{0}: {1} ({2})"
+	},
+	{
+		"id": -1300009005,
+		"key": "mr_coh_label_war",
+		"en": "Civil war",
+		"ch": "内战",
+		"tc": "內戰",
+		"kr": "내전"
+	},
+	{
+		"id": -1300009006,
+		"key": "mr_coh_label_divided",
+		"en": "Divided",
+		"ch": "分裂",
+		"tc": "分裂",
+		"kr": "분열"
+	},
+	{
+		"id": -1300009007,
+		"key": "mr_coh_label_stable",
+		"en": "Stable",
+		"ch": "稳定",
+		"tc": "穩定",
+		"kr": "안정"
+	},
+	{
+		"id": -1300009008,
+		"key": "mr_coh_label_united",
+		"en": "United",
+		"ch": "团结",
+		"tc": "團結",
+		"kr": "단결"
+	},
+	{
+		"id": -1300009009,
+		"key": "mr_coh_trend",
+		"en": "A year ago: {0} ({1})",
+		"ch": "一年前：{0}（{1}）",
+		"tc": "一年前：{0}（{1}）",
+		"kr": "1년 전: {0} ({1})"
+	},
+	{
+		"id": -1300009010,
+		"key": "mr_coh_effects",
+		"en": "Its fortune counts x{0} for its tier (tier {1}); its share of the new cultivators x{2}.",
+		"ch": "族运按x{0}计算品阶（{1}阶）；新生修士中的比例x{2}。",
+		"tc": "族運按x{0}計算品階（{1}階）；新生修士中的比例x{2}。",
+		"kr": "족운은 등급에 x{0}로 반영 ({1}등급); 새 수사 중 비율 x{2}."
+	},
+	{
+		"id": -1300009011,
+		"key": "mr_coh_mediate",
+		"en": "Mediate: {0} spirit stones, cohesion +{1}",
+		"ch": "调解：{0}灵石，内聚+{1}",
+		"tc": "調解：{0}靈石，內聚+{1}",
+		"kr": "중재: 영석 {0}, 결속 +{1}"
+	},
+	{
+		"id": -1300009012,
+		"key": "mr_coh_mediate_wait",
+		"en": "Mediated: again in {0} months",
+		"ch": "已调解：{0}个月后可再次调解",
+		"tc": "已調解：{0}個月後可再次調解",
+		"kr": "중재함: {0}개월 후 다시 가능"
+	},
+	{
+		"id": -1300009013,
+		"key": "mr_coh_wait",
+		"en": "The race was mediated lately.",
+		"ch": "本族近期已调解过。",
+		"tc": "本族近期已調解過。",
+		"kr": "최근에 이미 중재했습니다."
+	},
+	{
+		"id": -1300009014,
+		"key": "mr_coh_no_stones",
+		"en": "Not enough spirit stones.",
+		"ch": "灵石不足。",
+		"tc": "靈石不足。",
+		"kr": "영석이 부족합니다."
+	},
+	{
+		"id": -1300009015,
+		"key": "mr_coh_not_elder",
+		"en": "Only an elder of the race may do that.",
+		"ch": "只有族老才能这样做。",
+		"tc": "只有族老才能這樣做。",
+		"kr": "족로만 할 수 있습니다."
+	},
+	{
+		"id": -1300009016,
+		"key": "mr_coh_council_t",
+		"en": "Council of elders",
+		"ch": "族老会",
+		"tc": "族老會",
+		"kr": "족로 회의"
+	},
+	{
+		"id": -1300009017,
+		"key": "mr_coh_member",
+		"en": "{0}. {1} - realm {2}, bloodline {3}",
+		"ch": "{0}. {1} - 境界{2}，血脉{3}",
+		"tc": "{0}. {1} - 境界{2}，血脈{3}",
+		"kr": "{0}. {1} - 경지 {2}, 혈맥 {3}"
+	},
+	{
+		"id": -1300009018,
+		"key": "mr_coh_you",
+		"en": "(you)",
+		"ch": "（你）",
+		"tc": "（你）",
+		"kr": "(당신)"
+	},
+	{
+		"id": -1300009019,
+		"key": "mr_coh_log_t",
+		"en": "What moved it",
+		"ch": "变化记录",
+		"tc": "變化記錄",
+		"kr": "변화 기록"
+	},
+	{
+		"id": -1300009020,
+		"key": "mr_coh_log_line",
+		"en": "Year {0}, month {1}: {2} ({3})",
+		"ch": "{0}年{1}月：{2}（{3}）",
+		"tc": "{0}年{1}月：{2}（{3}）",
+		"kr": "{0}년 {1}월: {2} ({3})"
+	},
+	{
+		"id": -1300009021,
+		"key": "mr_coh_no_log",
+		"en": "Nothing yet.",
+		"ch": "暂无。",
+		"tc": "暫無。",
+		"kr": "아직 없습니다."
+	},
+	{
+		"id": -1300009022,
+		"key": "mr_coh_kin_t",
+		"en": "Kinslayers",
+		"ch": "弑亲者",
+		"tc": "弒親者",
+		"kr": "동족 살해자"
+	},
+	{
+		"id": -1300009023,
+		"key": "mr_coh_kin_line",
+		"en": "{0}: {1} of their own killed (last: {2}, year {3})",
+		"ch": "{0}：杀害同族{1}人（最近：{2}，{3}年）",
+		"tc": "{0}：殺害同族{1}人（最近：{2}，{3}年）",
+		"kr": "{0}: 동족 {1}명 살해 (최근: {2}, {3}년)"
+	},
+	{
+		"id": -1300009024,
+		"key": "mr_coh_no_kin",
+		"en": "No kinslayer is known.",
+		"ch": "目前没有已知的弑亲者。",
+		"tc": "目前沒有已知的弒親者。",
+		"kr": "알려진 동족 살해자가 없습니다."
+	},
+	{
+		"id": -1300009025,
+		"key": "mr_coh_expel",
+		"en": "Expel",
+		"ch": "逐出",
+		"tc": "逐出",
+		"kr": "추방"
+	},
+	{
+		"id": -1300009026,
+		"key": "mr_coh_hunt",
+		"en": "Hunt",
+		"ch": "追杀",
+		"tc": "追殺",
+		"kr": "추살"
+	},
+	{
+		"id": -1300009027,
+		"key": "mr_coh_hunt_no",
+		"en": "You cannot hunt them now.",
+		"ch": "现在无法追杀此人。",
+		"tc": "現在無法追殺此人。",
+		"kr": "지금은 추살할 수 없습니다."
+	},
+	{
+		"id": -1300009028,
+		"key": "mr_coh_c_year",
+		"en": "The years passed",
+		"ch": "岁月流转",
+		"tc": "歲月流轉",
+		"kr": "세월이 흘렀다"
+	},
+	{
+		"id": -1300009029,
+		"key": "mr_coh_c_battle",
+		"en": "{0} killed one of their own in battle",
+		"ch": "{0}在战斗中杀害了同族",
+		"tc": "{0}在戰鬥中殺害了同族",
+		"kr": "{0}이(가) 전투에서 동족을 죽였다"
+	},
+	{
+		"id": -1300009030,
+		"key": "mr_coh_c_duel",
+		"en": "{0} killed one of their own in a duel",
+		"ch": "{0}在决斗中杀害了同族",
+		"tc": "{0}在決鬥中殺害了同族",
+		"kr": "{0}이(가) 결투에서 동족을 죽였다"
+	},
+	{
+		"id": -1300009031,
+		"key": "mr_coh_c_taoist",
+		"en": "A quarrel within the race",
+		"ch": "族内纷争",
+		"tc": "族內紛爭",
+		"kr": "종족 내 분쟁"
+	},
+	{
+		"id": -1300009032,
+		"key": "mr_coh_c_taoist_kill",
+		"en": "{0} killed one of their own",
+		"ch": "{0}杀害了同族",
+		"tc": "{0}殺害了同族",
+		"kr": "{0}이(가) 동족을 죽였다"
+	},
+	{
+		"id": -1300009033,
+		"key": "mr_coh_c_mediate",
+		"en": "{0} mediated",
+		"ch": "{0}出面调解",
+		"tc": "{0}出面調解",
+		"kr": "{0}이(가) 중재했다"
+	},
+	{
+		"id": -1300009034,
+		"key": "mr_coh_c_expel",
+		"en": "{0} was expelled",
+		"ch": "{0}被逐出",
+		"tc": "{0}被逐出",
+		"kr": "{0}이(가) 추방되었다"
+	},
+	{
+		"id": -1300009035,
+		"key": "mr_coh_c_hunt",
+		"en": "{0} was hunted down",
+		"ch": "{0}被追杀伏诛",
+		"tc": "{0}被追殺伏誅",
+		"kr": "{0}이(가) 추살되었다"
+	},
+	{
+		"id": -1300009036,
+		"key": "mr_coh_tip_seat",
+		"en": "You now sit on the council of elders of the {0} race (Race affairs in the Bloodline window).",
+		"ch": "你已位列{0}族老会（族务见血脉窗口）。",
+		"tc": "你已位列{0}族老會（族務見血脈視窗）。",
+		"kr": "{0} 족로 회의에 자리를 얻었습니다 (혈맥 창의 종족 사무)."
+	},
+	{
+		"id": -1300009037,
+		"key": "mr_coh_tip_unseat",
+		"en": "You lost your seat on the council of elders of the {0} race.",
+		"ch": "你失去了{0}族老会的席位。",
+		"tc": "你失去了{0}族老會的席位。",
+		"kr": "{0} 족로 회의의 자리를 잃었습니다."
+	},
+	{
+		"id": -1300009038,
+		"key": "mr_coh_tip_kin",
+		"en": "You killed one of your own: the cohesion of the {0} race falls ({1}).",
+		"ch": "你杀害了同族：{0}的内聚下降（{1}）。",
+		"tc": "你殺害了同族：{0}的內聚下降（{1}）。",
+		"kr": "동족을 죽였습니다: {0}의 결속이 떨어집니다 ({1})."
+	},
+	{
+		"id": -1300009039,
+		"key": "mr_coh_c_world",
+		"en": "{0} killed one of their own in the world",
+		"ch": "{0}在世间杀害了同族",
+		"tc": "{0}在世間殺害了同族",
+		"kr": "{0}이(가) 세상에서 동족을 죽였다"
+	}
+]

@@ -234,10 +234,10 @@
 	{
 		"id": -1300007030,
 		"key": "mr_blood_w_cleanse",
-		"en": "Cleanse impurity ({0} spirit stones: -{1})",
-		"ch": "洗涤杂质（{0}灵石：-{1}）",
-		"tc": "洗滌雜質（{0}靈石：-{1}）",
-		"kr": "불순물 정화 (영석 {0}: -{1})"
+		"en": "Cleanse impurity ({0:#,##0} [icon:zm_lingshi]: -{1})",
+		"ch": "洗涤杂质（{0:#,##0}[icon:zm_lingshi]：-{1}）",
+		"tc": "洗滌雜質（{0:#,##0}[icon:zm_lingshi]：-{1}）",
+		"kr": "불순물 정화 ({0:#,##0} [icon:zm_lingshi]: -{1})"
 	},
 	{
 		"id": -1300007031,

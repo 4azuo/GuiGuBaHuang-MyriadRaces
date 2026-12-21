@@ -1,0 +1,1212 @@
+[
+	{
+		"id": "-1300008007",
+		"key": "mr_pol_mode_off",
+		"en|ch|tc|kr": "Désactivé"
+	},
+	{
+		"id": "-1300008000",
+		"key": "mr_pol_btn",
+		"en|ch|tc|kr": "Politiques"
+	},
+	{
+		"id": "-1300008001",
+		"key": "mr_pol_title",
+		"en|ch|tc|kr": "Myriad Races - politiques du monde"
+	},
+	{
+		"id": "-1300008002",
+		"key": "mr_pol_close",
+		"en|ch|tc|kr": "Fermer"
+	},
+	{
+		"id": "-1300008003",
+		"key": "mr_pol_mode_online",
+		"en|ch|tc|kr": "En ligne : votées par les joueurs"
+	},
+	{
+		"id": "-1300008004",
+		"key": "mr_pol_mode_online_desc",
+		"en|ch|tc|kr": "Les joueurs votent sur le site Fouru (fpage.site) ; les votes sont comptés chaque jour et chaque monde les suit."
+	},
+	{
+		"id": "-1300008005",
+		"key": "mr_pol_mode_offline",
+		"en|ch|tc|kr": "Hors ligne : votées par les PNJ de ce monde"
+	},
+	{
+		"id": "-1300008006",
+		"key": "mr_pol_mode_offline_desc",
+		"en|ch|tc|kr": "Toutes les quelques années de jeu, quelques politiques sont soumises au vote de tous les cultivateurs vivants de ce monde ; les gagnantes s'appliquent aussitôt."
+	},
+	{
+		"id": "-1300008008",
+		"key": "mr_pol_mode_off_desc",
+		"en|ch|tc|kr": "Aucune politique : les valeurs du mod telles que publiées (option des S&M Configs)."
+	},
+	{
+		"id": "-1300008009",
+		"key": "mr_pol_since",
+		"en|ch|tc|kr": "En vigueur depuis l'année {0}, mois {1}."
+	},
+	{
+		"id": "-1300008010",
+		"key": "mr_pol_in_force",
+		"en|ch|tc|kr": "En vigueur"
+	},
+	{
+		"id": "-1300008011",
+		"key": "mr_pol_all_released",
+		"en|ch|tc|kr": "Toutes les politiques telles que publiées."
+	},
+	{
+		"id": "-1300008012",
+		"key": "mr_pol_more",
+		"en|ch|tc|kr": "... et {0} de plus"
+	},
+	{
+		"id": "-1300008013",
+		"key": "mr_pol_history",
+		"en|ch|tc|kr": "Décomptes passés"
+	},
+	{
+		"id": "-1300008014",
+		"key": "mr_pol_off_note",
+		"en|ch|tc|kr": "Choisissez En ligne ou Hors ligne dans les S&M Configs pour que le monde puisse changer."
+	},
+	{
+		"id": "-1300008015",
+		"key": "mr_pol_fetched",
+		"en|ch|tc|kr": "Téléchargé le {0}, dernier changement le {1} (UTC)."
+	},
+	{
+		"id": "-1300008016",
+		"key": "mr_pol_no_count",
+		"en|ch|tc|kr": "Aucun décompte pour l'instant."
+	},
+	{
+		"id": "-1300008017",
+		"key": "mr_pol_count_of",
+		"en|ch|tc|kr": "Décompte du {0}"
+	},
+	{
+		"id": "-1300008018",
+		"key": "mr_pol_no_change",
+		"en|ch|tc|kr": "rien n'a changé"
+	},
+	{
+		"id": "-1300008019",
+		"key": "mr_pol_change",
+		"en|ch|tc|kr": "{0} : {1} -> {2} ({3} voix)"
+	},
+	{
+		"id": "-1300008020",
+		"key": "mr_pol_votes",
+		"en|ch|tc|kr": "Votes de ce monde"
+	},
+	{
+		"id": "-1300008021",
+		"key": "mr_pol_next_vote",
+		"en|ch|tc|kr": "Prochain vote : année {0}."
+	},
+	{
+		"id": "-1300008022",
+		"key": "mr_pol_no_vote",
+		"en|ch|tc|kr": "Pas encore de vote : le premier aura lieu {0} ans après le choix de Hors ligne."
+	},
+	{
+		"id": "-1300008023",
+		"key": "mr_pol_vote_of",
+		"en|ch|tc|kr": "Vote de l'année {0} ({1} votants)"
+	},
+	{
+		"id": "-1300008024",
+		"key": "mr_pol_now",
+		"en|ch|tc|kr": "maintenant : {0}"
+	},
+	{
+		"id": "-1300008025",
+		"key": "mr_pol_kept",
+		"en|ch|tc|kr": "inchangé"
+	},
+	{
+		"id": "-1300008026",
+		"key": "mr_pol_counts",
+		"en|ch|tc|kr": "{0} décomptes passés du site"
+	},
+	{
+		"id": "-1300008027",
+		"key": "mr_pol_voted",
+		"en|ch|tc|kr": "Les cultivateurs du monde ont voté (année {0}) : {1}"
+	},
+	{
+		"id": "-1300008028",
+		"key": "mr_pol_voted_none",
+		"en|ch|tc|kr": "Les cultivateurs du monde ont voté (année {0}) : toutes les politiques restent."
+	},
+	{
+		"id": "-1300008100",
+		"key": "mr_polc_births",
+		"en|ch|tc|kr": "Qui naît"
+	},
+	{
+		"id": "-1300008101",
+		"key": "mr_polc_births_desc",
+		"en|ch|tc|kr": "La part de chaque race parmi les nouveaux cultivateurs du monde."
+	},
+	{
+		"id": "-1300008102",
+		"key": "mr_polc_births__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008112",
+		"key": "mr_polc_grudges__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008120",
+		"key": "mr_polc_sects__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008130",
+		"key": "mr_polc_challenges__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008138",
+		"key": "mr_polc_towns__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008146",
+		"key": "mr_polc_births_demon__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008154",
+		"key": "mr_polc_births_devil__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008162",
+		"key": "mr_polc_births_spirit__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008170",
+		"key": "mr_polc_births_dragon__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008178",
+		"key": "mr_polc_births_ghost__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008186",
+		"key": "mr_polc_pact_demon_human__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008194",
+		"key": "mr_polc_pact_devil_spirit__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008202",
+		"key": "mr_polc_pact_dragon_human__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008210",
+		"key": "mr_polc_the_dead__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008218",
+		"key": "mr_polc_loyalty__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008226",
+		"key": "mr_polc_memory__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008234",
+		"key": "mr_polc_minorities__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008242",
+		"key": "mr_polc_words__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008250",
+		"key": "mr_polc_elders__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008258",
+		"key": "mr_polc_duels__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008266",
+		"key": "mr_polc_treasures__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008274",
+		"key": "mr_polc_upsets__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008282",
+		"key": "mr_polc_pride__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008290",
+		"key": "mr_polc_mercy__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008298",
+		"key": "mr_polc_honour__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008306",
+		"key": "mr_polc_challengers__normal",
+		"en|ch|tc|kr": "Tel que publié"
+	},
+	{
+		"id": "-1300008103",
+		"key": "mr_polc_births__normal_desc",
+		"en|ch|tc|kr": "Surtout des humains, peu de dragons (45 / 15 / 12 / 12 / 5 / 11)."
+	},
+	{
+		"id": "-1300008104",
+		"key": "mr_polc_births__balanced",
+		"en|ch|tc|kr": "Races égales"
+	},
+	{
+		"id": "-1300008105",
+		"key": "mr_polc_births__balanced_desc",
+		"en|ch|tc|kr": "Chaque race à peu près aussi courante que les autres."
+	},
+	{
+		"id": "-1300008106",
+		"key": "mr_polc_births__human_age",
+		"en|ch|tc|kr": "Âge des humains"
+	},
+	{
+		"id": "-1300008107",
+		"key": "mr_polc_births__human_age_desc",
+		"en|ch|tc|kr": "Des humains partout, les autres races rares."
+	},
+	{
+		"id": "-1300008108",
+		"key": "mr_polc_births__beast_age",
+		"en|ch|tc|kr": "Âge des bêtes et des dragons"
+	},
+	{
+		"id": "-1300008109",
+		"key": "mr_polc_births__beast_age_desc",
+		"en|ch|tc|kr": "Moins d'humains ; les bêtes démoniaques et les dragons se multiplient."
+	},
+	{
+		"id": "-1300008110",
+		"key": "mr_polc_grudges",
+		"en|ch|tc|kr": "Vieilles rancunes"
+	},
+	{
+		"id": "-1300008111",
+		"key": "mr_polc_grudges_desc",
+		"en|ch|tc|kr": "À quel point les races s'aiment ou se haïssent quand un monde commence."
+	},
+	{
+		"id": "-1300008113",
+		"key": "mr_polc_grudges__normal_desc",
+		"en|ch|tc|kr": "Les relations de la légende."
+	},
+	{
+		"id": "-1300008211",
+		"key": "mr_polc_the_dead__normal_desc",
+		"en|ch|tc|kr": "Les relations de la légende."
+	},
+	{
+		"id": "-1300008114",
+		"key": "mr_polc_grudges__peace",
+		"en|ch|tc|kr": "Paix fragile"
+	},
+	{
+		"id": "-1300008115",
+		"key": "mr_polc_grudges__peace_desc",
+		"en|ch|tc|kr": "Moitié moins d'amour et de haine."
+	},
+	{
+		"id": "-1300008116",
+		"key": "mr_polc_grudges__blood_feuds",
+		"en|ch|tc|kr": "Vendettas"
+	},
+	{
+		"id": "-1300008117",
+		"key": "mr_polc_grudges__blood_feuds_desc",
+		"en|ch|tc|kr": "Moitié plus : amis plus proches, ennemis plus amers."
+	},
+	{
+		"id": "-1300008118",
+		"key": "mr_polc_sects",
+		"en|ch|tc|kr": "Sectes mixtes"
+	},
+	{
+		"id": "-1300008119",
+		"key": "mr_polc_sects_desc",
+		"en|ch|tc|kr": "Tension, querelles et duels entre les races d'une secte."
+	},
+	{
+		"id": "-1300008121",
+		"key": "mr_polc_sects__normal_desc",
+		"en|ch|tc|kr": "Une secte mixte se stabilise autour de 25 de tension."
+	},
+	{
+		"id": "-1300008122",
+		"key": "mr_polc_sects__harmony",
+		"en|ch|tc|kr": "Harmonie"
+	},
+	{
+		"id": "-1300008123",
+		"key": "mr_polc_sects__harmony_desc",
+		"en|ch|tc|kr": "Moins de tension, moins de frictions."
+	},
+	{
+		"id": "-1300008124",
+		"key": "mr_polc_sects__restless",
+		"en|ch|tc|kr": "Agitées"
+	},
+	{
+		"id": "-1300008125",
+		"key": "mr_polc_sects__restless_desc",
+		"en|ch|tc|kr": "Plus de tension, plus de querelles et de duels."
+	},
+	{
+		"id": "-1300008126",
+		"key": "mr_polc_sects__apart",
+		"en|ch|tc|kr": "Chacun chez soi"
+	},
+	{
+		"id": "-1300008127",
+		"key": "mr_polc_sects__apart_desc",
+		"en|ch|tc|kr": "Deux fois plus de sectes fermées aux autres races ; les membres partent davantage."
+	},
+	{
+		"id": "-1300008128",
+		"key": "mr_polc_challenges",
+		"en|ch|tc|kr": "Défis au joueur"
+	},
+	{
+		"id": "-1300008129",
+		"key": "mr_polc_challenges_desc",
+		"en|ch|tc|kr": "À quelle fréquence un membre d'une race hostile défie le joueur en duel."
+	},
+	{
+		"id": "-1300008131",
+		"key": "mr_polc_challenges__normal_desc",
+		"en|ch|tc|kr": "Un quart des duels de votre secte."
+	},
+	{
+		"id": "-1300008132",
+		"key": "mr_polc_challenges__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008148",
+		"key": "mr_polc_births_demon__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008156",
+		"key": "mr_polc_births_devil__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008164",
+		"key": "mr_polc_births_spirit__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008172",
+		"key": "mr_polc_births_dragon__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008180",
+		"key": "mr_polc_births_ghost__rare",
+		"en|ch|tc|kr": "Rares"
+	},
+	{
+		"id": "-1300008133",
+		"key": "mr_polc_challenges__rare_desc",
+		"en|ch|tc|kr": "Moins de la moitié aussi souvent."
+	},
+	{
+		"id": "-1300008134",
+		"key": "mr_polc_challenges__frequent",
+		"en|ch|tc|kr": "Fréquents"
+	},
+	{
+		"id": "-1300008135",
+		"key": "mr_polc_challenges__frequent_desc",
+		"en|ch|tc|kr": "Deux fois plus souvent, et refuser coûte plus de réputation."
+	},
+	{
+		"id": "-1300008136",
+		"key": "mr_polc_towns",
+		"en|ch|tc|kr": "Maîtres de ville"
+	},
+	{
+		"id": "-1300008137",
+		"key": "mr_polc_towns_desc",
+		"en|ch|tc|kr": "À quel point la race d'un maître de ville change ses prix et son accueil (avec Taoist)."
+	},
+	{
+		"id": "-1300008139",
+		"key": "mr_polc_towns__normal_desc",
+		"en|ch|tc|kr": "Prix x0,9 pour les proches, x1,2 pour les ennemis."
+	},
+	{
+		"id": "-1300008140",
+		"key": "mr_polc_towns__open",
+		"en|ch|tc|kr": "Marchés ouverts"
+	},
+	{
+		"id": "-1300008141",
+		"key": "mr_polc_towns__open_desc",
+		"en|ch|tc|kr": "La race compte moins."
+	},
+	{
+		"id": "-1300008142",
+		"key": "mr_polc_towns__clannish",
+		"en|ch|tc|kr": "Villes claniques"
+	},
+	{
+		"id": "-1300008143",
+		"key": "mr_polc_towns__clannish_desc",
+		"en|ch|tc|kr": "Les proches paient moins, les ennemis bien plus."
+	},
+	{
+		"id": "-1300008144",
+		"key": "mr_polc_births_demon",
+		"en|ch|tc|kr": "Naissances : bêtes démoniaques"
+	},
+	{
+		"id": "-1300008145",
+		"key": "mr_polc_births_demon_desc",
+		"en|ch|tc|kr": "Combien de bêtes démoniaques parmi les nouveaux cultivateurs."
+	},
+	{
+		"id": "-1300008147",
+		"key": "mr_polc_births_demon__normal_desc",
+		"en|ch|tc|kr": "La part de la version publiée."
+	},
+	{
+		"id": "-1300008155",
+		"key": "mr_polc_births_devil__normal_desc",
+		"en|ch|tc|kr": "La part de la version publiée."
+	},
+	{
+		"id": "-1300008163",
+		"key": "mr_polc_births_spirit__normal_desc",
+		"en|ch|tc|kr": "La part de la version publiée."
+	},
+	{
+		"id": "-1300008171",
+		"key": "mr_polc_births_dragon__normal_desc",
+		"en|ch|tc|kr": "La part de la version publiée."
+	},
+	{
+		"id": "-1300008179",
+		"key": "mr_polc_births_ghost__normal_desc",
+		"en|ch|tc|kr": "La part de la version publiée."
+	},
+	{
+		"id": "-1300008149",
+		"key": "mr_polc_births_demon__rare_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008157",
+		"key": "mr_polc_births_devil__rare_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008165",
+		"key": "mr_polc_births_spirit__rare_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008173",
+		"key": "mr_polc_births_dragon__rare_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008181",
+		"key": "mr_polc_births_ghost__rare_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008150",
+		"key": "mr_polc_births_demon__many",
+		"en|ch|tc|kr": "Nombreux"
+	},
+	{
+		"id": "-1300008158",
+		"key": "mr_polc_births_devil__many",
+		"en|ch|tc|kr": "Nombreux"
+	},
+	{
+		"id": "-1300008166",
+		"key": "mr_polc_births_spirit__many",
+		"en|ch|tc|kr": "Nombreux"
+	},
+	{
+		"id": "-1300008174",
+		"key": "mr_polc_births_dragon__many",
+		"en|ch|tc|kr": "Nombreux"
+	},
+	{
+		"id": "-1300008182",
+		"key": "mr_polc_births_ghost__many",
+		"en|ch|tc|kr": "Nombreux"
+	},
+	{
+		"id": "-1300008151",
+		"key": "mr_polc_births_demon__many_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008159",
+		"key": "mr_polc_births_devil__many_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008167",
+		"key": "mr_polc_births_spirit__many_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008175",
+		"key": "mr_polc_births_dragon__many_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008183",
+		"key": "mr_polc_births_ghost__many_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008152",
+		"key": "mr_polc_births_devil",
+		"en|ch|tc|kr": "Naissances : diables"
+	},
+	{
+		"id": "-1300008153",
+		"key": "mr_polc_births_devil_desc",
+		"en|ch|tc|kr": "Combien de diables parmi les nouveaux cultivateurs."
+	},
+	{
+		"id": "-1300008160",
+		"key": "mr_polc_births_spirit",
+		"en|ch|tc|kr": "Naissances : esprits"
+	},
+	{
+		"id": "-1300008161",
+		"key": "mr_polc_births_spirit_desc",
+		"en|ch|tc|kr": "Combien d'esprits parmi les nouveaux cultivateurs."
+	},
+	{
+		"id": "-1300008168",
+		"key": "mr_polc_births_dragon",
+		"en|ch|tc|kr": "Naissances : dragons"
+	},
+	{
+		"id": "-1300008169",
+		"key": "mr_polc_births_dragon_desc",
+		"en|ch|tc|kr": "Combien de dragons parmi les nouveaux cultivateurs."
+	},
+	{
+		"id": "-1300008176",
+		"key": "mr_polc_births_ghost",
+		"en|ch|tc|kr": "Naissances : fantômes"
+	},
+	{
+		"id": "-1300008177",
+		"key": "mr_polc_births_ghost_desc",
+		"en|ch|tc|kr": "Combien de fantômes parmi les nouveaux cultivateurs."
+	},
+	{
+		"id": "-1300008184",
+		"key": "mr_polc_pact_demon_human",
+		"en|ch|tc|kr": "Humains et bêtes démoniaques"
+	},
+	{
+		"id": "-1300008185",
+		"key": "mr_polc_pact_demon_human_desc",
+		"en|ch|tc|kr": "La relation entre humains et bêtes démoniaques quand un monde commence."
+	},
+	{
+		"id": "-1300008187",
+		"key": "mr_polc_pact_demon_human__normal_desc",
+		"en|ch|tc|kr": "La relation de la légende."
+	},
+	{
+		"id": "-1300008195",
+		"key": "mr_polc_pact_devil_spirit__normal_desc",
+		"en|ch|tc|kr": "La relation de la légende."
+	},
+	{
+		"id": "-1300008203",
+		"key": "mr_polc_pact_dragon_human__normal_desc",
+		"en|ch|tc|kr": "La relation de la légende."
+	},
+	{
+		"id": "-1300008188",
+		"key": "mr_polc_pact_demon_human__alliance",
+		"en|ch|tc|kr": "Alliance"
+	},
+	{
+		"id": "-1300008196",
+		"key": "mr_polc_pact_devil_spirit__alliance",
+		"en|ch|tc|kr": "Alliance"
+	},
+	{
+		"id": "-1300008204",
+		"key": "mr_polc_pact_dragon_human__alliance",
+		"en|ch|tc|kr": "Alliance"
+	},
+	{
+		"id": "-1300008189",
+		"key": "mr_polc_pact_demon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 à leur relation."
+	},
+	{
+		"id": "-1300008197",
+		"key": "mr_polc_pact_devil_spirit__alliance_desc",
+		"en|ch|tc|kr": "+30 à leur relation."
+	},
+	{
+		"id": "-1300008205",
+		"key": "mr_polc_pact_dragon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 à leur relation."
+	},
+	{
+		"id": "-1300008190",
+		"key": "mr_polc_pact_demon_human__war",
+		"en|ch|tc|kr": "Guerre"
+	},
+	{
+		"id": "-1300008198",
+		"key": "mr_polc_pact_devil_spirit__war",
+		"en|ch|tc|kr": "Guerre"
+	},
+	{
+		"id": "-1300008206",
+		"key": "mr_polc_pact_dragon_human__war",
+		"en|ch|tc|kr": "Guerre"
+	},
+	{
+		"id": "-1300008191",
+		"key": "mr_polc_pact_demon_human__war_desc",
+		"en|ch|tc|kr": "-30 à leur relation."
+	},
+	{
+		"id": "-1300008199",
+		"key": "mr_polc_pact_devil_spirit__war_desc",
+		"en|ch|tc|kr": "-30 à leur relation."
+	},
+	{
+		"id": "-1300008207",
+		"key": "mr_polc_pact_dragon_human__war_desc",
+		"en|ch|tc|kr": "-30 à leur relation."
+	},
+	{
+		"id": "-1300008192",
+		"key": "mr_polc_pact_devil_spirit",
+		"en|ch|tc|kr": "Diables et esprits"
+	},
+	{
+		"id": "-1300008193",
+		"key": "mr_polc_pact_devil_spirit_desc",
+		"en|ch|tc|kr": "La relation entre diables et esprits quand un monde commence."
+	},
+	{
+		"id": "-1300008200",
+		"key": "mr_polc_pact_dragon_human",
+		"en|ch|tc|kr": "Dragons et humains"
+	},
+	{
+		"id": "-1300008201",
+		"key": "mr_polc_pact_dragon_human_desc",
+		"en|ch|tc|kr": "La relation entre dragons et humains quand un monde commence."
+	},
+	{
+		"id": "-1300008208",
+		"key": "mr_polc_the_dead",
+		"en|ch|tc|kr": "Les morts parmi les vivants"
+	},
+	{
+		"id": "-1300008209",
+		"key": "mr_polc_the_dead_desc",
+		"en|ch|tc|kr": "Comment chaque autre race voit les fantômes."
+	},
+	{
+		"id": "-1300008212",
+		"key": "mr_polc_the_dead__accepted",
+		"en|ch|tc|kr": "Acceptés"
+	},
+	{
+		"id": "-1300008213",
+		"key": "mr_polc_the_dead__accepted_desc",
+		"en|ch|tc|kr": "+20 avec chaque race."
+	},
+	{
+		"id": "-1300008214",
+		"key": "mr_polc_the_dead__feared",
+		"en|ch|tc|kr": "Craints"
+	},
+	{
+		"id": "-1300008215",
+		"key": "mr_polc_the_dead__feared_desc",
+		"en|ch|tc|kr": "-20 avec chaque race."
+	},
+	{
+		"id": "-1300008216",
+		"key": "mr_polc_loyalty",
+		"en|ch|tc|kr": "Loyauté envers la secte"
+	},
+	{
+		"id": "-1300008217",
+		"key": "mr_polc_loyalty_desc",
+		"en|ch|tc|kr": "À quelle fréquence un membre quitte une secte où d'autres races le rejettent."
+	},
+	{
+		"id": "-1300008219",
+		"key": "mr_polc_loyalty__normal_desc",
+		"en|ch|tc|kr": "3 % par mois dans une secte hostile."
+	},
+	{
+		"id": "-1300008220",
+		"key": "mr_polc_loyalty__loyal",
+		"en|ch|tc|kr": "Loyaux"
+	},
+	{
+		"id": "-1300008221",
+		"key": "mr_polc_loyalty__loyal_desc",
+		"en|ch|tc|kr": "Les membres restent : trois fois moins partent."
+	},
+	{
+		"id": "-1300008222",
+		"key": "mr_polc_loyalty__wandering",
+		"en|ch|tc|kr": "Vagabonds"
+	},
+	{
+		"id": "-1300008223",
+		"key": "mr_polc_loyalty__wandering_desc",
+		"en|ch|tc|kr": "Deux fois plus partent."
+	},
+	{
+		"id": "-1300008224",
+		"key": "mr_polc_memory",
+		"en|ch|tc|kr": "Longues mémoires"
+	},
+	{
+		"id": "-1300008225",
+		"key": "mr_polc_memory_desc",
+		"en|ch|tc|kr": "À quelle vitesse la tension d'une secte s'apaise d'elle-même."
+	},
+	{
+		"id": "-1300008227",
+		"key": "mr_polc_memory__normal_desc",
+		"en|ch|tc|kr": "Une secte mixte se stabilise autour de 25."
+	},
+	{
+		"id": "-1300008228",
+		"key": "mr_polc_memory__forgiving",
+		"en|ch|tc|kr": "Indulgents"
+	},
+	{
+		"id": "-1300008229",
+		"key": "mr_polc_memory__forgiving_desc",
+		"en|ch|tc|kr": "La tension s'apaise deux fois plus vite."
+	},
+	{
+		"id": "-1300008230",
+		"key": "mr_polc_memory__grudging",
+		"en|ch|tc|kr": "Rancuniers"
+	},
+	{
+		"id": "-1300008231",
+		"key": "mr_polc_memory__grudging_desc",
+		"en|ch|tc|kr": "La tension s'apaise deux fois moins vite."
+	},
+	{
+		"id": "-1300008232",
+		"key": "mr_polc_minorities",
+		"en|ch|tc|kr": "Les rares"
+	},
+	{
+		"id": "-1300008233",
+		"key": "mr_polc_minorities_desc",
+		"en|ch|tc|kr": "Comment est traitée une race qui forme moins d'un dixième d'une secte."
+	},
+	{
+		"id": "-1300008235",
+		"key": "mr_polc_minorities__normal_desc",
+		"en|ch|tc|kr": "Leurs querelles pèsent 1,5 fois plus."
+	},
+	{
+		"id": "-1300008236",
+		"key": "mr_polc_minorities__protected",
+		"en|ch|tc|kr": "Protégés"
+	},
+	{
+		"id": "-1300008237",
+		"key": "mr_polc_minorities__protected_desc",
+		"en|ch|tc|kr": "Pèsent comme tout le monde."
+	},
+	{
+		"id": "-1300008238",
+		"key": "mr_polc_minorities__singled_out",
+		"en|ch|tc|kr": "Pris pour cible"
+	},
+	{
+		"id": "-1300008239",
+		"key": "mr_polc_minorities__singled_out_desc",
+		"en|ch|tc|kr": "Pèsent deux fois plus, dès un sixième de la secte."
+	},
+	{
+		"id": "-1300008240",
+		"key": "mr_polc_words",
+		"en|ch|tc|kr": "Mots qui blessent"
+	},
+	{
+		"id": "-1300008241",
+		"key": "mr_polc_words_desc",
+		"en|ch|tc|kr": "Ce que coûte à leur amitié une querelle ou une insulte entre membres."
+	},
+	{
+		"id": "-1300008243",
+		"key": "mr_polc_words__normal_desc",
+		"en|ch|tc|kr": "-10 pour une querelle, -20 pour une insulte."
+	},
+	{
+		"id": "-1300008244",
+		"key": "mr_polc_words__thick_skinned",
+		"en|ch|tc|kr": "Peau dure"
+	},
+	{
+		"id": "-1300008245",
+		"key": "mr_polc_words__thick_skinned_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008301",
+		"key": "mr_polc_honour__lenient_desc",
+		"en|ch|tc|kr": "Moitié moins."
+	},
+	{
+		"id": "-1300008246",
+		"key": "mr_polc_words__touchy",
+		"en|ch|tc|kr": "Susceptibles"
+	},
+	{
+		"id": "-1300008247",
+		"key": "mr_polc_words__touchy_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008303",
+		"key": "mr_polc_honour__strict_desc",
+		"en|ch|tc|kr": "Deux fois plus."
+	},
+	{
+		"id": "-1300008248",
+		"key": "mr_polc_elders",
+		"en|ch|tc|kr": "Les anciens arbitrent"
+	},
+	{
+		"id": "-1300008249",
+		"key": "mr_polc_elders_desc",
+		"en|ch|tc|kr": "Ce que coûte l'apaisement d'une secte par médiation."
+	},
+	{
+		"id": "-1300008251",
+		"key": "mr_polc_elders__normal_desc",
+		"en|ch|tc|kr": "-30 de tension pour 200 pierres spirituelles par membre."
+	},
+	{
+		"id": "-1300008252",
+		"key": "mr_polc_elders__cheap",
+		"en|ch|tc|kr": "Anciens sages"
+	},
+	{
+		"id": "-1300008253",
+		"key": "mr_polc_elders__cheap_desc",
+		"en|ch|tc|kr": "Moitié prix, et cela apaise davantage."
+	},
+	{
+		"id": "-1300008254",
+		"key": "mr_polc_elders__costly",
+		"en|ch|tc|kr": "Anciens avides"
+	},
+	{
+		"id": "-1300008255",
+		"key": "mr_polc_elders__costly_desc",
+		"en|ch|tc|kr": "Double prix, et cela apaise moins."
+	},
+	{
+		"id": "-1300008256",
+		"key": "mr_polc_duels",
+		"en|ch|tc|kr": "Duels entre membres"
+	},
+	{
+		"id": "-1300008257",
+		"key": "mr_polc_duels_desc",
+		"en|ch|tc|kr": "Avec quelle dureté les PNJ d'une secte se battent quand une querelle devient un duel."
+	},
+	{
+		"id": "-1300008259",
+		"key": "mr_polc_duels__normal_desc",
+		"en|ch|tc|kr": "Le perdant perd 30 % de sa santé ; 40 % des frictions sanglantes tuent."
+	},
+	{
+		"id": "-1300008260",
+		"key": "mr_polc_duels__first_blood",
+		"en|ch|tc|kr": "Au premier sang"
+	},
+	{
+		"id": "-1300008261",
+		"key": "mr_polc_duels__first_blood_desc",
+		"en|ch|tc|kr": "Blessures légères, peu de morts."
+	},
+	{
+		"id": "-1300008262",
+		"key": "mr_polc_duels__to_the_death",
+		"en|ch|tc|kr": "À mort"
+	},
+	{
+		"id": "-1300008263",
+		"key": "mr_polc_duels__to_the_death_desc",
+		"en|ch|tc|kr": "Blessures profondes, deux fois plus de morts."
+	},
+	{
+		"id": "-1300008264",
+		"key": "mr_polc_treasures",
+		"en|ch|tc|kr": "Trésors ou entraînement"
+	},
+	{
+		"id": "-1300008265",
+		"key": "mr_polc_treasures_desc",
+		"en|ch|tc|kr": "Combien compte l'équipement d'un PNJ dans un duel entre PNJ."
+	},
+	{
+		"id": "-1300008267",
+		"key": "mr_polc_treasures__normal_desc",
+		"en|ch|tc|kr": "L'équipement compte pour un cinquième."
+	},
+	{
+		"id": "-1300008268",
+		"key": "mr_polc_treasures__training",
+		"en|ch|tc|kr": "L'entraînement d'abord"
+	},
+	{
+		"id": "-1300008269",
+		"key": "mr_polc_treasures__training_desc",
+		"en|ch|tc|kr": "L'équipement compte moitié moins."
+	},
+	{
+		"id": "-1300008270",
+		"key": "mr_polc_treasures__treasures",
+		"en|ch|tc|kr": "Les trésors d'abord"
+	},
+	{
+		"id": "-1300008271",
+		"key": "mr_polc_treasures__treasures_desc",
+		"en|ch|tc|kr": "L'équipement compte deux fois plus."
+	},
+	{
+		"id": "-1300008272",
+		"key": "mr_polc_upsets",
+		"en|ch|tc|kr": "Les forts et les faibles"
+	},
+	{
+		"id": "-1300008273",
+		"key": "mr_polc_upsets_desc",
+		"en|ch|tc|kr": "À quel point le PNJ le plus fort est sûr de gagner un duel."
+	},
+	{
+		"id": "-1300008275",
+		"key": "mr_polc_upsets__normal_desc",
+		"en|ch|tc|kr": "Deux fois plus de puissance : 4 chances sur 5."
+	},
+	{
+		"id": "-1300008276",
+		"key": "mr_polc_upsets__upsets",
+		"en|ch|tc|kr": "Tout peut arriver"
+	},
+	{
+		"id": "-1300008277",
+		"key": "mr_polc_upsets__upsets_desc",
+		"en|ch|tc|kr": "Les faibles gagnent plus souvent."
+	},
+	{
+		"id": "-1300008278",
+		"key": "mr_polc_upsets__might",
+		"en|ch|tc|kr": "La loi du plus fort"
+	},
+	{
+		"id": "-1300008279",
+		"key": "mr_polc_upsets__might_desc",
+		"en|ch|tc|kr": "Les forts gagnent presque toujours."
+	},
+	{
+		"id": "-1300008280",
+		"key": "mr_polc_pride",
+		"en|ch|tc|kr": "Céder ou continuer"
+	},
+	{
+		"id": "-1300008281",
+		"key": "mr_polc_pride_desc",
+		"en|ch|tc|kr": "Si un PNJ mis à terre en duel contre le joueur cède ou continue le combat."
+	},
+	{
+		"id": "-1300008283",
+		"key": "mr_polc_pride__normal_desc",
+		"en|ch|tc|kr": "À terre à 15 % de santé ; 10 % continuent, plus s'ils sont fiers."
+	},
+	{
+		"id": "-1300008284",
+		"key": "mr_polc_pride__humble",
+		"en|ch|tc|kr": "Humbles"
+	},
+	{
+		"id": "-1300008285",
+		"key": "mr_polc_pride__humble_desc",
+		"en|ch|tc|kr": "Ils cèdent plus tôt et continuent rarement."
+	},
+	{
+		"id": "-1300008286",
+		"key": "mr_polc_pride__proud",
+		"en|ch|tc|kr": "Fiers"
+	},
+	{
+		"id": "-1300008287",
+		"key": "mr_polc_pride__proud_desc",
+		"en|ch|tc|kr": "Ils continuent deux fois plus souvent."
+	},
+	{
+		"id": "-1300008288",
+		"key": "mr_polc_mercy",
+		"en|ch|tc|kr": "Clémence"
+	},
+	{
+		"id": "-1300008289",
+		"key": "mr_polc_mercy_desc",
+		"en|ch|tc|kr": "Ce que pensent les autres quand le joueur épargne ou tue un membre vaincu d'une autre race."
+	},
+	{
+		"id": "-1300008291",
+		"key": "mr_polc_mercy__normal_desc",
+		"en|ch|tc|kr": "Épargner : +15 d'amitié, -10 de tension ; tuer : -10 avec sa race."
+	},
+	{
+		"id": "-1300008292",
+		"key": "mr_polc_mercy__merciful",
+		"en|ch|tc|kr": "La clémence est honorée"
+	},
+	{
+		"id": "-1300008293",
+		"key": "mr_polc_mercy__merciful_desc",
+		"en|ch|tc|kr": "Épargner compte double ; tuer coûte plus."
+	},
+	{
+		"id": "-1300008294",
+		"key": "mr_polc_mercy__ruthless",
+		"en|ch|tc|kr": "Impitoyables"
+	},
+	{
+		"id": "-1300008295",
+		"key": "mr_polc_mercy__ruthless_desc",
+		"en|ch|tc|kr": "Épargner compte peu ; un meurtre est vite oublié."
+	},
+	{
+		"id": "-1300008296",
+		"key": "mr_polc_honour",
+		"en|ch|tc|kr": "Honneur"
+	},
+	{
+		"id": "-1300008297",
+		"key": "mr_polc_honour_desc",
+		"en|ch|tc|kr": "La réputation que perd le joueur en refusant un défi ou en cédant dans un duel."
+	},
+	{
+		"id": "-1300008299",
+		"key": "mr_polc_honour__normal_desc",
+		"en|ch|tc|kr": "-30 pour un refus, -50 pour avoir cédé."
+	},
+	{
+		"id": "-1300008300",
+		"key": "mr_polc_honour__lenient",
+		"en|ch|tc|kr": "Clément"
+	},
+	{
+		"id": "-1300008302",
+		"key": "mr_polc_honour__strict",
+		"en|ch|tc|kr": "Strict"
+	},
+	{
+		"id": "-1300008304",
+		"key": "mr_polc_challengers",
+		"en|ch|tc|kr": "Qui peut défier"
+	},
+	{
+		"id": "-1300008305",
+		"key": "mr_polc_challengers_desc",
+		"en|ch|tc|kr": "L'écart de royaume maximal entre le joueur et un challenger."
+	},
+	{
+		"id": "-1300008307",
+		"key": "mr_polc_challengers__normal_desc",
+		"en|ch|tc|kr": "Au plus un royaume d'écart."
+	},
+	{
+		"id": "-1300008308",
+		"key": "mr_polc_challengers__peers",
+		"en|ch|tc|kr": "Pairs uniquement"
+	},
+	{
+		"id": "-1300008309",
+		"key": "mr_polc_challengers__peers_desc",
+		"en|ch|tc|kr": "Le même royaume uniquement."
+	},
+	{
+		"id": "-1300008310",
+		"key": "mr_polc_challengers__anyone",
+		"en|ch|tc|kr": "N'importe qui"
+	},
+	{
+		"id": "-1300008311",
+		"key": "mr_polc_challengers__anyone_desc",
+		"en|ch|tc|kr": "Jusqu'à trois royaumes d'écart."
+	},
+	{
+		"id": "-1300008029",
+		"key": "mr_pol_vote_elders",
+		"en|ch|tc|kr": "Dont {0} anciens des races, chaque voix x{1}"
+	}
+]

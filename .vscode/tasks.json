@@ -466,6 +466,16 @@
         },
 
         {
+            "label": "Sync: Import Policies (website)",
+            "detail": "The catalogue of the policies of fpage.site (GET /tol/v1/policies/catalogue) into ModConf/policies_configs.json and policies_localText.json (en, ch, vi), then the other languages translated (Translate, translations kept); after a change of the policies on the website (scripts/game/import-policies.py, docs/MyriadRaces/06-Policies.md)",
+            "type": "shell",
+            "command": "python scripts/game/import-policies.py && python GuiGuBaHuang-ModLib/Translate/run.py --project 3849553033 --path policies_localText.json --preserve-translations",
+            "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } },
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "focus": true, "clear": true }
+        },
+
+        {
             "label": "Logs: Clean Old Logs",
             "detail": "Lists the items of logs/ older than N days (creation date, size, total), then asks y / N before deleting them; the newest X of each kind kept, pinned runs kept or deleted (asked), the viewers and lock files always kept (GuiGuBaHuang-ModLib/scripts/clean-logs.ps1)",
             "type": "process",

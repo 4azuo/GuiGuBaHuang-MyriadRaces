@@ -50,6 +50,8 @@ namespace MOD_tzPClH.Object
         /// <summary>Changes when an active option does ("births=normal;grudges=peace...").</summary>
         public string Version { get; set; } = string.Empty;
         public List<Policy> Policies { get; set; } = new List<Policy>();
+        /// <summary>Unix ms of the count that made the last change (null: no count yet, every policy at its default).</summary>
+        public long? Since { get; set; }
         /// <summary>Unix ms: when this copy was downloaded (0: never).</summary>
         public long FetchedAt { get; set; }
 

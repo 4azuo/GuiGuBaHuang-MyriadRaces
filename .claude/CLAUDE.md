@@ -67,11 +67,13 @@ Always build in Release. Run scripts with `powershell -NoProfile -ExecutionPolic
 - Run the game and collect logs: `GuiGuBaHuang-ModLib/scripts/game/run-game.ps1`; read `logs/game-runs/<latest>/summary.json` first
 - Autotest (scenarios + evidence): `GuiGuBaHuang-ModLib/scripts/game/run-autotest.ps1 -Deploy` -> evidence in `logs/autotest/<time>/`; OK/NG per
   scenario id in `3849553033/tests/scenario-status.json`. New scenario = a class in `AutoTest/Scenarios/<Group>/` + an entry in `scenarios.json`
-- Promo pictures (Steam Workshop): `"promo"` entries of `scenarios.json` (TT-01, the tool TR-01 `AutoTest/Scenarios/Tool/TR01_Promo.cs`)
+- Promo pictures (Steam Workshop): `"promo"` entries of `scenarios.json` (TT-01, the tools TR-01 `AutoTest/Scenarios/Tool/TR01_Promo.cs` and TR-02 `TR02_PromoTitle.cs`, title screen: S&M Configs of Taoist)
   taken by `GuiGuBaHuang-ModLib/scripts/game/run-promo.ps1 -Deploy` into `ModProject/SteamImg/promo-<promoVersion>/`; view:
   `logs/promo-viewer/index.html` (`GuiGuBaHuang-ModLib/promo-viewer/update-data.py --open`)
 - Preview images: `marketing/preview/preview.html` rendered by `marketing/preview/render.ps1` (Edge headless, as Dao of Creation and
   Taoist): `ModProject/SteamImg/Preview.png` (1024 square, Workshop) and `ModProject/ModProjectPreview.png` (1092 x 300, the game's mod list)
+- Marketing video: `marketing/video-<version>/` (Remotion, the dusk of the preview pictures `src/Dusk.tsx` with the brush and seals of
+  Taoist's 6.6.7 video `src/Ink.tsx`): the promo pictures on the beats of the song, whole then closer on the part to look at (`FOCUS`, a few circled: `RINGS`, `src/timeline.ts`), `npm ci` then `npm run render` -> `out/myriad-races-promo.mp4`; YouTube texts in `youtube-description.md`
 - Known bugs to check: `docs/Known-Issues.md`
 
 ## Documentation

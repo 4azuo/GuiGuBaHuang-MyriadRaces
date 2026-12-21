@@ -1,0 +1,1212 @@
+[
+	{
+		"id": "-1300008002",
+		"key": "mr_pol_close",
+		"en|ch|tc|kr": "Fechar"
+	},
+	{
+		"id": "-1300008288",
+		"key": "mr_polc_mercy",
+		"en|ch|tc|kr": "Misericórdia"
+	},
+	{
+		"id": "-1300008007",
+		"key": "mr_pol_mode_off",
+		"en|ch|tc|kr": "Desligado"
+	},
+	{
+		"id": "-1300008000",
+		"key": "mr_pol_btn",
+		"en|ch|tc|kr": "Políticas"
+	},
+	{
+		"id": "-1300008001",
+		"key": "mr_pol_title",
+		"en|ch|tc|kr": "Myriad Races - políticas do mundo"
+	},
+	{
+		"id": "-1300008003",
+		"key": "mr_pol_mode_online",
+		"en|ch|tc|kr": "Online: votadas pelos jogadores"
+	},
+	{
+		"id": "-1300008004",
+		"key": "mr_pol_mode_online_desc",
+		"en|ch|tc|kr": "Os jogadores votam no site Fouru (fpage.site); os votos são contados todo dia e todos os mundos os seguem."
+	},
+	{
+		"id": "-1300008005",
+		"key": "mr_pol_mode_offline",
+		"en|ch|tc|kr": "Offline: votadas pelos NPCs deste mundo"
+	},
+	{
+		"id": "-1300008006",
+		"key": "mr_pol_mode_offline_desc",
+		"en|ch|tc|kr": "A cada poucos anos de jogo, algumas políticas vão a voto de todos os cultivadores vivos deste mundo; as vencedoras valem na hora."
+	},
+	{
+		"id": "-1300008008",
+		"key": "mr_pol_mode_off_desc",
+		"en|ch|tc|kr": "Sem políticas: os valores do mod como lançado (opção do S&M Configs)."
+	},
+	{
+		"id": "-1300008009",
+		"key": "mr_pol_since",
+		"en|ch|tc|kr": "Em vigor desde o ano {0}, mês {1}."
+	},
+	{
+		"id": "-1300008010",
+		"key": "mr_pol_in_force",
+		"en|ch|tc|kr": "Em vigor"
+	},
+	{
+		"id": "-1300008011",
+		"key": "mr_pol_all_released",
+		"en|ch|tc|kr": "Todas as políticas como lançadas."
+	},
+	{
+		"id": "-1300008012",
+		"key": "mr_pol_more",
+		"en|ch|tc|kr": "... e mais {0}"
+	},
+	{
+		"id": "-1300008013",
+		"key": "mr_pol_history",
+		"en|ch|tc|kr": "Contagens anteriores"
+	},
+	{
+		"id": "-1300008014",
+		"key": "mr_pol_off_note",
+		"en|ch|tc|kr": "Escolha Online ou Offline no S&M Configs para o mundo poder mudar."
+	},
+	{
+		"id": "-1300008015",
+		"key": "mr_pol_fetched",
+		"en|ch|tc|kr": "Baixado em {0}, última mudança em {1} (UTC)."
+	},
+	{
+		"id": "-1300008016",
+		"key": "mr_pol_no_count",
+		"en|ch|tc|kr": "Nenhuma contagem ainda."
+	},
+	{
+		"id": "-1300008017",
+		"key": "mr_pol_count_of",
+		"en|ch|tc|kr": "Contagem de {0}"
+	},
+	{
+		"id": "-1300008018",
+		"key": "mr_pol_no_change",
+		"en|ch|tc|kr": "nada mudou"
+	},
+	{
+		"id": "-1300008019",
+		"key": "mr_pol_change",
+		"en|ch|tc|kr": "{0}: {1} -> {2} ({3} votos)"
+	},
+	{
+		"id": "-1300008020",
+		"key": "mr_pol_votes",
+		"en|ch|tc|kr": "Votações deste mundo"
+	},
+	{
+		"id": "-1300008021",
+		"key": "mr_pol_next_vote",
+		"en|ch|tc|kr": "Próxima votação: ano {0}."
+	},
+	{
+		"id": "-1300008022",
+		"key": "mr_pol_no_vote",
+		"en|ch|tc|kr": "Nenhuma votação ainda: a primeira vem {0} anos depois de escolher Offline."
+	},
+	{
+		"id": "-1300008023",
+		"key": "mr_pol_vote_of",
+		"en|ch|tc|kr": "Votação do ano {0} ({1} eleitores)"
+	},
+	{
+		"id": "-1300008024",
+		"key": "mr_pol_now",
+		"en|ch|tc|kr": "agora: {0}"
+	},
+	{
+		"id": "-1300008025",
+		"key": "mr_pol_kept",
+		"en|ch|tc|kr": "inalterado"
+	},
+	{
+		"id": "-1300008026",
+		"key": "mr_pol_counts",
+		"en|ch|tc|kr": "{0} contagens anteriores do site"
+	},
+	{
+		"id": "-1300008027",
+		"key": "mr_pol_voted",
+		"en|ch|tc|kr": "Os cultivadores do mundo votaram (ano {0}): {1}"
+	},
+	{
+		"id": "-1300008028",
+		"key": "mr_pol_voted_none",
+		"en|ch|tc|kr": "Os cultivadores do mundo votaram (ano {0}): todas as políticas continuam."
+	},
+	{
+		"id": "-1300008100",
+		"key": "mr_polc_births",
+		"en|ch|tc|kr": "Quem nasce"
+	},
+	{
+		"id": "-1300008101",
+		"key": "mr_polc_births_desc",
+		"en|ch|tc|kr": "A parcela de cada raça entre os novos cultivadores do mundo."
+	},
+	{
+		"id": "-1300008102",
+		"key": "mr_polc_births__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008112",
+		"key": "mr_polc_grudges__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008120",
+		"key": "mr_polc_sects__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008130",
+		"key": "mr_polc_challenges__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008138",
+		"key": "mr_polc_towns__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008146",
+		"key": "mr_polc_births_demon__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008154",
+		"key": "mr_polc_births_devil__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008162",
+		"key": "mr_polc_births_spirit__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008170",
+		"key": "mr_polc_births_dragon__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008178",
+		"key": "mr_polc_births_ghost__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008186",
+		"key": "mr_polc_pact_demon_human__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008194",
+		"key": "mr_polc_pact_devil_spirit__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008202",
+		"key": "mr_polc_pact_dragon_human__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008210",
+		"key": "mr_polc_the_dead__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008218",
+		"key": "mr_polc_loyalty__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008226",
+		"key": "mr_polc_memory__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008234",
+		"key": "mr_polc_minorities__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008242",
+		"key": "mr_polc_words__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008250",
+		"key": "mr_polc_elders__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008258",
+		"key": "mr_polc_duels__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008266",
+		"key": "mr_polc_treasures__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008274",
+		"key": "mr_polc_upsets__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008282",
+		"key": "mr_polc_pride__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008290",
+		"key": "mr_polc_mercy__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008298",
+		"key": "mr_polc_honour__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008306",
+		"key": "mr_polc_challengers__normal",
+		"en|ch|tc|kr": "Como lançado"
+	},
+	{
+		"id": "-1300008103",
+		"key": "mr_polc_births__normal_desc",
+		"en|ch|tc|kr": "Principalmente humanos, poucos dragões (45 / 15 / 12 / 12 / 5 / 11)."
+	},
+	{
+		"id": "-1300008104",
+		"key": "mr_polc_births__balanced",
+		"en|ch|tc|kr": "Raças iguais"
+	},
+	{
+		"id": "-1300008105",
+		"key": "mr_polc_births__balanced_desc",
+		"en|ch|tc|kr": "Cada raça quase tão comum quanto as outras."
+	},
+	{
+		"id": "-1300008106",
+		"key": "mr_polc_births__human_age",
+		"en|ch|tc|kr": "Era dos humanos"
+	},
+	{
+		"id": "-1300008107",
+		"key": "mr_polc_births__human_age_desc",
+		"en|ch|tc|kr": "Humanos por toda parte, as outras raças raras."
+	},
+	{
+		"id": "-1300008108",
+		"key": "mr_polc_births__beast_age",
+		"en|ch|tc|kr": "Era das bestas e dragões"
+	},
+	{
+		"id": "-1300008109",
+		"key": "mr_polc_births__beast_age_desc",
+		"en|ch|tc|kr": "Menos humanos; bestas demoníacas e dragões se multiplicam."
+	},
+	{
+		"id": "-1300008110",
+		"key": "mr_polc_grudges",
+		"en|ch|tc|kr": "Velhos rancores"
+	},
+	{
+		"id": "-1300008111",
+		"key": "mr_polc_grudges_desc",
+		"en|ch|tc|kr": "Quanto as raças se amam ou se odeiam quando um mundo começa."
+	},
+	{
+		"id": "-1300008113",
+		"key": "mr_polc_grudges__normal_desc",
+		"en|ch|tc|kr": "As relações da história."
+	},
+	{
+		"id": "-1300008211",
+		"key": "mr_polc_the_dead__normal_desc",
+		"en|ch|tc|kr": "As relações da história."
+	},
+	{
+		"id": "-1300008114",
+		"key": "mr_polc_grudges__peace",
+		"en|ch|tc|kr": "Paz frágil"
+	},
+	{
+		"id": "-1300008115",
+		"key": "mr_polc_grudges__peace_desc",
+		"en|ch|tc|kr": "Metade do velho amor e ódio."
+	},
+	{
+		"id": "-1300008116",
+		"key": "mr_polc_grudges__blood_feuds",
+		"en|ch|tc|kr": "Rixas de sangue"
+	},
+	{
+		"id": "-1300008117",
+		"key": "mr_polc_grudges__blood_feuds_desc",
+		"en|ch|tc|kr": "Metade a mais: amigos mais próximos, inimigos mais amargos."
+	},
+	{
+		"id": "-1300008118",
+		"key": "mr_polc_sects",
+		"en|ch|tc|kr": "Seitas mistas"
+	},
+	{
+		"id": "-1300008119",
+		"key": "mr_polc_sects_desc",
+		"en|ch|tc|kr": "Tensão, brigas e duelos entre as raças de uma seita."
+	},
+	{
+		"id": "-1300008121",
+		"key": "mr_polc_sects__normal_desc",
+		"en|ch|tc|kr": "Uma seita mista se estabiliza perto de 25 de tensão."
+	},
+	{
+		"id": "-1300008122",
+		"key": "mr_polc_sects__harmony",
+		"en|ch|tc|kr": "Harmonia"
+	},
+	{
+		"id": "-1300008123",
+		"key": "mr_polc_sects__harmony_desc",
+		"en|ch|tc|kr": "Menos tensão, menos atritos."
+	},
+	{
+		"id": "-1300008124",
+		"key": "mr_polc_sects__restless",
+		"en|ch|tc|kr": "Inquietas"
+	},
+	{
+		"id": "-1300008125",
+		"key": "mr_polc_sects__restless_desc",
+		"en|ch|tc|kr": "Mais tensão, mais brigas e duelos."
+	},
+	{
+		"id": "-1300008126",
+		"key": "mr_polc_sects__apart",
+		"en|ch|tc|kr": "Cada um com os seus"
+	},
+	{
+		"id": "-1300008127",
+		"key": "mr_polc_sects__apart_desc",
+		"en|ch|tc|kr": "O dobro de seitas fechadas a outras raças; os membros saem mais."
+	},
+	{
+		"id": "-1300008128",
+		"key": "mr_polc_challenges",
+		"en|ch|tc|kr": "Desafios ao jogador"
+	},
+	{
+		"id": "-1300008129",
+		"key": "mr_polc_challenges_desc",
+		"en|ch|tc|kr": "Com que frequência um membro de uma raça hostil desafia o jogador para um duelo."
+	},
+	{
+		"id": "-1300008131",
+		"key": "mr_polc_challenges__normal_desc",
+		"en|ch|tc|kr": "Um quarto dos duelos da sua seita."
+	},
+	{
+		"id": "-1300008132",
+		"key": "mr_polc_challenges__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008148",
+		"key": "mr_polc_births_demon__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008156",
+		"key": "mr_polc_births_devil__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008164",
+		"key": "mr_polc_births_spirit__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008172",
+		"key": "mr_polc_births_dragon__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008180",
+		"key": "mr_polc_births_ghost__rare",
+		"en|ch|tc|kr": "Raros"
+	},
+	{
+		"id": "-1300008133",
+		"key": "mr_polc_challenges__rare_desc",
+		"en|ch|tc|kr": "Menos da metade das vezes."
+	},
+	{
+		"id": "-1300008134",
+		"key": "mr_polc_challenges__frequent",
+		"en|ch|tc|kr": "Frequentes"
+	},
+	{
+		"id": "-1300008135",
+		"key": "mr_polc_challenges__frequent_desc",
+		"en|ch|tc|kr": "O dobro das vezes, e recusar custa mais reputação."
+	},
+	{
+		"id": "-1300008136",
+		"key": "mr_polc_towns",
+		"en|ch|tc|kr": "Senhores da cidade"
+	},
+	{
+		"id": "-1300008137",
+		"key": "mr_polc_towns_desc",
+		"en|ch|tc|kr": "Quanto a raça de um senhor da cidade muda seus preços e sua recepção (com Taoist)."
+	},
+	{
+		"id": "-1300008139",
+		"key": "mr_polc_towns__normal_desc",
+		"en|ch|tc|kr": "Preços x0,9 para parentes, x1,2 para inimigos."
+	},
+	{
+		"id": "-1300008140",
+		"key": "mr_polc_towns__open",
+		"en|ch|tc|kr": "Mercados abertos"
+	},
+	{
+		"id": "-1300008141",
+		"key": "mr_polc_towns__open_desc",
+		"en|ch|tc|kr": "A raça importa menos."
+	},
+	{
+		"id": "-1300008142",
+		"key": "mr_polc_towns__clannish",
+		"en|ch|tc|kr": "Cidades fechadas"
+	},
+	{
+		"id": "-1300008143",
+		"key": "mr_polc_towns__clannish_desc",
+		"en|ch|tc|kr": "Parentes pagam menos, inimigos muito mais."
+	},
+	{
+		"id": "-1300008144",
+		"key": "mr_polc_births_demon",
+		"en|ch|tc|kr": "Nascimentos: bestas demoníacas"
+	},
+	{
+		"id": "-1300008145",
+		"key": "mr_polc_births_demon_desc",
+		"en|ch|tc|kr": "Quantas bestas demoníacas há entre os novos cultivadores."
+	},
+	{
+		"id": "-1300008147",
+		"key": "mr_polc_births_demon__normal_desc",
+		"en|ch|tc|kr": "A parcela do lançamento."
+	},
+	{
+		"id": "-1300008155",
+		"key": "mr_polc_births_devil__normal_desc",
+		"en|ch|tc|kr": "A parcela do lançamento."
+	},
+	{
+		"id": "-1300008163",
+		"key": "mr_polc_births_spirit__normal_desc",
+		"en|ch|tc|kr": "A parcela do lançamento."
+	},
+	{
+		"id": "-1300008171",
+		"key": "mr_polc_births_dragon__normal_desc",
+		"en|ch|tc|kr": "A parcela do lançamento."
+	},
+	{
+		"id": "-1300008179",
+		"key": "mr_polc_births_ghost__normal_desc",
+		"en|ch|tc|kr": "A parcela do lançamento."
+	},
+	{
+		"id": "-1300008149",
+		"key": "mr_polc_births_demon__rare_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008157",
+		"key": "mr_polc_births_devil__rare_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008165",
+		"key": "mr_polc_births_spirit__rare_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008173",
+		"key": "mr_polc_births_dragon__rare_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008181",
+		"key": "mr_polc_births_ghost__rare_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008150",
+		"key": "mr_polc_births_demon__many",
+		"en|ch|tc|kr": "Muitos"
+	},
+	{
+		"id": "-1300008158",
+		"key": "mr_polc_births_devil__many",
+		"en|ch|tc|kr": "Muitos"
+	},
+	{
+		"id": "-1300008166",
+		"key": "mr_polc_births_spirit__many",
+		"en|ch|tc|kr": "Muitos"
+	},
+	{
+		"id": "-1300008174",
+		"key": "mr_polc_births_dragon__many",
+		"en|ch|tc|kr": "Muitos"
+	},
+	{
+		"id": "-1300008182",
+		"key": "mr_polc_births_ghost__many",
+		"en|ch|tc|kr": "Muitos"
+	},
+	{
+		"id": "-1300008151",
+		"key": "mr_polc_births_demon__many_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008159",
+		"key": "mr_polc_births_devil__many_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008167",
+		"key": "mr_polc_births_spirit__many_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008175",
+		"key": "mr_polc_births_dragon__many_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008183",
+		"key": "mr_polc_births_ghost__many_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008152",
+		"key": "mr_polc_births_devil",
+		"en|ch|tc|kr": "Nascimentos: diabos"
+	},
+	{
+		"id": "-1300008153",
+		"key": "mr_polc_births_devil_desc",
+		"en|ch|tc|kr": "Quantos diabos há entre os novos cultivadores."
+	},
+	{
+		"id": "-1300008160",
+		"key": "mr_polc_births_spirit",
+		"en|ch|tc|kr": "Nascimentos: espíritos"
+	},
+	{
+		"id": "-1300008161",
+		"key": "mr_polc_births_spirit_desc",
+		"en|ch|tc|kr": "Quantos espíritos há entre os novos cultivadores."
+	},
+	{
+		"id": "-1300008168",
+		"key": "mr_polc_births_dragon",
+		"en|ch|tc|kr": "Nascimentos: dragões"
+	},
+	{
+		"id": "-1300008169",
+		"key": "mr_polc_births_dragon_desc",
+		"en|ch|tc|kr": "Quantos dragões há entre os novos cultivadores."
+	},
+	{
+		"id": "-1300008176",
+		"key": "mr_polc_births_ghost",
+		"en|ch|tc|kr": "Nascimentos: fantasmas"
+	},
+	{
+		"id": "-1300008177",
+		"key": "mr_polc_births_ghost_desc",
+		"en|ch|tc|kr": "Quantos fantasmas há entre os novos cultivadores."
+	},
+	{
+		"id": "-1300008184",
+		"key": "mr_polc_pact_demon_human",
+		"en|ch|tc|kr": "Humanos e bestas demoníacas"
+	},
+	{
+		"id": "-1300008185",
+		"key": "mr_polc_pact_demon_human_desc",
+		"en|ch|tc|kr": "A relação entre humanos e bestas demoníacas quando um mundo começa."
+	},
+	{
+		"id": "-1300008187",
+		"key": "mr_polc_pact_demon_human__normal_desc",
+		"en|ch|tc|kr": "A relação da história."
+	},
+	{
+		"id": "-1300008195",
+		"key": "mr_polc_pact_devil_spirit__normal_desc",
+		"en|ch|tc|kr": "A relação da história."
+	},
+	{
+		"id": "-1300008203",
+		"key": "mr_polc_pact_dragon_human__normal_desc",
+		"en|ch|tc|kr": "A relação da história."
+	},
+	{
+		"id": "-1300008188",
+		"key": "mr_polc_pact_demon_human__alliance",
+		"en|ch|tc|kr": "Aliança"
+	},
+	{
+		"id": "-1300008196",
+		"key": "mr_polc_pact_devil_spirit__alliance",
+		"en|ch|tc|kr": "Aliança"
+	},
+	{
+		"id": "-1300008204",
+		"key": "mr_polc_pact_dragon_human__alliance",
+		"en|ch|tc|kr": "Aliança"
+	},
+	{
+		"id": "-1300008189",
+		"key": "mr_polc_pact_demon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 na relação deles."
+	},
+	{
+		"id": "-1300008197",
+		"key": "mr_polc_pact_devil_spirit__alliance_desc",
+		"en|ch|tc|kr": "+30 na relação deles."
+	},
+	{
+		"id": "-1300008205",
+		"key": "mr_polc_pact_dragon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 na relação deles."
+	},
+	{
+		"id": "-1300008190",
+		"key": "mr_polc_pact_demon_human__war",
+		"en|ch|tc|kr": "Guerra"
+	},
+	{
+		"id": "-1300008198",
+		"key": "mr_polc_pact_devil_spirit__war",
+		"en|ch|tc|kr": "Guerra"
+	},
+	{
+		"id": "-1300008206",
+		"key": "mr_polc_pact_dragon_human__war",
+		"en|ch|tc|kr": "Guerra"
+	},
+	{
+		"id": "-1300008191",
+		"key": "mr_polc_pact_demon_human__war_desc",
+		"en|ch|tc|kr": "-30 na relação deles."
+	},
+	{
+		"id": "-1300008199",
+		"key": "mr_polc_pact_devil_spirit__war_desc",
+		"en|ch|tc|kr": "-30 na relação deles."
+	},
+	{
+		"id": "-1300008207",
+		"key": "mr_polc_pact_dragon_human__war_desc",
+		"en|ch|tc|kr": "-30 na relação deles."
+	},
+	{
+		"id": "-1300008192",
+		"key": "mr_polc_pact_devil_spirit",
+		"en|ch|tc|kr": "Diabos e espíritos"
+	},
+	{
+		"id": "-1300008193",
+		"key": "mr_polc_pact_devil_spirit_desc",
+		"en|ch|tc|kr": "A relação entre diabos e espíritos quando um mundo começa."
+	},
+	{
+		"id": "-1300008200",
+		"key": "mr_polc_pact_dragon_human",
+		"en|ch|tc|kr": "Dragões e humanos"
+	},
+	{
+		"id": "-1300008201",
+		"key": "mr_polc_pact_dragon_human_desc",
+		"en|ch|tc|kr": "A relação entre dragões e humanos quando um mundo começa."
+	},
+	{
+		"id": "-1300008208",
+		"key": "mr_polc_the_dead",
+		"en|ch|tc|kr": "Os mortos entre os vivos"
+	},
+	{
+		"id": "-1300008209",
+		"key": "mr_polc_the_dead_desc",
+		"en|ch|tc|kr": "Como cada outra raça vê os fantasmas."
+	},
+	{
+		"id": "-1300008212",
+		"key": "mr_polc_the_dead__accepted",
+		"en|ch|tc|kr": "Aceitos"
+	},
+	{
+		"id": "-1300008213",
+		"key": "mr_polc_the_dead__accepted_desc",
+		"en|ch|tc|kr": "+20 com todas as raças."
+	},
+	{
+		"id": "-1300008214",
+		"key": "mr_polc_the_dead__feared",
+		"en|ch|tc|kr": "Temidos"
+	},
+	{
+		"id": "-1300008215",
+		"key": "mr_polc_the_dead__feared_desc",
+		"en|ch|tc|kr": "-20 com todas as raças."
+	},
+	{
+		"id": "-1300008216",
+		"key": "mr_polc_loyalty",
+		"en|ch|tc|kr": "Lealdade à seita"
+	},
+	{
+		"id": "-1300008217",
+		"key": "mr_polc_loyalty_desc",
+		"en|ch|tc|kr": "Com que frequência um membro deixa uma seita onde outras raças não o querem."
+	},
+	{
+		"id": "-1300008219",
+		"key": "mr_polc_loyalty__normal_desc",
+		"en|ch|tc|kr": "3 % por mês numa seita hostil."
+	},
+	{
+		"id": "-1300008220",
+		"key": "mr_polc_loyalty__loyal",
+		"en|ch|tc|kr": "Leais"
+	},
+	{
+		"id": "-1300008221",
+		"key": "mr_polc_loyalty__loyal_desc",
+		"en|ch|tc|kr": "Os membros ficam: só um terço sai."
+	},
+	{
+		"id": "-1300008222",
+		"key": "mr_polc_loyalty__wandering",
+		"en|ch|tc|kr": "Andarilhos"
+	},
+	{
+		"id": "-1300008223",
+		"key": "mr_polc_loyalty__wandering_desc",
+		"en|ch|tc|kr": "O dobro sai."
+	},
+	{
+		"id": "-1300008224",
+		"key": "mr_polc_memory",
+		"en|ch|tc|kr": "Memória longa"
+	},
+	{
+		"id": "-1300008225",
+		"key": "mr_polc_memory_desc",
+		"en|ch|tc|kr": "Quão rápido a tensão de uma seita some sozinha."
+	},
+	{
+		"id": "-1300008227",
+		"key": "mr_polc_memory__normal_desc",
+		"en|ch|tc|kr": "Uma seita mista se estabiliza perto de 25."
+	},
+	{
+		"id": "-1300008228",
+		"key": "mr_polc_memory__forgiving",
+		"en|ch|tc|kr": "Indulgentes"
+	},
+	{
+		"id": "-1300008229",
+		"key": "mr_polc_memory__forgiving_desc",
+		"en|ch|tc|kr": "A tensão some duas vezes mais rápido."
+	},
+	{
+		"id": "-1300008230",
+		"key": "mr_polc_memory__grudging",
+		"en|ch|tc|kr": "Rancorosos"
+	},
+	{
+		"id": "-1300008231",
+		"key": "mr_polc_memory__grudging_desc",
+		"en|ch|tc|kr": "A tensão some na metade da velocidade."
+	},
+	{
+		"id": "-1300008232",
+		"key": "mr_polc_minorities",
+		"en|ch|tc|kr": "Os poucos"
+	},
+	{
+		"id": "-1300008233",
+		"key": "mr_polc_minorities_desc",
+		"en|ch|tc|kr": "Como é tratada uma raça que é menos de um décimo de uma seita."
+	},
+	{
+		"id": "-1300008235",
+		"key": "mr_polc_minorities__normal_desc",
+		"en|ch|tc|kr": "Suas brigas pesam 1,5 vez mais."
+	},
+	{
+		"id": "-1300008236",
+		"key": "mr_polc_minorities__protected",
+		"en|ch|tc|kr": "Protegidos"
+	},
+	{
+		"id": "-1300008237",
+		"key": "mr_polc_minorities__protected_desc",
+		"en|ch|tc|kr": "Pesam como todos."
+	},
+	{
+		"id": "-1300008238",
+		"key": "mr_polc_minorities__singled_out",
+		"en|ch|tc|kr": "Visados"
+	},
+	{
+		"id": "-1300008239",
+		"key": "mr_polc_minorities__singled_out_desc",
+		"en|ch|tc|kr": "Pesam o dobro, a partir de um sexto da seita."
+	},
+	{
+		"id": "-1300008240",
+		"key": "mr_polc_words",
+		"en|ch|tc|kr": "Palavras que ferem"
+	},
+	{
+		"id": "-1300008241",
+		"key": "mr_polc_words_desc",
+		"en|ch|tc|kr": "Quanto uma briga ou um insulto entre membros custa à amizade deles."
+	},
+	{
+		"id": "-1300008243",
+		"key": "mr_polc_words__normal_desc",
+		"en|ch|tc|kr": "-10 por uma briga, -20 por um insulto."
+	},
+	{
+		"id": "-1300008244",
+		"key": "mr_polc_words__thick_skinned",
+		"en|ch|tc|kr": "Casca grossa"
+	},
+	{
+		"id": "-1300008245",
+		"key": "mr_polc_words__thick_skinned_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008301",
+		"key": "mr_polc_honour__lenient_desc",
+		"en|ch|tc|kr": "Metade."
+	},
+	{
+		"id": "-1300008246",
+		"key": "mr_polc_words__touchy",
+		"en|ch|tc|kr": "Melindrosos"
+	},
+	{
+		"id": "-1300008247",
+		"key": "mr_polc_words__touchy_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008303",
+		"key": "mr_polc_honour__strict_desc",
+		"en|ch|tc|kr": "O dobro."
+	},
+	{
+		"id": "-1300008248",
+		"key": "mr_polc_elders",
+		"en|ch|tc|kr": "Os anciões mediam"
+	},
+	{
+		"id": "-1300008249",
+		"key": "mr_polc_elders_desc",
+		"en|ch|tc|kr": "Quanto custa acalmar uma seita por mediação."
+	},
+	{
+		"id": "-1300008251",
+		"key": "mr_polc_elders__normal_desc",
+		"en|ch|tc|kr": "-30 de tensão por 200 pedras espirituais por membro."
+	},
+	{
+		"id": "-1300008252",
+		"key": "mr_polc_elders__cheap",
+		"en|ch|tc|kr": "Anciões sábios"
+	},
+	{
+		"id": "-1300008253",
+		"key": "mr_polc_elders__cheap_desc",
+		"en|ch|tc|kr": "Metade do preço, e acalma mais."
+	},
+	{
+		"id": "-1300008254",
+		"key": "mr_polc_elders__costly",
+		"en|ch|tc|kr": "Anciões gananciosos"
+	},
+	{
+		"id": "-1300008255",
+		"key": "mr_polc_elders__costly_desc",
+		"en|ch|tc|kr": "O dobro do preço, e acalma menos."
+	},
+	{
+		"id": "-1300008256",
+		"key": "mr_polc_duels",
+		"en|ch|tc|kr": "Duelos entre membros"
+	},
+	{
+		"id": "-1300008257",
+		"key": "mr_polc_duels_desc",
+		"en|ch|tc|kr": "Com que força os NPCs de uma seita lutam quando uma briga vira duelo."
+	},
+	{
+		"id": "-1300008259",
+		"key": "mr_polc_duels__normal_desc",
+		"en|ch|tc|kr": "O perdedor perde 30 % da vida; 40 % dos atritos sangrentos matam."
+	},
+	{
+		"id": "-1300008260",
+		"key": "mr_polc_duels__first_blood",
+		"en|ch|tc|kr": "Até o primeiro sangue"
+	},
+	{
+		"id": "-1300008261",
+		"key": "mr_polc_duels__first_blood_desc",
+		"en|ch|tc|kr": "Ferimentos leves, poucas mortes."
+	},
+	{
+		"id": "-1300008262",
+		"key": "mr_polc_duels__to_the_death",
+		"en|ch|tc|kr": "Até a morte"
+	},
+	{
+		"id": "-1300008263",
+		"key": "mr_polc_duels__to_the_death_desc",
+		"en|ch|tc|kr": "Ferimentos profundos, o dobro de mortes."
+	},
+	{
+		"id": "-1300008264",
+		"key": "mr_polc_treasures",
+		"en|ch|tc|kr": "Tesouros ou treino"
+	},
+	{
+		"id": "-1300008265",
+		"key": "mr_polc_treasures_desc",
+		"en|ch|tc|kr": "Quanto o equipamento de um NPC conta num duelo entre NPCs."
+	},
+	{
+		"id": "-1300008267",
+		"key": "mr_polc_treasures__normal_desc",
+		"en|ch|tc|kr": "O equipamento conta um quinto."
+	},
+	{
+		"id": "-1300008268",
+		"key": "mr_polc_treasures__training",
+		"en|ch|tc|kr": "Treino primeiro"
+	},
+	{
+		"id": "-1300008269",
+		"key": "mr_polc_treasures__training_desc",
+		"en|ch|tc|kr": "O equipamento conta metade."
+	},
+	{
+		"id": "-1300008270",
+		"key": "mr_polc_treasures__treasures",
+		"en|ch|tc|kr": "Tesouros primeiro"
+	},
+	{
+		"id": "-1300008271",
+		"key": "mr_polc_treasures__treasures_desc",
+		"en|ch|tc|kr": "O equipamento conta o dobro."
+	},
+	{
+		"id": "-1300008272",
+		"key": "mr_polc_upsets",
+		"en|ch|tc|kr": "Os fortes e os fracos"
+	},
+	{
+		"id": "-1300008273",
+		"key": "mr_polc_upsets_desc",
+		"en|ch|tc|kr": "Quão certo é que o NPC mais forte vença um duelo."
+	},
+	{
+		"id": "-1300008275",
+		"key": "mr_polc_upsets__normal_desc",
+		"en|ch|tc|kr": "O dobro do poder: 4 chances em 5."
+	},
+	{
+		"id": "-1300008276",
+		"key": "mr_polc_upsets__upsets",
+		"en|ch|tc|kr": "Tudo pode acontecer"
+	},
+	{
+		"id": "-1300008277",
+		"key": "mr_polc_upsets__upsets_desc",
+		"en|ch|tc|kr": "Os fracos vencem com mais frequência."
+	},
+	{
+		"id": "-1300008278",
+		"key": "mr_polc_upsets__might",
+		"en|ch|tc|kr": "A força é a lei"
+	},
+	{
+		"id": "-1300008279",
+		"key": "mr_polc_upsets__might_desc",
+		"en|ch|tc|kr": "Os fortes quase sempre vencem."
+	},
+	{
+		"id": "-1300008280",
+		"key": "mr_polc_pride",
+		"en|ch|tc|kr": "Render-se ou continuar"
+	},
+	{
+		"id": "-1300008281",
+		"key": "mr_polc_pride_desc",
+		"en|ch|tc|kr": "Se um NPC derrubado num duelo com o jogador se rende ou continua lutando."
+	},
+	{
+		"id": "-1300008283",
+		"key": "mr_polc_pride__normal_desc",
+		"en|ch|tc|kr": "Derrubado com 15 % de vida; 10 % continuam, mais se orgulhosos."
+	},
+	{
+		"id": "-1300008284",
+		"key": "mr_polc_pride__humble",
+		"en|ch|tc|kr": "Humildes"
+	},
+	{
+		"id": "-1300008285",
+		"key": "mr_polc_pride__humble_desc",
+		"en|ch|tc|kr": "Rendem-se antes e raramente continuam."
+	},
+	{
+		"id": "-1300008286",
+		"key": "mr_polc_pride__proud",
+		"en|ch|tc|kr": "Orgulhosos"
+	},
+	{
+		"id": "-1300008287",
+		"key": "mr_polc_pride__proud_desc",
+		"en|ch|tc|kr": "Continuam lutando o dobro das vezes."
+	},
+	{
+		"id": "-1300008289",
+		"key": "mr_polc_mercy_desc",
+		"en|ch|tc|kr": "O que os outros pensam quando o jogador poupa ou mata um membro derrotado de outra raça."
+	},
+	{
+		"id": "-1300008291",
+		"key": "mr_polc_mercy__normal_desc",
+		"en|ch|tc|kr": "Poupar: +15 de amizade, -10 de tensão; matar: -10 com a raça dele."
+	},
+	{
+		"id": "-1300008292",
+		"key": "mr_polc_mercy__merciful",
+		"en|ch|tc|kr": "A misericórdia é honrada"
+	},
+	{
+		"id": "-1300008293",
+		"key": "mr_polc_mercy__merciful_desc",
+		"en|ch|tc|kr": "Poupar conta o dobro; matar custa mais."
+	},
+	{
+		"id": "-1300008294",
+		"key": "mr_polc_mercy__ruthless",
+		"en|ch|tc|kr": "Implacáveis"
+	},
+	{
+		"id": "-1300008295",
+		"key": "mr_polc_mercy__ruthless_desc",
+		"en|ch|tc|kr": "Poupar conta pouco; uma morte é logo esquecida."
+	},
+	{
+		"id": "-1300008296",
+		"key": "mr_polc_honour",
+		"en|ch|tc|kr": "Honra"
+	},
+	{
+		"id": "-1300008297",
+		"key": "mr_polc_honour_desc",
+		"en|ch|tc|kr": "A reputação que o jogador perde ao recusar um desafio ou se render num duelo."
+	},
+	{
+		"id": "-1300008299",
+		"key": "mr_polc_honour__normal_desc",
+		"en|ch|tc|kr": "-30 por recusar, -50 por se render."
+	},
+	{
+		"id": "-1300008300",
+		"key": "mr_polc_honour__lenient",
+		"en|ch|tc|kr": "Brando"
+	},
+	{
+		"id": "-1300008302",
+		"key": "mr_polc_honour__strict",
+		"en|ch|tc|kr": "Rígido"
+	},
+	{
+		"id": "-1300008304",
+		"key": "mr_polc_challengers",
+		"en|ch|tc|kr": "Quem pode desafiar"
+	},
+	{
+		"id": "-1300008305",
+		"key": "mr_polc_challengers_desc",
+		"en|ch|tc|kr": "Quantos reinos de distância um desafiante do jogador pode ter."
+	},
+	{
+		"id": "-1300008307",
+		"key": "mr_polc_challengers__normal_desc",
+		"en|ch|tc|kr": "No máximo um reino de distância."
+	},
+	{
+		"id": "-1300008308",
+		"key": "mr_polc_challengers__peers",
+		"en|ch|tc|kr": "Só iguais"
+	},
+	{
+		"id": "-1300008309",
+		"key": "mr_polc_challengers__peers_desc",
+		"en|ch|tc|kr": "Só o mesmo reino."
+	},
+	{
+		"id": "-1300008310",
+		"key": "mr_polc_challengers__anyone",
+		"en|ch|tc|kr": "Qualquer um"
+	},
+	{
+		"id": "-1300008311",
+		"key": "mr_polc_challengers__anyone_desc",
+		"en|ch|tc|kr": "Até três reinos de distância."
+	},
+	{
+		"id": "-1300008029",
+		"key": "mr_pol_vote_elders",
+		"en|ch|tc|kr": "Entre eles {0} anciões das raças, cada voto x{1}"
+	}
+]

@@ -1,0 +1,202 @@
+[
+	{
+		"id": "-1300009000",
+		"key": "mr_coh_btn",
+		"en|ch|tc|kr": "種族の務め"
+	},
+	{
+		"id": "-1300009001",
+		"key": "mr_coh_title",
+		"en|ch|tc|kr": "種族の務め:{0}"
+	},
+	{
+		"id": "-1300009002",
+		"key": "mr_coh_close",
+		"en|ch|tc|kr": "閉じる"
+	},
+	{
+		"id": "-1300009003",
+		"key": "mr_coh_cohesion_t",
+		"en|ch|tc|kr": "結束"
+	},
+	{
+		"id": "-1300009004",
+		"key": "mr_coh_value",
+		"en|ch|tc|kr": "{0}:{1}({2})"
+	},
+	{
+		"id": "-1300009005",
+		"key": "mr_coh_label_war",
+		"en|ch|tc|kr": "内戦"
+	},
+	{
+		"id": "-1300009006",
+		"key": "mr_coh_label_divided",
+		"en|ch|tc|kr": "分裂"
+	},
+	{
+		"id": "-1300009007",
+		"key": "mr_coh_label_stable",
+		"en|ch|tc|kr": "安定"
+	},
+	{
+		"id": "-1300009008",
+		"key": "mr_coh_label_united",
+		"en|ch|tc|kr": "団結"
+	},
+	{
+		"id": "-1300009009",
+		"key": "mr_coh_trend",
+		"en|ch|tc|kr": "1年前:{0}({1})"
+	},
+	{
+		"id": "-1300009010",
+		"key": "mr_coh_effects",
+		"en|ch|tc|kr": "族運は段階に x{0} で反映(段階{1});新たな修士の割合 x{2}。"
+	},
+	{
+		"id": "-1300009011",
+		"key": "mr_coh_mediate",
+		"en|ch|tc|kr": "仲裁:霊石{0}、結束+{1}"
+	},
+	{
+		"id": "-1300009012",
+		"key": "mr_coh_mediate_wait",
+		"en|ch|tc|kr": "仲裁済み:{0}か月後に再び可能"
+	},
+	{
+		"id": "-1300009013",
+		"key": "mr_coh_wait",
+		"en|ch|tc|kr": "最近すでに仲裁しました。"
+	},
+	{
+		"id": "-1300009014",
+		"key": "mr_coh_no_stones",
+		"en|ch|tc|kr": "霊石が足りません。"
+	},
+	{
+		"id": "-1300009015",
+		"key": "mr_coh_not_elder",
+		"en|ch|tc|kr": "族老だけができます。"
+	},
+	{
+		"id": "-1300009016",
+		"key": "mr_coh_council_t",
+		"en|ch|tc|kr": "族老会"
+	},
+	{
+		"id": "-1300009017",
+		"key": "mr_coh_member",
+		"en|ch|tc|kr": "{0}. {1} - 境界{2}、血脈{3}"
+	},
+	{
+		"id": "-1300009018",
+		"key": "mr_coh_you",
+		"en|ch|tc|kr": "(あなた)"
+	},
+	{
+		"id": "-1300009019",
+		"key": "mr_coh_log_t",
+		"en|ch|tc|kr": "変動の記録"
+	},
+	{
+		"id": "-1300009020",
+		"key": "mr_coh_log_line",
+		"en|ch|tc|kr": "{0}年{1}月:{2}({3})"
+	},
+	{
+		"id": "-1300009021",
+		"key": "mr_coh_no_log",
+		"en|ch|tc|kr": "まだありません。"
+	},
+	{
+		"id": "-1300009022",
+		"key": "mr_coh_kin_t",
+		"en|ch|tc|kr": "同族殺し"
+	},
+	{
+		"id": "-1300009023",
+		"key": "mr_coh_kin_line",
+		"en|ch|tc|kr": "{0}:同族{1}人を殺害(最近:{2}、{3}年)"
+	},
+	{
+		"id": "-1300009024",
+		"key": "mr_coh_no_kin",
+		"en|ch|tc|kr": "知られた同族殺しはいません。"
+	},
+	{
+		"id": "-1300009025",
+		"key": "mr_coh_expel",
+		"en|ch|tc|kr": "追放"
+	},
+	{
+		"id": "-1300009026",
+		"key": "mr_coh_hunt",
+		"en|ch|tc|kr": "追討"
+	},
+	{
+		"id": "-1300009027",
+		"key": "mr_coh_hunt_no",
+		"en|ch|tc|kr": "今は追討できません。"
+	},
+	{
+		"id": "-1300009028",
+		"key": "mr_coh_c_year",
+		"en|ch|tc|kr": "歳月が流れた"
+	},
+	{
+		"id": "-1300009029",
+		"key": "mr_coh_c_battle",
+		"en|ch|tc|kr": "{0}が戦いで同族を殺した"
+	},
+	{
+		"id": "-1300009030",
+		"key": "mr_coh_c_duel",
+		"en|ch|tc|kr": "{0}が決闘で同族を殺した"
+	},
+	{
+		"id": "-1300009031",
+		"key": "mr_coh_c_taoist",
+		"en|ch|tc|kr": "種族内の争い"
+	},
+	{
+		"id": "-1300009032",
+		"key": "mr_coh_c_taoist_kill",
+		"en|ch|tc|kr": "{0}が同族を殺した"
+	},
+	{
+		"id": "-1300009033",
+		"key": "mr_coh_c_mediate",
+		"en|ch|tc|kr": "{0}が仲裁した"
+	},
+	{
+		"id": "-1300009034",
+		"key": "mr_coh_c_expel",
+		"en|ch|tc|kr": "{0}が追放された"
+	},
+	{
+		"id": "-1300009035",
+		"key": "mr_coh_c_hunt",
+		"en|ch|tc|kr": "{0}が追討された"
+	},
+	{
+		"id": "-1300009036",
+		"key": "mr_coh_tip_seat",
+		"en|ch|tc|kr": "{0}の族老会に席を得ました(血脈ウィンドウの「種族の務め」)。"
+	},
+	{
+		"id": "-1300009037",
+		"key": "mr_coh_tip_unseat",
+		"en|ch|tc|kr": "{0}の族老会の席を失いました。"
+	},
+	{
+		"id": "-1300009038",
+		"key": "mr_coh_tip_kin",
+		"en|ch|tc|kr": "同族を殺しました:{0}の結束が下がります({1})。"
+	},
+	{
+		"id": "-1300009039",
+		"key": "mr_coh_c_world",
+		"en|ch|tc|kr": "{0}が世界で同族を殺した"
+	}
+]

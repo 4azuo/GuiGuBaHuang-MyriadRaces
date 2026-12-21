@@ -42,7 +42,7 @@
 	{
 		"id": "-1300003008",
 		"key": "mr_soc_mediate",
-		"en|ch|tc|kr": "Componere ({0} lapides spiritales)"
+		"en|ch|tc|kr": "Componere ({0:#,##0} [icon:zm_lingshi])"
 	},
 	{
 		"id": "-1300003009",

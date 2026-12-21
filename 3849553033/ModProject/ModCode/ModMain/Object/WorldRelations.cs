@@ -40,12 +40,21 @@ namespace MOD_tzPClH.Object
             catch { return null; }
         }
 
-        /// <summary>The pairs to follow: those of at least minWorlds worlds (fewer: one player would steer every world).</summary>
+        /// <summary>A key of a race with itself ("human|human": the median cohesion of the race across the worlds, shown only;
+        /// the cohesion of a world is never pulled towards it).</summary>
+        public static bool IsSameRace(string key)
+        {
+            var ids = key?.Split('|');
+            return ids != null && ids.Length == 2 && ids[0] == ids[1];
+        }
+
+        /// <summary>The pairs to follow: those of at least minWorlds worlds (fewer: one player would steer every world); never a
+        /// race with itself.</summary>
         public Dictionary<string, float> Targets(int minWorlds)
         {
             var rs = new Dictionary<string, float>();
             foreach (var kv in Relations ?? new Dictionary<string, Pair>())
-                if (kv.Value != null && kv.Value.Worlds >= Math.Max(1, minWorlds) && !float.IsNaN(kv.Value.Value))
+                if (kv.Value != null && !IsSameRace(kv.Key) && kv.Value.Worlds >= Math.Max(1, minWorlds) && !float.IsNaN(kv.Value.Value))
                     rs[kv.Key] = Math.Max(-100f, Math.Min(100f, kv.Value.Value));
             return rs;
         }

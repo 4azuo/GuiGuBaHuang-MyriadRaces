@@ -44,6 +44,11 @@
     <Compile Include="Helper\IconUpload.cs" />
     <Compile Include="Helper\PolicyHelper.cs" />
     <Compile Include="Object\WorldPolicies.cs" />
+    <Compile Include="Object\PolicyCatalogue.cs" />
+    <Compile Include="Object\PolicyCouncil.cs" />
+    <Compile Include="Object\PolicyHistory.cs" />
+    <Compile Include="Mod\PolicyEvent.cs" />
+    <Compile Include="Mod\PolicyEvent.Window.cs" />
     <Compile Include="Helper\RelationHelper.cs" />
     <Compile Include="Object\WorldRelations.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
@@ -53,6 +58,9 @@
     <Compile Include="Mod\RaceBloodlineEvent.cs" />
     <Compile Include="Mod\RaceBloodlineEvent.Window.cs" />
     <Compile Include="Mod\RaceFortuneEvent.cs" />
+    <Compile Include="Mod\RaceFortuneEvent.Cohesion.cs" />
+    <Compile Include="Mod\RaceFortuneEvent.Affairs.cs" />
+    <Compile Include="Mod\RaceCohesionPatches.cs" />
     <Compile Include="Mod\RaceConflictEvent.cs" />
     <Compile Include="Mod\RaceSocietyEvent.Duel.cs" />
     <Compile Include="Mod\RaceSocietyEvent.Towns.cs" />
@@ -62,6 +70,7 @@
     <Compile Include="Object\RaceSociety.cs" />
     <Compile Include="Object\RaceAchievements.cs" />
     <Compile Include="Object\RaceBloodline.cs" />
+    <Compile Include="Object\RaceCohesion.cs" />
     <Compile Include="Object\RaceConflicts.cs" />
     <Compile Include="Object\CharacterCode.cs" />
     <Compile Include="Object\CharacterState.cs" />
@@ -84,7 +93,9 @@
     <Compile Include="AutoTest\Scenarios\Unit\TG10_RaceConflicts.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG11_Achievements.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG12_Bloodlines.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG13_Cohesion.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
+    <Compile Include="AutoTest\Scenarios\Tool\TR02_PromoTitle.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

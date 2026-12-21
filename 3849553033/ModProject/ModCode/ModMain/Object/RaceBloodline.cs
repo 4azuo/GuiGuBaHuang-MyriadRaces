@@ -270,6 +270,8 @@ namespace MOD_tzPClH.Object
         /// rate of intimacy a tier.</summary>
         public Dictionary<string, double> FortuneStats { get; set; } = new Dictionary<string, double>();
         public float FortuneIntim { get; set; } = 1f;
+        /// <summary>The cohesion of the races (内聚): it scales the fortune for its tier (RaceCohesion).</summary>
+        public RaceCohesion Cohesion { get; set; } = new RaceCohesion();
 
         /// <summary>The fortune of a race after a year.</summary>
         public float NextFortune(float fortune, double strength, int clashesWon, int playerRealms)

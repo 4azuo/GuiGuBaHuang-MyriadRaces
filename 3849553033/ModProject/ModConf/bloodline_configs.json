@@ -77,5 +77,33 @@
 	"FortunePlayer": 30,
 	"FortuneTiers": [300, 600, 900, 1300, 1800],
 	"FortuneStats": { "SCritChance": 0.2, "EvadeChance": 0.2 },
-	"FortuneIntim": 1
+	"FortuneIntim": 1,
+
+	//the cohesion of the races (内聚, the race against itself, -100 civil war .. 100 united): it drifts every year towards
+	//Base + KinWeight x (how much more its members like each other than the world does); kinslaying lowers it; the fortune
+	//counts x (1 + cohesion / 100 x FortuneScale) for its tier, the share of the new cultivators x (1 + min(0, cohesion) / 100 x BirthScale);
+	//the council of elders (族老): the Seats strongest (realm, bloodline level, fame), or the player with ElderBloodline and ElderContribution
+	"Cohesion": {
+		"Base": 20,
+		"KinWeight": 0.5,
+		"Drift": 0.15,
+		"Kill": -4,
+		"PlayerKill": -8,
+		"ClashWon": 0.5,
+		"KinslayerYears": 10,
+		"FortuneScale": 0.3,
+		"BirthScale": 0.5,
+		"Seats": 5,
+		"ElderBloodline": 6,
+		"ElderContribution": 60,
+		"ContributionClash": 3,
+		"MediatePrice": 1500,
+		"MediateGain": 8,
+		"MediateMonths": 12,
+		"Expel": 4,
+		"ExpelReputation": 50,
+		"Hunt": 10,
+		"LogSize": 30,
+		"Labels": [-50, 0, 50]
+	}
 }

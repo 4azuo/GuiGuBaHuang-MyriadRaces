@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Weltregeln der Website verwenden"
+		"en|ch|tc|kr": "Weltpolitik"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Die Spieler stimmen auf der Fouru-Website über Regeln der Welt ab (mehr Drachen, ruhigere Sekten...). Aus: deine Welten behalten die Werte der Mod. Gilt ab dem nächsten Laden einer Welt."
+		"en|ch|tc|kr": "Regeln der Welt (mehr Drachen, ruhigere Sekten...). Online: von den Spielern auf der Fouru-Website gewählt, in jeder Welt gleich. Offline: Die NPCs jeder Welt stimmen alle 10 Spieljahre ab. Aus: die Werte der Mod. Siehe das Fenster Politik deines Charakters."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (Website)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (NPCs stimmen ab)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Aus"
 	}
 ]

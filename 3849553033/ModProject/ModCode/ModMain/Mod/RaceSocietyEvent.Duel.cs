@@ -204,8 +204,10 @@ namespace MOD_tzPClH.Mod
                 var phase = Phase;
                 DebugHelper.WriteLine($"MyriadRaces-Duel: ended ({phase}, won {e.isWin}, the NPC dead {dead})");
                 // won: the NPC dead or yielded (the achievements of the duels)
-                if (npc != null && (dead || phase == DuelPhase.NpcYielded) && phase != DuelPhase.PlayerYielded)
-                    RaceAchievementEvent.DuelWon(npc, phase == DuelPhase.ToDeath, DuelIsAmbush);
+                var won = npc != null && (dead || phase == DuelPhase.NpcYielded) && phase != DuelPhase.PlayerYielded;
+                if (won) RaceAchievementEvent.DuelWon(npc, phase == DuelPhase.ToDeath, DuelIsAmbush);
+                // a kinslayer hunted by the player (an elder of its race, RaceFortuneEvent.Hunt)
+                RaceFortuneEvent.DuelEnded(npc, won);
                 if (npc != null && dead) Killed(npc, DuelSchoolId);
                 else if (npc != null && phase == DuelPhase.NpcYielded) Instance?.AskSpare(npc, DuelSchoolId);
                 else if (npc != null && (phase == DuelPhase.PlayerYielded || !e.isWin)) Yielded(npc);
@@ -268,6 +270,8 @@ namespace MOD_tzPClH.Mod
         {
             var p = g.world.playerUnit;
             var race = RaceEvent.GetRaceId(npc);
+            // one of the player's own race: kinslaying (once, the battle may have counted it)
+            RaceFortuneEvent.Kinslaying(p.GetUnitId(), npc.GetUnitId(), true, "mr_coh_c_duel");
             Friends(npc, p, -Conf.DuelFriendsIntim * 2);
             if (schoolId != null && Sects().TryGetValue(schoolId, out var members))
                 foreach (var m in members.Where(m => !m.IsPlayer() && m != npc && RaceEvent.GetRaceId(m) == race))

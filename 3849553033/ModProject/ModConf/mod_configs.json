@@ -18,6 +18,6 @@
 	},
 	"Website": {
 		"YearlySync": false,
-		"UsePolicies": true
+		"PolicyMode": 0
 	}
 }

@@ -1,0 +1,1212 @@
+[
+	{
+		"id": "-1300008007",
+		"key": "mr_pol_mode_off",
+		"en|ch|tc|kr": "Выкл."
+	},
+	{
+		"id": "-1300008000",
+		"key": "mr_pol_btn",
+		"en|ch|tc|kr": "Законы"
+	},
+	{
+		"id": "-1300008001",
+		"key": "mr_pol_title",
+		"en|ch|tc|kr": "Myriad Races - законы мира"
+	},
+	{
+		"id": "-1300008002",
+		"key": "mr_pol_close",
+		"en|ch|tc|kr": "Закрыть"
+	},
+	{
+		"id": "-1300008003",
+		"key": "mr_pol_mode_online",
+		"en|ch|tc|kr": "Онлайн: голосуют игроки"
+	},
+	{
+		"id": "-1300008004",
+		"key": "mr_pol_mode_online_desc",
+		"en|ch|tc|kr": "Игроки голосуют на сайте Fouru (fpage.site); голоса подсчитываются каждый день, и все миры следуют им."
+	},
+	{
+		"id": "-1300008005",
+		"key": "mr_pol_mode_offline",
+		"en|ch|tc|kr": "Офлайн: голосуют NPC этого мира"
+	},
+	{
+		"id": "-1300008006",
+		"key": "mr_pol_mode_offline_desc",
+		"en|ch|tc|kr": "Раз в несколько игровых лет несколько законов выносятся на голосование всех живых культиваторов этого мира; победившие вступают в силу сразу."
+	},
+	{
+		"id": "-1300008008",
+		"key": "mr_pol_mode_off_desc",
+		"en|ch|tc|kr": "Без законов: значения мода как в релизе (опция S&M Configs)."
+	},
+	{
+		"id": "-1300008009",
+		"key": "mr_pol_since",
+		"en|ch|tc|kr": "Действует с года {0}, месяц {1}."
+	},
+	{
+		"id": "-1300008010",
+		"key": "mr_pol_in_force",
+		"en|ch|tc|kr": "Действует"
+	},
+	{
+		"id": "-1300008011",
+		"key": "mr_pol_all_released",
+		"en|ch|tc|kr": "Все законы как в релизе."
+	},
+	{
+		"id": "-1300008012",
+		"key": "mr_pol_more",
+		"en|ch|tc|kr": "... и ещё {0}"
+	},
+	{
+		"id": "-1300008013",
+		"key": "mr_pol_history",
+		"en|ch|tc|kr": "Прошлые подсчёты"
+	},
+	{
+		"id": "-1300008014",
+		"key": "mr_pol_off_note",
+		"en|ch|tc|kr": "Выберите Онлайн или Офлайн в S&M Configs, чтобы мир мог меняться."
+	},
+	{
+		"id": "-1300008015",
+		"key": "mr_pol_fetched",
+		"en|ch|tc|kr": "Загружено {0}, последнее изменение {1} (UTC)."
+	},
+	{
+		"id": "-1300008016",
+		"key": "mr_pol_no_count",
+		"en|ch|tc|kr": "Подсчётов пока нет."
+	},
+	{
+		"id": "-1300008017",
+		"key": "mr_pol_count_of",
+		"en|ch|tc|kr": "Подсчёт от {0}"
+	},
+	{
+		"id": "-1300008018",
+		"key": "mr_pol_no_change",
+		"en|ch|tc|kr": "ничего не изменилось"
+	},
+	{
+		"id": "-1300008019",
+		"key": "mr_pol_change",
+		"en|ch|tc|kr": "{0}: {1} -> {2} (голосов: {3})"
+	},
+	{
+		"id": "-1300008020",
+		"key": "mr_pol_votes",
+		"en|ch|tc|kr": "Голосования этого мира"
+	},
+	{
+		"id": "-1300008021",
+		"key": "mr_pol_next_vote",
+		"en|ch|tc|kr": "Следующее голосование: год {0}."
+	},
+	{
+		"id": "-1300008022",
+		"key": "mr_pol_no_vote",
+		"en|ch|tc|kr": "Голосований пока не было: первое пройдёт через {0} лет после выбора Офлайн."
+	},
+	{
+		"id": "-1300008023",
+		"key": "mr_pol_vote_of",
+		"en|ch|tc|kr": "Голосование года {0} (голосовавших: {1})"
+	},
+	{
+		"id": "-1300008024",
+		"key": "mr_pol_now",
+		"en|ch|tc|kr": "сейчас: {0}"
+	},
+	{
+		"id": "-1300008025",
+		"key": "mr_pol_kept",
+		"en|ch|tc|kr": "без изменений"
+	},
+	{
+		"id": "-1300008026",
+		"key": "mr_pol_counts",
+		"en|ch|tc|kr": "Прошлых подсчётов сайта: {0}"
+	},
+	{
+		"id": "-1300008027",
+		"key": "mr_pol_voted",
+		"en|ch|tc|kr": "Культиваторы мира проголосовали (год {0}): {1}"
+	},
+	{
+		"id": "-1300008028",
+		"key": "mr_pol_voted_none",
+		"en|ch|tc|kr": "Культиваторы мира проголосовали (год {0}): все законы остаются."
+	},
+	{
+		"id": "-1300008100",
+		"key": "mr_polc_births",
+		"en|ch|tc|kr": "Кто рождается"
+	},
+	{
+		"id": "-1300008101",
+		"key": "mr_polc_births_desc",
+		"en|ch|tc|kr": "Доля каждой расы среди новых культиваторов мира."
+	},
+	{
+		"id": "-1300008102",
+		"key": "mr_polc_births__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008112",
+		"key": "mr_polc_grudges__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008120",
+		"key": "mr_polc_sects__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008130",
+		"key": "mr_polc_challenges__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008138",
+		"key": "mr_polc_towns__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008146",
+		"key": "mr_polc_births_demon__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008154",
+		"key": "mr_polc_births_devil__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008162",
+		"key": "mr_polc_births_spirit__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008170",
+		"key": "mr_polc_births_dragon__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008178",
+		"key": "mr_polc_births_ghost__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008186",
+		"key": "mr_polc_pact_demon_human__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008194",
+		"key": "mr_polc_pact_devil_spirit__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008202",
+		"key": "mr_polc_pact_dragon_human__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008210",
+		"key": "mr_polc_the_dead__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008218",
+		"key": "mr_polc_loyalty__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008226",
+		"key": "mr_polc_memory__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008234",
+		"key": "mr_polc_minorities__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008242",
+		"key": "mr_polc_words__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008250",
+		"key": "mr_polc_elders__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008258",
+		"key": "mr_polc_duels__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008266",
+		"key": "mr_polc_treasures__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008274",
+		"key": "mr_polc_upsets__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008282",
+		"key": "mr_polc_pride__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008290",
+		"key": "mr_polc_mercy__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008298",
+		"key": "mr_polc_honour__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008306",
+		"key": "mr_polc_challengers__normal",
+		"en|ch|tc|kr": "Как в релизе"
+	},
+	{
+		"id": "-1300008103",
+		"key": "mr_polc_births__normal_desc",
+		"en|ch|tc|kr": "В основном люди, мало драконов (45 / 15 / 12 / 12 / 5 / 11)."
+	},
+	{
+		"id": "-1300008104",
+		"key": "mr_polc_births__balanced",
+		"en|ch|tc|kr": "Равные расы"
+	},
+	{
+		"id": "-1300008105",
+		"key": "mr_polc_births__balanced_desc",
+		"en|ch|tc|kr": "Каждая раса встречается примерно так же часто, как другие."
+	},
+	{
+		"id": "-1300008106",
+		"key": "mr_polc_births__human_age",
+		"en|ch|tc|kr": "Эпоха людей"
+	},
+	{
+		"id": "-1300008107",
+		"key": "mr_polc_births__human_age_desc",
+		"en|ch|tc|kr": "Люди повсюду, другие расы редки."
+	},
+	{
+		"id": "-1300008108",
+		"key": "mr_polc_births__beast_age",
+		"en|ch|tc|kr": "Эпоха зверей и драконов"
+	},
+	{
+		"id": "-1300008109",
+		"key": "mr_polc_births__beast_age_desc",
+		"en|ch|tc|kr": "Меньше людей; демонические звери и драконы множатся."
+	},
+	{
+		"id": "-1300008110",
+		"key": "mr_polc_grudges",
+		"en|ch|tc|kr": "Старые обиды"
+	},
+	{
+		"id": "-1300008111",
+		"key": "mr_polc_grudges_desc",
+		"en|ch|tc|kr": "Насколько расы любят или ненавидят друг друга в начале мира."
+	},
+	{
+		"id": "-1300008113",
+		"key": "mr_polc_grudges__normal_desc",
+		"en|ch|tc|kr": "Отношения из легенд."
+	},
+	{
+		"id": "-1300008211",
+		"key": "mr_polc_the_dead__normal_desc",
+		"en|ch|tc|kr": "Отношения из легенд."
+	},
+	{
+		"id": "-1300008114",
+		"key": "mr_polc_grudges__peace",
+		"en|ch|tc|kr": "Хрупкий мир"
+	},
+	{
+		"id": "-1300008115",
+		"key": "mr_polc_grudges__peace_desc",
+		"en|ch|tc|kr": "Вдвое меньше старой любви и ненависти."
+	},
+	{
+		"id": "-1300008116",
+		"key": "mr_polc_grudges__blood_feuds",
+		"en|ch|tc|kr": "Кровная вражда"
+	},
+	{
+		"id": "-1300008117",
+		"key": "mr_polc_grudges__blood_feuds_desc",
+		"en|ch|tc|kr": "В полтора раза больше: друзья ближе, враги злее."
+	},
+	{
+		"id": "-1300008118",
+		"key": "mr_polc_sects",
+		"en|ch|tc|kr": "Смешанные секты"
+	},
+	{
+		"id": "-1300008119",
+		"key": "mr_polc_sects_desc",
+		"en|ch|tc|kr": "Напряжённость, ссоры и дуэли между расами секты."
+	},
+	{
+		"id": "-1300008121",
+		"key": "mr_polc_sects__normal_desc",
+		"en|ch|tc|kr": "Смешанная секта держится около 25 напряжённости."
+	},
+	{
+		"id": "-1300008122",
+		"key": "mr_polc_sects__harmony",
+		"en|ch|tc|kr": "Гармония"
+	},
+	{
+		"id": "-1300008123",
+		"key": "mr_polc_sects__harmony_desc",
+		"en|ch|tc|kr": "Меньше напряжённости, меньше трений."
+	},
+	{
+		"id": "-1300008124",
+		"key": "mr_polc_sects__restless",
+		"en|ch|tc|kr": "Беспокойные"
+	},
+	{
+		"id": "-1300008125",
+		"key": "mr_polc_sects__restless_desc",
+		"en|ch|tc|kr": "Больше напряжённости, больше ссор и дуэлей."
+	},
+	{
+		"id": "-1300008126",
+		"key": "mr_polc_sects__apart",
+		"en|ch|tc|kr": "Каждый к своим"
+	},
+	{
+		"id": "-1300008127",
+		"key": "mr_polc_sects__apart_desc",
+		"en|ch|tc|kr": "Вдвое больше сект, закрытых для других рас; члены уходят чаще."
+	},
+	{
+		"id": "-1300008128",
+		"key": "mr_polc_challenges",
+		"en|ch|tc|kr": "Вызовы игроку"
+	},
+	{
+		"id": "-1300008129",
+		"key": "mr_polc_challenges_desc",
+		"en|ch|tc|kr": "Как часто член враждебной расы вызывает игрока на дуэль."
+	},
+	{
+		"id": "-1300008131",
+		"key": "mr_polc_challenges__normal_desc",
+		"en|ch|tc|kr": "Четверть дуэлей вашей секты."
+	},
+	{
+		"id": "-1300008132",
+		"key": "mr_polc_challenges__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008148",
+		"key": "mr_polc_births_demon__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008156",
+		"key": "mr_polc_births_devil__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008164",
+		"key": "mr_polc_births_spirit__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008172",
+		"key": "mr_polc_births_dragon__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008180",
+		"key": "mr_polc_births_ghost__rare",
+		"en|ch|tc|kr": "Редко"
+	},
+	{
+		"id": "-1300008133",
+		"key": "mr_polc_challenges__rare_desc",
+		"en|ch|tc|kr": "Реже чем вдвое."
+	},
+	{
+		"id": "-1300008134",
+		"key": "mr_polc_challenges__frequent",
+		"en|ch|tc|kr": "Часто"
+	},
+	{
+		"id": "-1300008135",
+		"key": "mr_polc_challenges__frequent_desc",
+		"en|ch|tc|kr": "Вдвое чаще, и отказ стоит больше репутации."
+	},
+	{
+		"id": "-1300008136",
+		"key": "mr_polc_towns",
+		"en|ch|tc|kr": "Градоначальники"
+	},
+	{
+		"id": "-1300008137",
+		"key": "mr_polc_towns_desc",
+		"en|ch|tc|kr": "Насколько раса градоначальника меняет его цены и приём (с Taoist)."
+	},
+	{
+		"id": "-1300008139",
+		"key": "mr_polc_towns__normal_desc",
+		"en|ch|tc|kr": "Цены x0,9 для своих, x1,2 для врагов."
+	},
+	{
+		"id": "-1300008140",
+		"key": "mr_polc_towns__open",
+		"en|ch|tc|kr": "Открытые рынки"
+	},
+	{
+		"id": "-1300008141",
+		"key": "mr_polc_towns__open_desc",
+		"en|ch|tc|kr": "Раса значит меньше."
+	},
+	{
+		"id": "-1300008142",
+		"key": "mr_polc_towns__clannish",
+		"en|ch|tc|kr": "Замкнутые города"
+	},
+	{
+		"id": "-1300008143",
+		"key": "mr_polc_towns__clannish_desc",
+		"en|ch|tc|kr": "Свои платят меньше, враги гораздо больше."
+	},
+	{
+		"id": "-1300008144",
+		"key": "mr_polc_births_demon",
+		"en|ch|tc|kr": "Рождения: демонические звери"
+	},
+	{
+		"id": "-1300008145",
+		"key": "mr_polc_births_demon_desc",
+		"en|ch|tc|kr": "Сколько демонических зверей среди новых культиваторов."
+	},
+	{
+		"id": "-1300008147",
+		"key": "mr_polc_births_demon__normal_desc",
+		"en|ch|tc|kr": "Доля релиза."
+	},
+	{
+		"id": "-1300008155",
+		"key": "mr_polc_births_devil__normal_desc",
+		"en|ch|tc|kr": "Доля релиза."
+	},
+	{
+		"id": "-1300008163",
+		"key": "mr_polc_births_spirit__normal_desc",
+		"en|ch|tc|kr": "Доля релиза."
+	},
+	{
+		"id": "-1300008171",
+		"key": "mr_polc_births_dragon__normal_desc",
+		"en|ch|tc|kr": "Доля релиза."
+	},
+	{
+		"id": "-1300008179",
+		"key": "mr_polc_births_ghost__normal_desc",
+		"en|ch|tc|kr": "Доля релиза."
+	},
+	{
+		"id": "-1300008149",
+		"key": "mr_polc_births_demon__rare_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008157",
+		"key": "mr_polc_births_devil__rare_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008165",
+		"key": "mr_polc_births_spirit__rare_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008173",
+		"key": "mr_polc_births_dragon__rare_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008181",
+		"key": "mr_polc_births_ghost__rare_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008150",
+		"key": "mr_polc_births_demon__many",
+		"en|ch|tc|kr": "Много"
+	},
+	{
+		"id": "-1300008158",
+		"key": "mr_polc_births_devil__many",
+		"en|ch|tc|kr": "Много"
+	},
+	{
+		"id": "-1300008166",
+		"key": "mr_polc_births_spirit__many",
+		"en|ch|tc|kr": "Много"
+	},
+	{
+		"id": "-1300008174",
+		"key": "mr_polc_births_dragon__many",
+		"en|ch|tc|kr": "Много"
+	},
+	{
+		"id": "-1300008182",
+		"key": "mr_polc_births_ghost__many",
+		"en|ch|tc|kr": "Много"
+	},
+	{
+		"id": "-1300008151",
+		"key": "mr_polc_births_demon__many_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008159",
+		"key": "mr_polc_births_devil__many_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008167",
+		"key": "mr_polc_births_spirit__many_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008175",
+		"key": "mr_polc_births_dragon__many_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008183",
+		"key": "mr_polc_births_ghost__many_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008152",
+		"key": "mr_polc_births_devil",
+		"en|ch|tc|kr": "Рождения: дьяволы"
+	},
+	{
+		"id": "-1300008153",
+		"key": "mr_polc_births_devil_desc",
+		"en|ch|tc|kr": "Сколько дьяволов среди новых культиваторов."
+	},
+	{
+		"id": "-1300008160",
+		"key": "mr_polc_births_spirit",
+		"en|ch|tc|kr": "Рождения: духи"
+	},
+	{
+		"id": "-1300008161",
+		"key": "mr_polc_births_spirit_desc",
+		"en|ch|tc|kr": "Сколько духов среди новых культиваторов."
+	},
+	{
+		"id": "-1300008168",
+		"key": "mr_polc_births_dragon",
+		"en|ch|tc|kr": "Рождения: драконы"
+	},
+	{
+		"id": "-1300008169",
+		"key": "mr_polc_births_dragon_desc",
+		"en|ch|tc|kr": "Сколько драконов среди новых культиваторов."
+	},
+	{
+		"id": "-1300008176",
+		"key": "mr_polc_births_ghost",
+		"en|ch|tc|kr": "Рождения: призраки"
+	},
+	{
+		"id": "-1300008177",
+		"key": "mr_polc_births_ghost_desc",
+		"en|ch|tc|kr": "Сколько призраков среди новых культиваторов."
+	},
+	{
+		"id": "-1300008184",
+		"key": "mr_polc_pact_demon_human",
+		"en|ch|tc|kr": "Люди и демонические звери"
+	},
+	{
+		"id": "-1300008185",
+		"key": "mr_polc_pact_demon_human_desc",
+		"en|ch|tc|kr": "Отношения людей и демонических зверей в начале мира."
+	},
+	{
+		"id": "-1300008187",
+		"key": "mr_polc_pact_demon_human__normal_desc",
+		"en|ch|tc|kr": "Отношения из легенд."
+	},
+	{
+		"id": "-1300008195",
+		"key": "mr_polc_pact_devil_spirit__normal_desc",
+		"en|ch|tc|kr": "Отношения из легенд."
+	},
+	{
+		"id": "-1300008203",
+		"key": "mr_polc_pact_dragon_human__normal_desc",
+		"en|ch|tc|kr": "Отношения из легенд."
+	},
+	{
+		"id": "-1300008188",
+		"key": "mr_polc_pact_demon_human__alliance",
+		"en|ch|tc|kr": "Союз"
+	},
+	{
+		"id": "-1300008196",
+		"key": "mr_polc_pact_devil_spirit__alliance",
+		"en|ch|tc|kr": "Союз"
+	},
+	{
+		"id": "-1300008204",
+		"key": "mr_polc_pact_dragon_human__alliance",
+		"en|ch|tc|kr": "Союз"
+	},
+	{
+		"id": "-1300008189",
+		"key": "mr_polc_pact_demon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 к их отношениям."
+	},
+	{
+		"id": "-1300008197",
+		"key": "mr_polc_pact_devil_spirit__alliance_desc",
+		"en|ch|tc|kr": "+30 к их отношениям."
+	},
+	{
+		"id": "-1300008205",
+		"key": "mr_polc_pact_dragon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 к их отношениям."
+	},
+	{
+		"id": "-1300008190",
+		"key": "mr_polc_pact_demon_human__war",
+		"en|ch|tc|kr": "Война"
+	},
+	{
+		"id": "-1300008198",
+		"key": "mr_polc_pact_devil_spirit__war",
+		"en|ch|tc|kr": "Война"
+	},
+	{
+		"id": "-1300008206",
+		"key": "mr_polc_pact_dragon_human__war",
+		"en|ch|tc|kr": "Война"
+	},
+	{
+		"id": "-1300008191",
+		"key": "mr_polc_pact_demon_human__war_desc",
+		"en|ch|tc|kr": "-30 к их отношениям."
+	},
+	{
+		"id": "-1300008199",
+		"key": "mr_polc_pact_devil_spirit__war_desc",
+		"en|ch|tc|kr": "-30 к их отношениям."
+	},
+	{
+		"id": "-1300008207",
+		"key": "mr_polc_pact_dragon_human__war_desc",
+		"en|ch|tc|kr": "-30 к их отношениям."
+	},
+	{
+		"id": "-1300008192",
+		"key": "mr_polc_pact_devil_spirit",
+		"en|ch|tc|kr": "Дьяволы и духи"
+	},
+	{
+		"id": "-1300008193",
+		"key": "mr_polc_pact_devil_spirit_desc",
+		"en|ch|tc|kr": "Отношения дьяволов и духов в начале мира."
+	},
+	{
+		"id": "-1300008200",
+		"key": "mr_polc_pact_dragon_human",
+		"en|ch|tc|kr": "Драконы и люди"
+	},
+	{
+		"id": "-1300008201",
+		"key": "mr_polc_pact_dragon_human_desc",
+		"en|ch|tc|kr": "Отношения драконов и людей в начале мира."
+	},
+	{
+		"id": "-1300008208",
+		"key": "mr_polc_the_dead",
+		"en|ch|tc|kr": "Мёртвые среди живых"
+	},
+	{
+		"id": "-1300008209",
+		"key": "mr_polc_the_dead_desc",
+		"en|ch|tc|kr": "Как все остальные расы относятся к призракам."
+	},
+	{
+		"id": "-1300008212",
+		"key": "mr_polc_the_dead__accepted",
+		"en|ch|tc|kr": "Признаны"
+	},
+	{
+		"id": "-1300008213",
+		"key": "mr_polc_the_dead__accepted_desc",
+		"en|ch|tc|kr": "+20 со всеми расами."
+	},
+	{
+		"id": "-1300008214",
+		"key": "mr_polc_the_dead__feared",
+		"en|ch|tc|kr": "Внушают страх"
+	},
+	{
+		"id": "-1300008215",
+		"key": "mr_polc_the_dead__feared_desc",
+		"en|ch|tc|kr": "-20 со всеми расами."
+	},
+	{
+		"id": "-1300008216",
+		"key": "mr_polc_loyalty",
+		"en|ch|tc|kr": "Верность секте"
+	},
+	{
+		"id": "-1300008217",
+		"key": "mr_polc_loyalty_desc",
+		"en|ch|tc|kr": "Как часто член покидает секту, где другие расы ему не рады."
+	},
+	{
+		"id": "-1300008219",
+		"key": "mr_polc_loyalty__normal_desc",
+		"en|ch|tc|kr": "3 % в месяц во враждебной секте."
+	},
+	{
+		"id": "-1300008220",
+		"key": "mr_polc_loyalty__loyal",
+		"en|ch|tc|kr": "Верные"
+	},
+	{
+		"id": "-1300008221",
+		"key": "mr_polc_loyalty__loyal_desc",
+		"en|ch|tc|kr": "Члены остаются: уходит лишь треть."
+	},
+	{
+		"id": "-1300008222",
+		"key": "mr_polc_loyalty__wandering",
+		"en|ch|tc|kr": "Скитальцы"
+	},
+	{
+		"id": "-1300008223",
+		"key": "mr_polc_loyalty__wandering_desc",
+		"en|ch|tc|kr": "Уходят вдвое чаще."
+	},
+	{
+		"id": "-1300008224",
+		"key": "mr_polc_memory",
+		"en|ch|tc|kr": "Долгая память"
+	},
+	{
+		"id": "-1300008225",
+		"key": "mr_polc_memory_desc",
+		"en|ch|tc|kr": "Как быстро напряжённость секты спадает сама."
+	},
+	{
+		"id": "-1300008227",
+		"key": "mr_polc_memory__normal_desc",
+		"en|ch|tc|kr": "Смешанная секта держится около 25."
+	},
+	{
+		"id": "-1300008228",
+		"key": "mr_polc_memory__forgiving",
+		"en|ch|tc|kr": "Отходчивые"
+	},
+	{
+		"id": "-1300008229",
+		"key": "mr_polc_memory__forgiving_desc",
+		"en|ch|tc|kr": "Напряжённость спадает вдвое быстрее."
+	},
+	{
+		"id": "-1300008230",
+		"key": "mr_polc_memory__grudging",
+		"en|ch|tc|kr": "Злопамятные"
+	},
+	{
+		"id": "-1300008231",
+		"key": "mr_polc_memory__grudging_desc",
+		"en|ch|tc|kr": "Напряжённость спадает вдвое медленнее."
+	},
+	{
+		"id": "-1300008232",
+		"key": "mr_polc_minorities",
+		"en|ch|tc|kr": "Немногие"
+	},
+	{
+		"id": "-1300008233",
+		"key": "mr_polc_minorities_desc",
+		"en|ch|tc|kr": "Как относятся к расе, составляющей меньше десятой части секты."
+	},
+	{
+		"id": "-1300008235",
+		"key": "mr_polc_minorities__normal_desc",
+		"en|ch|tc|kr": "Их ссоры весят в 1,5 раза больше."
+	},
+	{
+		"id": "-1300008236",
+		"key": "mr_polc_minorities__protected",
+		"en|ch|tc|kr": "Под защитой"
+	},
+	{
+		"id": "-1300008237",
+		"key": "mr_polc_minorities__protected_desc",
+		"en|ch|tc|kr": "Весят как все."
+	},
+	{
+		"id": "-1300008238",
+		"key": "mr_polc_minorities__singled_out",
+		"en|ch|tc|kr": "Изгои"
+	},
+	{
+		"id": "-1300008239",
+		"key": "mr_polc_minorities__singled_out_desc",
+		"en|ch|tc|kr": "Весят вдвое больше, начиная с шестой части секты."
+	},
+	{
+		"id": "-1300008240",
+		"key": "mr_polc_words",
+		"en|ch|tc|kr": "Ранящие слова"
+	},
+	{
+		"id": "-1300008241",
+		"key": "mr_polc_words_desc",
+		"en|ch|tc|kr": "Сколько дружбы стоит ссора или оскорбление между членами."
+	},
+	{
+		"id": "-1300008243",
+		"key": "mr_polc_words__normal_desc",
+		"en|ch|tc|kr": "-10 за ссору, -20 за оскорбление."
+	},
+	{
+		"id": "-1300008244",
+		"key": "mr_polc_words__thick_skinned",
+		"en|ch|tc|kr": "Толстокожие"
+	},
+	{
+		"id": "-1300008245",
+		"key": "mr_polc_words__thick_skinned_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008301",
+		"key": "mr_polc_honour__lenient_desc",
+		"en|ch|tc|kr": "Вдвое меньше."
+	},
+	{
+		"id": "-1300008246",
+		"key": "mr_polc_words__touchy",
+		"en|ch|tc|kr": "Обидчивые"
+	},
+	{
+		"id": "-1300008247",
+		"key": "mr_polc_words__touchy_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008303",
+		"key": "mr_polc_honour__strict_desc",
+		"en|ch|tc|kr": "Вдвое больше."
+	},
+	{
+		"id": "-1300008248",
+		"key": "mr_polc_elders",
+		"en|ch|tc|kr": "Старейшины примиряют"
+	},
+	{
+		"id": "-1300008249",
+		"key": "mr_polc_elders_desc",
+		"en|ch|tc|kr": "Сколько стоит успокоить секту посредничеством."
+	},
+	{
+		"id": "-1300008251",
+		"key": "mr_polc_elders__normal_desc",
+		"en|ch|tc|kr": "-30 напряжённости за 200 духовных камней на члена."
+	},
+	{
+		"id": "-1300008252",
+		"key": "mr_polc_elders__cheap",
+		"en|ch|tc|kr": "Мудрые старейшины"
+	},
+	{
+		"id": "-1300008253",
+		"key": "mr_polc_elders__cheap_desc",
+		"en|ch|tc|kr": "Вдвое дешевле и успокаивает сильнее."
+	},
+	{
+		"id": "-1300008254",
+		"key": "mr_polc_elders__costly",
+		"en|ch|tc|kr": "Жадные старейшины"
+	},
+	{
+		"id": "-1300008255",
+		"key": "mr_polc_elders__costly_desc",
+		"en|ch|tc|kr": "Вдвое дороже и успокаивает слабее."
+	},
+	{
+		"id": "-1300008256",
+		"key": "mr_polc_duels",
+		"en|ch|tc|kr": "Дуэли между членами"
+	},
+	{
+		"id": "-1300008257",
+		"key": "mr_polc_duels_desc",
+		"en|ch|tc|kr": "Насколько жёстко дерутся NPC секты, когда ссора перерастает в дуэль."
+	},
+	{
+		"id": "-1300008259",
+		"key": "mr_polc_duels__normal_desc",
+		"en|ch|tc|kr": "Проигравший теряет 30 % здоровья; 40 % кровавых стычек заканчиваются смертью."
+	},
+	{
+		"id": "-1300008260",
+		"key": "mr_polc_duels__first_blood",
+		"en|ch|tc|kr": "До первой крови"
+	},
+	{
+		"id": "-1300008261",
+		"key": "mr_polc_duels__first_blood_desc",
+		"en|ch|tc|kr": "Лёгкие раны, мало смертей."
+	},
+	{
+		"id": "-1300008262",
+		"key": "mr_polc_duels__to_the_death",
+		"en|ch|tc|kr": "До смерти"
+	},
+	{
+		"id": "-1300008263",
+		"key": "mr_polc_duels__to_the_death_desc",
+		"en|ch|tc|kr": "Глубокие раны, вдвое больше смертей."
+	},
+	{
+		"id": "-1300008264",
+		"key": "mr_polc_treasures",
+		"en|ch|tc|kr": "Сокровища или тренировки"
+	},
+	{
+		"id": "-1300008265",
+		"key": "mr_polc_treasures_desc",
+		"en|ch|tc|kr": "Насколько важно снаряжение NPC в дуэли между NPC."
+	},
+	{
+		"id": "-1300008267",
+		"key": "mr_polc_treasures__normal_desc",
+		"en|ch|tc|kr": "Снаряжение весит пятую часть."
+	},
+	{
+		"id": "-1300008268",
+		"key": "mr_polc_treasures__training",
+		"en|ch|tc|kr": "Тренировки важнее"
+	},
+	{
+		"id": "-1300008269",
+		"key": "mr_polc_treasures__training_desc",
+		"en|ch|tc|kr": "Снаряжение весит вдвое меньше."
+	},
+	{
+		"id": "-1300008270",
+		"key": "mr_polc_treasures__treasures",
+		"en|ch|tc|kr": "Сокровища важнее"
+	},
+	{
+		"id": "-1300008271",
+		"key": "mr_polc_treasures__treasures_desc",
+		"en|ch|tc|kr": "Снаряжение весит вдвое больше."
+	},
+	{
+		"id": "-1300008272",
+		"key": "mr_polc_upsets",
+		"en|ch|tc|kr": "Сильные и слабые"
+	},
+	{
+		"id": "-1300008273",
+		"key": "mr_polc_upsets_desc",
+		"en|ch|tc|kr": "Насколько уверенно более сильный NPC выигрывает дуэль."
+	},
+	{
+		"id": "-1300008275",
+		"key": "mr_polc_upsets__normal_desc",
+		"en|ch|tc|kr": "Вдвое больше силы: 4 шанса из 5."
+	},
+	{
+		"id": "-1300008276",
+		"key": "mr_polc_upsets__upsets",
+		"en|ch|tc|kr": "Всё может случиться"
+	},
+	{
+		"id": "-1300008277",
+		"key": "mr_polc_upsets__upsets_desc",
+		"en|ch|tc|kr": "Слабые побеждают чаще."
+	},
+	{
+		"id": "-1300008278",
+		"key": "mr_polc_upsets__might",
+		"en|ch|tc|kr": "Сила — это право"
+	},
+	{
+		"id": "-1300008279",
+		"key": "mr_polc_upsets__might_desc",
+		"en|ch|tc|kr": "Сильные почти всегда побеждают."
+	},
+	{
+		"id": "-1300008280",
+		"key": "mr_polc_pride",
+		"en|ch|tc|kr": "Сдаться или драться"
+	},
+	{
+		"id": "-1300008281",
+		"key": "mr_polc_pride_desc",
+		"en|ch|tc|kr": "Сдаётся ли NPC, поверженный в дуэли с игроком, или продолжает бой."
+	},
+	{
+		"id": "-1300008283",
+		"key": "mr_polc_pride__normal_desc",
+		"en|ch|tc|kr": "Повержен при 15 % здоровья; 10 % дерутся дальше, гордые — чаще."
+	},
+	{
+		"id": "-1300008284",
+		"key": "mr_polc_pride__humble",
+		"en|ch|tc|kr": "Смиренные"
+	},
+	{
+		"id": "-1300008285",
+		"key": "mr_polc_pride__humble_desc",
+		"en|ch|tc|kr": "Сдаются раньше и редко продолжают бой."
+	},
+	{
+		"id": "-1300008286",
+		"key": "mr_polc_pride__proud",
+		"en|ch|tc|kr": "Гордые"
+	},
+	{
+		"id": "-1300008287",
+		"key": "mr_polc_pride__proud_desc",
+		"en|ch|tc|kr": "Продолжают бой вдвое чаще."
+	},
+	{
+		"id": "-1300008288",
+		"key": "mr_polc_mercy",
+		"en|ch|tc|kr": "Милосердие"
+	},
+	{
+		"id": "-1300008289",
+		"key": "mr_polc_mercy_desc",
+		"en|ch|tc|kr": "Что думают другие, когда игрок щадит или убивает побеждённого члена другой расы."
+	},
+	{
+		"id": "-1300008291",
+		"key": "mr_polc_mercy__normal_desc",
+		"en|ch|tc|kr": "Пощада: +15 дружбы, -10 напряжённости; убийство: -10 с их расой."
+	},
+	{
+		"id": "-1300008292",
+		"key": "mr_polc_mercy__merciful",
+		"en|ch|tc|kr": "Милосердие в почёте"
+	},
+	{
+		"id": "-1300008293",
+		"key": "mr_polc_mercy__merciful_desc",
+		"en|ch|tc|kr": "Пощада ценится вдвое; убийство стоит дороже."
+	},
+	{
+		"id": "-1300008294",
+		"key": "mr_polc_mercy__ruthless",
+		"en|ch|tc|kr": "Безжалостные"
+	},
+	{
+		"id": "-1300008295",
+		"key": "mr_polc_mercy__ruthless_desc",
+		"en|ch|tc|kr": "Пощада мало что значит; убийство быстро забывается."
+	},
+	{
+		"id": "-1300008296",
+		"key": "mr_polc_honour",
+		"en|ch|tc|kr": "Честь"
+	},
+	{
+		"id": "-1300008297",
+		"key": "mr_polc_honour_desc",
+		"en|ch|tc|kr": "Репутация, которую теряет игрок, отказавшись от вызова или сдавшись в дуэли."
+	},
+	{
+		"id": "-1300008299",
+		"key": "mr_polc_honour__normal_desc",
+		"en|ch|tc|kr": "-30 за отказ, -50 за сдачу."
+	},
+	{
+		"id": "-1300008300",
+		"key": "mr_polc_honour__lenient",
+		"en|ch|tc|kr": "Мягко"
+	},
+	{
+		"id": "-1300008302",
+		"key": "mr_polc_honour__strict",
+		"en|ch|tc|kr": "Строго"
+	},
+	{
+		"id": "-1300008304",
+		"key": "mr_polc_challengers",
+		"en|ch|tc|kr": "Кто может вызвать"
+	},
+	{
+		"id": "-1300008305",
+		"key": "mr_polc_challengers_desc",
+		"en|ch|tc|kr": "Насколько далеко по царству может быть вызывающий игрока."
+	},
+	{
+		"id": "-1300008307",
+		"key": "mr_polc_challengers__normal_desc",
+		"en|ch|tc|kr": "Не больше одного царства разницы."
+	},
+	{
+		"id": "-1300008308",
+		"key": "mr_polc_challengers__peers",
+		"en|ch|tc|kr": "Только равные"
+	},
+	{
+		"id": "-1300008309",
+		"key": "mr_polc_challengers__peers_desc",
+		"en|ch|tc|kr": "Только то же царство."
+	},
+	{
+		"id": "-1300008310",
+		"key": "mr_polc_challengers__anyone",
+		"en|ch|tc|kr": "Любой"
+	},
+	{
+		"id": "-1300008311",
+		"key": "mr_polc_challengers__anyone_desc",
+		"en|ch|tc|kr": "До трёх царств разницы."
+	},
+	{
+		"id": "-1300008029",
+		"key": "mr_pol_vote_elders",
+		"en|ch|tc|kr": "Из них старейшин рас: {0}, каждый голос x{1}"
+	}
+]

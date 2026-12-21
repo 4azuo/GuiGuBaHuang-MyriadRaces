@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Usar las reglas del mundo del sitio web"
+		"en|ch|tc|kr": "Políticas del mundo"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Los jugadores votan en el sitio web de Fouru reglas del mundo (más dragones, sectas más tranquilas...). Desactivado: tus mundos conservan los valores del mod. Se aplica al cargar el próximo mundo."
+		"en|ch|tc|kr": "Reglas del mundo (más dragones, sectas más tranquilas...). En línea: votadas por los jugadores en la web de Fouru, iguales en todos los mundos. Sin conexión: los PNJ de cada mundo votan cada 10 años de juego. Desactivado: los valores del mod. Míralas en la ventana Políticas de tu personaje."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "En línea (web)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Sin conexión (votan los PNJ)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Desactivado"
 	}
 ]

@@ -1,0 +1,202 @@
+[
+	{
+		"id": "-1300009002",
+		"key": "mr_coh_close",
+		"en|ch|tc|kr": "Tutup"
+	},
+	{
+		"id": "-1300009014",
+		"key": "mr_coh_no_stones",
+		"en|ch|tc|kr": "Batu roh tidak cukup."
+	},
+	{
+		"id": "-1300009000",
+		"key": "mr_coh_btn",
+		"en|ch|tc|kr": "Urusan ras"
+	},
+	{
+		"id": "-1300009001",
+		"key": "mr_coh_title",
+		"en|ch|tc|kr": "Urusan ras: {0}"
+	},
+	{
+		"id": "-1300009003",
+		"key": "mr_coh_cohesion_t",
+		"en|ch|tc|kr": "Kekompakan"
+	},
+	{
+		"id": "-1300009004",
+		"key": "mr_coh_value",
+		"en|ch|tc|kr": "{0}: {1} ({2})"
+	},
+	{
+		"id": "-1300009005",
+		"key": "mr_coh_label_war",
+		"en|ch|tc|kr": "Perang saudara"
+	},
+	{
+		"id": "-1300009006",
+		"key": "mr_coh_label_divided",
+		"en|ch|tc|kr": "Terpecah"
+	},
+	{
+		"id": "-1300009007",
+		"key": "mr_coh_label_stable",
+		"en|ch|tc|kr": "Stabil"
+	},
+	{
+		"id": "-1300009008",
+		"key": "mr_coh_label_united",
+		"en|ch|tc|kr": "Bersatu"
+	},
+	{
+		"id": "-1300009009",
+		"key": "mr_coh_trend",
+		"en|ch|tc|kr": "Setahun lalu: {0} ({1})"
+	},
+	{
+		"id": "-1300009010",
+		"key": "mr_coh_effects",
+		"en|ch|tc|kr": "Keberuntungannya dihitung x{0} untuk tingkatnya (tingkat {1}); bagiannya di antara kultivator baru x{2}."
+	},
+	{
+		"id": "-1300009011",
+		"key": "mr_coh_mediate",
+		"en|ch|tc|kr": "Mediasi: {0} batu roh, kekompakan +{1}"
+	},
+	{
+		"id": "-1300009012",
+		"key": "mr_coh_mediate_wait",
+		"en|ch|tc|kr": "Sudah dimediasi: lagi dalam {0} bulan"
+	},
+	{
+		"id": "-1300009013",
+		"key": "mr_coh_wait",
+		"en|ch|tc|kr": "Ras ini baru saja dimediasi."
+	},
+	{
+		"id": "-1300009015",
+		"key": "mr_coh_not_elder",
+		"en|ch|tc|kr": "Hanya tetua ras yang boleh melakukannya."
+	},
+	{
+		"id": "-1300009016",
+		"key": "mr_coh_council_t",
+		"en|ch|tc|kr": "Dewan tetua"
+	},
+	{
+		"id": "-1300009017",
+		"key": "mr_coh_member",
+		"en|ch|tc|kr": "{0}. {1} - ranah {2}, garis darah {3}"
+	},
+	{
+		"id": "-1300009018",
+		"key": "mr_coh_you",
+		"en|ch|tc|kr": "(kamu)"
+	},
+	{
+		"id": "-1300009019",
+		"key": "mr_coh_log_t",
+		"en|ch|tc|kr": "Yang menggerakkannya"
+	},
+	{
+		"id": "-1300009020",
+		"key": "mr_coh_log_line",
+		"en|ch|tc|kr": "Tahun {0}, bulan {1}: {2} ({3})"
+	},
+	{
+		"id": "-1300009021",
+		"key": "mr_coh_no_log",
+		"en|ch|tc|kr": "Belum ada."
+	},
+	{
+		"id": "-1300009022",
+		"key": "mr_coh_kin_t",
+		"en|ch|tc|kr": "Pembunuh sesama"
+	},
+	{
+		"id": "-1300009023",
+		"key": "mr_coh_kin_line",
+		"en|ch|tc|kr": "{0}: membunuh {1} sesamanya (terakhir: {2}, tahun {3})"
+	},
+	{
+		"id": "-1300009024",
+		"key": "mr_coh_no_kin",
+		"en|ch|tc|kr": "Tidak ada pembunuh sesama yang diketahui."
+	},
+	{
+		"id": "-1300009025",
+		"key": "mr_coh_expel",
+		"en|ch|tc|kr": "Usir"
+	},
+	{
+		"id": "-1300009026",
+		"key": "mr_coh_hunt",
+		"en|ch|tc|kr": "Buru"
+	},
+	{
+		"id": "-1300009027",
+		"key": "mr_coh_hunt_no",
+		"en|ch|tc|kr": "Kamu tidak bisa memburunya sekarang."
+	},
+	{
+		"id": "-1300009028",
+		"key": "mr_coh_c_year",
+		"en|ch|tc|kr": "Tahun-tahun berlalu"
+	},
+	{
+		"id": "-1300009029",
+		"key": "mr_coh_c_battle",
+		"en|ch|tc|kr": "{0} membunuh sesamanya dalam pertempuran"
+	},
+	{
+		"id": "-1300009030",
+		"key": "mr_coh_c_duel",
+		"en|ch|tc|kr": "{0} membunuh sesamanya dalam duel"
+	},
+	{
+		"id": "-1300009031",
+		"key": "mr_coh_c_taoist",
+		"en|ch|tc|kr": "Pertikaian di dalam ras"
+	},
+	{
+		"id": "-1300009032",
+		"key": "mr_coh_c_taoist_kill",
+		"en|ch|tc|kr": "{0} membunuh sesamanya"
+	},
+	{
+		"id": "-1300009033",
+		"key": "mr_coh_c_mediate",
+		"en|ch|tc|kr": "{0} menengahi"
+	},
+	{
+		"id": "-1300009034",
+		"key": "mr_coh_c_expel",
+		"en|ch|tc|kr": "{0} diusir"
+	},
+	{
+		"id": "-1300009035",
+		"key": "mr_coh_c_hunt",
+		"en|ch|tc|kr": "{0} diburu dan dibunuh"
+	},
+	{
+		"id": "-1300009036",
+		"key": "mr_coh_tip_seat",
+		"en|ch|tc|kr": "Kini kamu duduk di dewan tetua ras {0} (Urusan ras di jendela Garis darah)."
+	},
+	{
+		"id": "-1300009037",
+		"key": "mr_coh_tip_unseat",
+		"en|ch|tc|kr": "Kamu kehilangan kursimu di dewan tetua ras {0}."
+	},
+	{
+		"id": "-1300009038",
+		"key": "mr_coh_tip_kin",
+		"en|ch|tc|kr": "Kamu membunuh sesamamu: kekompakan ras {0} turun ({1})."
+	},
+	{
+		"id": "-1300009039",
+		"key": "mr_coh_c_world",
+		"en|ch|tc|kr": "{0} membunuh sesamanya di dunia"
+	}
+]

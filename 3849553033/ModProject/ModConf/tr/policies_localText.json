@@ -1,0 +1,1212 @@
+[
+	{
+		"id": "-1300008002",
+		"key": "mr_pol_close",
+		"en|ch|tc|kr": "Kapat"
+	},
+	{
+		"id": "-1300008288",
+		"key": "mr_polc_mercy",
+		"en|ch|tc|kr": "Merhamet"
+	},
+	{
+		"id": "-1300008007",
+		"key": "mr_pol_mode_off",
+		"en|ch|tc|kr": "Kapalı"
+	},
+	{
+		"id": "-1300008000",
+		"key": "mr_pol_btn",
+		"en|ch|tc|kr": "Politikalar"
+	},
+	{
+		"id": "-1300008001",
+		"key": "mr_pol_title",
+		"en|ch|tc|kr": "Myriad Races - dünya politikaları"
+	},
+	{
+		"id": "-1300008003",
+		"key": "mr_pol_mode_online",
+		"en|ch|tc|kr": "Çevrimiçi: oyuncuların oyuyla"
+	},
+	{
+		"id": "-1300008004",
+		"key": "mr_pol_mode_online_desc",
+		"en|ch|tc|kr": "Oyuncular Fouru sitesinde (fpage.site) oy verir; oylar her gün sayılır ve her dünya bunlara uyar."
+	},
+	{
+		"id": "-1300008005",
+		"key": "mr_pol_mode_offline",
+		"en|ch|tc|kr": "Çevrimdışı: bu dünyanın NPC'lerinin oyuyla"
+	},
+	{
+		"id": "-1300008006",
+		"key": "mr_pol_mode_offline_desc",
+		"en|ch|tc|kr": "Birkaç oyun yılında bir, bazı politikalar bu dünyada yaşayan tüm yetiştiricilerin oyuna sunulur; kazananlar hemen uygulanır."
+	},
+	{
+		"id": "-1300008008",
+		"key": "mr_pol_mode_off_desc",
+		"en|ch|tc|kr": "Politika yok: modun yayınlandığı haliyle değerleri (S&M Configs seçeneği)."
+	},
+	{
+		"id": "-1300008009",
+		"key": "mr_pol_since",
+		"en|ch|tc|kr": "{0}. yıl, {1}. aydan beri yürürlükte."
+	},
+	{
+		"id": "-1300008010",
+		"key": "mr_pol_in_force",
+		"en|ch|tc|kr": "Yürürlükte"
+	},
+	{
+		"id": "-1300008011",
+		"key": "mr_pol_all_released",
+		"en|ch|tc|kr": "Tüm politikalar yayınlandığı gibi."
+	},
+	{
+		"id": "-1300008012",
+		"key": "mr_pol_more",
+		"en|ch|tc|kr": "... ve {0} tane daha"
+	},
+	{
+		"id": "-1300008013",
+		"key": "mr_pol_history",
+		"en|ch|tc|kr": "Geçmiş sayımlar"
+	},
+	{
+		"id": "-1300008014",
+		"key": "mr_pol_off_note",
+		"en|ch|tc|kr": "Dünyanın değişebilmesi için S&M Configs'te Çevrimiçi veya Çevrimdışı seç."
+	},
+	{
+		"id": "-1300008015",
+		"key": "mr_pol_fetched",
+		"en|ch|tc|kr": "İndirilme {0}, son değişiklik {1} (UTC)."
+	},
+	{
+		"id": "-1300008016",
+		"key": "mr_pol_no_count",
+		"en|ch|tc|kr": "Henüz sayım yok."
+	},
+	{
+		"id": "-1300008017",
+		"key": "mr_pol_count_of",
+		"en|ch|tc|kr": "{0} sayımı"
+	},
+	{
+		"id": "-1300008018",
+		"key": "mr_pol_no_change",
+		"en|ch|tc|kr": "hiçbir şey değişmedi"
+	},
+	{
+		"id": "-1300008019",
+		"key": "mr_pol_change",
+		"en|ch|tc|kr": "{0}: {1} -> {2} ({3} oy)"
+	},
+	{
+		"id": "-1300008020",
+		"key": "mr_pol_votes",
+		"en|ch|tc|kr": "Bu dünyanın oylamaları"
+	},
+	{
+		"id": "-1300008021",
+		"key": "mr_pol_next_vote",
+		"en|ch|tc|kr": "Sonraki oylama: {0}. yıl."
+	},
+	{
+		"id": "-1300008022",
+		"key": "mr_pol_no_vote",
+		"en|ch|tc|kr": "Henüz oylama yok: ilki Çevrimdışı seçildikten {0} yıl sonra gelir."
+	},
+	{
+		"id": "-1300008023",
+		"key": "mr_pol_vote_of",
+		"en|ch|tc|kr": "{0}. yıl oylaması ({1} seçmen)"
+	},
+	{
+		"id": "-1300008024",
+		"key": "mr_pol_now",
+		"en|ch|tc|kr": "şimdi: {0}"
+	},
+	{
+		"id": "-1300008025",
+		"key": "mr_pol_kept",
+		"en|ch|tc|kr": "değişmedi"
+	},
+	{
+		"id": "-1300008026",
+		"key": "mr_pol_counts",
+		"en|ch|tc|kr": "Sitenin {0} geçmiş sayımı"
+	},
+	{
+		"id": "-1300008027",
+		"key": "mr_pol_voted",
+		"en|ch|tc|kr": "Dünyanın yetiştiricileri oy verdi ({0}. yıl): {1}"
+	},
+	{
+		"id": "-1300008028",
+		"key": "mr_pol_voted_none",
+		"en|ch|tc|kr": "Dünyanın yetiştiricileri oy verdi ({0}. yıl): tüm politikalar aynı kalıyor."
+	},
+	{
+		"id": "-1300008100",
+		"key": "mr_polc_births",
+		"en|ch|tc|kr": "Kim doğar"
+	},
+	{
+		"id": "-1300008101",
+		"key": "mr_polc_births_desc",
+		"en|ch|tc|kr": "Dünyanın yeni yetiştiricileri arasında her ırkın payı."
+	},
+	{
+		"id": "-1300008102",
+		"key": "mr_polc_births__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008112",
+		"key": "mr_polc_grudges__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008120",
+		"key": "mr_polc_sects__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008130",
+		"key": "mr_polc_challenges__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008138",
+		"key": "mr_polc_towns__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008146",
+		"key": "mr_polc_births_demon__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008154",
+		"key": "mr_polc_births_devil__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008162",
+		"key": "mr_polc_births_spirit__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008170",
+		"key": "mr_polc_births_dragon__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008178",
+		"key": "mr_polc_births_ghost__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008186",
+		"key": "mr_polc_pact_demon_human__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008194",
+		"key": "mr_polc_pact_devil_spirit__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008202",
+		"key": "mr_polc_pact_dragon_human__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008210",
+		"key": "mr_polc_the_dead__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008218",
+		"key": "mr_polc_loyalty__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008226",
+		"key": "mr_polc_memory__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008234",
+		"key": "mr_polc_minorities__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008242",
+		"key": "mr_polc_words__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008250",
+		"key": "mr_polc_elders__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008258",
+		"key": "mr_polc_duels__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008266",
+		"key": "mr_polc_treasures__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008274",
+		"key": "mr_polc_upsets__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008282",
+		"key": "mr_polc_pride__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008290",
+		"key": "mr_polc_mercy__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008298",
+		"key": "mr_polc_honour__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008306",
+		"key": "mr_polc_challengers__normal",
+		"en|ch|tc|kr": "Yayınlandığı gibi"
+	},
+	{
+		"id": "-1300008103",
+		"key": "mr_polc_births__normal_desc",
+		"en|ch|tc|kr": "Çoğunlukla insan, az ejderha (45 / 15 / 12 / 12 / 5 / 11)."
+	},
+	{
+		"id": "-1300008104",
+		"key": "mr_polc_births__balanced",
+		"en|ch|tc|kr": "Eşit ırklar"
+	},
+	{
+		"id": "-1300008105",
+		"key": "mr_polc_births__balanced_desc",
+		"en|ch|tc|kr": "Her ırk diğerleri kadar yaygın."
+	},
+	{
+		"id": "-1300008106",
+		"key": "mr_polc_births__human_age",
+		"en|ch|tc|kr": "İnsanlar çağı"
+	},
+	{
+		"id": "-1300008107",
+		"key": "mr_polc_births__human_age_desc",
+		"en|ch|tc|kr": "Her yerde insanlar, diğer ırklar nadir."
+	},
+	{
+		"id": "-1300008108",
+		"key": "mr_polc_births__beast_age",
+		"en|ch|tc|kr": "Canavarlar ve ejderhalar çağı"
+	},
+	{
+		"id": "-1300008109",
+		"key": "mr_polc_births__beast_age_desc",
+		"en|ch|tc|kr": "Daha az insan; iblis canavarlar ve ejderhalar çoğalır."
+	},
+	{
+		"id": "-1300008110",
+		"key": "mr_polc_grudges",
+		"en|ch|tc|kr": "Eski kinler"
+	},
+	{
+		"id": "-1300008111",
+		"key": "mr_polc_grudges_desc",
+		"en|ch|tc|kr": "Bir dünya başladığında ırkların birbirini ne kadar sevdiği ya da nefret ettiği."
+	},
+	{
+		"id": "-1300008113",
+		"key": "mr_polc_grudges__normal_desc",
+		"en|ch|tc|kr": "Efsanelerdeki ilişkiler."
+	},
+	{
+		"id": "-1300008211",
+		"key": "mr_polc_the_dead__normal_desc",
+		"en|ch|tc|kr": "Efsanelerdeki ilişkiler."
+	},
+	{
+		"id": "-1300008114",
+		"key": "mr_polc_grudges__peace",
+		"en|ch|tc|kr": "Kırılgan barış"
+	},
+	{
+		"id": "-1300008115",
+		"key": "mr_polc_grudges__peace_desc",
+		"en|ch|tc|kr": "Eski sevgi ve nefretin yarısı."
+	},
+	{
+		"id": "-1300008116",
+		"key": "mr_polc_grudges__blood_feuds",
+		"en|ch|tc|kr": "Kan davaları"
+	},
+	{
+		"id": "-1300008117",
+		"key": "mr_polc_grudges__blood_feuds_desc",
+		"en|ch|tc|kr": "Yarısı kadar fazlası: dostlar daha yakın, düşmanlar daha hınçlı."
+	},
+	{
+		"id": "-1300008118",
+		"key": "mr_polc_sects",
+		"en|ch|tc|kr": "Karma tarikatlar"
+	},
+	{
+		"id": "-1300008119",
+		"key": "mr_polc_sects_desc",
+		"en|ch|tc|kr": "Bir tarikattaki ırklar arasında gerginlik, kavga ve düello."
+	},
+	{
+		"id": "-1300008121",
+		"key": "mr_polc_sects__normal_desc",
+		"en|ch|tc|kr": "Karma bir tarikat 25 civarı gerginlikte dengelenir."
+	},
+	{
+		"id": "-1300008122",
+		"key": "mr_polc_sects__harmony",
+		"en|ch|tc|kr": "Uyum"
+	},
+	{
+		"id": "-1300008123",
+		"key": "mr_polc_sects__harmony_desc",
+		"en|ch|tc|kr": "Daha az gerginlik, daha az sürtüşme."
+	},
+	{
+		"id": "-1300008124",
+		"key": "mr_polc_sects__restless",
+		"en|ch|tc|kr": "Huzursuz"
+	},
+	{
+		"id": "-1300008125",
+		"key": "mr_polc_sects__restless_desc",
+		"en|ch|tc|kr": "Daha çok gerginlik, daha çok kavga ve düello."
+	},
+	{
+		"id": "-1300008126",
+		"key": "mr_polc_sects__apart",
+		"en|ch|tc|kr": "Herkes kendi ırkıyla"
+	},
+	{
+		"id": "-1300008127",
+		"key": "mr_polc_sects__apart_desc",
+		"en|ch|tc|kr": "Diğer ırklara kapalı tarikatlar iki kat; üyeler daha çok ayrılır."
+	},
+	{
+		"id": "-1300008128",
+		"key": "mr_polc_challenges",
+		"en|ch|tc|kr": "Oyuncuya meydan okumalar"
+	},
+	{
+		"id": "-1300008129",
+		"key": "mr_polc_challenges_desc",
+		"en|ch|tc|kr": "Düşman bir ırkın üyesinin oyuncuyu ne sıklıkla düelloya davet ettiği."
+	},
+	{
+		"id": "-1300008131",
+		"key": "mr_polc_challenges__normal_desc",
+		"en|ch|tc|kr": "Tarikatının düellolarının dörtte biri."
+	},
+	{
+		"id": "-1300008132",
+		"key": "mr_polc_challenges__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008148",
+		"key": "mr_polc_births_demon__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008156",
+		"key": "mr_polc_births_devil__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008164",
+		"key": "mr_polc_births_spirit__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008172",
+		"key": "mr_polc_births_dragon__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008180",
+		"key": "mr_polc_births_ghost__rare",
+		"en|ch|tc|kr": "Nadir"
+	},
+	{
+		"id": "-1300008133",
+		"key": "mr_polc_challenges__rare_desc",
+		"en|ch|tc|kr": "Yarısından da az sıklıkta."
+	},
+	{
+		"id": "-1300008134",
+		"key": "mr_polc_challenges__frequent",
+		"en|ch|tc|kr": "Sık"
+	},
+	{
+		"id": "-1300008135",
+		"key": "mr_polc_challenges__frequent_desc",
+		"en|ch|tc|kr": "İki kat sık ve reddetmek daha çok itibara mal olur."
+	},
+	{
+		"id": "-1300008136",
+		"key": "mr_polc_towns",
+		"en|ch|tc|kr": "Şehir efendileri"
+	},
+	{
+		"id": "-1300008137",
+		"key": "mr_polc_towns_desc",
+		"en|ch|tc|kr": "Bir şehir efendisinin ırkının fiyatlarını ve karşılamasını ne kadar değiştirdiği (Taoist ile)."
+	},
+	{
+		"id": "-1300008139",
+		"key": "mr_polc_towns__normal_desc",
+		"en|ch|tc|kr": "Soydaşlara fiyat x0,9, düşmanlara x1,2."
+	},
+	{
+		"id": "-1300008140",
+		"key": "mr_polc_towns__open",
+		"en|ch|tc|kr": "Açık pazarlar"
+	},
+	{
+		"id": "-1300008141",
+		"key": "mr_polc_towns__open_desc",
+		"en|ch|tc|kr": "Irk daha az önemli."
+	},
+	{
+		"id": "-1300008142",
+		"key": "mr_polc_towns__clannish",
+		"en|ch|tc|kr": "Kapalı şehirler"
+	},
+	{
+		"id": "-1300008143",
+		"key": "mr_polc_towns__clannish_desc",
+		"en|ch|tc|kr": "Soydaşlar daha az, düşmanlar çok daha fazla öder."
+	},
+	{
+		"id": "-1300008144",
+		"key": "mr_polc_births_demon",
+		"en|ch|tc|kr": "Doğumlar: iblis canavarlar"
+	},
+	{
+		"id": "-1300008145",
+		"key": "mr_polc_births_demon_desc",
+		"en|ch|tc|kr": "Yeni yetiştiriciler arasında kaç iblis canavar olduğu."
+	},
+	{
+		"id": "-1300008147",
+		"key": "mr_polc_births_demon__normal_desc",
+		"en|ch|tc|kr": "Yayındaki pay."
+	},
+	{
+		"id": "-1300008155",
+		"key": "mr_polc_births_devil__normal_desc",
+		"en|ch|tc|kr": "Yayındaki pay."
+	},
+	{
+		"id": "-1300008163",
+		"key": "mr_polc_births_spirit__normal_desc",
+		"en|ch|tc|kr": "Yayındaki pay."
+	},
+	{
+		"id": "-1300008171",
+		"key": "mr_polc_births_dragon__normal_desc",
+		"en|ch|tc|kr": "Yayındaki pay."
+	},
+	{
+		"id": "-1300008179",
+		"key": "mr_polc_births_ghost__normal_desc",
+		"en|ch|tc|kr": "Yayındaki pay."
+	},
+	{
+		"id": "-1300008149",
+		"key": "mr_polc_births_demon__rare_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008157",
+		"key": "mr_polc_births_devil__rare_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008165",
+		"key": "mr_polc_births_spirit__rare_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008173",
+		"key": "mr_polc_births_dragon__rare_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008181",
+		"key": "mr_polc_births_ghost__rare_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008150",
+		"key": "mr_polc_births_demon__many",
+		"en|ch|tc|kr": "Çok"
+	},
+	{
+		"id": "-1300008158",
+		"key": "mr_polc_births_devil__many",
+		"en|ch|tc|kr": "Çok"
+	},
+	{
+		"id": "-1300008166",
+		"key": "mr_polc_births_spirit__many",
+		"en|ch|tc|kr": "Çok"
+	},
+	{
+		"id": "-1300008174",
+		"key": "mr_polc_births_dragon__many",
+		"en|ch|tc|kr": "Çok"
+	},
+	{
+		"id": "-1300008182",
+		"key": "mr_polc_births_ghost__many",
+		"en|ch|tc|kr": "Çok"
+	},
+	{
+		"id": "-1300008151",
+		"key": "mr_polc_births_demon__many_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008159",
+		"key": "mr_polc_births_devil__many_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008167",
+		"key": "mr_polc_births_spirit__many_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008175",
+		"key": "mr_polc_births_dragon__many_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008183",
+		"key": "mr_polc_births_ghost__many_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008152",
+		"key": "mr_polc_births_devil",
+		"en|ch|tc|kr": "Doğumlar: şeytanlar"
+	},
+	{
+		"id": "-1300008153",
+		"key": "mr_polc_births_devil_desc",
+		"en|ch|tc|kr": "Yeni yetiştiriciler arasında kaç şeytan olduğu."
+	},
+	{
+		"id": "-1300008160",
+		"key": "mr_polc_births_spirit",
+		"en|ch|tc|kr": "Doğumlar: ruhlar"
+	},
+	{
+		"id": "-1300008161",
+		"key": "mr_polc_births_spirit_desc",
+		"en|ch|tc|kr": "Yeni yetiştiriciler arasında kaç ruh olduğu."
+	},
+	{
+		"id": "-1300008168",
+		"key": "mr_polc_births_dragon",
+		"en|ch|tc|kr": "Doğumlar: ejderhalar"
+	},
+	{
+		"id": "-1300008169",
+		"key": "mr_polc_births_dragon_desc",
+		"en|ch|tc|kr": "Yeni yetiştiriciler arasında kaç ejderha olduğu."
+	},
+	{
+		"id": "-1300008176",
+		"key": "mr_polc_births_ghost",
+		"en|ch|tc|kr": "Doğumlar: hayaletler"
+	},
+	{
+		"id": "-1300008177",
+		"key": "mr_polc_births_ghost_desc",
+		"en|ch|tc|kr": "Yeni yetiştiriciler arasında kaç hayalet olduğu."
+	},
+	{
+		"id": "-1300008184",
+		"key": "mr_polc_pact_demon_human",
+		"en|ch|tc|kr": "İnsanlar ve iblis canavarlar"
+	},
+	{
+		"id": "-1300008185",
+		"key": "mr_polc_pact_demon_human_desc",
+		"en|ch|tc|kr": "Bir dünya başladığında insanlarla iblis canavarlar arasındaki ilişki."
+	},
+	{
+		"id": "-1300008187",
+		"key": "mr_polc_pact_demon_human__normal_desc",
+		"en|ch|tc|kr": "Efsanedeki ilişki."
+	},
+	{
+		"id": "-1300008195",
+		"key": "mr_polc_pact_devil_spirit__normal_desc",
+		"en|ch|tc|kr": "Efsanedeki ilişki."
+	},
+	{
+		"id": "-1300008203",
+		"key": "mr_polc_pact_dragon_human__normal_desc",
+		"en|ch|tc|kr": "Efsanedeki ilişki."
+	},
+	{
+		"id": "-1300008188",
+		"key": "mr_polc_pact_demon_human__alliance",
+		"en|ch|tc|kr": "İttifak"
+	},
+	{
+		"id": "-1300008196",
+		"key": "mr_polc_pact_devil_spirit__alliance",
+		"en|ch|tc|kr": "İttifak"
+	},
+	{
+		"id": "-1300008204",
+		"key": "mr_polc_pact_dragon_human__alliance",
+		"en|ch|tc|kr": "İttifak"
+	},
+	{
+		"id": "-1300008189",
+		"key": "mr_polc_pact_demon_human__alliance_desc",
+		"en|ch|tc|kr": "İlişkilerine +30."
+	},
+	{
+		"id": "-1300008197",
+		"key": "mr_polc_pact_devil_spirit__alliance_desc",
+		"en|ch|tc|kr": "İlişkilerine +30."
+	},
+	{
+		"id": "-1300008205",
+		"key": "mr_polc_pact_dragon_human__alliance_desc",
+		"en|ch|tc|kr": "İlişkilerine +30."
+	},
+	{
+		"id": "-1300008190",
+		"key": "mr_polc_pact_demon_human__war",
+		"en|ch|tc|kr": "Savaş"
+	},
+	{
+		"id": "-1300008198",
+		"key": "mr_polc_pact_devil_spirit__war",
+		"en|ch|tc|kr": "Savaş"
+	},
+	{
+		"id": "-1300008206",
+		"key": "mr_polc_pact_dragon_human__war",
+		"en|ch|tc|kr": "Savaş"
+	},
+	{
+		"id": "-1300008191",
+		"key": "mr_polc_pact_demon_human__war_desc",
+		"en|ch|tc|kr": "İlişkilerine -30."
+	},
+	{
+		"id": "-1300008199",
+		"key": "mr_polc_pact_devil_spirit__war_desc",
+		"en|ch|tc|kr": "İlişkilerine -30."
+	},
+	{
+		"id": "-1300008207",
+		"key": "mr_polc_pact_dragon_human__war_desc",
+		"en|ch|tc|kr": "İlişkilerine -30."
+	},
+	{
+		"id": "-1300008192",
+		"key": "mr_polc_pact_devil_spirit",
+		"en|ch|tc|kr": "Şeytanlar ve ruhlar"
+	},
+	{
+		"id": "-1300008193",
+		"key": "mr_polc_pact_devil_spirit_desc",
+		"en|ch|tc|kr": "Bir dünya başladığında şeytanlarla ruhlar arasındaki ilişki."
+	},
+	{
+		"id": "-1300008200",
+		"key": "mr_polc_pact_dragon_human",
+		"en|ch|tc|kr": "Ejderhalar ve insanlar"
+	},
+	{
+		"id": "-1300008201",
+		"key": "mr_polc_pact_dragon_human_desc",
+		"en|ch|tc|kr": "Bir dünya başladığında ejderhalarla insanlar arasındaki ilişki."
+	},
+	{
+		"id": "-1300008208",
+		"key": "mr_polc_the_dead",
+		"en|ch|tc|kr": "Yaşayanlar arasındaki ölüler"
+	},
+	{
+		"id": "-1300008209",
+		"key": "mr_polc_the_dead_desc",
+		"en|ch|tc|kr": "Diğer tüm ırkların hayaletleri nasıl gördüğü."
+	},
+	{
+		"id": "-1300008212",
+		"key": "mr_polc_the_dead__accepted",
+		"en|ch|tc|kr": "Kabul görmüş"
+	},
+	{
+		"id": "-1300008213",
+		"key": "mr_polc_the_dead__accepted_desc",
+		"en|ch|tc|kr": "Her ırkla +20."
+	},
+	{
+		"id": "-1300008214",
+		"key": "mr_polc_the_dead__feared",
+		"en|ch|tc|kr": "Korkulan"
+	},
+	{
+		"id": "-1300008215",
+		"key": "mr_polc_the_dead__feared_desc",
+		"en|ch|tc|kr": "Her ırkla -20."
+	},
+	{
+		"id": "-1300008216",
+		"key": "mr_polc_loyalty",
+		"en|ch|tc|kr": "Tarikata sadakat"
+	},
+	{
+		"id": "-1300008217",
+		"key": "mr_polc_loyalty_desc",
+		"en|ch|tc|kr": "Bir üyenin, diğer ırkların onu istemediği bir tarikattan ne sıklıkla ayrıldığı."
+	},
+	{
+		"id": "-1300008219",
+		"key": "mr_polc_loyalty__normal_desc",
+		"en|ch|tc|kr": "Düşmanca bir tarikatta ayda %3."
+	},
+	{
+		"id": "-1300008220",
+		"key": "mr_polc_loyalty__loyal",
+		"en|ch|tc|kr": "Sadık"
+	},
+	{
+		"id": "-1300008221",
+		"key": "mr_polc_loyalty__loyal_desc",
+		"en|ch|tc|kr": "Üyeler kalır: üçte biri kadarı ayrılır."
+	},
+	{
+		"id": "-1300008222",
+		"key": "mr_polc_loyalty__wandering",
+		"en|ch|tc|kr": "Gezginler"
+	},
+	{
+		"id": "-1300008223",
+		"key": "mr_polc_loyalty__wandering_desc",
+		"en|ch|tc|kr": "İki katı ayrılır."
+	},
+	{
+		"id": "-1300008224",
+		"key": "mr_polc_memory",
+		"en|ch|tc|kr": "Uzun hafıza"
+	},
+	{
+		"id": "-1300008225",
+		"key": "mr_polc_memory_desc",
+		"en|ch|tc|kr": "Bir tarikatın gerginliğinin kendiliğinden ne kadar hızlı söndüğü."
+	},
+	{
+		"id": "-1300008227",
+		"key": "mr_polc_memory__normal_desc",
+		"en|ch|tc|kr": "Karma bir tarikat 25 civarında dengelenir."
+	},
+	{
+		"id": "-1300008228",
+		"key": "mr_polc_memory__forgiving",
+		"en|ch|tc|kr": "Bağışlayıcı"
+	},
+	{
+		"id": "-1300008229",
+		"key": "mr_polc_memory__forgiving_desc",
+		"en|ch|tc|kr": "Gerginlik iki kat hızlı söner."
+	},
+	{
+		"id": "-1300008230",
+		"key": "mr_polc_memory__grudging",
+		"en|ch|tc|kr": "Kinci"
+	},
+	{
+		"id": "-1300008231",
+		"key": "mr_polc_memory__grudging_desc",
+		"en|ch|tc|kr": "Gerginlik yarı hızda söner."
+	},
+	{
+		"id": "-1300008232",
+		"key": "mr_polc_minorities",
+		"en|ch|tc|kr": "Azınlık"
+	},
+	{
+		"id": "-1300008233",
+		"key": "mr_polc_minorities_desc",
+		"en|ch|tc|kr": "Bir tarikatın onda birinden azını oluşturan bir ırka nasıl davranıldığı."
+	},
+	{
+		"id": "-1300008235",
+		"key": "mr_polc_minorities__normal_desc",
+		"en|ch|tc|kr": "Kavgaları 1,5 kat ağır basar."
+	},
+	{
+		"id": "-1300008236",
+		"key": "mr_polc_minorities__protected",
+		"en|ch|tc|kr": "Korunan"
+	},
+	{
+		"id": "-1300008237",
+		"key": "mr_polc_minorities__protected_desc",
+		"en|ch|tc|kr": "Herkes gibi sayılır."
+	},
+	{
+		"id": "-1300008238",
+		"key": "mr_polc_minorities__singled_out",
+		"en|ch|tc|kr": "Hedefte"
+	},
+	{
+		"id": "-1300008239",
+		"key": "mr_polc_minorities__singled_out_desc",
+		"en|ch|tc|kr": "Tarikatın altıda birinden itibaren iki kat ağır basar."
+	},
+	{
+		"id": "-1300008240",
+		"key": "mr_polc_words",
+		"en|ch|tc|kr": "Yaralayan sözler"
+	},
+	{
+		"id": "-1300008241",
+		"key": "mr_polc_words_desc",
+		"en|ch|tc|kr": "Üyeler arasındaki bir kavga ya da hakaretin dostluklarına ne kadar mal olduğu."
+	},
+	{
+		"id": "-1300008243",
+		"key": "mr_polc_words__normal_desc",
+		"en|ch|tc|kr": "Kavga için -10, hakaret için -20."
+	},
+	{
+		"id": "-1300008244",
+		"key": "mr_polc_words__thick_skinned",
+		"en|ch|tc|kr": "Vurdumduymaz"
+	},
+	{
+		"id": "-1300008245",
+		"key": "mr_polc_words__thick_skinned_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008301",
+		"key": "mr_polc_honour__lenient_desc",
+		"en|ch|tc|kr": "Yarısı kadar."
+	},
+	{
+		"id": "-1300008246",
+		"key": "mr_polc_words__touchy",
+		"en|ch|tc|kr": "Alıngan"
+	},
+	{
+		"id": "-1300008247",
+		"key": "mr_polc_words__touchy_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008303",
+		"key": "mr_polc_honour__strict_desc",
+		"en|ch|tc|kr": "İki katı."
+	},
+	{
+		"id": "-1300008248",
+		"key": "mr_polc_elders",
+		"en|ch|tc|kr": "Yaşlılar arabuluculuk yapar"
+	},
+	{
+		"id": "-1300008249",
+		"key": "mr_polc_elders_desc",
+		"en|ch|tc|kr": "Bir tarikatı arabuluculukla yatıştırmanın bedeli."
+	},
+	{
+		"id": "-1300008251",
+		"key": "mr_polc_elders__normal_desc",
+		"en|ch|tc|kr": "Üye başına 200 ruh taşı karşılığında -30 gerginlik."
+	},
+	{
+		"id": "-1300008252",
+		"key": "mr_polc_elders__cheap",
+		"en|ch|tc|kr": "Bilge yaşlılar"
+	},
+	{
+		"id": "-1300008253",
+		"key": "mr_polc_elders__cheap_desc",
+		"en|ch|tc|kr": "Yarı fiyat ve daha çok yatıştırır."
+	},
+	{
+		"id": "-1300008254",
+		"key": "mr_polc_elders__costly",
+		"en|ch|tc|kr": "Açgözlü yaşlılar"
+	},
+	{
+		"id": "-1300008255",
+		"key": "mr_polc_elders__costly_desc",
+		"en|ch|tc|kr": "İki kat fiyat ve daha az yatıştırır."
+	},
+	{
+		"id": "-1300008256",
+		"key": "mr_polc_duels",
+		"en|ch|tc|kr": "Üyeler arası düellolar"
+	},
+	{
+		"id": "-1300008257",
+		"key": "mr_polc_duels_desc",
+		"en|ch|tc|kr": "Bir kavga düelloya dönüştüğünde tarikatın NPC'lerinin ne kadar sert dövüştüğü."
+	},
+	{
+		"id": "-1300008259",
+		"key": "mr_polc_duels__normal_desc",
+		"en|ch|tc|kr": "Kaybeden canının %30'unu yitirir; kanlı sürtüşmelerin %40'ı ölümle biter."
+	},
+	{
+		"id": "-1300008260",
+		"key": "mr_polc_duels__first_blood",
+		"en|ch|tc|kr": "İlk kana kadar"
+	},
+	{
+		"id": "-1300008261",
+		"key": "mr_polc_duels__first_blood_desc",
+		"en|ch|tc|kr": "Hafif yaralar, az ölüm."
+	},
+	{
+		"id": "-1300008262",
+		"key": "mr_polc_duels__to_the_death",
+		"en|ch|tc|kr": "Ölümüne"
+	},
+	{
+		"id": "-1300008263",
+		"key": "mr_polc_duels__to_the_death_desc",
+		"en|ch|tc|kr": "Derin yaralar, iki kat ölüm."
+	},
+	{
+		"id": "-1300008264",
+		"key": "mr_polc_treasures",
+		"en|ch|tc|kr": "Hazine mi eğitim mi"
+	},
+	{
+		"id": "-1300008265",
+		"key": "mr_polc_treasures_desc",
+		"en|ch|tc|kr": "NPC'ler arası düelloda bir NPC'nin ekipmanının ne kadar önemli olduğu."
+	},
+	{
+		"id": "-1300008267",
+		"key": "mr_polc_treasures__normal_desc",
+		"en|ch|tc|kr": "Ekipman beşte bir sayılır."
+	},
+	{
+		"id": "-1300008268",
+		"key": "mr_polc_treasures__training",
+		"en|ch|tc|kr": "Önce eğitim"
+	},
+	{
+		"id": "-1300008269",
+		"key": "mr_polc_treasures__training_desc",
+		"en|ch|tc|kr": "Ekipman yarı yarıya sayılır."
+	},
+	{
+		"id": "-1300008270",
+		"key": "mr_polc_treasures__treasures",
+		"en|ch|tc|kr": "Önce hazine"
+	},
+	{
+		"id": "-1300008271",
+		"key": "mr_polc_treasures__treasures_desc",
+		"en|ch|tc|kr": "Ekipman iki kat sayılır."
+	},
+	{
+		"id": "-1300008272",
+		"key": "mr_polc_upsets",
+		"en|ch|tc|kr": "Güçlüler ve zayıflar"
+	},
+	{
+		"id": "-1300008273",
+		"key": "mr_polc_upsets_desc",
+		"en|ch|tc|kr": "Daha güçlü NPC'nin düelloyu kazanmasının ne kadar kesin olduğu."
+	},
+	{
+		"id": "-1300008275",
+		"key": "mr_polc_upsets__normal_desc",
+		"en|ch|tc|kr": "İki kat güç: 5'te 4 şans."
+	},
+	{
+		"id": "-1300008276",
+		"key": "mr_polc_upsets__upsets",
+		"en|ch|tc|kr": "Her şey olabilir"
+	},
+	{
+		"id": "-1300008277",
+		"key": "mr_polc_upsets__upsets_desc",
+		"en|ch|tc|kr": "Zayıflar daha sık kazanır."
+	},
+	{
+		"id": "-1300008278",
+		"key": "mr_polc_upsets__might",
+		"en|ch|tc|kr": "Güçlü olan haklıdır"
+	},
+	{
+		"id": "-1300008279",
+		"key": "mr_polc_upsets__might_desc",
+		"en|ch|tc|kr": "Güçlüler neredeyse her zaman kazanır."
+	},
+	{
+		"id": "-1300008280",
+		"key": "mr_polc_pride",
+		"en|ch|tc|kr": "Teslim ol ya da savaş"
+	},
+	{
+		"id": "-1300008281",
+		"key": "mr_polc_pride_desc",
+		"en|ch|tc|kr": "Oyuncuyla düelloda yere serilen bir NPC'nin teslim olup olmadığı ya da savaşmaya devam edip etmediği."
+	},
+	{
+		"id": "-1300008283",
+		"key": "mr_polc_pride__normal_desc",
+		"en|ch|tc|kr": "Canı %15'te yere serilir; %10'u savaşmaya devam eder, gururluysa daha fazlası."
+	},
+	{
+		"id": "-1300008284",
+		"key": "mr_polc_pride__humble",
+		"en|ch|tc|kr": "Alçakgönüllü"
+	},
+	{
+		"id": "-1300008285",
+		"key": "mr_polc_pride__humble_desc",
+		"en|ch|tc|kr": "Daha erken teslim olurlar ve nadiren devam ederler."
+	},
+	{
+		"id": "-1300008286",
+		"key": "mr_polc_pride__proud",
+		"en|ch|tc|kr": "Gururlu"
+	},
+	{
+		"id": "-1300008287",
+		"key": "mr_polc_pride__proud_desc",
+		"en|ch|tc|kr": "İki kat sık savaşmaya devam ederler."
+	},
+	{
+		"id": "-1300008289",
+		"key": "mr_polc_mercy_desc",
+		"en|ch|tc|kr": "Oyuncu başka bir ırktan yenilmiş bir üyeyi bağışladığında ya da öldürdüğünde diğerlerinin ne düşündüğü."
+	},
+	{
+		"id": "-1300008291",
+		"key": "mr_polc_mercy__normal_desc",
+		"en|ch|tc|kr": "Bağışlamak: +15 dostluk, -10 gerginlik; öldürmek: ırkıyla -10."
+	},
+	{
+		"id": "-1300008292",
+		"key": "mr_polc_mercy__merciful",
+		"en|ch|tc|kr": "Merhamet onurlandırılır"
+	},
+	{
+		"id": "-1300008293",
+		"key": "mr_polc_mercy__merciful_desc",
+		"en|ch|tc|kr": "Bağışlamak iki kat sayılır; öldürmek daha pahalıya patlar."
+	},
+	{
+		"id": "-1300008294",
+		"key": "mr_polc_mercy__ruthless",
+		"en|ch|tc|kr": "Acımasız"
+	},
+	{
+		"id": "-1300008295",
+		"key": "mr_polc_mercy__ruthless_desc",
+		"en|ch|tc|kr": "Bağışlamak az sayılır; bir ölüm çabuk unutulur."
+	},
+	{
+		"id": "-1300008296",
+		"key": "mr_polc_honour",
+		"en|ch|tc|kr": "Onur"
+	},
+	{
+		"id": "-1300008297",
+		"key": "mr_polc_honour_desc",
+		"en|ch|tc|kr": "Oyuncunun bir meydan okumayı reddettiğinde ya da düelloda teslim olduğunda kaybettiği itibar."
+	},
+	{
+		"id": "-1300008299",
+		"key": "mr_polc_honour__normal_desc",
+		"en|ch|tc|kr": "Reddetmek için -30, teslim olmak için -50."
+	},
+	{
+		"id": "-1300008300",
+		"key": "mr_polc_honour__lenient",
+		"en|ch|tc|kr": "Hoşgörülü"
+	},
+	{
+		"id": "-1300008302",
+		"key": "mr_polc_honour__strict",
+		"en|ch|tc|kr": "Katı"
+	},
+	{
+		"id": "-1300008304",
+		"key": "mr_polc_challengers",
+		"en|ch|tc|kr": "Kim meydan okuyabilir"
+	},
+	{
+		"id": "-1300008305",
+		"key": "mr_polc_challengers_desc",
+		"en|ch|tc|kr": "Oyuncuya meydan okuyanın en fazla kaç alem uzakta olabileceği."
+	},
+	{
+		"id": "-1300008307",
+		"key": "mr_polc_challengers__normal_desc",
+		"en|ch|tc|kr": "En fazla bir alem fark."
+	},
+	{
+		"id": "-1300008308",
+		"key": "mr_polc_challengers__peers",
+		"en|ch|tc|kr": "Yalnızca dengi"
+	},
+	{
+		"id": "-1300008309",
+		"key": "mr_polc_challengers__peers_desc",
+		"en|ch|tc|kr": "Yalnızca aynı alem."
+	},
+	{
+		"id": "-1300008310",
+		"key": "mr_polc_challengers__anyone",
+		"en|ch|tc|kr": "Herkes"
+	},
+	{
+		"id": "-1300008311",
+		"key": "mr_polc_challengers__anyone_desc",
+		"en|ch|tc|kr": "Üç aleme kadar fark."
+	},
+	{
+		"id": "-1300008029",
+		"key": "mr_pol_vote_elders",
+		"en|ch|tc|kr": "Aralarında {0} ırk yaşlısı, her oy x{1}"
+	}
+]

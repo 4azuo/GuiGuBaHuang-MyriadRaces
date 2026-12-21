@@ -11,7 +11,8 @@ namespace MOD_tzPClH.Helper
     /// public static members, plain types (VERSION 1: StatNames, StatUnit, StatCap, RegisterStatProvider, SetStatBonus,
     /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
     /// PregnantUntil; VERSION 3: TownMastersOf, RegisterPriceProvider, PriceMultiplier; VERSION 4:
-    /// RegisterRaceRelationProvider; VERSION 5: RebirthCount, RebirthLevel, RegisterRebirthCallback). The races give the special stats of Taoist's battle pipeline
+    /// RegisterRaceRelationProvider; VERSION 5: RebirthCount, RebirthLevel, RegisterRebirthCallback; VERSION 8:
+    /// RegisterRaceCohesionProvider). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>
@@ -120,6 +121,12 @@ namespace MOD_tzPClH.Helper
         /// dragon, ghost. False: no TaoistApi 4.</summary>
         public static bool RegisterRaceRelationProvider(string source, Func<string, string, int> relation, Action<string, string, int> change) =>
             ApiVersion >= 4 && Reg("RegisterRaceRelationProvider", Call<bool>("RegisterRaceRelationProvider", source, relation, change));
+
+        /// <summary>The cohesion of the races for Taoist (VERSION 8): cohesion (race) -> -100..100; change (race, delta, cause: a
+        /// localText key of Taoist) from the endings of its storylines; killed (killer unit id, victim unit id, cause): an NPC
+        /// killed by another in one of its systems.</summary>
+        public static bool RegisterRaceCohesionProvider(string source, Func<string, int> cohesion, Action<string, int, string> change, Action<string, string, string> killed) =>
+            ApiVersion >= 8 && Reg("RegisterRaceCohesionProvider", Call<bool>("RegisterRaceCohesionProvider", source, cohesion, change, killed));
 
         /// <summary>The rebirths of the player in this save (TaoistApi 5; 0: none, or Taoist older or not loaded).</summary>
         public static int RebirthCount => ApiVersion >= 5 ? Prop<int>("RebirthCount") : 0;

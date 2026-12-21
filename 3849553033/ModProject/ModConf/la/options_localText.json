@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Leges mundi situs adhibe"
+		"en|ch|tc|kr": "Leges mundi"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Lusores in situ Fouru de legibus mundi suffragantur (plures dracones, sectae tranquilliores...). Exstinctum: mundi tui numeros moduli servant. Valet ab proximo mundo onerato."
+		"en|ch|tc|kr": "Regulae mundi (plures dracones, sectae tranquilliores...). Online: a lusoribus in situ Fouru suffragio latae, eaedem in omni mundo. Offline: NPC cuiusque mundi singulis decem annis ludi suffragium ferunt. Exstinctum: numeri moduli. Vide eas in fenestra Legum personae tuae."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (situs)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (NPC suffragantur)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Exstinctum"
 	}
 ]

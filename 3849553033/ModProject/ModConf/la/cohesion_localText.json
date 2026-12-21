@@ -1,0 +1,202 @@
+[
+	{
+		"id": "-1300009000",
+		"key": "mr_coh_btn",
+		"en|ch|tc|kr": "Res gentis"
+	},
+	{
+		"id": "-1300009001",
+		"key": "mr_coh_title",
+		"en|ch|tc|kr": "Res gentis: {0}"
+	},
+	{
+		"id": "-1300009002",
+		"key": "mr_coh_close",
+		"en|ch|tc|kr": "Claude"
+	},
+	{
+		"id": "-1300009003",
+		"key": "mr_coh_cohesion_t",
+		"en|ch|tc|kr": "Concordia"
+	},
+	{
+		"id": "-1300009004",
+		"key": "mr_coh_value",
+		"en|ch|tc|kr": "{0}: {1} ({2})"
+	},
+	{
+		"id": "-1300009005",
+		"key": "mr_coh_label_war",
+		"en|ch|tc|kr": "Bellum civile"
+	},
+	{
+		"id": "-1300009006",
+		"key": "mr_coh_label_divided",
+		"en|ch|tc|kr": "Divisa"
+	},
+	{
+		"id": "-1300009007",
+		"key": "mr_coh_label_stable",
+		"en|ch|tc|kr": "Stabilis"
+	},
+	{
+		"id": "-1300009008",
+		"key": "mr_coh_label_united",
+		"en|ch|tc|kr": "Unita"
+	},
+	{
+		"id": "-1300009009",
+		"key": "mr_coh_trend",
+		"en|ch|tc|kr": "Ante annum: {0} ({1})"
+	},
+	{
+		"id": "-1300009010",
+		"key": "mr_coh_effects",
+		"en|ch|tc|kr": "Fortuna eius x{0} pro gradu valet (gradus {1}); pars eius inter novos cultores x{2}."
+	},
+	{
+		"id": "-1300009011",
+		"key": "mr_coh_mediate",
+		"en|ch|tc|kr": "Intercede: {0} lapides spiritales, concordia +{1}"
+	},
+	{
+		"id": "-1300009012",
+		"key": "mr_coh_mediate_wait",
+		"en|ch|tc|kr": "Intercessum: rursus post {0} menses"
+	},
+	{
+		"id": "-1300009013",
+		"key": "mr_coh_wait",
+		"en|ch|tc|kr": "Pro gente nuper intercessum est."
+	},
+	{
+		"id": "-1300009014",
+		"key": "mr_coh_no_stones",
+		"en|ch|tc|kr": "Lapides spiritales non sufficiunt."
+	},
+	{
+		"id": "-1300009015",
+		"key": "mr_coh_not_elder",
+		"en|ch|tc|kr": "Solus senior gentis hoc facere potest."
+	},
+	{
+		"id": "-1300009016",
+		"key": "mr_coh_council_t",
+		"en|ch|tc|kr": "Concilium seniorum"
+	},
+	{
+		"id": "-1300009017",
+		"key": "mr_coh_member",
+		"en|ch|tc|kr": "{0}. {1} - regnum {2}, stirps {3}"
+	},
+	{
+		"id": "-1300009018",
+		"key": "mr_coh_you",
+		"en|ch|tc|kr": "(tu)"
+	},
+	{
+		"id": "-1300009019",
+		"key": "mr_coh_log_t",
+		"en|ch|tc|kr": "Quid eam movit"
+	},
+	{
+		"id": "-1300009020",
+		"key": "mr_coh_log_line",
+		"en|ch|tc|kr": "Annus {0}, mensis {1}: {2} ({3})"
+	},
+	{
+		"id": "-1300009021",
+		"key": "mr_coh_no_log",
+		"en|ch|tc|kr": "Nihil adhuc."
+	},
+	{
+		"id": "-1300009022",
+		"key": "mr_coh_kin_t",
+		"en|ch|tc|kr": "Parricidae gentis"
+	},
+	{
+		"id": "-1300009023",
+		"key": "mr_coh_kin_line",
+		"en|ch|tc|kr": "{0}: {1} suorum necati (ultimus: {2}, annus {3})"
+	},
+	{
+		"id": "-1300009024",
+		"key": "mr_coh_no_kin",
+		"en|ch|tc|kr": "Nullus parricida notus est."
+	},
+	{
+		"id": "-1300009025",
+		"key": "mr_coh_expel",
+		"en|ch|tc|kr": "Expelle"
+	},
+	{
+		"id": "-1300009026",
+		"key": "mr_coh_hunt",
+		"en|ch|tc|kr": "Persequere"
+	},
+	{
+		"id": "-1300009027",
+		"key": "mr_coh_hunt_no",
+		"en|ch|tc|kr": "Eum nunc persequi non potes."
+	},
+	{
+		"id": "-1300009028",
+		"key": "mr_coh_c_year",
+		"en|ch|tc|kr": "Anni transierunt"
+	},
+	{
+		"id": "-1300009029",
+		"key": "mr_coh_c_battle",
+		"en|ch|tc|kr": "{0} unum ex suis in proelio necavit"
+	},
+	{
+		"id": "-1300009030",
+		"key": "mr_coh_c_duel",
+		"en|ch|tc|kr": "{0} unum ex suis in certamine necavit"
+	},
+	{
+		"id": "-1300009031",
+		"key": "mr_coh_c_taoist",
+		"en|ch|tc|kr": "Rixa intra gentem"
+	},
+	{
+		"id": "-1300009032",
+		"key": "mr_coh_c_taoist_kill",
+		"en|ch|tc|kr": "{0} unum ex suis necavit"
+	},
+	{
+		"id": "-1300009033",
+		"key": "mr_coh_c_mediate",
+		"en|ch|tc|kr": "{0} intercessit"
+	},
+	{
+		"id": "-1300009034",
+		"key": "mr_coh_c_expel",
+		"en|ch|tc|kr": "{0} expulsus est"
+	},
+	{
+		"id": "-1300009035",
+		"key": "mr_coh_c_hunt",
+		"en|ch|tc|kr": "{0} persecutus et necatus est"
+	},
+	{
+		"id": "-1300009036",
+		"key": "mr_coh_tip_seat",
+		"en|ch|tc|kr": "Nunc in concilio seniorum gentis {0} sedes (Res gentis in fenestra Stirpis)."
+	},
+	{
+		"id": "-1300009037",
+		"key": "mr_coh_tip_unseat",
+		"en|ch|tc|kr": "Sedem in concilio seniorum gentis {0} amisisti."
+	},
+	{
+		"id": "-1300009038",
+		"key": "mr_coh_tip_kin",
+		"en|ch|tc|kr": "Unum ex tuis necavisti: concordia gentis {0} cadit ({1})."
+	},
+	{
+		"id": "-1300009039",
+		"key": "mr_coh_c_world",
+		"en|ch|tc|kr": "{0} unum ex suis in mundo necavit"
+	}
+]

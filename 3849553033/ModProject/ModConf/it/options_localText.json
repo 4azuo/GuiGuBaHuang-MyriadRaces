@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Usa le politiche del mondo del sito"
+		"en|ch|tc|kr": "Politiche del mondo"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "I giocatori votano sul sito Fouru le regole del mondo (più draghi, sette più tranquille...). Disattivo: i tuoi mondi mantengono i valori della mod. Vale al prossimo caricamento del mondo."
+		"en|ch|tc|kr": "Regole del mondo (più draghi, sette più tranquille...). Online: votate dai giocatori sul sito Fouru, uguali in ogni mondo. Offline: gli NPC di ogni mondo votano ogni 10 anni di gioco. Disattivato: i valori della mod. Vedile nella finestra Politiche del tuo personaggio."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (sito)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (votano gli NPC)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Disattivato"
 	}
 ]

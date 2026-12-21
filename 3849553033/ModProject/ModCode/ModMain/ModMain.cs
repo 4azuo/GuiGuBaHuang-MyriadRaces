@@ -61,6 +61,8 @@ namespace MOD_tzPClH
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         private string ApplyOptions(string modId)
         {
+            // a values file of an older version: Website.UsePolicies (a bool) became Website.PolicyMode
+            Helper.PolicyHelper.MigrateOption(modId);
             var values = ModOptionsHelper.Load(modId, ModSettings);
             return $"{values.Count} ({ModOptionsHelper.ValuesFilePath(modId)})";
         }

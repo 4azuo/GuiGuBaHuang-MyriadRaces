@@ -1,0 +1,1057 @@
+{
+  "Version": "e9a7cbe8",
+  "Council": {
+    "YearsBetween": 10,
+    "Proposals": 4,
+    "MaxChanges": 3,
+    "History": 20,
+    "ElderWeight": 3
+  },
+  "Policies": [
+    {
+      "Id": "births",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "balanced",
+          "Effects": [
+            {
+              "Key": "race.human.NpcChance",
+              "Op": "mul",
+              "Value": 0.37
+            },
+            {
+              "Key": "race.demon.NpcChance",
+              "Op": "mul",
+              "Value": 1.1
+            },
+            {
+              "Key": "race.devil.NpcChance",
+              "Op": "mul",
+              "Value": 1.4
+            },
+            {
+              "Key": "race.spirit.NpcChance",
+              "Op": "mul",
+              "Value": 1.4
+            },
+            {
+              "Key": "race.dragon.NpcChance",
+              "Op": "mul",
+              "Value": 3.3
+            },
+            {
+              "Key": "race.ghost.NpcChance",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        },
+        {
+          "Id": "human-age",
+          "Effects": [
+            {
+              "Key": "race.human.NpcChance",
+              "Op": "mul",
+              "Value": 1.4
+            },
+            {
+              "Key": "race.demon.NpcChance",
+              "Op": "mul",
+              "Value": 0.7
+            },
+            {
+              "Key": "race.devil.NpcChance",
+              "Op": "mul",
+              "Value": 0.7
+            },
+            {
+              "Key": "race.spirit.NpcChance",
+              "Op": "mul",
+              "Value": 0.7
+            },
+            {
+              "Key": "race.dragon.NpcChance",
+              "Op": "mul",
+              "Value": 0.7
+            },
+            {
+              "Key": "race.ghost.NpcChance",
+              "Op": "mul",
+              "Value": 0.7
+            }
+          ]
+        },
+        {
+          "Id": "beast-age",
+          "Effects": [
+            {
+              "Key": "race.human.NpcChance",
+              "Op": "mul",
+              "Value": 0.6
+            },
+            {
+              "Key": "race.demon.NpcChance",
+              "Op": "mul",
+              "Value": 1.8
+            },
+            {
+              "Key": "race.dragon.NpcChance",
+              "Op": "mul",
+              "Value": 2.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "grudges",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "peace",
+          "Effects": [
+            {
+              "Key": "relation.*",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "blood-feuds",
+          "Effects": [
+            {
+              "Key": "relation.*",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "sects",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "harmony",
+          "Effects": [
+            {
+              "Key": "society.TensionGain",
+              "Op": "mul",
+              "Value": 0.6
+            },
+            {
+              "Key": "society.TensionCalm",
+              "Op": "mul",
+              "Value": 1.3
+            },
+            {
+              "Key": "society.FrictionRate",
+              "Op": "mul",
+              "Value": 0.6
+            }
+          ]
+        },
+        {
+          "Id": "restless",
+          "Effects": [
+            {
+              "Key": "society.TensionGain",
+              "Op": "mul",
+              "Value": 1.4
+            },
+            {
+              "Key": "society.FrictionRate",
+              "Op": "mul",
+              "Value": 1.3
+            }
+          ]
+        },
+        {
+          "Id": "apart",
+          "Effects": [
+            {
+              "Key": "society.ClosedShare",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.LeaveChance",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "challenges",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "society.ChallengeChance",
+              "Op": "mul",
+              "Value": 0.4
+            }
+          ]
+        },
+        {
+          "Id": "frequent",
+          "Effects": [
+            {
+              "Key": "society.ChallengeChance",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.RefuseReputation",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "towns",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "open",
+          "Effects": [
+            {
+              "Key": "society.TownPriceBest",
+              "Op": "mul",
+              "Value": 1.05
+            },
+            {
+              "Key": "society.TownPriceWorst",
+              "Op": "mul",
+              "Value": 0.9
+            },
+            {
+              "Key": "society.TownIntimBest",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.TownIntimWorst",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "clannish",
+          "Effects": [
+            {
+              "Key": "society.TownPriceBest",
+              "Op": "mul",
+              "Value": 0.95
+            },
+            {
+              "Key": "society.TownPriceWorst",
+              "Op": "mul",
+              "Value": 1.15
+            },
+            {
+              "Key": "society.TownIntimBest",
+              "Op": "mul",
+              "Value": 1.5
+            },
+            {
+              "Key": "society.TownIntimWorst",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "births-demon",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "race.demon.NpcChance",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "many",
+          "Effects": [
+            {
+              "Key": "race.demon.NpcChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "births-devil",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "race.devil.NpcChance",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "many",
+          "Effects": [
+            {
+              "Key": "race.devil.NpcChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "births-spirit",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "race.spirit.NpcChance",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "many",
+          "Effects": [
+            {
+              "Key": "race.spirit.NpcChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "births-dragon",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "race.dragon.NpcChance",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "many",
+          "Effects": [
+            {
+              "Key": "race.dragon.NpcChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "births-ghost",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "rare",
+          "Effects": [
+            {
+              "Key": "race.ghost.NpcChance",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "many",
+          "Effects": [
+            {
+              "Key": "race.ghost.NpcChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "pact-demon-human",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "alliance",
+          "Effects": [
+            {
+              "Key": "relation.demon|human",
+              "Op": "add",
+              "Value": 30
+            }
+          ]
+        },
+        {
+          "Id": "war",
+          "Effects": [
+            {
+              "Key": "relation.demon|human",
+              "Op": "add",
+              "Value": -30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "pact-devil-spirit",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "alliance",
+          "Effects": [
+            {
+              "Key": "relation.devil|spirit",
+              "Op": "add",
+              "Value": 30
+            }
+          ]
+        },
+        {
+          "Id": "war",
+          "Effects": [
+            {
+              "Key": "relation.devil|spirit",
+              "Op": "add",
+              "Value": -30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "pact-dragon-human",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "alliance",
+          "Effects": [
+            {
+              "Key": "relation.dragon|human",
+              "Op": "add",
+              "Value": 30
+            }
+          ]
+        },
+        {
+          "Id": "war",
+          "Effects": [
+            {
+              "Key": "relation.dragon|human",
+              "Op": "add",
+              "Value": -30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "the-dead",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "accepted",
+          "Effects": [
+            {
+              "Key": "relation.ghost|human",
+              "Op": "add",
+              "Value": 20
+            },
+            {
+              "Key": "relation.demon|ghost",
+              "Op": "add",
+              "Value": 20
+            },
+            {
+              "Key": "relation.devil|ghost",
+              "Op": "add",
+              "Value": 20
+            },
+            {
+              "Key": "relation.ghost|spirit",
+              "Op": "add",
+              "Value": 20
+            },
+            {
+              "Key": "relation.dragon|ghost",
+              "Op": "add",
+              "Value": 20
+            }
+          ]
+        },
+        {
+          "Id": "feared",
+          "Effects": [
+            {
+              "Key": "relation.ghost|human",
+              "Op": "add",
+              "Value": -20
+            },
+            {
+              "Key": "relation.demon|ghost",
+              "Op": "add",
+              "Value": -20
+            },
+            {
+              "Key": "relation.devil|ghost",
+              "Op": "add",
+              "Value": -20
+            },
+            {
+              "Key": "relation.ghost|spirit",
+              "Op": "add",
+              "Value": -20
+            },
+            {
+              "Key": "relation.dragon|ghost",
+              "Op": "add",
+              "Value": -20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "loyalty",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "loyal",
+          "Effects": [
+            {
+              "Key": "society.LeaveChance",
+              "Op": "mul",
+              "Value": 0.33
+            }
+          ]
+        },
+        {
+          "Id": "wandering",
+          "Effects": [
+            {
+              "Key": "society.LeaveChance",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "memory",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "forgiving",
+          "Effects": [
+            {
+              "Key": "society.TensionDecay",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.TensionFade",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        },
+        {
+          "Id": "grudging",
+          "Effects": [
+            {
+              "Key": "society.TensionDecay",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.TensionFade",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "minorities",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "protected",
+          "Effects": [
+            {
+              "Key": "society.MinorityWeight",
+              "Op": "mul",
+              "Value": 0.67
+            }
+          ]
+        },
+        {
+          "Id": "singled-out",
+          "Effects": [
+            {
+              "Key": "society.MinorityWeight",
+              "Op": "mul",
+              "Value": 1.35
+            },
+            {
+              "Key": "society.MinorityShare",
+              "Op": "mul",
+              "Value": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "words",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "thick-skinned",
+          "Effects": [
+            {
+              "Key": "society.QuarrelIntim",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.InsultIntim",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "touchy",
+          "Effects": [
+            {
+              "Key": "society.QuarrelIntim",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.InsultIntim",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "elders",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "cheap",
+          "Effects": [
+            {
+              "Key": "society.MediateCostPerMember",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.MediateTension",
+              "Op": "mul",
+              "Value": 1.3
+            }
+          ]
+        },
+        {
+          "Id": "costly",
+          "Effects": [
+            {
+              "Key": "society.MediateCostPerMember",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.MediateTension",
+              "Op": "mul",
+              "Value": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "duels",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "first-blood",
+          "Effects": [
+            {
+              "Key": "society.DuelWound",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.AfterDeath",
+              "Op": "mul",
+              "Value": 0.25
+            }
+          ]
+        },
+        {
+          "Id": "to-the-death",
+          "Effects": [
+            {
+              "Key": "society.DuelWound",
+              "Op": "mul",
+              "Value": 1.5
+            },
+            {
+              "Key": "society.AfterDeath",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "treasures",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "training",
+          "Effects": [
+            {
+              "Key": "society.GearWeight",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "treasures",
+          "Effects": [
+            {
+              "Key": "society.GearWeight",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "upsets",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "upsets",
+          "Effects": [
+            {
+              "Key": "society.WinPower",
+              "Op": "mul",
+              "Value": 0.6
+            }
+          ]
+        },
+        {
+          "Id": "might",
+          "Effects": [
+            {
+              "Key": "society.WinPower",
+              "Op": "mul",
+              "Value": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "pride",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "humble",
+          "Effects": [
+            {
+              "Key": "society.YieldHp",
+              "Op": "mul",
+              "Value": 1.5
+            },
+            {
+              "Key": "society.FightOnBase",
+              "Op": "mul",
+              "Value": 0.4
+            },
+            {
+              "Key": "society.FightOnProud",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "proud",
+          "Effects": [
+            {
+              "Key": "society.FightOnBase",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.FightOnProud",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "mercy",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "merciful",
+          "Effects": [
+            {
+              "Key": "society.SpareIntim",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.SpareTension",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.KillRaceIntim",
+              "Op": "mul",
+              "Value": 1.5
+            }
+          ]
+        },
+        {
+          "Id": "ruthless",
+          "Effects": [
+            {
+              "Key": "society.SpareIntim",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.SpareTension",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.KillRaceIntim",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "honour",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "lenient",
+          "Effects": [
+            {
+              "Key": "society.RefuseReputation",
+              "Op": "mul",
+              "Value": 0.5
+            },
+            {
+              "Key": "society.YieldReputation",
+              "Op": "mul",
+              "Value": 0.5
+            }
+          ]
+        },
+        {
+          "Id": "strict",
+          "Effects": [
+            {
+              "Key": "society.RefuseReputation",
+              "Op": "mul",
+              "Value": 2
+            },
+            {
+              "Key": "society.YieldReputation",
+              "Op": "mul",
+              "Value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Id": "challengers",
+      "Default": "normal",
+      "Options": [
+        {
+          "Id": "normal",
+          "Effects": []
+        },
+        {
+          "Id": "peers",
+          "Effects": [
+            {
+              "Key": "society.ChallengeGrades",
+              "Op": "mul",
+              "Value": 0.4
+            }
+          ]
+        },
+        {
+          "Id": "anyone",
+          "Effects": [
+            {
+              "Key": "society.ChallengeGrades",
+              "Op": "mul",
+              "Value": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

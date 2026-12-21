@@ -201,6 +201,19 @@ namespace MOD_tzPClH.Mod
             y -= 22f;
             UIPanelHelper.Text(ui, left + 4f, y - 10f, LocalTextHelper.LSF("mr_blood_w_fortune", RaceEvent.RaceName(race), tier, RaceFortuneEvent.FortuneOf(race).ToString("0")), c.Text, 13);
             y -= 24f;
+            // an elder of the race (族老): the Race affairs window
+            if (RaceFortuneEvent.IsElder(p))
+            {
+                ui.AddButton(left + lw / 2f, y - 18f, () =>
+                {
+                    // the bloodline window closed first: the affairs window waits for its UI to be free
+                    if (g.ui.HasUI(UIType.TextInfoLong)) g.ui.CloseUI(UIType.TextInfoLong);
+                    Window = null;
+                    RaceFortuneEvent.OpenAffairs();
+                }, GameTool.LS("mr_coh_btn"))
+                    .Size(Math.Min(lw, 260f), 32f).Align(TextAnchor.MiddleCenter);
+                y -= 42f;
+            }
             var faction = WebsiteEvent.Instance?.Faction;
             if (faction != null)
                 UIPanelHelper.Text(ui, left + 4f, y - 10f, LocalTextHelper.LSF("mr_blood_w_faction", faction.Name, faction.Title ?? "-"), c.Text, 13);

@@ -125,14 +125,19 @@ namespace MOD_tzPClH.Object
         public Race ByDestiny(int destiny) => Races.FirstOrDefault(x => x.Destiny == destiny);
 
         /// <summary>The race of a random draw r in [0, 1): by the weights NpcChance (null without races).</summary>
-        public Race Pick(double r)
+        public Race Pick(double r) => Pick(r, null);
+
+        /// <summary>A race by the chances of the NPCs, each chance x factor(race id) (null: x 1; the cohesion of the races,
+        /// RaceFortuneEvent.BirthFactor).</summary>
+        public Race Pick(double r, Func<string, double> factor)
         {
-            var total = Races.Sum(x => Math.Max(0f, x.NpcChance));
-            if (total <= 0f) return Races.FirstOrDefault();
+            double Chance(Race x) => Math.Max(0d, x.NpcChance * (factor == null ? 1d : Math.Max(0d, factor(x.Id))));
+            var total = Races.Sum(Chance);
+            if (total <= 0d) return Races.FirstOrDefault();
             var at = Math.Max(0d, Math.Min(0.999999d, r)) * total;
             foreach (var race in Races)
             {
-                at -= Math.Max(0f, race.NpcChance);
+                at -= Chance(race);
                 if (at < 0d) return race;
             }
             return Races.Last();

@@ -42,6 +42,10 @@ namespace MOD_tzPClH.Mod
         /// <summary>The web layer was set for this save (a new save starts at the website's relations, once).</summary>
         public bool WebStarted { get; set; }
 
+        /// <summary>How much more the members of each race like each other than the units of the world do (race -> points of
+        /// intimacy), counted with the relations: the baseline of the cohesion of the race (RaceCohesion.KinOf).</summary>
+        public Dictionary<string, double> Kin { get; set; } = new Dictionary<string, double>();
+
         /// <summary>Game year of the last count of the relations (-1: never).</summary>
         public int RelationsYear { get; set; } = -1;
 
@@ -84,6 +88,14 @@ namespace MOD_tzPClH.Mod
             if (conf.Relations != null) conf.Relations.PriorWeight = Math.Max(0f, opt.RelationWeight);
             // the policies voted on the website (docs/MyriadRaces/06-Policies.md), over the options of the player
             return PolicyHelper.Apply(modId, conf);
+        }
+
+        /// <summary>The policies in force changed during a game (PolicyEvent: a new download, an offline vote, the mode): the
+        /// races read again (the new NPCs follow them; the races already given stay).</summary>
+        public static void ReloadConf(string modId)
+        {
+            Conf = LoadConf(modId);
+            _lifeByGrade = null;
         }
 
         /// <summary>The options of the races (mod_configs.json + the player's options).</summary>
@@ -131,6 +143,9 @@ namespace MOD_tzPClH.Mod
             // the relations of the races (TaoistApi 4): read by the storylines of Taoist, moved by their endings
             if (TaoistBridge.RegisterRaceRelationProvider(TAOIST_SOURCE, TaoistRelationOf, ChangeRelation))
                 DebugHelper.WriteLine("MyriadRaces-Races: race relations given to Taoist");
+            // the cohesion of the races (TaoistApi 8): read by the storylines of Taoist, moved by their endings, its kills
+            if (TaoistBridge.RegisterRaceCohesionProvider(TAOIST_SOURCE, RaceFortuneEvent.TaoistCohesionOf, RaceFortuneEvent.TaoistChange, RaceFortuneEvent.TaoistKilled))
+                DebugHelper.WriteLine("MyriadRaces-Races: race cohesion given to Taoist");
             var n = 0;
             foreach (var w in ModMain.Store?.WUnits ?? new WorldUnitBase[0])
             {
@@ -181,7 +196,7 @@ namespace MOD_tzPClH.Mod
             base.OnYearly();
             CountRelations();
             // the world's own relations to the website (signed in, the save synced as a character)
-            RelationHelper.Report(WebsiteEvent.Instance?.SaveId, RelationsYear, OwnRelations());
+            RelationHelper.Report(WebsiteEvent.Instance?.SaveId, RelationsYear, ReportedRelations());
         }
 
         // ------------------------------------------------------------------ races of the units
@@ -196,11 +211,12 @@ namespace MOD_tzPClH.Mod
         /// <summary>Race of a unit (null: none yet).</summary>
         public static RaceConfigs.Race GetRace(WorldUnitBase wunit) => Conf.Get(GetRaceId(wunit));
 
-        /// <summary>Gives a race to a unit that has none (by the chances of the NPCs). True when one was given.</summary>
+        /// <summary>Gives a race to a unit that has none (by the chances of the NPCs; a race of low cohesion less often). True
+        /// when one was given.</summary>
         public static bool Ensure(WorldUnitBase wunit)
         {
             if (Instance == null || wunit == null || Conf.Races.Count == 0 || Instance.Races.ContainsKey(wunit.GetUnitId())) return false;
-            var race = Conf.Pick(Rnd.NextDouble());
+            var race = Conf.Pick(Rnd.NextDouble(), RaceFortuneEvent.BirthFactor);
             if (race == null) return false;
             SetRace(wunit, race.Id);
             return true;
@@ -503,6 +519,7 @@ namespace MOD_tzPClH.Mod
                         samples.Add((u.Race, o.Race, kv.Value, u.Influence, o.Influence));
             }
             Relations = Conf.CountRelations(samples);
+            Kin = RaceCohesion.KinOf(samples);
             RelationsYear = GameHelper.GetGameYear();
             DebugHelper.WriteLine($"MyriadRaces-Relations: year {RelationsYear}, {units.Count} units, {samples.Count} intimacies: "
                 + string.Join(", ", Relations.Select(x => $"{x.Key} {x.Value}")));
@@ -537,6 +554,16 @@ namespace MOD_tzPClH.Mod
                     var k = RaceConfigs.PairKey(Conf.Races[i].Id, Conf.Races[j].Id);
                     rs[k] = OwnRelationOf(k);
                 }
+            return rs;
+        }
+
+        /// <summary>What the yearly report sends (docs/MyriadRaces/07-Race-Relations.md): the world's own relations of every
+        /// pair, and the cohesion of every race under the key of the race with itself ("human|human"), -100..100.</summary>
+        public static Dictionary<string, float> ReportedRelations()
+        {
+            var rs = OwnRelations();
+            foreach (var r in Conf.Races)
+                rs[RaceConfigs.PairKey(r.Id, r.Id)] = RaceFortuneEvent.CohesionOf(r.Id);
             return rs;
         }
 

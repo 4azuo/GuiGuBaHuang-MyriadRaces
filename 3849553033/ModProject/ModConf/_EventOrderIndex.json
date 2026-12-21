@@ -2,6 +2,9 @@
 	//common
 	"MR_UITitleScreenEvent": 1000,
 
+	//policies of the world (before the races: their configs read with the policies in force)
+	"MR_PolicyEvent": 1900,
+
 	//races
 	"MR_RaceEvent": 2000,
 	"MR_RaceSocietyEvent": 2100,

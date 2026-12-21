@@ -226,17 +226,41 @@
 	{
 		"id": -1300002028,
 		"key": "mr_opt_policies",
-		"en": "Use the world policies of the website",
-		"ch": "使用网站的世界规则",
-		"tc": "使用網站的世界規則",
-		"kr": "웹사이트의 세계 정책 사용"
+		"en": "World policies",
+		"ch": "世界规则",
+		"tc": "世界規則",
+		"kr": "세계 정책"
 	},
 	{
 		"id": -1300002029,
 		"key": "mr_opt_policies_desc",
-		"en": "The players vote on the Fouru website for rules of the world (more dragons, calmer sects...). Off: your worlds keep the numbers of the mod. Applies at the next world load.",
-		"ch": "玩家在 Fouru 网站上投票决定世界规则（更多龙族、更平静的宗门……）。关闭：你的世界保持模组原本的数值。下次载入世界时生效。",
-		"tc": "玩家在 Fouru 網站上投票決定世界規則（更多龍族、更平靜的宗門……）。關閉：你的世界保持模組原本的數值。下次載入世界時生效。",
-		"kr": "플레이어들이 Fouru 웹사이트에서 세계 규칙(더 많은 용족, 더 평온한 문파 등)을 투표합니다. 끄면 세계가 모드의 원래 수치를 유지합니다. 다음 세계 로드 때 적용됩니다."
+		"en": "Rules of the world (more dragons, calmer sects...). Online: voted by the players on the Fouru website, the same in every world. Offline: the NPCs of each world vote every 10 game years. Off: the numbers of the mod. See them in the Policies window of your character.",
+		"ch": "世界规则（更多龙族、更平静的宗门……）。在线：由玩家在 Fouru 网站投票决定，所有世界相同。离线：每个世界的 NPC 每 10 个游戏年投票一次。关闭：使用模组原本的数值。可在角色的“世界规则”窗口查看。",
+		"tc": "世界規則（更多龍族、更平靜的宗門……）。線上：由玩家在 Fouru 網站投票決定，所有世界相同。離線：每個世界的 NPC 每 10 個遊戲年投票一次。關閉：使用模組原本的數值。可在角色的「世界規則」視窗查看。",
+		"kr": "세계 규칙(더 많은 용족, 더 평온한 문파 등). 온라인: 플레이어들이 Fouru 웹사이트에서 투표하며 모든 세계에 같습니다. 오프라인: 각 세계의 NPC가 게임 시간 10년마다 투표합니다. 끄기: 모드의 원래 수치. 캐릭터의 정책 창에서 확인하세요."
+	},
+	{
+		"id": -1300002030,
+		"key": "mr_opt_policies_online",
+		"en": "Online (website)",
+		"ch": "在线（网站）",
+		"tc": "線上（網站）",
+		"kr": "온라인 (웹사이트)"
+	},
+	{
+		"id": -1300002031,
+		"key": "mr_opt_policies_offline",
+		"en": "Offline (NPCs vote)",
+		"ch": "离线（NPC 投票）",
+		"tc": "離線（NPC 投票）",
+		"kr": "오프라인 (NPC 투표)"
+	},
+	{
+		"id": -1300002032,
+		"key": "mr_opt_policies_off",
+		"en": "Off",
+		"ch": "关闭",
+		"tc": "關閉",
+		"kr": "끄기"
 	}
 ]

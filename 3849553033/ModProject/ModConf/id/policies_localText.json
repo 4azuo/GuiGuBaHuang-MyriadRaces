@@ -1,0 +1,1212 @@
+[
+	{
+		"id": "-1300008002",
+		"key": "mr_pol_close",
+		"en|ch|tc|kr": "Tutup"
+	},
+	{
+		"id": "-1300008288",
+		"key": "mr_polc_mercy",
+		"en|ch|tc|kr": "Belas Kasihan"
+	},
+	{
+		"id": "-1300008007",
+		"key": "mr_pol_mode_off",
+		"en|ch|tc|kr": "Mati"
+	},
+	{
+		"id": "-1300008000",
+		"key": "mr_pol_btn",
+		"en|ch|tc|kr": "Kebijakan"
+	},
+	{
+		"id": "-1300008001",
+		"key": "mr_pol_title",
+		"en|ch|tc|kr": "Myriad Races - kebijakan dunia"
+	},
+	{
+		"id": "-1300008003",
+		"key": "mr_pol_mode_online",
+		"en|ch|tc|kr": "Online: dipilih para pemain"
+	},
+	{
+		"id": "-1300008004",
+		"key": "mr_pol_mode_online_desc",
+		"en|ch|tc|kr": "Para pemain memilih di situs Fouru (fpage.site); suara dihitung setiap hari dan setiap dunia mengikutinya."
+	},
+	{
+		"id": "-1300008005",
+		"key": "mr_pol_mode_offline",
+		"en|ch|tc|kr": "Offline: dipilih NPC dunia ini"
+	},
+	{
+		"id": "-1300008006",
+		"key": "mr_pol_mode_offline_desc",
+		"en|ch|tc|kr": "Setiap beberapa tahun permainan, beberapa kebijakan diajukan ke pemungutan suara semua kultivator yang hidup di dunia ini; pemenangnya langsung berlaku."
+	},
+	{
+		"id": "-1300008008",
+		"key": "mr_pol_mode_off_desc",
+		"en|ch|tc|kr": "Tanpa kebijakan: nilai mod seperti saat dirilis (opsi S&M Configs)."
+	},
+	{
+		"id": "-1300008009",
+		"key": "mr_pol_since",
+		"en|ch|tc|kr": "Berlaku sejak tahun {0}, bulan {1}."
+	},
+	{
+		"id": "-1300008010",
+		"key": "mr_pol_in_force",
+		"en|ch|tc|kr": "Berlaku"
+	},
+	{
+		"id": "-1300008011",
+		"key": "mr_pol_all_released",
+		"en|ch|tc|kr": "Semua kebijakan seperti saat dirilis."
+	},
+	{
+		"id": "-1300008012",
+		"key": "mr_pol_more",
+		"en|ch|tc|kr": "... dan {0} lagi"
+	},
+	{
+		"id": "-1300008013",
+		"key": "mr_pol_history",
+		"en|ch|tc|kr": "Penghitungan sebelumnya"
+	},
+	{
+		"id": "-1300008014",
+		"key": "mr_pol_off_note",
+		"en|ch|tc|kr": "Pilih Online atau Offline di S&M Configs agar dunia bisa berubah."
+	},
+	{
+		"id": "-1300008015",
+		"key": "mr_pol_fetched",
+		"en|ch|tc|kr": "Diunduh {0}, perubahan terakhir {1} (UTC)."
+	},
+	{
+		"id": "-1300008016",
+		"key": "mr_pol_no_count",
+		"en|ch|tc|kr": "Belum ada penghitungan."
+	},
+	{
+		"id": "-1300008017",
+		"key": "mr_pol_count_of",
+		"en|ch|tc|kr": "Penghitungan {0}"
+	},
+	{
+		"id": "-1300008018",
+		"key": "mr_pol_no_change",
+		"en|ch|tc|kr": "tidak ada yang berubah"
+	},
+	{
+		"id": "-1300008019",
+		"key": "mr_pol_change",
+		"en|ch|tc|kr": "{0}: {1} -> {2} ({3} suara)"
+	},
+	{
+		"id": "-1300008020",
+		"key": "mr_pol_votes",
+		"en|ch|tc|kr": "Pemungutan suara dunia ini"
+	},
+	{
+		"id": "-1300008021",
+		"key": "mr_pol_next_vote",
+		"en|ch|tc|kr": "Pemungutan berikutnya: tahun {0}."
+	},
+	{
+		"id": "-1300008022",
+		"key": "mr_pol_no_vote",
+		"en|ch|tc|kr": "Belum ada pemungutan: yang pertama datang {0} tahun setelah Offline dipilih."
+	},
+	{
+		"id": "-1300008023",
+		"key": "mr_pol_vote_of",
+		"en|ch|tc|kr": "Pemungutan tahun {0} ({1} pemilih)"
+	},
+	{
+		"id": "-1300008024",
+		"key": "mr_pol_now",
+		"en|ch|tc|kr": "sekarang: {0}"
+	},
+	{
+		"id": "-1300008025",
+		"key": "mr_pol_kept",
+		"en|ch|tc|kr": "tidak berubah"
+	},
+	{
+		"id": "-1300008026",
+		"key": "mr_pol_counts",
+		"en|ch|tc|kr": "{0} penghitungan sebelumnya dari situs"
+	},
+	{
+		"id": "-1300008027",
+		"key": "mr_pol_voted",
+		"en|ch|tc|kr": "Para kultivator dunia telah memilih (tahun {0}): {1}"
+	},
+	{
+		"id": "-1300008028",
+		"key": "mr_pol_voted_none",
+		"en|ch|tc|kr": "Para kultivator dunia telah memilih (tahun {0}): semua kebijakan tetap."
+	},
+	{
+		"id": "-1300008100",
+		"key": "mr_polc_births",
+		"en|ch|tc|kr": "Siapa yang lahir"
+	},
+	{
+		"id": "-1300008101",
+		"key": "mr_polc_births_desc",
+		"en|ch|tc|kr": "Bagian setiap ras di antara kultivator baru dunia."
+	},
+	{
+		"id": "-1300008102",
+		"key": "mr_polc_births__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008112",
+		"key": "mr_polc_grudges__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008120",
+		"key": "mr_polc_sects__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008130",
+		"key": "mr_polc_challenges__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008138",
+		"key": "mr_polc_towns__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008146",
+		"key": "mr_polc_births_demon__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008154",
+		"key": "mr_polc_births_devil__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008162",
+		"key": "mr_polc_births_spirit__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008170",
+		"key": "mr_polc_births_dragon__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008178",
+		"key": "mr_polc_births_ghost__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008186",
+		"key": "mr_polc_pact_demon_human__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008194",
+		"key": "mr_polc_pact_devil_spirit__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008202",
+		"key": "mr_polc_pact_dragon_human__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008210",
+		"key": "mr_polc_the_dead__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008218",
+		"key": "mr_polc_loyalty__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008226",
+		"key": "mr_polc_memory__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008234",
+		"key": "mr_polc_minorities__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008242",
+		"key": "mr_polc_words__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008250",
+		"key": "mr_polc_elders__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008258",
+		"key": "mr_polc_duels__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008266",
+		"key": "mr_polc_treasures__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008274",
+		"key": "mr_polc_upsets__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008282",
+		"key": "mr_polc_pride__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008290",
+		"key": "mr_polc_mercy__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008298",
+		"key": "mr_polc_honour__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008306",
+		"key": "mr_polc_challengers__normal",
+		"en|ch|tc|kr": "Seperti dirilis"
+	},
+	{
+		"id": "-1300008103",
+		"key": "mr_polc_births__normal_desc",
+		"en|ch|tc|kr": "Kebanyakan manusia, sedikit naga (45 / 15 / 12 / 12 / 5 / 11)."
+	},
+	{
+		"id": "-1300008104",
+		"key": "mr_polc_births__balanced",
+		"en|ch|tc|kr": "Ras setara"
+	},
+	{
+		"id": "-1300008105",
+		"key": "mr_polc_births__balanced_desc",
+		"en|ch|tc|kr": "Setiap ras kurang lebih sama banyaknya."
+	},
+	{
+		"id": "-1300008106",
+		"key": "mr_polc_births__human_age",
+		"en|ch|tc|kr": "Zaman manusia"
+	},
+	{
+		"id": "-1300008107",
+		"key": "mr_polc_births__human_age_desc",
+		"en|ch|tc|kr": "Manusia di mana-mana, ras lain langka."
+	},
+	{
+		"id": "-1300008108",
+		"key": "mr_polc_births__beast_age",
+		"en|ch|tc|kr": "Zaman siluman dan naga"
+	},
+	{
+		"id": "-1300008109",
+		"key": "mr_polc_births__beast_age_desc",
+		"en|ch|tc|kr": "Lebih sedikit manusia; binatang siluman dan naga berlipat ganda."
+	},
+	{
+		"id": "-1300008110",
+		"key": "mr_polc_grudges",
+		"en|ch|tc|kr": "Dendam lama"
+	},
+	{
+		"id": "-1300008111",
+		"key": "mr_polc_grudges_desc",
+		"en|ch|tc|kr": "Seberapa besar ras-ras saling mencintai atau membenci saat dunia dimulai."
+	},
+	{
+		"id": "-1300008113",
+		"key": "mr_polc_grudges__normal_desc",
+		"en|ch|tc|kr": "Hubungan menurut legenda."
+	},
+	{
+		"id": "-1300008211",
+		"key": "mr_polc_the_dead__normal_desc",
+		"en|ch|tc|kr": "Hubungan menurut legenda."
+	},
+	{
+		"id": "-1300008114",
+		"key": "mr_polc_grudges__peace",
+		"en|ch|tc|kr": "Damai yang rapuh"
+	},
+	{
+		"id": "-1300008115",
+		"key": "mr_polc_grudges__peace_desc",
+		"en|ch|tc|kr": "Separuh dari cinta dan benci lama."
+	},
+	{
+		"id": "-1300008116",
+		"key": "mr_polc_grudges__blood_feuds",
+		"en|ch|tc|kr": "Dendam darah"
+	},
+	{
+		"id": "-1300008117",
+		"key": "mr_polc_grudges__blood_feuds_desc",
+		"en|ch|tc|kr": "Setengah lagi lebih banyak: kawan makin dekat, musuh makin getir."
+	},
+	{
+		"id": "-1300008118",
+		"key": "mr_polc_sects",
+		"en|ch|tc|kr": "Sekte campuran"
+	},
+	{
+		"id": "-1300008119",
+		"key": "mr_polc_sects_desc",
+		"en|ch|tc|kr": "Ketegangan, pertengkaran, dan duel antar ras dalam sebuah sekte."
+	},
+	{
+		"id": "-1300008121",
+		"key": "mr_polc_sects__normal_desc",
+		"en|ch|tc|kr": "Sekte campuran stabil di sekitar 25 ketegangan."
+	},
+	{
+		"id": "-1300008122",
+		"key": "mr_polc_sects__harmony",
+		"en|ch|tc|kr": "Harmoni"
+	},
+	{
+		"id": "-1300008123",
+		"key": "mr_polc_sects__harmony_desc",
+		"en|ch|tc|kr": "Ketegangan lebih rendah, gesekan lebih sedikit."
+	},
+	{
+		"id": "-1300008124",
+		"key": "mr_polc_sects__restless",
+		"en|ch|tc|kr": "Gelisah"
+	},
+	{
+		"id": "-1300008125",
+		"key": "mr_polc_sects__restless_desc",
+		"en|ch|tc|kr": "Ketegangan lebih tinggi, lebih banyak pertengkaran dan duel."
+	},
+	{
+		"id": "-1300008126",
+		"key": "mr_polc_sects__apart",
+		"en|ch|tc|kr": "Masing-masing dengan kaumnya"
+	},
+	{
+		"id": "-1300008127",
+		"key": "mr_polc_sects__apart_desc",
+		"en|ch|tc|kr": "Sekte yang tertutup bagi ras lain dua kali lipat; anggota lebih sering pergi."
+	},
+	{
+		"id": "-1300008128",
+		"key": "mr_polc_challenges",
+		"en|ch|tc|kr": "Tantangan untuk pemain"
+	},
+	{
+		"id": "-1300008129",
+		"key": "mr_polc_challenges_desc",
+		"en|ch|tc|kr": "Seberapa sering anggota ras yang bermusuhan menantang pemain berduel."
+	},
+	{
+		"id": "-1300008131",
+		"key": "mr_polc_challenges__normal_desc",
+		"en|ch|tc|kr": "Seperempat dari duel sektemu."
+	},
+	{
+		"id": "-1300008132",
+		"key": "mr_polc_challenges__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008148",
+		"key": "mr_polc_births_demon__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008156",
+		"key": "mr_polc_births_devil__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008164",
+		"key": "mr_polc_births_spirit__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008172",
+		"key": "mr_polc_births_dragon__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008180",
+		"key": "mr_polc_births_ghost__rare",
+		"en|ch|tc|kr": "Jarang"
+	},
+	{
+		"id": "-1300008133",
+		"key": "mr_polc_challenges__rare_desc",
+		"en|ch|tc|kr": "Kurang dari separuh frekuensinya."
+	},
+	{
+		"id": "-1300008134",
+		"key": "mr_polc_challenges__frequent",
+		"en|ch|tc|kr": "Sering"
+	},
+	{
+		"id": "-1300008135",
+		"key": "mr_polc_challenges__frequent_desc",
+		"en|ch|tc|kr": "Dua kali lebih sering, dan menolak menghabiskan lebih banyak reputasi."
+	},
+	{
+		"id": "-1300008136",
+		"key": "mr_polc_towns",
+		"en|ch|tc|kr": "Penguasa kota"
+	},
+	{
+		"id": "-1300008137",
+		"key": "mr_polc_towns_desc",
+		"en|ch|tc|kr": "Seberapa besar ras penguasa kota mengubah harga dan sambutannya (dengan Taoist)."
+	},
+	{
+		"id": "-1300008139",
+		"key": "mr_polc_towns__normal_desc",
+		"en|ch|tc|kr": "Harga x0,9 untuk sekaum, x1,2 untuk musuh."
+	},
+	{
+		"id": "-1300008140",
+		"key": "mr_polc_towns__open",
+		"en|ch|tc|kr": "Pasar terbuka"
+	},
+	{
+		"id": "-1300008141",
+		"key": "mr_polc_towns__open_desc",
+		"en|ch|tc|kr": "Ras kurang berpengaruh."
+	},
+	{
+		"id": "-1300008142",
+		"key": "mr_polc_towns__clannish",
+		"en|ch|tc|kr": "Kota tertutup"
+	},
+	{
+		"id": "-1300008143",
+		"key": "mr_polc_towns__clannish_desc",
+		"en|ch|tc|kr": "Sekaum membayar lebih murah, musuh jauh lebih mahal."
+	},
+	{
+		"id": "-1300008144",
+		"key": "mr_polc_births_demon",
+		"en|ch|tc|kr": "Kelahiran: binatang siluman"
+	},
+	{
+		"id": "-1300008145",
+		"key": "mr_polc_births_demon_desc",
+		"en|ch|tc|kr": "Berapa banyak binatang siluman di antara kultivator baru."
+	},
+	{
+		"id": "-1300008147",
+		"key": "mr_polc_births_demon__normal_desc",
+		"en|ch|tc|kr": "Bagian seperti saat dirilis."
+	},
+	{
+		"id": "-1300008155",
+		"key": "mr_polc_births_devil__normal_desc",
+		"en|ch|tc|kr": "Bagian seperti saat dirilis."
+	},
+	{
+		"id": "-1300008163",
+		"key": "mr_polc_births_spirit__normal_desc",
+		"en|ch|tc|kr": "Bagian seperti saat dirilis."
+	},
+	{
+		"id": "-1300008171",
+		"key": "mr_polc_births_dragon__normal_desc",
+		"en|ch|tc|kr": "Bagian seperti saat dirilis."
+	},
+	{
+		"id": "-1300008179",
+		"key": "mr_polc_births_ghost__normal_desc",
+		"en|ch|tc|kr": "Bagian seperti saat dirilis."
+	},
+	{
+		"id": "-1300008149",
+		"key": "mr_polc_births_demon__rare_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008157",
+		"key": "mr_polc_births_devil__rare_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008165",
+		"key": "mr_polc_births_spirit__rare_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008173",
+		"key": "mr_polc_births_dragon__rare_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008181",
+		"key": "mr_polc_births_ghost__rare_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008150",
+		"key": "mr_polc_births_demon__many",
+		"en|ch|tc|kr": "Banyak"
+	},
+	{
+		"id": "-1300008158",
+		"key": "mr_polc_births_devil__many",
+		"en|ch|tc|kr": "Banyak"
+	},
+	{
+		"id": "-1300008166",
+		"key": "mr_polc_births_spirit__many",
+		"en|ch|tc|kr": "Banyak"
+	},
+	{
+		"id": "-1300008174",
+		"key": "mr_polc_births_dragon__many",
+		"en|ch|tc|kr": "Banyak"
+	},
+	{
+		"id": "-1300008182",
+		"key": "mr_polc_births_ghost__many",
+		"en|ch|tc|kr": "Banyak"
+	},
+	{
+		"id": "-1300008151",
+		"key": "mr_polc_births_demon__many_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008159",
+		"key": "mr_polc_births_devil__many_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008167",
+		"key": "mr_polc_births_spirit__many_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008175",
+		"key": "mr_polc_births_dragon__many_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008183",
+		"key": "mr_polc_births_ghost__many_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008152",
+		"key": "mr_polc_births_devil",
+		"en|ch|tc|kr": "Kelahiran: iblis"
+	},
+	{
+		"id": "-1300008153",
+		"key": "mr_polc_births_devil_desc",
+		"en|ch|tc|kr": "Berapa banyak iblis di antara kultivator baru."
+	},
+	{
+		"id": "-1300008160",
+		"key": "mr_polc_births_spirit",
+		"en|ch|tc|kr": "Kelahiran: roh"
+	},
+	{
+		"id": "-1300008161",
+		"key": "mr_polc_births_spirit_desc",
+		"en|ch|tc|kr": "Berapa banyak roh di antara kultivator baru."
+	},
+	{
+		"id": "-1300008168",
+		"key": "mr_polc_births_dragon",
+		"en|ch|tc|kr": "Kelahiran: naga"
+	},
+	{
+		"id": "-1300008169",
+		"key": "mr_polc_births_dragon_desc",
+		"en|ch|tc|kr": "Berapa banyak naga di antara kultivator baru."
+	},
+	{
+		"id": "-1300008176",
+		"key": "mr_polc_births_ghost",
+		"en|ch|tc|kr": "Kelahiran: hantu"
+	},
+	{
+		"id": "-1300008177",
+		"key": "mr_polc_births_ghost_desc",
+		"en|ch|tc|kr": "Berapa banyak hantu di antara kultivator baru."
+	},
+	{
+		"id": "-1300008184",
+		"key": "mr_polc_pact_demon_human",
+		"en|ch|tc|kr": "Manusia dan binatang siluman"
+	},
+	{
+		"id": "-1300008185",
+		"key": "mr_polc_pact_demon_human_desc",
+		"en|ch|tc|kr": "Hubungan manusia dan binatang siluman saat dunia dimulai."
+	},
+	{
+		"id": "-1300008187",
+		"key": "mr_polc_pact_demon_human__normal_desc",
+		"en|ch|tc|kr": "Hubungan menurut legenda."
+	},
+	{
+		"id": "-1300008195",
+		"key": "mr_polc_pact_devil_spirit__normal_desc",
+		"en|ch|tc|kr": "Hubungan menurut legenda."
+	},
+	{
+		"id": "-1300008203",
+		"key": "mr_polc_pact_dragon_human__normal_desc",
+		"en|ch|tc|kr": "Hubungan menurut legenda."
+	},
+	{
+		"id": "-1300008188",
+		"key": "mr_polc_pact_demon_human__alliance",
+		"en|ch|tc|kr": "Aliansi"
+	},
+	{
+		"id": "-1300008196",
+		"key": "mr_polc_pact_devil_spirit__alliance",
+		"en|ch|tc|kr": "Aliansi"
+	},
+	{
+		"id": "-1300008204",
+		"key": "mr_polc_pact_dragon_human__alliance",
+		"en|ch|tc|kr": "Aliansi"
+	},
+	{
+		"id": "-1300008189",
+		"key": "mr_polc_pact_demon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008197",
+		"key": "mr_polc_pact_devil_spirit__alliance_desc",
+		"en|ch|tc|kr": "+30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008205",
+		"key": "mr_polc_pact_dragon_human__alliance_desc",
+		"en|ch|tc|kr": "+30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008190",
+		"key": "mr_polc_pact_demon_human__war",
+		"en|ch|tc|kr": "Perang"
+	},
+	{
+		"id": "-1300008198",
+		"key": "mr_polc_pact_devil_spirit__war",
+		"en|ch|tc|kr": "Perang"
+	},
+	{
+		"id": "-1300008206",
+		"key": "mr_polc_pact_dragon_human__war",
+		"en|ch|tc|kr": "Perang"
+	},
+	{
+		"id": "-1300008191",
+		"key": "mr_polc_pact_demon_human__war_desc",
+		"en|ch|tc|kr": "-30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008199",
+		"key": "mr_polc_pact_devil_spirit__war_desc",
+		"en|ch|tc|kr": "-30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008207",
+		"key": "mr_polc_pact_dragon_human__war_desc",
+		"en|ch|tc|kr": "-30 untuk hubungan mereka."
+	},
+	{
+		"id": "-1300008192",
+		"key": "mr_polc_pact_devil_spirit",
+		"en|ch|tc|kr": "Iblis dan roh"
+	},
+	{
+		"id": "-1300008193",
+		"key": "mr_polc_pact_devil_spirit_desc",
+		"en|ch|tc|kr": "Hubungan iblis dan roh saat dunia dimulai."
+	},
+	{
+		"id": "-1300008200",
+		"key": "mr_polc_pact_dragon_human",
+		"en|ch|tc|kr": "Naga dan manusia"
+	},
+	{
+		"id": "-1300008201",
+		"key": "mr_polc_pact_dragon_human_desc",
+		"en|ch|tc|kr": "Hubungan naga dan manusia saat dunia dimulai."
+	},
+	{
+		"id": "-1300008208",
+		"key": "mr_polc_the_dead",
+		"en|ch|tc|kr": "Yang mati di antara yang hidup"
+	},
+	{
+		"id": "-1300008209",
+		"key": "mr_polc_the_dead_desc",
+		"en|ch|tc|kr": "Bagaimana setiap ras lain memandang hantu."
+	},
+	{
+		"id": "-1300008212",
+		"key": "mr_polc_the_dead__accepted",
+		"en|ch|tc|kr": "Diterima"
+	},
+	{
+		"id": "-1300008213",
+		"key": "mr_polc_the_dead__accepted_desc",
+		"en|ch|tc|kr": "+20 dengan setiap ras."
+	},
+	{
+		"id": "-1300008214",
+		"key": "mr_polc_the_dead__feared",
+		"en|ch|tc|kr": "Ditakuti"
+	},
+	{
+		"id": "-1300008215",
+		"key": "mr_polc_the_dead__feared_desc",
+		"en|ch|tc|kr": "-20 dengan setiap ras."
+	},
+	{
+		"id": "-1300008216",
+		"key": "mr_polc_loyalty",
+		"en|ch|tc|kr": "Kesetiaan pada sekte"
+	},
+	{
+		"id": "-1300008217",
+		"key": "mr_polc_loyalty_desc",
+		"en|ch|tc|kr": "Seberapa sering anggota meninggalkan sekte tempat ras lain tidak menyukainya."
+	},
+	{
+		"id": "-1300008219",
+		"key": "mr_polc_loyalty__normal_desc",
+		"en|ch|tc|kr": "3 % per bulan di sekte yang bermusuhan."
+	},
+	{
+		"id": "-1300008220",
+		"key": "mr_polc_loyalty__loyal",
+		"en|ch|tc|kr": "Setia"
+	},
+	{
+		"id": "-1300008221",
+		"key": "mr_polc_loyalty__loyal_desc",
+		"en|ch|tc|kr": "Anggota bertahan: hanya sepertiga yang pergi."
+	},
+	{
+		"id": "-1300008222",
+		"key": "mr_polc_loyalty__wandering",
+		"en|ch|tc|kr": "Pengembara"
+	},
+	{
+		"id": "-1300008223",
+		"key": "mr_polc_loyalty__wandering_desc",
+		"en|ch|tc|kr": "Dua kali lebih banyak yang pergi."
+	},
+	{
+		"id": "-1300008224",
+		"key": "mr_polc_memory",
+		"en|ch|tc|kr": "Ingatan panjang"
+	},
+	{
+		"id": "-1300008225",
+		"key": "mr_polc_memory_desc",
+		"en|ch|tc|kr": "Seberapa cepat ketegangan sekte mereda dengan sendirinya."
+	},
+	{
+		"id": "-1300008227",
+		"key": "mr_polc_memory__normal_desc",
+		"en|ch|tc|kr": "Sekte campuran stabil di sekitar 25."
+	},
+	{
+		"id": "-1300008228",
+		"key": "mr_polc_memory__forgiving",
+		"en|ch|tc|kr": "Pemaaf"
+	},
+	{
+		"id": "-1300008229",
+		"key": "mr_polc_memory__forgiving_desc",
+		"en|ch|tc|kr": "Ketegangan mereda dua kali lebih cepat."
+	},
+	{
+		"id": "-1300008230",
+		"key": "mr_polc_memory__grudging",
+		"en|ch|tc|kr": "Pendendam"
+	},
+	{
+		"id": "-1300008231",
+		"key": "mr_polc_memory__grudging_desc",
+		"en|ch|tc|kr": "Ketegangan mereda dengan separuh kecepatan."
+	},
+	{
+		"id": "-1300008232",
+		"key": "mr_polc_minorities",
+		"en|ch|tc|kr": "Kaum minoritas"
+	},
+	{
+		"id": "-1300008233",
+		"key": "mr_polc_minorities_desc",
+		"en|ch|tc|kr": "Bagaimana ras yang kurang dari sepersepuluh sekte diperlakukan."
+	},
+	{
+		"id": "-1300008235",
+		"key": "mr_polc_minorities__normal_desc",
+		"en|ch|tc|kr": "Pertengkaran mereka berbobot 1,5 kali lipat."
+	},
+	{
+		"id": "-1300008236",
+		"key": "mr_polc_minorities__protected",
+		"en|ch|tc|kr": "Dilindungi"
+	},
+	{
+		"id": "-1300008237",
+		"key": "mr_polc_minorities__protected_desc",
+		"en|ch|tc|kr": "Berbobot sama seperti yang lain."
+	},
+	{
+		"id": "-1300008238",
+		"key": "mr_polc_minorities__singled_out",
+		"en|ch|tc|kr": "Dikucilkan"
+	},
+	{
+		"id": "-1300008239",
+		"key": "mr_polc_minorities__singled_out_desc",
+		"en|ch|tc|kr": "Berbobot dua kali lipat, mulai dari seperenam sekte."
+	},
+	{
+		"id": "-1300008240",
+		"key": "mr_polc_words",
+		"en|ch|tc|kr": "Kata-kata yang melukai"
+	},
+	{
+		"id": "-1300008241",
+		"key": "mr_polc_words_desc",
+		"en|ch|tc|kr": "Seberapa besar pertengkaran atau hinaan antar anggota merusak persahabatan mereka."
+	},
+	{
+		"id": "-1300008243",
+		"key": "mr_polc_words__normal_desc",
+		"en|ch|tc|kr": "-10 untuk pertengkaran, -20 untuk hinaan."
+	},
+	{
+		"id": "-1300008244",
+		"key": "mr_polc_words__thick_skinned",
+		"en|ch|tc|kr": "Berkulit tebal"
+	},
+	{
+		"id": "-1300008245",
+		"key": "mr_polc_words__thick_skinned_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008301",
+		"key": "mr_polc_honour__lenient_desc",
+		"en|ch|tc|kr": "Separuhnya."
+	},
+	{
+		"id": "-1300008246",
+		"key": "mr_polc_words__touchy",
+		"en|ch|tc|kr": "Mudah tersinggung"
+	},
+	{
+		"id": "-1300008247",
+		"key": "mr_polc_words__touchy_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008303",
+		"key": "mr_polc_honour__strict_desc",
+		"en|ch|tc|kr": "Dua kali lipat."
+	},
+	{
+		"id": "-1300008248",
+		"key": "mr_polc_elders",
+		"en|ch|tc|kr": "Para tetua menengahi"
+	},
+	{
+		"id": "-1300008249",
+		"key": "mr_polc_elders_desc",
+		"en|ch|tc|kr": "Biaya menenangkan sekte lewat mediasi."
+	},
+	{
+		"id": "-1300008251",
+		"key": "mr_polc_elders__normal_desc",
+		"en|ch|tc|kr": "-30 ketegangan untuk 200 batu roh per anggota."
+	},
+	{
+		"id": "-1300008252",
+		"key": "mr_polc_elders__cheap",
+		"en|ch|tc|kr": "Tetua bijak"
+	},
+	{
+		"id": "-1300008253",
+		"key": "mr_polc_elders__cheap_desc",
+		"en|ch|tc|kr": "Separuh harga, dan lebih menenangkan."
+	},
+	{
+		"id": "-1300008254",
+		"key": "mr_polc_elders__costly",
+		"en|ch|tc|kr": "Tetua serakah"
+	},
+	{
+		"id": "-1300008255",
+		"key": "mr_polc_elders__costly_desc",
+		"en|ch|tc|kr": "Dua kali harga, dan kurang menenangkan."
+	},
+	{
+		"id": "-1300008256",
+		"key": "mr_polc_duels",
+		"en|ch|tc|kr": "Duel antar anggota"
+	},
+	{
+		"id": "-1300008257",
+		"key": "mr_polc_duels_desc",
+		"en|ch|tc|kr": "Seberapa keras NPC sekte bertarung saat pertengkaran menjadi duel."
+	},
+	{
+		"id": "-1300008259",
+		"key": "mr_polc_duels__normal_desc",
+		"en|ch|tc|kr": "Yang kalah kehilangan 30 % nyawanya; 40 % gesekan berdarah berujung kematian."
+	},
+	{
+		"id": "-1300008260",
+		"key": "mr_polc_duels__first_blood",
+		"en|ch|tc|kr": "Sampai darah pertama"
+	},
+	{
+		"id": "-1300008261",
+		"key": "mr_polc_duels__first_blood_desc",
+		"en|ch|tc|kr": "Luka ringan, sedikit kematian."
+	},
+	{
+		"id": "-1300008262",
+		"key": "mr_polc_duels__to_the_death",
+		"en|ch|tc|kr": "Sampai mati"
+	},
+	{
+		"id": "-1300008263",
+		"key": "mr_polc_duels__to_the_death_desc",
+		"en|ch|tc|kr": "Luka dalam, kematian dua kali lipat."
+	},
+	{
+		"id": "-1300008264",
+		"key": "mr_polc_treasures",
+		"en|ch|tc|kr": "Pusaka atau latihan"
+	},
+	{
+		"id": "-1300008265",
+		"key": "mr_polc_treasures_desc",
+		"en|ch|tc|kr": "Seberapa besar perlengkapan NPC berpengaruh dalam duel antar NPC."
+	},
+	{
+		"id": "-1300008267",
+		"key": "mr_polc_treasures__normal_desc",
+		"en|ch|tc|kr": "Perlengkapan dihitung seperlima."
+	},
+	{
+		"id": "-1300008268",
+		"key": "mr_polc_treasures__training",
+		"en|ch|tc|kr": "Latihan dulu"
+	},
+	{
+		"id": "-1300008269",
+		"key": "mr_polc_treasures__training_desc",
+		"en|ch|tc|kr": "Perlengkapan dihitung separuhnya."
+	},
+	{
+		"id": "-1300008270",
+		"key": "mr_polc_treasures__treasures",
+		"en|ch|tc|kr": "Pusaka dulu"
+	},
+	{
+		"id": "-1300008271",
+		"key": "mr_polc_treasures__treasures_desc",
+		"en|ch|tc|kr": "Perlengkapan dihitung dua kali lipat."
+	},
+	{
+		"id": "-1300008272",
+		"key": "mr_polc_upsets",
+		"en|ch|tc|kr": "Yang kuat dan yang lemah"
+	},
+	{
+		"id": "-1300008273",
+		"key": "mr_polc_upsets_desc",
+		"en|ch|tc|kr": "Seberapa pasti NPC yang lebih kuat memenangkan duel."
+	},
+	{
+		"id": "-1300008275",
+		"key": "mr_polc_upsets__normal_desc",
+		"en|ch|tc|kr": "Kekuatan dua kali lipat: 4 peluang dari 5."
+	},
+	{
+		"id": "-1300008276",
+		"key": "mr_polc_upsets__upsets",
+		"en|ch|tc|kr": "Apa pun bisa terjadi"
+	},
+	{
+		"id": "-1300008277",
+		"key": "mr_polc_upsets__upsets_desc",
+		"en|ch|tc|kr": "Yang lemah lebih sering menang."
+	},
+	{
+		"id": "-1300008278",
+		"key": "mr_polc_upsets__might",
+		"en|ch|tc|kr": "Yang kuat yang berkuasa"
+	},
+	{
+		"id": "-1300008279",
+		"key": "mr_polc_upsets__might_desc",
+		"en|ch|tc|kr": "Yang kuat hampir selalu menang."
+	},
+	{
+		"id": "-1300008280",
+		"key": "mr_polc_pride",
+		"en|ch|tc|kr": "Menyerah atau terus bertarung"
+	},
+	{
+		"id": "-1300008281",
+		"key": "mr_polc_pride_desc",
+		"en|ch|tc|kr": "Apakah NPC yang tumbang dalam duel dengan pemain menyerah atau terus bertarung."
+	},
+	{
+		"id": "-1300008283",
+		"key": "mr_polc_pride__normal_desc",
+		"en|ch|tc|kr": "Tumbang di 15 % nyawa; 10 % terus bertarung, lebih banyak jika angkuh."
+	},
+	{
+		"id": "-1300008284",
+		"key": "mr_polc_pride__humble",
+		"en|ch|tc|kr": "Rendah hati"
+	},
+	{
+		"id": "-1300008285",
+		"key": "mr_polc_pride__humble_desc",
+		"en|ch|tc|kr": "Mereka lebih cepat menyerah dan jarang terus bertarung."
+	},
+	{
+		"id": "-1300008286",
+		"key": "mr_polc_pride__proud",
+		"en|ch|tc|kr": "Angkuh"
+	},
+	{
+		"id": "-1300008287",
+		"key": "mr_polc_pride__proud_desc",
+		"en|ch|tc|kr": "Mereka terus bertarung dua kali lebih sering."
+	},
+	{
+		"id": "-1300008289",
+		"key": "mr_polc_mercy_desc",
+		"en|ch|tc|kr": "Apa yang dipikirkan yang lain saat pemain mengampuni atau membunuh anggota ras lain yang kalah."
+	},
+	{
+		"id": "-1300008291",
+		"key": "mr_polc_mercy__normal_desc",
+		"en|ch|tc|kr": "Mengampuni: +15 persahabatan, -10 ketegangan; membunuh: -10 dengan rasnya."
+	},
+	{
+		"id": "-1300008292",
+		"key": "mr_polc_mercy__merciful",
+		"en|ch|tc|kr": "Belas kasihan dihormati"
+	},
+	{
+		"id": "-1300008293",
+		"key": "mr_polc_mercy__merciful_desc",
+		"en|ch|tc|kr": "Mengampuni dihitung dua kali; membunuh lebih mahal."
+	},
+	{
+		"id": "-1300008294",
+		"key": "mr_polc_mercy__ruthless",
+		"en|ch|tc|kr": "Kejam"
+	},
+	{
+		"id": "-1300008295",
+		"key": "mr_polc_mercy__ruthless_desc",
+		"en|ch|tc|kr": "Mengampuni tak banyak berarti; pembunuhan cepat dilupakan."
+	},
+	{
+		"id": "-1300008296",
+		"key": "mr_polc_honour",
+		"en|ch|tc|kr": "Kehormatan"
+	},
+	{
+		"id": "-1300008297",
+		"key": "mr_polc_honour_desc",
+		"en|ch|tc|kr": "Reputasi yang hilang dari pemain saat menolak tantangan atau menyerah dalam duel."
+	},
+	{
+		"id": "-1300008299",
+		"key": "mr_polc_honour__normal_desc",
+		"en|ch|tc|kr": "-30 untuk menolak, -50 untuk menyerah."
+	},
+	{
+		"id": "-1300008300",
+		"key": "mr_polc_honour__lenient",
+		"en|ch|tc|kr": "Longgar"
+	},
+	{
+		"id": "-1300008302",
+		"key": "mr_polc_honour__strict",
+		"en|ch|tc|kr": "Ketat"
+	},
+	{
+		"id": "-1300008304",
+		"key": "mr_polc_challengers",
+		"en|ch|tc|kr": "Siapa yang boleh menantang"
+	},
+	{
+		"id": "-1300008305",
+		"key": "mr_polc_challengers_desc",
+		"en|ch|tc|kr": "Seberapa jauh beda ranah penantang dengan pemain."
+	},
+	{
+		"id": "-1300008307",
+		"key": "mr_polc_challengers__normal_desc",
+		"en|ch|tc|kr": "Paling banyak beda satu ranah."
+	},
+	{
+		"id": "-1300008308",
+		"key": "mr_polc_challengers__peers",
+		"en|ch|tc|kr": "Hanya yang setara"
+	},
+	{
+		"id": "-1300008309",
+		"key": "mr_polc_challengers__peers_desc",
+		"en|ch|tc|kr": "Hanya ranah yang sama."
+	},
+	{
+		"id": "-1300008310",
+		"key": "mr_polc_challengers__anyone",
+		"en|ch|tc|kr": "Siapa saja"
+	},
+	{
+		"id": "-1300008311",
+		"key": "mr_polc_challengers__anyone_desc",
+		"en|ch|tc|kr": "Hingga beda tiga ranah."
+	},
+	{
+		"id": "-1300008029",
+		"key": "mr_pol_vote_elders",
+		"en|ch|tc|kr": "Di antaranya {0} tetua ras, tiap suara x{1}"
+	}
+]

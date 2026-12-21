@@ -17,7 +17,7 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   2.4.8 is released **signed** on the Workshop (else every player sees "ModLib !": not from its author).
 - Steam Workshop page: make it **public** (2026-12-12 the Steam API answers `result 9` for 3849553033: hidden, so the game
   cannot download the description and TT-01-14 is NG), paste the description (`marketing/workshop-description-mr.bbcode`), required items (ModLib 3385996759, Dao of Creation 3844723387); the pictures: take them
-  with `run-promo.ps1 -Deploy -ConfirmTools` (TT-01, TR-01: `SteamImg/promo-0.1.0/`, not taken yet), check them in the promo
+  with `run-promo.ps1 -Deploy -ConfirmTools` (TT-01, TR-01, TR-02: `SteamImg/promo-1.0.0/`, 29 pictures taken 2026-12-20 with ModLib 2.4.14, Taoist 6.6.7; TR-01 also pictures the features shared with Taoist and Dao of Creation), check them in the promo
   viewer, upload them with `SteamImg/Preview.png` in the mod editor.
 - GitHub repository `4azuo/GuiGuBaHuang-MyriadRaces`: public (done); its release variables (Nexus Mods, optional).
 
@@ -55,6 +55,18 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
   traits next to the other sources of Taoist, how often the monsters and bosses drop, which dungeons and bosses are of
   another race than the beasts (`DungeonRaces`, `BossRaces` of `bloodline_configs.json`: empty yet). Not made: mutation
   and mixed blood, the essences in the town shops.
+- Done (2026-12-21, `RaceFortuneEvent.Cohesion.cs` / `.Affairs.cs`, TG-13): the cohesion of the races (内聚) in the race
+  fortune, the councils of elders (族老), the Race affairs window, TaoistApi 8 (the storylines and kills of Taoist),
+  the cohesion in the yearly report to the website (`race|race`). Open:
+  - done the same day: the deaths in the world outside a battle of the player (Harmony patches of the game's
+    `UnitActionRoleDie` and `UnitActionRoleKill`, `RaceCohesionPatches`), the elders weighing 3 votes in the offline
+    policy votes; to check in play: which of the two patches sees the NPC kills of the world (the log
+    `MyriadRaces-Cohesion: die / kill`), and that a natural death is never blamed on a unit;
+  - Taoist 6.6.8 required (TaoistApi 8, `TAOIST_API_REQUIRED_VERSION`): its release first, then the submodule updated;
+  - to check in play: how fast the cohesion moves (Kill, Drift), the council and its tips, the Race affairs window, a
+    hunt (the duel of the sects against a kinslayer), the storylines of Taoist (TaoistApi 8 in its working tree,
+    2026-12-21);
+  - the medians of the cohesion on the website (FPage side) once deployed.
 
 ## Later (ideas only)
 - NPC growth turns (postponed 2026-12-11: the monthly NPC work of Myriad Races is still small): follow the S&M
@@ -66,9 +78,11 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 ## Phase 2 (website sync of the numbers)
 
 - Built as the **policies** voted by the players ([06-Policies.md](06-Policies.md)). Tested in the game with a copy
-  set by `PolicyHelper.SetForTests` (TG-09); the option of the player to turn them off: done (`Website.UsePolicies`). Open:
-  a test of the download once the website is online; maybe a world keeping the policies of its creation (now: those of
-  the day it loads).
+  set by `PolicyHelper.SetForTests` (TG-09). Done (2026-12-21): the modes online / offline / off (`Website.PolicyMode`),
+  the offline vote of the NPCs every 10 game years (random votes), the monthly sync, the Policies window. Open: a test of
+  the download (active, history) once the website's new endpoints are deployed; the Policies window seen in the game
+  (its layout with many policies changed); the translations of the catalogue checked when the website changes it
+  (`scripts/game/import-policies.py`, then the Translate tool).
 
 ## Phase 2 (website, repository `FPage`)
 

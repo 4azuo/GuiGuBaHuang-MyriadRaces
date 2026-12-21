@@ -8,11 +8,11 @@
 | [MyriadRaces/03-Test-Scenarios.md](MyriadRaces/03-Test-Scenarios.md) | test scenarios (generated from `3849553033/tests/scenarios.json`: `python scripts/game/export-scenarios-doc.py`) |
 | [MyriadRaces/04-Website-Sync.md](MyriadRaces/04-Website-Sync.md) | phase 2: the character code `MR1:`, the journal, the sync with the website (the contract with `FPage`) |
 | [MyriadRaces/05-Backlog.md](MyriadRaces/05-Backlog.md) | open work |
-| [MyriadRaces/06-Policies.md](MyriadRaces/06-Policies.md) | phase 2: the policies of the world voted on the website, applied by the mod every day |
+| [MyriadRaces/06-Policies.md](MyriadRaces/06-Policies.md) | phase 2: the policies of the world, voted on the website (online) or by the NPCs of each world (offline), the Policies window |
 | [MyriadRaces/07-Race-Relations.md](MyriadRaces/07-Race-Relations.md) | phase 2: the relations of the races across the players' worlds (median on the website), a new save starts at them, an older one is pulled every month |
 | [MyriadRaces/08-Race-Conflicts.md](MyriadRaces/08-Race-Conflicts.md) | phase 1: feuds, wars and alliances between the races, the clashes of their NPCs, the ambush of the player, the towns |
 | [MyriadRaces/09-Achievements.md](MyriadRaces/09-Achievements.md) | phase 4: the achievements of Myriad Races in the shared window of ModLib, what they give |
-| [MyriadRaces/10-Bloodlines.md](MyriadRaces/10-Bloodlines.md) | how each race grows: the bloodline, devouring blood essence, inheritance, the race fortune; the faction of the website |
+| [MyriadRaces/10-Bloodlines.md](MyriadRaces/10-Bloodlines.md) | how each race grows: the bloodline, devouring blood essence, inheritance, the race fortune, the cohesion of the races and their councils of elders; the faction of the website |
 | [Known-Issues.md](Known-Issues.md) | known bugs |
 | [../INSTALLATION.md](../INSTALLATION.md) | setup of a development machine |
 

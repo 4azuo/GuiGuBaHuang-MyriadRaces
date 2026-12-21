@@ -68,9 +68,10 @@ namespace MOD_tzPClH.Object
             /// <summary>The character sent to the website once a game year, silently (a failure told); turning it on links the
             /// account in the browser when not linked yet. Off by default.</summary>
             public bool YearlySync { get; set; }
-            /// <summary>The policies of the world voted on the website are applied at each world load (false: the configs of the
-            /// mod as they are).</summary>
-            public bool UsePolicies { get; set; } = true;
+            /// <summary>The policies of the world (docs/MyriadRaces/06-Policies.md): 0 online (voted by the players on the
+            /// website, the same for every world), 1 offline (voted by the NPCs of each world every 10 game years), 2 off (the
+            /// configs of the mod as they are). PolicyHelper.MODE_*.</summary>
+            public int PolicyMode { get; set; }
         }
 
         /// <summary>Options of the website.</summary>

@@ -25,7 +25,13 @@ Download (no account; at most once a day: title screen, game months; kept in `re
 Report (once a game year, after the count; only when the player is signed in through ModLib, permission
 `characters:sync`):
 
-`POST <ApiBase>/tol/v1/relations/report {saveId, year, relations: {"a|b": -100..100}}` → `200 {ok, pairs}`;
+`POST <ApiBase>/tol/v1/relations/report {saveId, year, relations: {"a|b": -100..100}}` → `200 {ok, pairs}`.
+Since 2026-12-21 `relations` also holds the **cohesion** of every race under the key of the race with itself
+(`RaceConfigs.PairKey(a, a)`, e.g. `"human|human": 42.5`, -100..100, one decimal; [10-Bloodlines.md](10-Bloodlines.md)).
+The website keeps its median as for the pairs and returns it in the download. The mod never follows those keys: the
+cohesion stays per world (`WorldRelations.Targets` skips them). An older mod reads them too and keeps a web layer for them
+that it never uses.
+Errors:
 `409 no_character` when the save was never synced as a character (the website takes no world it cannot tie to a
 character), `400 invalid_input`, `403 banned`. One report per account (its latest world); reports older than 180 days
 and banned accounts are left out. The website counts the medians in its daily job (03:00 UTC).
@@ -36,4 +42,4 @@ and banned accounts are left out. The website counts the medians in its daily jo
   `WorldRelationsTests`).
 - `Helper/RelationHelper.cs`: download and cache, the yearly report.
 - `Mod/RaceEvent.cs`: `StartWebRelations` (new save, in `Prepare`), `PullWebRelations` (`OnMonthly`), the report in
-  `OnYearly`.
+  `OnYearly` (`ReportedRelations`: the pairs and the cohesion of every race).

@@ -147,7 +147,7 @@
 	{
 		"id": "-1300007030",
 		"key": "mr_blood_w_cleanse",
-		"en|ch|tc|kr": "Unreinheit reinigen ({0} Geiststeine: -{1})"
+		"en|ch|tc|kr": "Unreinheit reinigen ({0:#,##0} [icon:zm_lingshi]: -{1})"
 	},
 	{
 		"id": "-1300007031",

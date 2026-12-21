@@ -47,6 +47,9 @@ namespace MOD_tzPClH.Mod
             // the policies voted on the website (docs/MyriadRaces/06-Policies.md)
             PolicyHelper.Apply(modId, ConfHelper.ReadConfJson(modId, RaceSociety.FILE, new RaceSociety()) ?? new RaceSociety());
 
+        /// <summary>The policies in force changed during a game (PolicyEvent): the numbers of the sects read again.</summary>
+        public static void ReloadConf(string modId) => Conf = LoadConf(modId);
+
         public override void OnLoadClass(bool isNew, string modId, CacheAttribute attr)
         {
             base.OnLoadClass(isNew, modId, attr);
@@ -363,6 +366,15 @@ namespace MOD_tzPClH.Mod
 
         // ------------------------------------------------------------------ the sect window
 
+        /// <summary>The column of the sect buttons of Taoist (its UIEvent.SectButton: the grid column 5, the first button on the
+        /// row 2, a button of 220 x 30 every 34): Myriad Races goes on under its 3 buttons, the same size.</summary>
+        public const int SECT_COL = 5, SECT_ROW = 2, TAOIST_SECT_BUTTONS = 3;
+        public const float SECT_W = 220f, SECT_H = 30f, SECT_GAP = 4f;
+
+        /// <summary>The centre of the n-th item of Myriad Races in the column of the sect buttons (0: the line of the races).</summary>
+        public static UnityEngine.Vector2 SectSlot(UICustomBase ui, int n) =>
+            new UnityEngine.Vector2(ui.Columns[ui.FirstCol + SECT_COL], ui.Rows[ui.FirstRow + SECT_ROW] - (TAOIST_SECT_BUTTONS + n) * (SECT_H + SECT_GAP));
+
         /// <summary>The sect window of the player's own sect: its make-up and tension, and (master) the button to close / open it.</summary>
         public override void OnOpenUIEnd(OpenUIEnd e)
         {
@@ -374,22 +386,30 @@ namespace MOD_tzPClH.Mod
             if (uiSchool == null || mine == null || uiSchool.school?.schoolNameID != mine.schoolNameID) return;
             var ui = new UICover<UISchool>(uiSchool);
             {
-                ui.AddText(5, 50, SectLine(mine.schoolNameID)).Format(null, 15).Align(UnityEngine.TextAnchor.MiddleLeft);
+                // under the column of Taoist's sect buttons at the top left (its 3: exchange or tax, policies, vassals)
+                var line = ui.AddText(SectSlot(ui, 0).x, SectSlot(ui, 0).y, SectLine(mine.schoolNameID)).Format(UnityEngine.Color.black, 15, UnityEngine.FontStyle.Bold)
+                    .Align(UnityEngine.TextAnchor.MiddleLeft);
+                // the left edge of the line on the one of the buttons, the line running on to the right
+                line.Item.rectTransform.sizeDelta = new UnityEngine.Vector2(SECT_W, SECT_H);
+                var n = 1;
                 // a duel with a member of a race hostile to the player's (RaceSocietyEvent.Duel)
                 if (Phase == DuelPhase.None && Rivals(Sects().TryGetValue(mine.schoolNameID, out var ms) ? ms : new List<WorldUnitBase>()).Count > 0)
-                    ui.AddButton(5, 140, () =>
+                {
+                    ui.AddButton(SectSlot(ui, n).x, SectSlot(ui, n).y, () =>
                     {
                         g.ui.CloseUI(UIType.School);
                         ChooseRival();
-                    }, GameTool.LS("mr_duel_challenge_btn")).Size(240, 40);
+                    }, GameTool.LS("mr_duel_challenge_btn")).Size(SECT_W, SECT_H);
+                    n++;
+                }
                 if (PostOf(p) == SchoolPostType.SchoolMain)
                 {
                     var closed = ClosedRace(mine.schoolNameID) != null;
-                    ui.AddButton(5, 95, () =>
+                    ui.AddButton(SectSlot(ui, n).x, SectSlot(ui, n).y, () =>
                     {
                         SetPlayerSectClosed(!closed);
                         g.ui.CloseUI(UIType.School);
-                    }, closed ? GameTool.LS("mr_soc_open_btn") : LocalTextHelper.LSF("mr_soc_close_btn", RaceEvent.RaceName(RaceEvent.GetRaceId(p)))).Size(240, 40);
+                    }, closed ? GameTool.LS("mr_soc_open_btn") : LocalTextHelper.LSF("mr_soc_close_btn", RaceEvent.RaceName(RaceEvent.GetRaceId(p)))).Size(SECT_W, SECT_H);
                 }
             }
             ui.UpdateUI();

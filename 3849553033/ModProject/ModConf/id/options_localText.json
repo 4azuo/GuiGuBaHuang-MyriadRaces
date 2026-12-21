@@ -142,11 +142,26 @@
 	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
-		"en|ch|tc|kr": "Gunakan kebijakan dunia dari situs"
+		"en|ch|tc|kr": "Kebijakan dunia"
 	},
 	{
 		"id": "-1300002029",
 		"key": "mr_opt_policies_desc",
-		"en|ch|tc|kr": "Para pemain memilih aturan dunia di situs Fouru (lebih banyak naga, sekte lebih tenang...). Nonaktif: duniamu memakai angka bawaan mod. Berlaku saat dunia dimuat berikutnya."
+		"en|ch|tc|kr": "Aturan dunia (lebih banyak naga, sekte lebih tenang...). Online: dipilih para pemain di situs Fouru, sama di setiap dunia. Offline: NPC tiap dunia memilih setiap 10 tahun permainan. Mati: nilai bawaan mod. Lihat di jendela Kebijakan karaktermu."
+	},
+	{
+		"id": "-1300002030",
+		"key": "mr_opt_policies_online",
+		"en|ch|tc|kr": "Online (situs)"
+	},
+	{
+		"id": "-1300002031",
+		"key": "mr_opt_policies_offline",
+		"en|ch|tc|kr": "Offline (NPC memilih)"
+	},
+	{
+		"id": "-1300002032",
+		"key": "mr_opt_policies_off",
+		"en|ch|tc|kr": "Mati"
 	}
 ]

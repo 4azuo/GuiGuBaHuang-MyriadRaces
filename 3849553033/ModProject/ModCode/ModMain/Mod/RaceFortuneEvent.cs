@@ -15,9 +15,11 @@ namespace MOD_tzPClH.Mod
     /// the clashes its NPCs won (RaceConflictEvent) and the realms the player of that race reached. Its tier (0..5) gives every
     /// member of the race a little: special stats of Taoist (RaceEvent.RaceStatOf) and intimacy (RaceEvent.SocialBonus). The
     /// player sees the fortune of their own race in the bloodline window; it is sent with the character code.
+    /// The cohesion of each race (内聚, RaceFortuneEvent.Cohesion.cs) scales its fortune for the tier; its council of elders
+    /// (族老) and the Race affairs window of an elder: RaceFortuneEvent.Affairs.cs.
     /// </summary>
     [Cache(ModConst.RACE_FORTUNE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
-    public class RaceFortuneEvent : ModEvent
+    public partial class RaceFortuneEvent : ModEvent
     {
         public static RaceFortuneEvent Instance { get; set; }
 
@@ -36,7 +38,18 @@ namespace MOD_tzPClH.Mod
         public override void OnLoadGame()
         {
             base.OnLoadGame();
-            try { if (Year < 0) Count(true); }
+            ResetHunt();
+            try
+            {
+                if (Year < 0) Count(true);
+                else
+                {
+                    // a save of an older version: the cohesion at its baseline, the council counted
+                    foreach (var r in RaceEvent.Conf.Races)
+                        if (!Cohesion.ContainsKey(r.Id)) CohesionYear(r.Id, true, 0);
+                    if (Council.Count == 0) CountCouncil(false);
+                }
+            }
             catch (Exception ex) { DebugHelper.WriteLine(ex); }
         }
 
@@ -69,11 +82,14 @@ namespace MOD_tzPClH.Mod
                 Fortune[s.Key] = settle && Conf.FortuneDecay > 0f
                     ? (float)Math.Round(Conf.FortuneGain * s.Value / Conf.FortuneDecay, 1)
                     : Conf.NextFortune(before, s.Value, clashes, realms);
+                CohesionYear(s.Key, settle, clashes);
             }
             ClashesWon.Clear();
             PlayerRealmsOf.Clear();
             Year = GameHelper.GetGameYear();
-            DebugHelper.WriteLine($"MyriadRaces-Fortune: year {Year}: " + string.Join(", ", Fortune.Select(x => $"{x.Key} {x.Value:0} ({Conf.FortuneTierOf(x.Value)})")));
+            ForgetKinslayers();
+            CountCouncil(!settle);
+            DebugHelper.WriteLine($"MyriadRaces-Fortune: year {Year}: " + string.Join(", ", Fortune.Select(x => $"{x.Key} {x.Value:0} x{Conf.Cohesion.FortuneFactor(CohesionOf(x.Key)):0.00} ({TierOf(x.Key)}, cohesion {CohesionOf(x.Key):0.#})")));
             var p = g.world?.playerUnit;
             if (p != null) RaceEvent.Reapply(p);
             AchievementHelper.CheckAll();
@@ -82,8 +98,11 @@ namespace MOD_tzPClH.Mod
         /// <summary>The fortune of a race (0: none).</summary>
         public static float FortuneOf(string race) => race != null && Instance != null && Instance.Fortune.TryGetValue(race, out var f) ? f : 0f;
 
-        /// <summary>The tier of the fortune of a race (0..5).</summary>
-        public static int TierOf(string race) => Conf.FortuneTierOf(FortuneOf(race));
+        /// <summary>The fortune of a race as its tier counts it: x the factor of its cohesion.</summary>
+        public static float EffectiveFortuneOf(string race) => (float)(FortuneOf(race) * Conf.Cohesion.FortuneFactor(CohesionOf(race)));
+
+        /// <summary>The tier of the fortune of a race (0..5), its cohesion counted.</summary>
+        public static int TierOf(string race) => Conf.FortuneTierOf(EffectiveFortuneOf(race));
 
         /// <summary>The special stat of Taoist the fortune of a race gives each of its members.</summary>
         public static double StatOf(string race, string stat)
@@ -107,6 +126,7 @@ namespace MOD_tzPClH.Mod
         {
             if (Instance == null || race == null || realms <= 0) return;
             Instance.PlayerRealmsOf[race] = (Instance.PlayerRealmsOf.TryGetValue(race, out var n) ? n : 0) + realms;
+            Contribute(race, Conf.FortunePlayer * realms);
         }
 
         /// <summary>The tier of every race (the character code).</summary>
