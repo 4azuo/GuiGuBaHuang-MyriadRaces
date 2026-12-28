@@ -5,7 +5,8 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 ## Setup
 
 - Open the project once in the game's mod editor (`3849553033/ModProject/ModProject.cache` was written by hand from the
-  Dao of Creation one: soleID `tzPClH`, Workshop id 3849553033); `ModData.cache` (the editor's tables) does not exist yet.
+  Dao of Creation one: soleID `tzPClH`, Workshop id 3849553033, and so was `ModData.cache`, the editor's tables, empty:
+  without it the editor says "Mod project corrupted!").
   `ModProjectPreview.png` (the picture of the project, a real PNG: the copy in `debug/Mod_tzPClH` and in the Workshop
   folder is the one the editor exports, encrypted) is rendered by `marketing/preview/render.ps1`.
 - Error reports: to fpage.site (`ModConf/crash_reports.json` `Endpoint` `https://fpage.site/api/public/crash`, no BugSplat

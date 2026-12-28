@@ -41,5 +41,12 @@ namespace UnitTests.MyriadRaces
             Check.Eq(3849553033L, (long)cache["publishedFileID"], 0, "Workshop id = project folder");
             Check.Eq($"v{ModConst.MYRIAD_RACES_VERSION}", (string)cache["ver"], "ver = ModConst.MYRIAD_RACES_VERSION (set by the build)");
         }
+
+        [TestMethod, Description("ModData.cache (tables of the mod editor) exists: without it the editor says 'Mod project corrupted!'")]
+        public void ModDataCache_MatchesMod()
+        {
+            var data = JObject.Parse(File.ReadAllText(TestSetup.Repo("3849553033", "ModProject", "ModData.cache")));
+            Check.Eq("MOD_tzPClH", (string)data["modNamespace"], "modNamespace = namespace of the mod");
+        }
     }
 }

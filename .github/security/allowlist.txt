@@ -16,6 +16,10 @@ MOD_tzPClH.dll|network-socket
 # - TR01_Promo.cs native-call: user32 SetCursorPos / GetSystemMetrics move the mouse to the corner of the screen before a
 #   promo picture (no hover tooltip in it); the promo tool TR-01 only, run by run-promo.ps1, never in a normal game.
 3849553033/ModProject/ModCode/ModMain/AutoTest/Scenarios/Tool/TR01_Promo.cs|native-call
+# Reviewed 2026-12-28:
+# - TR02_PromoTitle.cs native-call: the same user32 SetCursorPos / GetSystemMetrics as TR-01 (the mouse out of the promo
+#   picture); the promo tool TR-02 only, run by run-promo.ps1, never in a normal game.
+3849553033/ModProject/ModCode/ModMain/AutoTest/Scenarios/Tool/TR02_PromoTitle.cs|native-call
 # - MOD_tzPClH.dll network-http: the GET of PolicyHelper above, built into the DLL.
 # - ModLib.dll native-call (Windows DPAPI of WebAccount: the keys of the account encrypted) and process-start
 #   (WebsiteHelper.OpenUrl: http / https addresses only, in the default browser): reviewed in the allowlist of ModLib.
