@@ -53,6 +53,12 @@
     <Compile Include="Object\WorldRelations.cs" />
     <Compile Include="Mod\UITitleScreenEvent.cs" />
     <Compile Include="Mod\RaceEvent.cs" />
+    <Compile Include="Mod\RaceChoiceWindow.cs" />
+    <Compile Include="Mod\WebsiteEvent.Window.cs" />
+    <Compile Include="Mod\WebsiteEvent.Replace.cs" />
+    <Compile Include="Helper\DuskScreen.cs" />
+    <Compile Include="Object\AccountCharacters.cs" />
+    <Compile Include="Object\RaceTips.cs" />
     <Compile Include="Mod\RaceSocietyEvent.cs" />
     <Compile Include="Mod\RaceAchievementEvent.cs" />
     <Compile Include="Mod\RaceBloodlineEvent.cs" />

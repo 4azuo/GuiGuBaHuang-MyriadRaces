@@ -95,11 +95,6 @@
 		"en|ch|tc|kr": "Ogni essere sotto il cielo appartiene a una razza, e il suo sangue plasma il suo Dao. Quale sangue scorre in te?\n(La tua razza non potrà essere cambiata in seguito.)"
 	},
 	{
-		"id": "-1300001101",
-		"key": "mr_race_detail",
-		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
-	},
-	{
 		"id": "-1300001102",
 		"key": "mr_race_confirm",
 		"en|ch|tc|kr": "Percorri il Dao come {0}"
@@ -128,5 +123,20 @@
 		"id": "-1300001105",
 		"key": "mr_race_ok",
 		"en|ch|tc|kr": "Continua"
+	},
+	{
+		"id": "-1300001108",
+		"key": "mr_race_hint",
+		"en|ch|tc|kr": "Scegli una razza per conoscerne il sangue."
+	},
+	{
+		"id": "-1300001109",
+		"key": "mr_race_strengths",
+		"en|ch|tc|kr": "Punti di forza"
+	},
+	{
+		"id": "-1300001110",
+		"key": "mr_race_weaknesses",
+		"en|ch|tc|kr": "Punti deboli"
 	}
 ]

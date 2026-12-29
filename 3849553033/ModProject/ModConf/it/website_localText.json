@@ -243,5 +243,75 @@
 		"id": "-1300004057",
 		"key": "mr_web_ask_no",
 		"en|ch|tc|kr": "No, non inviare questo salvataggio"
+	},
+	{
+		"id": "-1300004058",
+		"key": "mr_web_list_title",
+		"en|ch|tc|kr": "Personaggi di {0} ({1}/{2})"
+	},
+	{
+		"id": "-1300004059",
+		"key": "mr_web_list_loading",
+		"en|ch|tc|kr": "Lettura dei personaggi del tuo account..."
+	},
+	{
+		"id": "-1300004060",
+		"key": "mr_web_list_empty",
+		"en|ch|tc|kr": "Ancora nessun personaggio su questo account."
+	},
+	{
+		"id": "-1300004061",
+		"key": "mr_web_list_none",
+		"en|ch|tc|kr": "Collega un account per vederne i personaggi e inviare questo."
+	},
+	{
+		"id": "-1300004062",
+		"key": "mr_web_link",
+		"en|ch|tc|kr": "Collega un account"
+	},
+	{
+		"id": "-1300004063",
+		"key": "mr_web_replace",
+		"en|ch|tc|kr": "Sostituisci"
+	},
+	{
+		"id": "-1300004064",
+		"key": "mr_web_replace_ask",
+		"en|ch|tc|kr": "{0} sarà eliminato dal sito per sempre, con la sua pagina, il diario e la cronologia. {1}, il personaggio di questo salvataggio, prende il suo posto.\nI tuoi salvataggi non cambiano."
+	},
+	{
+		"id": "-1300004065",
+		"key": "mr_web_replace_yes",
+		"en|ch|tc|kr": "Elimina e sostituisci"
+	},
+	{
+		"id": "-1300004066",
+		"key": "mr_web_replace_failed",
+		"en|ch|tc|kr": "Impossibile eliminare {0} sul sito: nulla è stato sostituito."
+	},
+	{
+		"id": "-1300004067",
+		"key": "mr_web_cancel",
+		"en|ch|tc|kr": "Annulla"
+	},
+	{
+		"id": "-1300004068",
+		"key": "mr_web_this_save",
+		"en|ch|tc|kr": "Questo salvataggio"
+	},
+	{
+		"id": "-1300004069",
+		"key": "mr_web_date",
+		"en|ch|tc|kr": "Anno {0}, mese {1}"
+	},
+	{
+		"id": "-1300004070",
+		"key": "mr_web_synced_at",
+		"en|ch|tc|kr": "inviato {0}"
+	},
+	{
+		"id": "-1300004071",
+		"key": "mr_web_stopped",
+		"en|ch|tc|kr": "fermo: nessuno spazio libero"
 	}
 ]

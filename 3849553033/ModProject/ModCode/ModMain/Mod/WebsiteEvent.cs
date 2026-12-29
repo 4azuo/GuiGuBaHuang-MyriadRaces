@@ -27,7 +27,7 @@ namespace MOD_tzPClH.Mod
     /// shared by the mods (ModLib WebAccount, declared in Helper/FouruWebsite.cs; calls as "tol/myriad-races").
     /// </summary>
     [Cache(ModConst.WEBSITE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
-    public class WebsiteEvent : ModEvent
+    public partial class WebsiteEvent : ModEvent
     {
         public static WebsiteEvent Instance { get; set; }
 
@@ -507,6 +507,7 @@ namespace MOD_tzPClH.Mod
                 Bloodline = BloodOf(player),
                 Fortune = RaceFortuneEvent.Instance == null || RaceFortuneEvent.Instance.Year < 0 ? null : RaceFortuneEvent.Tiers(),
                 Signatures = SignaturesOf(),
+                Trainer = TaoistBridge.TrainerOn,
             };
         }
 
@@ -672,7 +673,7 @@ namespace MOD_tzPClH.Mod
         /// <paramref name="silent"/>: a success not told (the monthly sync).</summary>
         public bool Sync(bool silent = false, bool withBag = true)
         {
-            if (Syncing || !FouruWebsite.Account.CanSync) return false;
+            if (Syncing || _deleting || !FouruWebsite.Account.CanSync) return false;
             _silent = silent;
             _withBag = withBag;
             _syncOwner = this;
@@ -699,10 +700,12 @@ namespace MOD_tzPClH.Mod
             base.OnTimeUpdate200ms();
             IconUpload.Tick();
             TickPortrait();
+            TickCharacters();
             if (_resync && !Syncing)
             {
                 _resync = false;
                 if (SameSync()) Sync(_silent, _withBag);
+                else _replace = null;
             }
             var a = _arrived;
             if (a == null) return;
@@ -719,6 +722,8 @@ namespace MOD_tzPClH.Mod
         public void Apply(WebsiteAnswer a)
         {
             Syncing = false;
+            // the answer is read by the window too (its last result, its character)
+            _redraw = true;
             // no answer because the website signed the account out (the keys refused): said so
             if (a.Result == WebsiteAnswer.UNREACHABLE && !FouruWebsite.Account.IsLinked) a.Result = WebsiteAnswer.TOKEN;
             LastAnswer = a;
@@ -738,6 +743,7 @@ namespace MOD_tzPClH.Mod
                 if (a.FactionGiven) SetFaction(a.Faction);
                 // manifests of signed mods the website does not know yet: sent, then the character again (told then)
                 if (a.Manifests.Count > 0 && SendManifests(a.Manifests)) return;
+                Replaced(a.Id);
                 // a newer website (it gives the id): the portrait when it changed or the website has none (it keeps one a
                 // year), the icons it lacks; an older website refuses them for a character not Verified (403: logged only)
                 if (a.Portrait == false) PortraitHash = null;
@@ -748,11 +754,18 @@ namespace MOD_tzPClH.Mod
                     IconUpload.Start(_lastState, WEBSITE_CLIENT);
                 }
             }
+            else if (a.Result == WebsiteAnswer.TOO_MANY && FreeSlot()) return;
             else if (gone)
             {
+                // the player already asked this save in the place of another character: sent as a new one
+                if ((_replace != null || _asNew) && SameSync())
+                {
+                    StartAgain();
+                    if (Sync(_silent, _withBag)) return;
+                }
                 // deleted on the website. Of the account before, and the player chose another one since: sent as a new
                 // character of that one; else the player is asked first (it may have been deleted on purpose)
-                if (!string.IsNullOrEmpty(SyncedUser) && !SyncChoice.SameUser(SyncedUser, _syncUser) && SameSync())
+                else if (!string.IsNullOrEmpty(SyncedUser) && !SyncChoice.SameUser(SyncedUser, _syncUser) && SameSync())
                 {
                     StartAgain();
                     if (Sync(_silent, _withBag)) return;
@@ -767,6 +780,8 @@ namespace MOD_tzPClH.Mod
             else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && SameSync() && Sync(_silent, _withBag)) return;
             // an older website takes codes of 64 KiB only: sent again at once without the bag
             else if (a.Result == WebsiteAnswer.INVALID_CODE && a.Reason == "too_big" && _withBag && SameSync() && Sync(_silent, false)) return;
+            if (a.Result != WebsiteAnswer.OK) _replace = null;
+            _asNew = false;
             if (a.Result == WebsiteAnswer.BUSY) _autoAfter = DateTime.UtcNow.AddSeconds(BUSY_SECONDS);
             if (_silent)
             {
@@ -811,163 +826,6 @@ namespace MOD_tzPClH.Mod
                 case WebsiteAnswer.BUSY: return "mr_web_err_busy";
                 default: return "mr_web_err_error";
             }
-        }
-
-        // ------------------------------------------------------------------ window
-
-        /// <summary>The website window (null: closed). Tests.</summary>
-        public static UICustom2 Window { get; private set; }
-
-        /// <summary>
-        /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page, the
-        /// account linked, the choice of the save, the last sync; Copy the code, Auto sync (the question again), Sync now (not
-        /// linked: the account linked straight in the browser first, WebAccount.RequireLink;
-        /// no window describing the website, no "linked" notice, a failed link told).
-        /// </summary>
-        public static void OpenWindow()
-        {
-            if (Instance == null || g.world?.playerUnit == null) return;
-            UICustom2.WhenFree(() =>
-            {
-                var title = GameTool.LS("mr_web_title");
-                Window = new UICustom2(title, string.Empty, () => { Window = null; _windowResult = null; });
-                try
-                {
-                    ShowTitle(Window, title);
-                    BuildWindow(Window, Instance);
-                }
-                catch (Exception ex) { DebugHelper.WriteLine(ex); }
-            });
-        }
-
-        //the line of result of the open website window (null: closed)
-        private static Action<string> _windowResult;
-
-        //the title shown whole: the title text of the small window is narrow (the game wraps it, then cuts what does not fit)
-        private static void ShowTitle(UICustom2 ui, string title)
-        {
-            foreach (var t in ui.UI.GetComponentsInChildren<UnityEngine.UI.Text>(true))
-            {
-                if (t.text != title) continue;
-                t.horizontalOverflow = HorizontalWrapMode.Overflow;
-                t.verticalOverflow = VerticalWrapMode.Overflow;
-            }
-        }
-
-        /// <summary>The save id shortened for the window (its first 8 characters).</summary>
-        public static string ShortId(string saveId) => string.IsNullOrEmpty(saveId) || saveId.Length <= 8 ? saveId ?? string.Empty : saveId.Substring(0, 8);
-
-        //a small window (UICustom2): the intro, the character, its page, the accounts, the three buttons, one line of result under them
-        private static void BuildWindow(UICustom2 ui, WebsiteEvent me)
-        {
-            float left = ui.MinWidth + 10f, right = ui.MaxWidth - 10f, top = ui.MinHeight - 4f;
-            var width = right - left;
-            var cx = (left + right) / 2f;
-            var brown = new Color(0.35f, 0.24f, 0.13f);
-            UIItemText Line(float y0, string text, int size, float height)
-            {
-                var t = ui.AddText(cx, y0 - height / 2f, text);
-                t.Align(TextAnchor.UpperLeft, VerticalWrapMode.Overflow, HorizontalWrapMode.Wrap).Format(brown, size);
-                t.Item.rectTransform.sizeDelta = new Vector2(width, height);
-                return t;
-            }
-            var y = top;
-            Line(y, GameTool.LS("mr_web_intro"), 13, 50f);
-            y -= 52f;
-            Line(y, LocalTextHelper.LSF("mr_web_character", ShortId(me.SaveId), GameTool.LS(me.Linked == CharacterCode.LINKED_BIRTH ? "mr_web_linked_birth" : "mr_web_linked_late"), me.Journal.Entries.Count), 13, 20f);
-            y -= 20f;
-            if (!string.IsNullOrEmpty(me.Url))
-            {
-                Line(y, LocalTextHelper.LSF("mr_web_page", me.Url, GameTool.LS(me.Verified ? "mr_web_verified" : "mr_web_unverified")), 13, 20f);
-                y -= 20f;
-            }
-            if (me.Faction != null)
-            {
-                Line(y, LocalTextHelper.LSF("mr_web_faction", me.Faction.Name, me.Faction.Title ?? "-"), 13, 20f);
-                y -= 20f;
-            }
-            var linked = LinkedUser;
-            Line(y, linked == null ? GameTool.LS("mr_web_account_none") : LocalTextHelper.LSF("mr_web_account", linked), 13, 20f);
-            y -= 20f;
-            Line(y, me.Choice == SyncChoice.YES ? LocalTextHelper.LSF("mr_web_choice_yes", me.ChoiceUser)
-                : GameTool.LS(me.Choice == SyncChoice.NO ? "mr_web_choice_no" : "mr_web_choice_none"), 13, 20f);
-            y -= 20f;
-            y -= 20f;
-            // the result of a button, one line under the buttons (replaced by the next one)
-            UIItemText result = null;
-            var resultY = y - 24f;
-            void Result(string text)
-            {
-                if (result == null) result = Line(resultY, text, 13, 36f);
-                else result.Set(text);
-            }
-            _windowResult = Result;
-            // the last sync (the monthly ones tell nothing by themselves)
-            if (me.LastResult != null)
-                Result(LocalTextHelper.LSF("mr_web_last", me.LastResultAt?.ToString("yyyy-MM-dd HH:mm") ?? "-", me.LastResult == WebsiteAnswer.OK ? GameTool.LS("mr_web_last_ok") : ErrorText(me.LastResult, me.LastMax)));
-            // the website not open yet (no address): said at once, no link, no call
-            if (!FouruWebsite.Account.IsOpen)
-                Result(string.Format(GameTool.LS(WebAccount.TXT_ERR_NOT_OPEN), FouruWebsite.Account.DisplayName()));
-            var bw = Math.Min(150f, (width - 20f) / 3f);
-            ui.AddButton(cx - bw - 10f, y, () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); }, GameTool.LS("mr_web_copy"))
-                .Size(bw, 32f).Align(TextAnchor.MiddleCenter);
-            ui.AddButton(cx, y, () =>
-            {
-                if (!FouruWebsite.Account.IsOpen || !FouruWebsite.Account.SyncOn) { Result(GameTool.LS("mr_web_cannot")); return; }
-                CloseWindow();
-                me.Ask();
-            }, GameTool.LS("mr_web_change")).Size(bw, 32f).Align(TextAnchor.MiddleCenter);
-            ui.AddButton(cx + bw + 10f, y, () =>
-            {
-                // the save is another account's: asked, never sent to the wrong one
-                if (me.NextStep == SyncChoice.Next.AskOther) { CloseWindow(); me.Ask(); return; }
-                if (!FouruWebsite.Account.IsLinked)
-                {
-                    // the account is needed only now: linked straight in the browser (no window of the game, ModLib 2.4.8),
-                    // then the character sent as usual (no "linked" notice); a failed link is told here (in the window when it
-                    // is still open, else in the game's text window)
-                    FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
-                    {
-                        Next = CHARACTERS_PAGE,
-                        TipWhenLinked = false,
-                        OnWaiting = (url, code) => Result(GameTool.LS("mr_web_linking")),
-                        OnLinked = user => me.Sync(),
-                        OnFailed = reason =>
-                        {
-                            var text = LinkFailure(reason);
-                            if (WindowOpen()) Result(text); else Tell(text);
-                        },
-                    });
-                    return;
-                }
-                var started = me.Sync();
-                Result(GameTool.LS(started ? "mr_web_sending" : "mr_web_cannot"));
-            }, GameTool.LS("mr_web_sync")).Size(bw, 32f).Align(TextAnchor.MiddleCenter);
-        }
-
-        //the website window and the character window under it closed (the question opens on the map)
-        private static void CloseWindow()
-        {
-            Window = null;
-            _windowResult = null;
-            g.ui.CloseUI(UIType.TextInfo);
-            g.ui.CloseUI(UIType.PlayerInfo);
-        }
-
-        /// <summary>A message of the website (a result, a failed link or sync): in the website window when it is open, else
-        /// in the game's text window.</summary>
-        private static void Tell(string text)
-        {
-            // the website window open: the line of its result; else the game's text window
-            if (WindowOpen() && _windowResult != null) { _windowResult(text); return; }
-            UICustom2.WhenFree(() => g.ui.OpenUISafe<UITextInfo>(UIType.TextInfo).InitData(GameTool.LS("mr_web_title"), text));
-        }
-
-        /// <summary>The website window is shown (closed by its button or by the game: false).</summary>
-        public static bool WindowOpen()
-        {
-            try { return Window != null && Window.UI != null && Window.UI.gameObject != null && Window.UI.gameObject.activeInHierarchy; }
-            catch { return false; }
         }
 
         /// <summary>Place of the Website button: on the bottom edge of the scroll of the character window, at its right (UI

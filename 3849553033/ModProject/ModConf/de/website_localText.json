@@ -243,5 +243,75 @@
 		"id": "-1300004057",
 		"key": "mr_web_ask_no",
 		"en|ch|tc|kr": "Nein, diesen Spielstand nicht senden"
+	},
+	{
+		"id": "-1300004058",
+		"key": "mr_web_list_title",
+		"en|ch|tc|kr": "Charaktere von {0} ({1}/{2})"
+	},
+	{
+		"id": "-1300004059",
+		"key": "mr_web_list_loading",
+		"en|ch|tc|kr": "Die Charaktere deines Kontos werden gelesen..."
+	},
+	{
+		"id": "-1300004060",
+		"key": "mr_web_list_empty",
+		"en|ch|tc|kr": "Noch kein Charakter auf diesem Konto."
+	},
+	{
+		"id": "-1300004061",
+		"key": "mr_web_list_none",
+		"en|ch|tc|kr": "Verknüpfe ein Konto, um seine Charaktere zu sehen und diesen zu senden."
+	},
+	{
+		"id": "-1300004062",
+		"key": "mr_web_link",
+		"en|ch|tc|kr": "Konto verknüpfen"
+	},
+	{
+		"id": "-1300004063",
+		"key": "mr_web_replace",
+		"en|ch|tc|kr": "Ersetzen"
+	},
+	{
+		"id": "-1300004064",
+		"key": "mr_web_replace_ask",
+		"en|ch|tc|kr": "{0} wird mit Seite, Tagebuch und Verlauf endgültig von der Website gelöscht. {1}, der Charakter dieses Spielstands, nimmt den Platz ein.\nDeine Spielstände bleiben unverändert."
+	},
+	{
+		"id": "-1300004065",
+		"key": "mr_web_replace_yes",
+		"en|ch|tc|kr": "Löschen und ersetzen"
+	},
+	{
+		"id": "-1300004066",
+		"key": "mr_web_replace_failed",
+		"en|ch|tc|kr": "{0} konnte auf der Website nicht gelöscht werden: nichts wurde ersetzt."
+	},
+	{
+		"id": "-1300004067",
+		"key": "mr_web_cancel",
+		"en|ch|tc|kr": "Abbrechen"
+	},
+	{
+		"id": "-1300004068",
+		"key": "mr_web_this_save",
+		"en|ch|tc|kr": "Dieser Spielstand"
+	},
+	{
+		"id": "-1300004069",
+		"key": "mr_web_date",
+		"en|ch|tc|kr": "Jahr {0}, Monat {1}"
+	},
+	{
+		"id": "-1300004070",
+		"key": "mr_web_synced_at",
+		"en|ch|tc|kr": "gesendet {0}"
+	},
+	{
+		"id": "-1300004071",
+		"key": "mr_web_stopped",
+		"en|ch|tc|kr": "angehalten: kein Platz frei"
 	}
 ]

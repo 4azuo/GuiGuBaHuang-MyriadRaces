@@ -33,6 +33,31 @@ namespace UnitTests.MyriadRaces
             Check.True(c.Relations.Prior.Values.All(v => v >= -100 && v <= 100), "priors within -100..100");
         }
 
+        [TestMethod, Description("The stats of a race cut into strengths, weaknesses and Taoist: every race, every language")]
+        public void RaceTips_EveryLanguage()
+        {
+            var conf = TestSetup.Repo("3849553033", "ModProject", "ModConf");
+            var n = 0;
+            foreach (var f in System.IO.Directory.GetFiles(conf, "race_localText.json", System.IO.SearchOption.AllDirectories))
+            {
+                var rows = Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText(f)).OfType<Newtonsoft.Json.Linq.JObject>().ToDictionary(x => (string)x["key"]);
+                foreach (var race in new[] { "human", "demon", "devil", "spirit", "dragon", "ghost" })
+                    foreach (var lang in rows["mr_race_human"].Properties().Select(x => x.Name).Where(x => x != "id" && x != "key"))
+                    {
+                        var name = (string)rows["mr_race_" + race][lang];
+                        var text = (string)rows["mr_race_" + race + "_tips"][lang];
+                        var t = RaceTips.Of(text, name);
+                        var at = $"{f.Substring(conf.Length)} {race} {lang}: {t.Strengths} | {t.Weaknesses} | {t.Taoist}";
+                        Assert.IsTrue(t.Strengths.Contains("+") && t.Strengths.IndexOfAny(new[] { ':', '\uFF1A' }) < 0, at);
+                        Assert.IsTrue(t.Weaknesses.Contains("-") && !t.Weaknesses.Contains("Taoist"), at);
+                        Assert.IsTrue(t.Taoist.Contains("Taoist") && !t.Taoist.Contains("%") || race == "human", at);
+                        n++;
+                    }
+            }
+            Assert.IsTrue(n >= 6 * 17, $"{n} texts");
+            Assert.AreEqual("a plain text", RaceTips.Of("a plain text", "Human").Strengths, "a text written otherwise stays whole");
+        }
+
         [TestMethod, Description("Every race has its destiny (race_roleCreateFeature.json), effects that exist (race_roleEffect.json) and its texts (name, tips, lore)")]
         public void RaceDestinies_AndTexts_Exist()
         {

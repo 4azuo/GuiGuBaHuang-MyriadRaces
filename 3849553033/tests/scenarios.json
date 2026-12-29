@@ -85,8 +85,8 @@
       "steps": [
         "Check the races and destinies of the NPCs",
         "Check the lifespan the races gave for the realms, the rates of intimacy / hatred",
-        "Take the race of the player away (test) and open the choice window",
-        "Open the page of the dragons, go back to the list, open the page of the demon beasts, choose it",
+        "Take the race of the player away (test) and open the screen of the choice: a picture card a race",
+        "Look at the dragons (strengths, weaknesses), close the screen without a choice: it comes back; take the demon beasts",
         "Try to choose another race",
         "Count the relations of the races",
         "Give the player its race of before"
@@ -183,7 +183,8 @@
         "Open the account page of the Fouru website (ModLib WebAccount, from code)",
         "Sync to a local test server: journal gap, then accepted",
         "Write a boss killed in the journal, twice",
-        "The choice of the save: none, no, yes with another account; the question answered yes; the monthly sync; the window"
+        "The choice of the save: none, no, yes with another account; the question answered yes; the monthly sync; the window",
+        "An account without a free slot: its characters in the window, Replace on one, the confirmation"
       ],
       "expected": [
         "A 32-hex save id, a journal starting with born / linked, an unbroken chain",
@@ -192,7 +193,8 @@
         "The website window of the character has no button to the website's window; the account page has the state, link / change / sign out and the sync toggle",
         "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one",
         "One journal entry of kind boss, \"id|name\" ('|' of the name replaced); the same boss not written again",
-        "No answer, no, another account linked: nothing sent; answered yes: the account kept in the save, sent at once, then at the end of the month, silently (a server error too); the window shows the account, the choice and the last result"
+        "No answer, no, another account linked: nothing sent; answered yes: the account kept in the save, sent at once, then at the end of the month, silently (a server error too); the window shows the account, the choice and the last result",
+        "Nothing sent before the confirmation; then the sync refused for the slots, that character only deleted, the sync again; the list read again"
       ]
     },
     {

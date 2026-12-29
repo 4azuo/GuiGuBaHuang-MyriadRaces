@@ -95,11 +95,6 @@
 		"en|ch|tc|kr": "Göğün altındaki her varlık bir ırka aittir ve kanı onun Dao'sunu şekillendirir. Senin içinde hangi kan akıyor?\n(Irkın daha sonra değiştirilemez.)"
 	},
 	{
-		"id": "-1300001101",
-		"key": "mr_race_detail",
-		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
-	},
-	{
 		"id": "-1300001102",
 		"key": "mr_race_confirm",
 		"en|ch|tc|kr": "Dao'da {0} olarak yürü"
@@ -128,5 +123,20 @@
 		"id": "-1300001105",
 		"key": "mr_race_ok",
 		"en|ch|tc|kr": "Devam"
+	},
+	{
+		"id": "-1300001108",
+		"key": "mr_race_hint",
+		"en|ch|tc|kr": "Kanını tanımak için bir ırk seç."
+	},
+	{
+		"id": "-1300001109",
+		"key": "mr_race_strengths",
+		"en|ch|tc|kr": "Güçlü yönler"
+	},
+	{
+		"id": "-1300001110",
+		"key": "mr_race_weaknesses",
+		"en|ch|tc|kr": "Zayıf yönler"
 	}
 ]

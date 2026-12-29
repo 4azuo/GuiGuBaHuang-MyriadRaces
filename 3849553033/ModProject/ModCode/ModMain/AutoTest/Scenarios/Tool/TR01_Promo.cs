@@ -186,39 +186,22 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Tool
                     c.Bag["stage"] = 0;
                     c.Bag["since"] = DateTime.Now;
                 }, 500)
-                // one step for the whole way through the window: the runner closes the open dramas between two steps
                 .Wait("race choice", c =>
                 {
-                    // stage: [the picture taken on that drama or null, the option clicked then]
-                    var stages = new[]
-                    {
-                        // every race in turn (back to the list after each), the ghost taken
-                        new[] { "promo-race-choice", RaceEvent.RaceName("human") },
-                        new[] { "promo-race-human", GameTool.LS("mr_race_back") },
-                        new[] { null, RaceEvent.RaceName("demon") },
-                        new[] { "promo-race-demon", GameTool.LS("mr_race_back") },
-                        new[] { null, RaceEvent.RaceName("devil") },
-                        new[] { "promo-race-devil", GameTool.LS("mr_race_back") },
-                        new[] { null, RaceEvent.RaceName("spirit") },
-                        new[] { "promo-race-spirit", GameTool.LS("mr_race_back") },
-                        new[] { null, RaceEvent.RaceName("dragon") },
-                        new[] { "promo-race-dragon", GameTool.LS("mr_race_back") },
-                        new[] { null, RaceEvent.RaceName("ghost") },
-                        new[] { "promo-race-ghost", LocalTextHelper.LSF("mr_race_confirm", RaceEvent.RaceName("ghost")) },
-                        new[] { "promo-race-chosen", GameTool.LS("mr_race_ok") },
-                    };
+                    // the screen, then every race looked at in turn, the ghost taken, the drama that tells it
+                    var races = new[] { null, "human", "demon", "devil", "spirit", "dragon", "ghost" };
                     var stage = (int)c.Bag["stage"];
-                    if (stage >= stages.Length) return true;
-                    DramaHelper.OpenQueuedNow();
-                    if (DramaHelper.GetOpenDrama() == null) return false;
-                    // the page of a race types its text in: the picture once it is all there
-                    if ((DateTime.Now - (DateTime)c.Bag["since"]).TotalMilliseconds < (stages[stage][0] == null ? 600 : RENDER_MS + 2500)) return false;
-                    if (stages[stage][0] != null && !Snapped(c, stages[stage][0])) return false;
-                    if (!DramaHelper.ChooseDramaOption(stages[stage][1])) { c.Info($"race choice: no option '{stages[stage][1]}'"); return true; }
+                    if (stage > races.Length) return true;
+                    if (stage < races.Length ? !RaceChoiceWindow.IsOpen() : DramaHelper.GetOpenDrama() == null) { DramaHelper.OpenQueuedNow(); c.Bag["since"] = DateTime.Now; return false; }
+                    if (stage < races.Length && RaceChoiceWindow.Selected != races[stage]) { RaceChoiceWindow.Select(races[stage]); c.Bag["since"] = DateTime.Now; return false; }
+                    if ((DateTime.Now - (DateTime)c.Bag["since"]).TotalMilliseconds < RENDER_MS) return false;
+                    if (!Snapped(c, stage == 0 ? "promo-race-choice" : stage < races.Length ? "promo-race-" + races[stage] : "promo-race-chosen")) return false;
+                    if (stage == races.Length - 1) RaceChoiceWindow.Confirm();
+                    if (stage == races.Length) DismissDramas();
                     c.Bag["stage"] = stage + 1;
                     c.Bag["since"] = DateTime.Now;
                     MoveCursorAway();
-                    return stage + 1 >= stages.Length;
+                    return stage == races.Length;
                 }, 60000, 250, 800);
 
             // the character window of the player: the destiny of the race taken, the Bloodline button
@@ -414,7 +397,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Tool
                     if (WebsiteEvent.Window == null) { c.Info("website: no window, no picture"); return true; }
                     if ((DateTime.Now - (DateTime)c.Bag["webSince"]).TotalMilliseconds < RENDER_MS) return false;
                     if (!Snapped(c, "promo-website")) return false;
-                    g.ui.CloseUI(UIType.TextInfo);
+                    g.ui.CloseUI(UIType.TextInfoLong);
                     return true;
                 }, 15000, 250, 800);
 

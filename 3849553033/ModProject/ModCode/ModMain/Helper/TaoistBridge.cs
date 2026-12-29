@@ -143,6 +143,13 @@ namespace MOD_tzPClH.Helper
         /// assets; CharacterState.TaoistProfile reads it). Null: no TaoistApi 6, or not ready.</summary>
         public static string ProfileJson(string unitId) => ApiVersion >= 6 ? Call<string>("ProfileJson", unitId) : null;
 
+        /// <summary>The cheat trainer of Taoist is on in this save (S&amp;M configs, copied when the save is made): its event
+        /// (ModLib cache id "TrainerEvent") is loaded only then, in every version of Taoist. Not in TaoistApi.</summary>
+        public static bool TrainerOn => EventHelper.GetEvents().Any(x => x.CacheId == TRAINER_EVENT
+            && (x.GetType().Namespace ?? string.Empty).StartsWith(TAOIST_NAMESPACE, StringComparison.Ordinal));
+
+        private const string TRAINER_EVENT = "TrainerEvent", TAOIST_NAMESPACE = "MOD_nE7UL2";
+
         /// <summary>A public static property of TaoistApi (default: none or failed).</summary>
         private static T Prop<T>(string name)
         {

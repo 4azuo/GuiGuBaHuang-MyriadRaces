@@ -28,6 +28,7 @@ website cannot trust `Grade`, `Phase`, `Race` beyond its bounds checks: it shows
 | `Bloodline` | optional (absent: no bloodline yet; not in the hash chain, its awakenings are): `{ "Level": 0..9, "Points", "Foreign": { race: tier 1..3 }, "Impurity", "Devoured", "Inherited" }` ([10-Bloodlines.md](10-Bloodlines.md)) |
 | `Fortune` | optional: the tier (0..5) of the fortune of every race in the character's world (`{ "human": 3, ... }`): the seasons of the factions are counted from it |
 | `Signatures` | the mods checked by ModLib (`ModSignatureHelper.Mods`): `[{ "Id": soleID, "Verdict": "confirmed" \| "warning" \| "danger", "Manifest": SHA-256 lowercase hex of the exact bytes of its ModSignature.json, "" when none }]` (`WebsiteEvent.SignaturesOf`). Verified needs Myriad Races and every loaded signed mod of the studio (ModLib, Taoist, Dao of Creation) `confirmed`, each manifest one the website checked itself; absent (a version before it): never Verified |
+| `Trainer` | `true`: the cheat trainer of Taoist is on in this save (S&M configs; `TaoistBridge.TrainerOn`: its event is loaded only then): the website adds the flag `trainer`, kept, never Verified. `false`: off; absent: a version before 1.0.4 |
 
 More keys may come (a `Format` 1 reader ignores the keys it does not know).
 
@@ -69,7 +70,7 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 | 409 `{ "error": "journal_gap", "acked": seq }` | sends again from `acked` + 1, once, at once (it keeps every entry not acknowledged; when the website lost entries the mod dropped already, the character cannot be synced any more: told) |
 | 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player (delete it with that account first) |
 | 400 `{ "error": "invalid_code", "reason": "..." }` (format: `prefix`, `unreadable`, `too_big`, `format`, `save_id`, `linked`, `text`, `race`, `realm`, `time`, `mods`, `journal`; checks: `chain`, `nonce`) | shown to the player, the reason in the log |
-| 409 `{ "error": "too_many_characters", "max": n }` | shown to the player with `max`, the slots of the account (a character to remove on the website) |
+| 409 `{ "error": "too_many_characters", "max": n }` | shown to the player with `max`, the slots of the account; when the player asked this save in the place of a character: that one deleted, then sent again (Connect window) |
 | 401 (account signed out: ModLib forgets its keys) / 403 `reason: client_scope` (no `characters:sync` for the mod) / 426 `client_outdated` / 429 (20 syncs a minute per account) | shown to the player |
 
 The website reads the code strictly: `SaveId` 32 lowercase hex, `Race` "" or one of the 6 ids, `Grade` 1..10, `Phase`
@@ -77,7 +78,7 @@ The website reads the code strictly: `SaveId` 32 lowercase hex, `Race` "" or one
 or 64 hex, at most 500 entries and 300 mods. An entry it acknowledged already, sent again, is accepted; an older save
 loaded again (its journal branching off an acknowledged `Seq`) replaces the entries after the branch (flag `reload`:
 not Verified). Verified: `Linked` = `birth`, entry 1 `born`, no flag `reload`, `realm_down`, `realm_skip` (more than one
-grade in an entry), `rebirth_bad`, `cheat_mod`, `fake_mod`, `not_born`, and every signed mod `ok` at this sync (`Signatures`). The page of the character is `<site>/tol/characters/view?id=<n>`; a code
+grade in an entry), `rebirth_bad`, `cheat_mod`, `fake_mod`, `trainer`, `not_born`, and every signed mod `ok` at this sync (`Signatures`). The page of the character is `<site>/tol/characters/view?id=<n>`; a code
 can also be pasted by hand on `/tol/characters/sync` (its nonce does not come back to the mod: the next sync of the mod
 still works).
 
@@ -102,9 +103,25 @@ variable `FOURU_API_BASE` (development: `http://127.0.0.1:8787/api/integrate` of
 The call itself is `FouruWebsite.Account.PostJson("tol/v1/characters/sync", json, "tol/myriad-races@<version>")`
 (`WebsiteEvent.SYNC_PATH`, `WEBSITE_CLIENT`); a 401 that is not `token_expired` signs the account out in ModLib.
 
-The website window of Myriad Races: the button "Connect" of the player's character window (a small window) (the character: save id,
-linked at birth or late, entries waiting, its page, the account linked, the choice of the save, the last sync; "Copy code", "Auto sync", "Sync now"; a failed link is told in the game's text window, a
-successful one is not: the character is simply sent).
+The Connect window (`Mod/WebsiteEvent.Window.cs`): the button "Connect" of the player's character window, a painted screen like
+the choice of the race (`Helper/DuskScreen.cs`). Left: the character of this save (race, realm, date, Verified; the account
+linked, the choice of the save, save id, entries waiting, faction, page). Right: the characters of the account, 5 a page (race,
+realm, date, last sync, Verified, stopped), or "Link an account". Under them the last result, "Copy code", "Auto sync",
+"Sync now", "Close". A failed link is told in the window, or in the game's text window when it is closed; a successful one is
+not: the characters of the account are simply shown.
+
+### This save in the place of another character
+
+`Mod/WebsiteEvent.Replace.cs`, `Object/AccountCharacters.cs`; both calls with the scope `characters:sync`:
+
+- `GET tol/v1/me/characters` when the window opens, after a link, a sync or a deletion while it is open (never for a monthly
+  sync with the window closed).
+- "Replace" on a character, only while this save is not a character of the account that syncs (`AccountCharacters.CanReplace`);
+  then the old and the new one side by side, "Delete and replace" / "Cancel". Nothing is sent before the confirmation.
+- Confirmed: **this save is sent first**. Taken by the website: the old character is deleted after it
+  (`DELETE tol/v1/characters/{id}`). Refused with `too_many_characters` (checked last, after the code and the account): the old
+  one is deleted, then this save is sent again. Any other refusal deletes nothing.
+- A save whose own character was deleted on the website is sent as a new one without the question: the player just answered it.
 
 ## Journal of the mod (`MR_WebsiteEvent`, saved with the save)
 

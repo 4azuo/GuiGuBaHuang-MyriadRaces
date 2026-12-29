@@ -427,44 +427,29 @@ namespace MOD_tzPClH.Mod
 
         // ------------------------------------------------------------------ choice of the player
 
-        /// <summary>Races on one page of the choice window: with "other races" when there are more, at most 9 options (the
-        /// dialogues of ModLib: 1 to 9 options).</summary>
-        public const int RACES_A_PAGE = 8;
-
-        /// <summary>Pages of the choice window.</summary>
-        public static int Pages => Math.Max(1, (Conf.Races.Count + RACES_A_PAGE - 1) / RACES_A_PAGE);
-
-        /// <summary>The choice window of the player: a page of races (and "other races" to the next page), then the page of
-        /// the race picked (choose / back to its page).</summary>
-        public static void AskPlayer(int page = 0)
+        /// <summary>The player chooses a race in its window (RaceChoiceWindow).</summary>
+        public static void AskPlayer()
         {
             if (Conf.Races.Count == 0 || GetRaceId(g.world?.playerUnit) != null) { Choosing = false; return; }
             Choosing = true;
-            page = ((page % Pages) + Pages) % Pages;
-            var first = page * RACES_A_PAGE;
-            var races = Conf.Races.Skip(first).Take(RACES_A_PAGE).ToList();
-            var options = races.Select(x => RaceName(x.Id)).ToList();
-            if (Pages > 1) options.Add(GameTool.LS("mr_race_more"));
-            DramaHelper.OpenDrama1(GameTool.LS("mr_race_choose_text"), options, x =>
-            {
-                var i = x.id % 10;
-                if (i < races.Count) ShowRace(first + i);
-                else AskPlayer(page + 1);
-            });
+            RaceChoiceWindow.Open();
+            Watch(Instance);
         }
 
-        /// <summary>The page of a race in the choice window (index in Conf.Races).</summary>
-        public static void ShowRace(int index)
+        //the window has no close button, but the game may close it (Esc, a battle): opened again until a race is chosen
+        private static bool _watching;
+        private static void Watch(RaceEvent me)
         {
-            index = Math.Max(0, Math.Min(Conf.Races.Count - 1, index));
-            var race = Conf.Races[index];
-            var text = LocalTextHelper.LSF("mr_race_detail", RaceName(race.Id), GameTool.LS(RaceText(race.Id, "_lore")), GameTool.LS(RaceText(race.Id, "_tips")));
-            DramaHelper.OpenDrama1(text, new List<string> { LocalTextHelper.LSF("mr_race_confirm", RaceName(race.Id)), GameTool.LS("mr_race_back") },
-                x =>
-                {
-                    if (x.id % 10 == 0) Choose(race.Id);
-                    else AskPlayer(index / RACES_A_PAGE);
-                });
+            if (_watching || me == null) return;
+            _watching = true;
+            ModDelayEvent.Instance.DelayEvent(me, () =>
+            {
+                _watching = false;
+                if (!Choosing || !ReferenceEquals(Instance, me)) return;
+                if (GetRaceId(g.world?.playerUnit) != null) { Choosing = false; RaceChoiceWindow.Close(); return; }
+                if (!RaceChoiceWindow.IsOpen() && GameHelper.IsMapIdle()) RaceChoiceWindow.Open();
+                Watch(me);
+            }, 1000);
         }
 
         /// <summary>The player takes a race (once).</summary>

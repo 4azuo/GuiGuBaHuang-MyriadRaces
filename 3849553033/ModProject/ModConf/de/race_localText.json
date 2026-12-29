@@ -95,11 +95,6 @@
 		"en|ch|tc|kr": "Jedes Wesen unter dem Himmel gehört einer Rasse an, und sein Blut formt seinen Dao. Welches Blut fließt in dir?\n(Deine Rasse kann später nicht geändert werden.)"
 	},
 	{
-		"id": "-1300001101",
-		"key": "mr_race_detail",
-		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
-	},
-	{
 		"id": "-1300001102",
 		"key": "mr_race_confirm",
 		"en|ch|tc|kr": "Den Dao als {0} gehen"
@@ -128,5 +123,20 @@
 		"id": "-1300001105",
 		"key": "mr_race_ok",
 		"en|ch|tc|kr": "Weiter"
+	},
+	{
+		"id": "-1300001108",
+		"key": "mr_race_hint",
+		"en|ch|tc|kr": "Wähle eine Rasse, um mehr über ihr Blut zu erfahren."
+	},
+	{
+		"id": "-1300001109",
+		"key": "mr_race_strengths",
+		"en|ch|tc|kr": "Stärken"
+	},
+	{
+		"id": "-1300001110",
+		"key": "mr_race_weaknesses",
+		"en|ch|tc|kr": "Schwächen"
 	}
 ]

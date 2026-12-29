@@ -55,6 +55,9 @@ namespace MOD_tzPClH.Object
         /// <summary>The checks of the signed mods loaded (ModLib ModSignatureHelper): the website marks the character Verified
         /// only when every signed mod of the author it knows is confirmed, its manifest one it checked itself.</summary>
         public List<SignatureRef> Signatures { get; set; }
+        /// <summary>The cheat trainer of Taoist is on in this save: the website never marks the character Verified (null: a
+        /// version before it).</summary>
+        public bool? Trainer { get; set; }
 
         /// <summary>Most art names in one code.</summary>
         public const int MAX_ARTS = 50;

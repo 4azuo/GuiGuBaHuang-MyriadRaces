@@ -47,5 +47,19 @@
   {"id":-1300004054,"key":"mr_web_ask_yes","en":"Yes, as {0}","ch":"是，使用 {0}","tc":"是，使用 {0}","kr":"예, {0}(으)로"},
   {"id":-1300004055,"key":"mr_web_ask_another","en":"Yes, with another account","ch":"是，使用另一个账号","tc":"是，使用另一個帳號","kr":"예, 다른 계정으로"},
   {"id":-1300004056,"key":"mr_web_ask_link","en":"Yes, link my account","ch":"是，链接我的账号","tc":"是，連結我的帳號","kr":"예, 내 계정 연결"},
-  {"id":-1300004057,"key":"mr_web_ask_no","en":"No, do not send this save","ch":"否，不发送此存档","tc":"否，不傳送此存檔","kr":"아니요, 이 세이브는 보내지 않음"}
+  {"id":-1300004057,"key":"mr_web_ask_no","en":"No, do not send this save","ch":"否，不发送此存档","tc":"否，不傳送此存檔","kr":"아니요, 이 세이브는 보내지 않음"},
+  {"id":-1300004058,"key":"mr_web_list_title","en":"Characters of {0} ({1}/{2})","ch":"{0} 的角色（{1}/{2}）","tc":"{0} 的角色（{1}/{2}）","kr":"{0}의 캐릭터 ({1}/{2})"},
+  {"id":-1300004059,"key":"mr_web_list_loading","en":"Reading the characters of your account...","ch":"正在读取你账号的角色……","tc":"正在讀取你帳號的角色……","kr":"계정의 캐릭터를 읽는 중..."},
+  {"id":-1300004060,"key":"mr_web_list_empty","en":"No character on this account yet.","ch":"此账号还没有角色。","tc":"此帳號還沒有角色。","kr":"이 계정에는 아직 캐릭터가 없습니다."},
+  {"id":-1300004061,"key":"mr_web_list_none","en":"Link an account to see its characters and send this one.","ch":"链接账号以查看其角色并发送此角色。","tc":"連結帳號以查看其角色並傳送此角色。","kr":"계정을 연결하면 캐릭터 목록을 보고 이 캐릭터를 보낼 수 있습니다."},
+  {"id":-1300004062,"key":"mr_web_link","en":"Link an account","ch":"链接账号","tc":"連結帳號","kr":"계정 연결"},
+  {"id":-1300004063,"key":"mr_web_replace","en":"Replace","ch":"替换","tc":"替換","kr":"교체"},
+  {"id":-1300004064,"key":"mr_web_replace_ask","en":"{0} will be deleted from the website for good, with its page, journal and history. {1}, the character of this save, takes its place.\nYour save files are not changed.","ch":"{0} 将从网站上永久删除，包括其页面、日志和历史。此存档的角色 {1} 将取代它。\n你的存档文件不会改变。","tc":"{0} 將從網站上永久刪除，包括其頁面、日誌和歷史。此存檔的角色 {1} 將取代它。\n你的存檔檔案不會改變。","kr":"{0}은(는) 페이지, 일지, 기록과 함께 웹사이트에서 영구히 삭제됩니다. 이 저장의 캐릭터 {1}이(가) 그 자리를 차지합니다.\n저장 파일은 바뀌지 않습니다."},
+  {"id":-1300004065,"key":"mr_web_replace_yes","en":"Delete and replace","ch":"删除并替换","tc":"刪除並替換","kr":"삭제하고 교체"},
+  {"id":-1300004066,"key":"mr_web_replace_failed","en":"{0} could not be deleted on the website: nothing was replaced.","ch":"无法在网站上删除 {0}：未进行替换。","tc":"無法在網站上刪除 {0}：未進行替換。","kr":"웹사이트에서 {0}을(를) 삭제하지 못했습니다: 교체되지 않았습니다."},
+  {"id":-1300004067,"key":"mr_web_cancel","en":"Cancel","ch":"取消","tc":"取消","kr":"취소"},
+  {"id":-1300004068,"key":"mr_web_this_save","en":"This save","ch":"此存档","tc":"此存檔","kr":"이 저장"},
+  {"id":-1300004069,"key":"mr_web_date","en":"Year {0}, month {1}","ch":"第 {0} 年 {1} 月","tc":"第 {0} 年 {1} 月","kr":"{0}년 {1}월"},
+  {"id":-1300004070,"key":"mr_web_synced_at","en":"synced {0}","ch":"同步于 {0}","tc":"同步於 {0}","kr":"{0} 동기화"},
+  {"id":-1300004071,"key":"mr_web_stopped","en":"stopped: no slot left","ch":"已停止：没有空位","tc":"已停止：沒有空位","kr":"중지됨: 빈 자리 없음"}
 ]

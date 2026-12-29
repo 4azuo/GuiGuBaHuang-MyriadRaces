@@ -125,6 +125,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 {
                     var ev = WebsiteEvent.Instance;
                     var code = ev.MakeCode();
+                    c.AssertEqual(EventHelper.IsLoaded("TrainerEvent"), code.Trainer == true, "the code tells whether the trainer of Taoist is on");
                     var back = CharacterCode.Decode(code.Encode());
                     c.Assert(back != null, "the code read back");
                     c.AssertEqual(ev.SaveId, back.SaveId, "save id");
@@ -153,11 +154,17 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 .Step("the window", c =>
                 {
                     // checked in one step: the runner closes the windows left open between two steps
-                    c.Assert(WebsiteEvent.Window != null, "the website window is open");
+                    c.Assert(WebsiteEvent.WindowOpen(), "the website window is open");
                     c.Assert(WebsiteEvent.Window != null && !WebsiteEvent.Window.Items.OfType<ModLib.Object.UIItemButton>()
                         .Any(x => x.ButtonLabel?.text == FouruWebsite.Account.DisplayName()), "no button to a window describing the website (linked straight in the browser by Sync now)");
                     c.Snap("website-window");
-                    g.ui.CloseUI(UIType.TextInfo);
+                })
+                .Step("close the website window", c => WebsiteEvent.CloseButton?.Item.onClick.Invoke(), 1500)
+                .Step("the website window closed", c =>
+                {
+                    c.Assert(!WebsiteEvent.WindowOpen(), "closed by its button");
+                    c.Info("windows open: " + string.Join(", ", UnityEngine.Object.FindObjectsOfType<UIBase>().ToArray().Where(x => x != null && x.gameObject.activeInHierarchy).Select(x => x.uiType?.uiName ?? x.name)));
+                    c.Snap("website-window-closed");
                 })
                 .Step("open the Fouru website window", c =>
                 {
@@ -288,9 +295,15 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 }, 1500)
                 .Step("the window with the choice", c =>
                 {
-                    c.Assert(WebsiteEvent.Window != null, "the website window is open");
+                    c.Assert(WebsiteEvent.WindowOpen(), "the website window is open");
                     c.Snap("website-window-choice");
-                    g.ui.CloseUI(UIType.TextInfo);
+                })
+                .Step("close it", c => WebsiteEvent.CloseButton?.Item.onClick.Invoke(), 1500)
+                .Step("the window with the choice closed", c =>
+                {
+                    c.Assert(!WebsiteEvent.WindowOpen(), "closed by its button");
+                    c.Info("windows open: " + string.Join(", ", UnityEngine.Object.FindObjectsOfType<UIBase>().ToArray().Where(x => x != null && x.gameObject.activeInHierarchy).Select(x => x.uiType?.uiName ?? x.name)));
+                    c.Snap("website-window-choice-closed");
                 })
                 .Step("the state of the character", c =>
                 {
@@ -397,8 +410,65 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     }
                     c.Assert(IconUpload.Last != null && IconUpload.Last.StartsWith("sent"), $"stored by the website ({IconUpload.Last})");
                 })
+                .Step("an account without a free slot", c =>
+                {
+                    // a website with 2 characters, no slot left until one is deleted
+                    var ev = WebsiteEvent.Instance;
+                    c.Bag["webId4"] = ev.WebsiteId;
+                    ev.WebsiteId = null;
+                    var deleted = false;
+                    var synced = false;
+                    string Row(int id, string name, string race) => $"{{\"id\":{id},\"name\":\"{name}\",\"race\":\"{race}\",\"grade\":3,\"phase\":2,\"year\":41,\"month\":5,\"verified\":true,\"linked\":\"birth\",\"lastSyncAt\":1767225600000,\"stopped\":false}}";
+                    var acked = ev.Journal.LastSeq;
+                    var site = new FakeSite(path =>
+                    {
+                        if (path.EndsWith("/me/characters"))
+                            return (200, "{\"slots\":{\"used\":2,\"max\":2},\"characters\":[" + (synced ? Row(43, "Test", "human") + "," : "") + (deleted ? "" : Row(7, "Old Dragon", "dragon") + ",") + Row(8, "Kept Ghost", "ghost") + "]}");
+                        if (path.EndsWith("/characters/7")) { deleted = true; return (200, "{\"ok\":true}"); }
+                        if (path.EndsWith("/characters/sync"))
+                        {
+                            if (!deleted) return (409, "{\"error\":\"too_many_characters\",\"max\":2}");
+                            synced = true;
+                            return (200, $"{{\"id\":43,\"acked\":{acked},\"nonce\":\"n-replace\",\"url\":\"http://127.0.0.1/tol/characters/view?id=43\",\"verified\":false}}");
+                        }
+                        return (404, "{}");
+                    });
+                    c.Bag["site4"] = site;
+                    FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
+                    WebsiteEvent.OpenWindow();
+                }, 2500)
+                .Step("its characters in the window", c =>
+                {
+                    c.AssertEqual(2, WebsiteEvent.Characters?.Items.Count ?? 0, "the characters of the account read");
+                    c.Assert(WebsiteEvent.ReplaceButtons.ContainsKey("7") && WebsiteEvent.ReplaceButtons.ContainsKey("8"), "a Replace button each");
+                    c.Snap("connect-characters");
+                    if (WebsiteEvent.ReplaceButtons.TryGetValue("7", out var b)) b.Item.onClick.Invoke();
+                }, 1500)
+                .Step("asked before anything is deleted", c =>
+                {
+                    var site = (FakeSite)c.Bag["site4"];
+                    int n;
+                    lock (site.Requests) n = site.Raw.Count(x => x.method != "GET");
+                    c.AssertEqual(0, n, "nothing sent before the confirmation");
+                    c.Assert(WebsiteEvent.ConfirmButton != null, "the confirmation is shown");
+                    c.Snap("connect-replace");
+                    WebsiteEvent.ConfirmButton?.Item.onClick.Invoke();
+                }, 1500)
+                .Wait("replaced", c => WebsiteEvent.Instance.WebsiteId == "43" && !WebsiteEvent.CharactersBusy && !WebsiteEvent.Syncing, 20000)
+                .Step("the character replaced", c =>
+                {
+                    var site = (FakeSite)c.Bag["site4"];
+                    List<string> calls;
+                    lock (site.Requests) calls = Enumerable.Range(0, site.Raw.Count).Select(k => site.Raw[k].method + " " + site.Requests[k].path.Replace("/api/integrate/tol/v1/", "")).Where(x => x.EndsWith("/sync") || x.StartsWith("DELETE")).ToList();
+                    c.AssertEqual("POST characters/sync, DELETE characters/7, POST characters/sync", string.Join(", ", calls), "refused for the slots, the old one deleted, sent again");
+                    c.Assert(WebsiteEvent.Characters != null && WebsiteEvent.Characters.Items.All(x => x.Id != "7") && WebsiteEvent.Characters.Items.Any(x => x.Id == "8"), "the list read again: the old one gone, the other kept");
+                    c.AssertEqual(0, WebsiteEvent.ReplaceButtons.Count, "this save has its slot: nothing to replace any more");
+                    c.Snap("connect-replaced");
+                })
                 .Step("restore", c =>
                 {
+                    if (c.Bag.TryGetValue("site4", out var site4)) ((FakeSite)site4).Dispose();
+                    if (c.Bag.ContainsKey("webId4")) WebsiteEvent.Instance.WebsiteId = (string)c.Bag["webId4"];
                     if (c.Bag.TryGetValue("site", out var site)) ((FakeSite)site).Dispose();
                     if (c.Bag.TryGetValue("site3", out var site3)) ((FakeSite)site3).Dispose();
                     if (c.Bag.ContainsKey("webId")) WebsiteEvent.Instance.WebsiteId = (string)c.Bag["webId"];

@@ -243,5 +243,75 @@
 		"id": "-1300004057",
 		"key": "mr_web_ask_no",
 		"en|ch|tc|kr": "Hayır, bu kaydı gönderme"
+	},
+	{
+		"id": "-1300004058",
+		"key": "mr_web_list_title",
+		"en|ch|tc|kr": "{0} karakterleri ({1}/{2})"
+	},
+	{
+		"id": "-1300004059",
+		"key": "mr_web_list_loading",
+		"en|ch|tc|kr": "Hesabının karakterleri okunuyor..."
+	},
+	{
+		"id": "-1300004060",
+		"key": "mr_web_list_empty",
+		"en|ch|tc|kr": "Bu hesapta henüz karakter yok."
+	},
+	{
+		"id": "-1300004061",
+		"key": "mr_web_list_none",
+		"en|ch|tc|kr": "Karakterlerini görmek ve bunu göndermek için bir hesap bağla."
+	},
+	{
+		"id": "-1300004062",
+		"key": "mr_web_link",
+		"en|ch|tc|kr": "Hesap bağla"
+	},
+	{
+		"id": "-1300004063",
+		"key": "mr_web_replace",
+		"en|ch|tc|kr": "Değiştir"
+	},
+	{
+		"id": "-1300004064",
+		"key": "mr_web_replace_ask",
+		"en|ch|tc|kr": "{0}; sayfası, günlüğü ve geçmişiyle birlikte web sitesinden kalıcı olarak silinecek. Bu kaydın karakteri {1} onun yerini alacak.\nKayıt dosyaların değişmez."
+	},
+	{
+		"id": "-1300004065",
+		"key": "mr_web_replace_yes",
+		"en|ch|tc|kr": "Sil ve değiştir"
+	},
+	{
+		"id": "-1300004066",
+		"key": "mr_web_replace_failed",
+		"en|ch|tc|kr": "{0} web sitesinde silinemedi: hiçbir şey değiştirilmedi."
+	},
+	{
+		"id": "-1300004067",
+		"key": "mr_web_cancel",
+		"en|ch|tc|kr": "İptal"
+	},
+	{
+		"id": "-1300004068",
+		"key": "mr_web_this_save",
+		"en|ch|tc|kr": "Bu kayıt"
+	},
+	{
+		"id": "-1300004069",
+		"key": "mr_web_date",
+		"en|ch|tc|kr": "Yıl {0}, ay {1}"
+	},
+	{
+		"id": "-1300004070",
+		"key": "mr_web_synced_at",
+		"en|ch|tc|kr": "gönderildi {0}"
+	},
+	{
+		"id": "-1300004071",
+		"key": "mr_web_stopped",
+		"en|ch|tc|kr": "durduruldu: boş yer yok"
 	}
 ]

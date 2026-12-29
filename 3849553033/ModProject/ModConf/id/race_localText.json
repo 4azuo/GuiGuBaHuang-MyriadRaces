@@ -95,11 +95,6 @@
 		"en|ch|tc|kr": "Setiap makhluk di bawah langit termasuk dalam suatu ras, dan darahnya membentuk Dao-nya. Darah apa yang mengalir dalam dirimu?\n(Rasmu tidak dapat diubah nanti.)"
 	},
 	{
-		"id": "-1300001101",
-		"key": "mr_race_detail",
-		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
-	},
-	{
 		"id": "-1300001102",
 		"key": "mr_race_confirm",
 		"en|ch|tc|kr": "Tempuh Dao sebagai {0}"
@@ -128,5 +123,20 @@
 		"id": "-1300001105",
 		"key": "mr_race_ok",
 		"en|ch|tc|kr": "Lanjutkan"
+	},
+	{
+		"id": "-1300001108",
+		"key": "mr_race_hint",
+		"en|ch|tc|kr": "Pilih satu ras untuk mengenal darahnya."
+	},
+	{
+		"id": "-1300001109",
+		"key": "mr_race_strengths",
+		"en|ch|tc|kr": "Kelebihan"
+	},
+	{
+		"id": "-1300001110",
+		"key": "mr_race_weaknesses",
+		"en|ch|tc|kr": "Kelemahan"
 	}
 ]

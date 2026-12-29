@@ -243,5 +243,75 @@
 		"id": "-1300004057",
 		"key": "mr_web_ask_no",
 		"en|ch|tc|kr": "Non, hunc ludum noli mittere"
+	},
+	{
+		"id": "-1300004058",
+		"key": "mr_web_list_title",
+		"en|ch|tc|kr": "Personae {0} ({1}/{2})"
+	},
+	{
+		"id": "-1300004059",
+		"key": "mr_web_list_loading",
+		"en|ch|tc|kr": "Personae rationis tuae leguntur..."
+	},
+	{
+		"id": "-1300004060",
+		"key": "mr_web_list_empty",
+		"en|ch|tc|kr": "Nulla adhuc persona in hac ratione."
+	},
+	{
+		"id": "-1300004061",
+		"key": "mr_web_list_none",
+		"en|ch|tc|kr": "Coniunge rationem ut personas eius videas et hanc mittas."
+	},
+	{
+		"id": "-1300004062",
+		"key": "mr_web_link",
+		"en|ch|tc|kr": "Rationem coniungere"
+	},
+	{
+		"id": "-1300004063",
+		"key": "mr_web_replace",
+		"en|ch|tc|kr": "Substituere"
+	},
+	{
+		"id": "-1300004064",
+		"key": "mr_web_replace_ask",
+		"en|ch|tc|kr": "{0} ex situ in perpetuum delebitur, cum pagina, diario et historia. {1}, persona huius ludi servati, locum eius capit.\nLudi servati non mutantur."
+	},
+	{
+		"id": "-1300004065",
+		"key": "mr_web_replace_yes",
+		"en|ch|tc|kr": "Delere et substituere"
+	},
+	{
+		"id": "-1300004066",
+		"key": "mr_web_replace_failed",
+		"en|ch|tc|kr": "{0} in situ deleri non potuit: nihil substitutum est."
+	},
+	{
+		"id": "-1300004067",
+		"key": "mr_web_cancel",
+		"en|ch|tc|kr": "Abrogare"
+	},
+	{
+		"id": "-1300004068",
+		"key": "mr_web_this_save",
+		"en|ch|tc|kr": "Hic ludus"
+	},
+	{
+		"id": "-1300004069",
+		"key": "mr_web_date",
+		"en|ch|tc|kr": "Annus {0}, mensis {1}"
+	},
+	{
+		"id": "-1300004070",
+		"key": "mr_web_synced_at",
+		"en|ch|tc|kr": "missa {0}"
+	},
+	{
+		"id": "-1300004071",
+		"key": "mr_web_stopped",
+		"en|ch|tc|kr": "cessat: nullus locus vacat"
 	}
 ]

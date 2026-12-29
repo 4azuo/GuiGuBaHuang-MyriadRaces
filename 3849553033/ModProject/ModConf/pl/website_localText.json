@@ -243,5 +243,75 @@
 		"id": "-1300004057",
 		"key": "mr_web_ask_no",
 		"en|ch|tc|kr": "Nie, nie wysyłaj tego zapisu"
+	},
+	{
+		"id": "-1300004058",
+		"key": "mr_web_list_title",
+		"en|ch|tc|kr": "Postacie {0} ({1}/{2})"
+	},
+	{
+		"id": "-1300004059",
+		"key": "mr_web_list_loading",
+		"en|ch|tc|kr": "Wczytywanie postaci z twojego konta..."
+	},
+	{
+		"id": "-1300004060",
+		"key": "mr_web_list_empty",
+		"en|ch|tc|kr": "Na tym koncie nie ma jeszcze postaci."
+	},
+	{
+		"id": "-1300004061",
+		"key": "mr_web_list_none",
+		"en|ch|tc|kr": "Połącz konto, aby zobaczyć jego postacie i wysłać tę."
+	},
+	{
+		"id": "-1300004062",
+		"key": "mr_web_link",
+		"en|ch|tc|kr": "Połącz konto"
+	},
+	{
+		"id": "-1300004063",
+		"key": "mr_web_replace",
+		"en|ch|tc|kr": "Zastąp"
+	},
+	{
+		"id": "-1300004064",
+		"key": "mr_web_replace_ask",
+		"en|ch|tc|kr": "{0} zostanie na zawsze usunięta ze strony wraz ze stroną postaci, dziennikiem i historią. {1}, postać z tego zapisu, zajmie jej miejsce.\nTwoje zapisy gry się nie zmienią."
+	},
+	{
+		"id": "-1300004065",
+		"key": "mr_web_replace_yes",
+		"en|ch|tc|kr": "Usuń i zastąp"
+	},
+	{
+		"id": "-1300004066",
+		"key": "mr_web_replace_failed",
+		"en|ch|tc|kr": "Nie udało się usunąć {0} na stronie: nic nie zostało zastąpione."
+	},
+	{
+		"id": "-1300004067",
+		"key": "mr_web_cancel",
+		"en|ch|tc|kr": "Anuluj"
+	},
+	{
+		"id": "-1300004068",
+		"key": "mr_web_this_save",
+		"en|ch|tc|kr": "Ten zapis"
+	},
+	{
+		"id": "-1300004069",
+		"key": "mr_web_date",
+		"en|ch|tc|kr": "Rok {0}, miesiąc {1}"
+	},
+	{
+		"id": "-1300004070",
+		"key": "mr_web_synced_at",
+		"en|ch|tc|kr": "wysłano {0}"
+	},
+	{
+		"id": "-1300004071",
+		"key": "mr_web_stopped",
+		"en|ch|tc|kr": "zatrzymana: brak miejsca"
 	}
 ]

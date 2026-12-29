@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:10:11",
+  "updatedAt": "2026-12-29T17:04:17",
   "counts": {
     "OK": 11,
     "NG": 1,
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-29T14:10:11",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-140517",
+      "lastRun": "2026-12-29T17:04:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-165736",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -87,8 +87,8 @@
       "feature": "RaceEvent",
       "title": "Races of the NPCs and of the player, relations of the races",
       "result": "OK",
-      "lastRun": "2026-12-09T17:44:22",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261209-174038",
+      "lastRun": "2026-12-29T17:04:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-165736",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -128,7 +128,12 @@
         "TG-03-34": "OK",
         "TG-03-35": "OK",
         "TG-03-36": "OK",
-        "TG-03-37": "OK"
+        "TG-03-37": "OK",
+        "TG-03-38": "OK",
+        "TG-03-39": "OK",
+        "TG-03-40": "OK",
+        "TG-03-41": "OK",
+        "TG-03-42": "OK"
       }
     },
     {
@@ -224,8 +229,8 @@
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
       "result": "OK",
-      "lastRun": "2026-12-29T14:10:11",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-140517",
+      "lastRun": "2026-12-29T17:04:17",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-165736",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -298,7 +303,16 @@
         "TG-07-67": "OK",
         "TG-07-68": "OK",
         "TG-07-69": "OK",
-        "TG-07-70": "OK"
+        "TG-07-70": "OK",
+        "TG-07-71": "OK",
+        "TG-07-72": "OK",
+        "TG-07-73": "OK",
+        "TG-07-74": "OK",
+        "TG-07-75": "OK",
+        "TG-07-76": "OK",
+        "TG-07-77": "OK",
+        "TG-07-78": "OK",
+        "TG-07-79": "OK"
       }
     },
     {

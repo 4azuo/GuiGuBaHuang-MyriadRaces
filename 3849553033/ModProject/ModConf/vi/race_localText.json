@@ -95,11 +95,6 @@
 		"en|ch|tc|kr": "Mọi sinh linh dưới trời đều thuộc về một tộc, và huyết mạch định nên đạo của nó. Trong ngươi chảy dòng máu nào?\n(Chủng tộc không thể thay đổi về sau.)"
 	},
 	{
-		"id": "-1300001101",
-		"key": "mr_race_detail",
-		"en|ch|tc|kr": "{0}\n\n{1}\n\n{2}"
-	},
-	{
 		"id": "-1300001102",
 		"key": "mr_race_confirm",
 		"en|ch|tc|kr": "Bước trên đạo với thân phận {0}"
@@ -128,5 +123,20 @@
 		"id": "-1300001105",
 		"key": "mr_race_ok",
 		"en|ch|tc|kr": "Tiếp tục"
+	},
+	{
+		"id": "-1300001108",
+		"key": "mr_race_hint",
+		"en|ch|tc|kr": "Chọn một tộc để xem huyết mạch của tộc đó."
+	},
+	{
+		"id": "-1300001109",
+		"key": "mr_race_strengths",
+		"en|ch|tc|kr": "Điểm mạnh"
+	},
+	{
+		"id": "-1300001110",
+		"key": "mr_race_weaknesses",
+		"en|ch|tc|kr": "Điểm yếu"
 	}
 ]

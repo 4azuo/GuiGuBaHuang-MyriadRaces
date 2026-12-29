@@ -11,7 +11,7 @@ Every cultivator of Tale of Immortal now belongs to a race: **Human, Demon Beast
 - **26 achievements**, each with a small bonus
 - **Your character on the web** (optional): its own page and journal
 
-## Install (v1.0.3)
+## Install (v1.0.4)
 1. Subscribe to **ModLib** (v2.4.19+), **Dao of Creation**, **Taoist** and **Myriad Races**: all four are needed
 2. Move **ModLib** to the **top of the mod list**
 3. Restart the game

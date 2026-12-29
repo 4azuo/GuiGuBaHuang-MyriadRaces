@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Myriad Races: the pictures of the race window</title>
+<!--
+  The pictures of the window where the player chooses a race (RaceChoiceWindow), painted on a canvas (no picture of
+  another author), rendered by marketing/race-cards/render.ps1 (Edge headless, one URL per picture):
+    cards.html?k=human|demon|devil|spirit|dragon|ghost  -> 3849553033/ModProject/ModImg/race_<id>.jpg (420 x 640)
+    cards.html?k=back                                   -> 3849553033/ModProject/ModImg/race_back.jpg (1600 x 940)
+-->
+<style>html,body{margin:0;background:#08050d;overflow:hidden}canvas{display:block}</style>
+</head>
+<body><canvas id="c"></canvas>
+<script>
+const K = new URLSearchParams(location.search).get('k') || 'human';
+const W = K === 'back' ? 1600 : 420, H = K === 'back' ? 940 : 640;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+let g = cv.getContext('2d'); // the layer painted on (swapped by figure)
+let seed = [...K].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7);
+const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const C = {
+  human:  { sky: ['#2a1a2e', '#7a4a2c', '#e0a24a'], disc: '#ffe3a0', glow: '255,196,96',  ink: '#120a10', rim: '#ffcf7a', glyph: '人' },
+  demon:  { sky: ['#07150f', '#12402c', '#4f9a5a'], disc: '#d8f5b8', glow: '130,220,120', ink: '#04100b', rim: '#a8f08a', glyph: '妖' },
+  devil:  { sky: ['#12040a', '#4a0c18', '#b3263a'], disc: '#ff6a4a', glow: '255,60,50',   ink: '#0c0307', rim: '#ff6b52', glyph: '魔' },
+  spirit: { sky: ['#071326', '#174a78', '#5fb6dd'], disc: '#e2fbff', glow: '130,220,255', ink: '#06101f', rim: '#a9ecff', glyph: '靈' },
+  dragon: { sky: ['#10141f', '#5a3a1a', '#d08a2c'], disc: '#ffe9a8', glow: '255,180,60',  ink: '#140c08', rim: '#ffd873', glyph: '龍' },
+  ghost:  { sky: ['#0b0716', '#30235a', '#7a62b8'], disc: '#e6dcff', glow: '170,140,255', ink: '#08050f', rim: '#c9b6ff', glyph: '鬼' },
+}[K];
+const TAU = Math.PI * 2;
+const lin = (x0, y0, x1, y1, st) => { const q = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([p, c]) => q.addColorStop(p, c)); return q; };
+const rad = (x, y, r, st, r0 = 0) => { const q = g.createRadialGradient(x, y, r0, x, y, r); st.forEach(([p, c]) => q.addColorStop(p, c)); return q; };
+const with_ = (o, f) => { g.save(); Object.assign(g, o); f(); g.restore(); };
+const P = (d, fill, o = {}) => with_({ fillStyle: fill, ...o }, () => g.fill(new Path2D(d)));
+const S = (d, stroke, w, o = {}) => with_({ strokeStyle: stroke, lineWidth: w, lineCap: 'round', lineJoin: 'round', ...o }, () => g.stroke(new Path2D(d)));
+
+// a smooth line through points, sampled: [x, y, nx, ny, t]
+function curve(pts, n = 90) {
+  const out = [], m = pts.length - 1, at = (i) => pts[Math.max(0, Math.min(m, i))];
+  for (let k = 0; k <= n; k++) {
+    const u = k / n * m, i = Math.min(m - 1, Math.floor(u)), t = u - i, a = at(i - 1), b = at(i), c = at(i + 1), d = at(i + 2);
+    const f = (j) => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t);
+    out.push([f(0), f(1), 0, 0, k / n]);
+  }
+  out.forEach((p, i) => { const a = out[Math.max(0, i - 1)], b = out[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; p[2] = -(b[1] - a[1]) / l; p[3] = (b[0] - a[0]) / l; });
+  return out;
+}
+// a brush stroke of a changing width
+function ribbon(pts, wf, fill, o = {}, n = 90) {
+  const c = typeof pts[0][4] === 'number' ? pts : curve(pts, n);
+  g.save(); Object.assign(g, o); g.fillStyle = fill; g.beginPath();
+  c.forEach((p, i) => { const w = wf(p[4]) / 2; g[i ? 'lineTo' : 'moveTo'](p[0] + p[2] * w, p[1] + p[3] * w); });
+  [...c].reverse().forEach((p) => { const w = wf(p[4]) / 2; g.lineTo(p[0] - p[2] * w, p[1] - p[3] * w); });
+  g.closePath(); g.fill(); g.restore(); return c;
+}
+function ridge(base, amp, col, rough, top) {
+  g.beginPath(); g.moveTo(0, H);
+  const a = rnd() * 9, b = rnd() * 9, c = rnd() * 9;
+  for (let x = 0; x <= W; x += 2) {
+    const u = x / 420;
+    const y = base - amp * (.5 + .32 * Math.sin(u * 5 + a) + .2 * Math.sin(u * 11 + b) + .09 * Math.sin(u * 27 + c)) - rnd() * rough;
+    g.lineTo(x, y);
+  }
+  g.lineTo(W, H); g.closePath();
+  g.fillStyle = lin(0, base - amp, 0, base + 110, [[0, col], [1, top]]); g.fill();
+}
+function mist(y, h, col, a) {
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * W, yy = y + (rnd() - .5) * h, rx = 60 + rnd() * 130;
+    with_({ globalAlpha: a * (.4 + rnd() * .6) }, () => { g.translate(x, yy); g.scale(1, .16); g.fillStyle = rad(0, 0, rx, [[0, `rgba(${col},.55)`], [1, `rgba(${col},0)`]]); g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill(); });
+  }
+}
+function motes(n, col, y0 = 0, y1 = H, s = 1) {
+  for (let i = 0; i < n; i++) {
+    const x = rnd() * W, y = y0 + rnd() * (y1 - y0), r = (.6 + rnd() * rnd() * 2.6) * s;
+    with_({ globalCompositeOperation: 'lighter', globalAlpha: .3 + rnd() * .7 }, () => {
+      g.fillStyle = rad(x, y, r * 5, [[0, `rgba(${col},.8)`], [.25, `rgba(${col},.35)`], [1, `rgba(${col},0)`]]); g.beginPath(); g.arc(x, y, r * 5, 0, TAU); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r * .6, 0, TAU); g.fill(); });
+  }
+}
+function disc(x, y, r) {
+  with_({ globalCompositeOperation: 'lighter' }, () => { g.fillStyle = rad(x, y, r * 2.7, [[0, `rgba(${C.glow},.75)`], [.36, `rgba(${C.glow},.42)`], [1, `rgba(${C.glow},0)`]]); g.fillRect(0, 0, W, H); });
+  g.fillStyle = rad(x - r * .25, y - r * .25, r * 1.5, [[0, '#fffaf0'], [.45, C.disc], [1, `rgba(${C.glow},.9)`]]);
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  // the seas of the moon, washed in ink
+  with_({ globalAlpha: .16, filter: 'blur(5px)' }, () => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); g.fillStyle = C.sky[1]; for (let i = 0; i < 12; i++) { g.beginPath(); g.ellipse(x + (rnd() - .5) * r * 1.7, y + (rnd() - .5) * r * 1.7, r * (.1 + rnd() * .3), r * (.05 + rnd() * .15), rnd() * 3, 0, TAU); g.fill(); } });
+}
+function cloud(x, y, s, col, a) {  // the curled clouds of old paintings
+  with_({ globalAlpha: a, strokeStyle: col, lineWidth: 2.2 * s, lineCap: 'round' }, () => {
+    for (const [dx, dy, r, d] of [[0, 0, 15, 1], [24, 5, 11, 1], [-22, 6, 10, -1]]) {
+      g.beginPath(); for (let t = 0; t < 1; t += .02) { const q = t * TAU * 1.35, rr = r * s * (1 - t * .85); g.lineTo(x + dx * s + Math.cos(-Math.PI + q * d) * rr, y + dy * s + Math.sin(-Math.PI + q * d) * rr); } g.stroke();
+    }
+    g.beginPath(); g.moveTo(x - 60 * s, y + 18 * s); g.quadraticCurveTo(x, y + 12 * s, x + 66 * s, y + 18 * s); g.stroke();
+  });
+}
+// a figure drawn on its own layer, then laid with a light around its edge
+function figure(draw, rim = 9, a = 1) {
+  const o = document.createElement('canvas'); o.width = W; o.height = H; const main = g;
+  g = o.getContext('2d'); draw(); g = main;
+  with_({ shadowColor: C.rim, shadowBlur: rim * 2.2, globalAlpha: a }, () => g.drawImage(o, 0, 0));
+  with_({ shadowColor: C.rim, shadowBlur: rim * .5, globalAlpha: a }, () => g.drawImage(o, 0, 0));
+}
+
+// ---------------------------------------------------------------- the figures
+const INK = C && C.ink;
+const body = (y0, y1, lift = .32) => lin(0, y0, 0, y1, [[0, mix(C.ink, C.sky[1], lift)], [.55, C.ink], [1, C.ink]]);
+function mix(a, b, t) { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const x = h(a), y = h(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',')})`; }
+
+const DRAW = {
+  // a swordsman on a peak, seen from behind, his robe and ribbons in the wind
+  human() {
+    disc(210, 236, 104); cloud(92, 150, 1.1, '#ffe2ac', .5); cloud(338, 306, .9, '#ffe2ac', .4);
+    ridge(430, 130, '#8a5a3c', 5, '#5a3830'); mist(410, 60, '255,214,150', .5);
+    ridge(500, 110, '#4e2f30', 5, '#2b1a22'); mist(492, 50, '255,205,140', .4);
+    figure(() => {
+      P('M0 640 L0 590 L70 566 L118 536 L160 526 L196 508 L236 508 L262 524 L300 530 L346 560 L420 584 L420 640 Z', INK);
+      // the cloak blown to the right
+      P('M206 268 C244 282 262 330 276 372 C292 418 330 446 372 452 C340 470 306 468 286 460 C300 480 322 490 340 494 C300 506 262 500 244 486 L214 420 Z', body(268, 500, .55));
+      // the robe
+      P('M210 252 C184 256 172 272 168 300 C160 346 156 410 142 512 C176 524 232 524 262 512 C252 430 250 346 246 300 C243 272 234 256 210 252 Z', body(252, 520, .4));
+      // the sleeves, the arms behind the back
+      P('M174 280 C152 318 146 362 154 398 C172 408 190 398 200 384 C190 360 188 330 190 300 Z', body(280, 400, .5));
+      P('M240 280 C262 316 268 352 262 390 C246 402 226 396 214 384 C224 358 226 330 226 300 Z', body(280, 400, .5));
+      // head, hair, the knot and its crown
+      P('M196 226 C196 208 204 200 212 200 C222 200 229 209 228 226 C227 242 221 254 212 254 C202 254 196 242 196 226 Z', INK);
+      P('M194 224 C190 200 202 190 213 190 C226 190 234 202 230 226 C236 262 240 300 232 340 C224 356 206 352 200 338 C192 300 190 262 194 224 Z', INK);
+      P('M204 192 C202 178 208 170 214 170 C221 170 226 179 222 192 Z', INK);
+      S('M200 184 L230 180', C.rim, 2.6);
+      ribbon([[214, 188], [250, 196], [284, 180], [318, 196], [352, 184]], (t) => 5 * (1 - t) + 1, C.sky[2]);
+      ribbon([[214, 190], [246, 212], [276, 208], [306, 228], [336, 222]], (t) => 4 * (1 - t) + 1, C.sky[2]);
+      // the sword across the back
+      S('M262 236 L160 404', '#1d1218', 9); S('M262 236 L160 404', '#caa05a', 1.6);
+      S('M252 236 L276 250', '#e7bd6c', 5); S('M264 233 L279 208', '#3a2118', 6); S('M279 208 L281 204', '#e7bd6c', 7);
+      S('M281 204 C296 214 292 232 300 246', '#b3263a', 2.4);
+      S('M170 350 C196 360 224 360 249 350', C.rim, 3, { globalAlpha: .8 });
+      for (const d of ['M184 372 C178 420 172 466 166 512', 'M210 372 C210 420 210 470 208 516', 'M234 372 C240 420 244 466 246 510']) S(d, C.rim, 1.1, { globalAlpha: .35 });
+    }, 10);
+    // cranes far away
+    for (const [x, y, k] of [[78, 226, 1], [112, 204, .7], [330, 150, .8]]) S(`M${x - 16 * k} ${y - 5 * k} Q${x - 6 * k} ${y - 9 * k} ${x} ${y} Q${x + 7 * k} ${y - 9 * k} ${x + 17 * k} ${y - 4 * k}`, '#3b1f22', 2.2 * k);
+    mist(560, 50, '255,205,140', .28); motes(26, '255,215,140', 120);
+  },
+  // a nine-tailed fox before the moon
+  demon() {
+    disc(210, 226, 122);
+    ridge(450, 120, '#2c6b48', 5, '#174331'); mist(430, 60, '170,240,170', .4);
+    // bare trunks and hanging leaves
+    for (const [x, w] of [[24, 26], [396, 30], [66, 10], [350, 9]]) ribbon([[x, -10], [x + 8, 170], [x - 6, 380], [x + 4, 650]], (t) => w * (.8 + .5 * t), '#06170f');
+    for (let i = 0; i < 46; i++) { const l = rnd() < .5, x = l ? rnd() * 120 : W - rnd() * 120, y = rnd() * 120; with_({ globalAlpha: .9 }, () => { g.translate(x, y); g.rotate(rnd() * 3); g.fillStyle = '#071a11'; g.beginPath(); g.ellipse(0, 0, 16, 5, 0, 0, TAU); g.fill(); }); }
+    figure(() => {
+      P('M0 640 L0 588 C80 560 130 548 210 548 C300 548 350 560 420 592 L420 640 Z', INK);
+      // nine tails: a fan from the back of the fox
+      const tails = [[-86, 214], [-62, 246], [-38, 268], [-14, 280], [10, 280], [33, 268], [55, 250], [76, 226], [97, 196]];
+      tails.forEach(([a, l], i) => {
+        const r = a * Math.PI / 180, s = a < 0 ? -1 : 1, X = 224, Y = 494;
+        const at = (d, b) => [X + Math.sin(r + b * s) * d, Y - Math.cos(r + b * s) * d];
+        const c = ribbon([at(0, 0), at(l * .32, .16), at(l * .66, .02), at(l * .94, -.14), at(l * 1.1, -.36)], (t) => (t < .1 ? 8 + 60 * t : 8 + 46 * Math.pow(Math.sin(Math.PI * Math.min(1, t * .98)), 1.15)) * (t > .82 ? Math.pow((1 - t) / .18, .75) : 1), lin(X, Y, ...at(l, -.2), [[0, INK], [.55, '#123a26'], [.8, '#3f8a55'], [1, '#e4ffd0']]));
+        S('M' + c.filter((p) => p[4] > .15 && p[4] < .93).map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), C.rim, 1, { globalAlpha: .4 });
+      });
+    }, 7);
+    figure(() => {
+      // the fox seated, its head turned to the left
+      P('M236 388 C268 408 286 452 284 500 C284 530 270 552 244 556 L176 556 C170 546 178 540 190 540 C186 500 184 462 186 430 C188 404 208 380 236 388 Z', body(380, 556, .5));
+      P('M190 430 C180 466 176 510 170 540 C160 546 156 556 164 558 L196 558 C202 520 208 480 212 450 Z', body(420, 556, .6));
+      // neck and mane
+      P('M182 372 C178 408 186 440 206 452 C236 452 254 424 250 390 C244 366 214 352 182 372 Z', body(350, 450, .6));
+      // the head: ears, brow, the narrow muzzle
+      P('M128 384 C140 372 152 358 162 346 L160 298 L188 328 C196 326 204 326 212 329 L240 300 L238 350 C240 372 228 392 206 398 C186 404 160 398 142 394 C134 393 128 390 128 384 Z', body(300, 400, .62));
+      P('M166 312 L183 332 L170 340 Z', '#7fd07a', { globalAlpha: .55 }); P('M234 314 L217 332 L230 342 Z', '#7fd07a', { globalAlpha: .55 });
+      S('M142 394 C162 402 186 404 206 398', C.rim, 1.4, { globalAlpha: .7 });
+      S('M196 430 C200 446 204 470 200 500 M222 436 C222 462 218 482 214 500', C.rim, 1.2, { globalAlpha: .4 });
+      S('M196 338 C194 344 194 350 197 355 M203 337 C202 343 203 349 205 353', '#ff6a5a', 2.4);
+    }, 9);
+    with_({ shadowColor: '#ffe27a', shadowBlur: 16 }, () => { P('M166 362 C172 354 182 352 189 356 C184 364 174 367 166 362 Z', '#fff0a0'); P('M166 362 C172 354 182 352 189 356 C184 364 174 367 166 362 Z', '#fff0a0'); });
+    S('M179 354 L177 364', '#1a2a08', 2);
+    mist(560, 50, '150,230,160', .3); motes(44, '170,255,130', 200, 620);
+  },
+  // a horned demon lord in his cloak, fire at his feet
+  devil() {
+    disc(210, 214, 116);
+    ridge(440, 170, '#5c1018', 16, '#2c0810'); mist(440, 60, '255,90,60', .35);
+    for (const [x, h, w] of [[44, 300, 50], [98, 370, 34], [330, 350, 38], [382, 280, 54]]) P(`M${x - w} 640 L${x - 6} ${h} L${x + 5} ${h + 26} L${x + w} 640 Z`, lin(0, h, 0, 640, [[0, '#3a0c14'], [1, '#120408']]));
+    const flame = (x, y, h, w, a) => { for (const [k, col] of [[1, '#7c0f14'], [.7, '#e2401c'], [.42, '#ffb03a'], [.2, '#fff0b0']]) P(`M${x - w * k} ${y} C${x - w * k * 1.2} ${y - h * k * .45} ${x - w * k * .1} ${y - h * k * .5} ${x + w * .15 * k} ${y - h * k} C${x + w * k * .3} ${y - h * k * .6} ${x + w * k * 1.3} ${y - h * k * .4} ${x + w * k} ${y} Z`, col, { globalAlpha: a, globalCompositeOperation: 'lighter', filter: 'blur(2px)' }); };
+    for (let i = 0; i < 15; i++) flame(14 + i * 28 + rnd() * 10, 650, 90 + rnd() * 120, 18 + rnd() * 12, .5);
+    figure(() => {
+      // the cloak, torn at its hem
+      P('M210 262 C262 262 304 284 318 322 C338 392 352 500 366 640 L336 612 L318 640 L292 606 L270 640 L246 612 L222 640 L198 610 L172 640 L150 608 L124 640 L104 612 L54 640 C68 500 82 392 102 322 C116 284 158 262 210 262 Z', body(262, 640, .55));
+      // the pauldrons, spiked
+      P('M108 330 C92 302 78 286 54 272 C84 272 100 272 116 280 C110 262 104 250 92 236 C122 246 146 260 162 286 C158 312 138 330 108 330 Z', body(236, 330, .75));
+      P('M312 330 C328 302 342 286 366 272 C336 272 320 272 304 280 C310 262 316 250 328 236 C298 246 274 260 258 286 C262 312 282 330 312 330 Z', body(236, 330, .75));
+      // hair and head
+      P('M172 214 C168 176 188 156 210 156 C232 156 252 176 248 214 C256 262 268 300 262 344 C250 322 244 310 240 296 L228 312 L210 290 L192 312 L180 296 C176 310 170 322 158 344 C152 300 164 262 172 214 Z', INK);
+      P('M184 206 C184 184 196 174 210 174 C224 174 236 184 236 206 C236 232 224 256 210 264 C196 256 184 232 184 206 Z', lin(0, 174, 0, 264, [[0, '#4a1420'], [1, '#1c060c']]));
+      // the horns
+      ribbon([[186, 176], [160, 152], [140, 116], [150, 76], [176, 54]], (t) => 21 * (1 - t) + 1, lin(0, 54, 0, 176, [[0, '#ffb48a'], [.35, '#6a1a1c'], [1, '#1a070b']]));
+      ribbon([[234, 176], [260, 152], [280, 116], [270, 76], [244, 54]], (t) => 21 * (1 - t) + 1, lin(0, 54, 0, 176, [[0, '#ffb48a'], [.35, '#6a1a1c'], [1, '#1a070b']]));
+      for (const m of [-1, 1]) for (let i = 0; i < 5; i++) S(`M${210 + m * (38 + i * 8)} ${166 - i * 14} l${m * 11} ${6 - i}`, '#ff8a66', 1.2, { globalAlpha: .5 });
+      // the folds, the clasp
+      for (const d of ['M150 318 C138 400 130 500 122 600', 'M270 318 C282 400 290 500 298 600', 'M184 318 C178 420 176 520 172 616', 'M236 318 C242 420 244 520 248 616']) S(d, C.rim, 1.4, { globalAlpha: .38 });
+      P('M210 300 L224 318 L210 344 L196 318 Z', '#ff5a3c'); S('M160 300 C180 316 196 318 210 318 C224 318 240 316 260 300', '#d9a05a', 3);
+    }, 10);
+    with_({ shadowColor: '#ff3020', shadowBlur: 18 }, () => { for (let k = 0; k < 2; k++) { P('M188 212 C194 206 202 208 206 217 C199 220 192 219 188 212 Z', '#ffd9a0'); P('M232 212 C226 206 218 208 214 217 C221 220 228 219 232 212 Z', '#ffd9a0'); } P('M207 182 L210 196 L213 182 L210 172 Z', '#ff5038'); });
+    for (let i = 0; i < 9; i++) flame(20 + i * 48 + rnd() * 14, 652, 60 + rnd() * 50, 16 + rnd() * 10, .55);
+    motes(56, '255,120,50', 60);
+  },
+  // a spirit of water and light risen from a lotus
+  spirit() {
+    disc(210, 210, 96);
+    ridge(420, 90, '#3f86b4', 3, '#245f8c'); mist(420, 60, '200,240,255', .5);
+    g.fillStyle = lin(0, 452, 0, H, [[0, '#4aa3cc'], [.3, '#1b527e'], [1, '#071528']]); g.fillRect(0, 452, W, H);
+    with_({ globalCompositeOperation: 'lighter' }, () => { for (let i = 0; i < 90; i++) { const y = 458 + rnd() * 170, w = 8 + rnd() * 46 * (y - 430) / 200; g.globalAlpha = .1 + rnd() * .3; g.fillStyle = '#bdf0ff'; g.fillRect(210 + (rnd() - .5) * (120 + (y - 452) * 1.6) - w / 2, y, w, 1.4); } });
+    // the veils of qi around it
+    with_({ globalCompositeOperation: 'lighter' }, () => {
+      for (const [pts, w, a] of [
+        [[[210, 540], [110, 470], [90, 370], [170, 300], [290, 270], [330, 190], [260, 110], [170, 70]], 16, .30],
+        [[[210, 540], [310, 480], [336, 390], [262, 320], [140, 290], [84, 214], [130, 130], [220, 90]], 14, .30],
+        [[[210, 520], [150, 450], [150, 380], [230, 330], [300, 240], [250, 160]], 8, .4]]) {
+        ribbon(pts, (t) => w * Math.sin(Math.PI * t) + 1, '#7fdcff', { globalAlpha: a, filter: 'blur(3px)' }); ribbon(pts, (t) => w * .3 * Math.sin(Math.PI * t) + .6, '#e8fdff', { globalAlpha: a * 1.6 });
+      }
+    });
+    figure(() => {
+      // the figure: hair streaming up, long sleeves, a robe that melts into light
+      const hair = lin(0, 130, 0, 330, [[0, 'rgba(190,240,255,.1)'], [.4, '#8fd8f5'], [1, '#2a6f9e']]);
+      for (const p of [[[206, 236], [176, 220], [150, 180], [160, 130], [140, 96]], [[210, 230], [200, 196], [186, 160], [200, 112], [190, 72]], [[214, 230], [228, 194], [238, 160], [226, 120], [246, 82]], [[218, 238], [248, 216], [268, 184], [262, 144], [286, 112]], [[204, 246], [172, 250], [146, 230], [120, 236], [100, 214]], [[220, 248], [252, 254], [280, 238], [304, 246], [326, 228]]]) ribbon(p, (t) => 20 * (1 - t) + 1.5, hair);
+      const robe = lin(0, 262, 0, 520, [[0, '#f2feff'], [.35, '#a8e4fa'], [.75, 'rgba(84,170,215,.85)'], [1, 'rgba(60,140,190,0)']]);
+      P('M210 268 C190 270 182 284 184 306 C186 330 192 346 190 366 C184 410 168 456 150 520 L272 520 C252 456 236 410 230 366 C228 346 234 330 236 306 C238 284 230 270 210 268 Z', robe);
+      ribbon([[188, 290], [160, 324], [140, 356], [106, 366], [76, 404]], (t) => 14 + 26 * t * (1.3 - t), lin(190, 0, 70, 0, [[0, '#f2feff'], [1, 'rgba(110,200,240,.25)']]));
+      ribbon([[232, 290], [262, 318], [284, 344], [318, 348], [346, 384]], (t) => 14 + 26 * t * (1.3 - t), lin(230, 0, 350, 0, [[0, '#f2feff'], [1, 'rgba(110,200,240,.25)']]));
+      P('M210 214 C222 214 229 224 228 238 C227 252 219 264 210 266 C201 264 193 252 192 238 C191 224 198 214 210 214 Z', '#f6ffff');
+      P('M205 260 L215 260 L217 276 L203 276 Z', '#e6faff');
+      P('M190 240 C188 218 198 206 210 206 C222 206 232 218 230 240 C226 226 220 222 210 220 C200 222 194 226 190 240 Z', '#3b86b4');
+      S('M199 240 q4 3 8 0 M213 240 q4 3 8 0', '#235a80', 1.6); S('M207 253 q3 1.6 6 0', '#c0627c', 1.6);
+      P('M210 222 l3 6 l-3 6 l-3 -6 Z', '#48c8ff');
+      S('M192 340 C202 346 218 346 228 340', '#4fb4dc', 5); S('M208 344 C206 390 200 430 196 470 M213 344 C218 390 224 430 226 470', '#ffffff', 1.4, { globalAlpha: .7 });
+    }, 12);
+    // the lotus
+    const petal = (a, l, w, c0, c1) => with_({ shadowColor: C.rim, shadowBlur: 8 }, () => { g.translate(210, 556); g.rotate(a); P(`M0 0 C${-w} ${-l * .35} ${-w * .8} ${-l * .8} 0 ${-l} C${w * .8} ${-l * .8} ${w} ${-l * .35} 0 0 Z`, lin(0, 0, 0, -l, [[0, c0], [.6, c1], [1, '#ffffff']])); S(`M0 -6 L0 ${-l * .8}`, '#fff', .8, { globalAlpha: .4 }); });
+    for (const a of [-1.42, 1.42, -1.12, 1.12]) petal(a, 126, 28, '#1f6a9a', '#7fd0ee');
+    for (const a of [-.82, .82, -.5, .5]) petal(a, 104, 27, '#2a7fae', '#a4e2f6');
+    for (const a of [-.26, .26]) petal(a, 82, 25, '#3796c2', '#c6f1fc');
+    P('M90 566 C140 548 280 548 330 566 C290 586 130 586 90 566 Z', '#0d3452', { globalAlpha: .8 });
+    motes(56, '160,235,255', 40, 600);
+  },
+  // a golden dragon coiled through the clouds
+  dragon() {
+    disc(206, 208, 108);
+    ridge(500, 130, '#7a4a1e', 7, '#40240f'); mist(470, 80, '255,215,130', .5);
+    const seg = curve([[60, 640], [150, 574], [286, 560], [352, 486], [300, 408], [176, 400], [86, 344], [92, 246], [176, 196], [262, 206], [300, 176]], 340);
+    const wid = (t) => t < .5 ? 10 + 96 * t : 58 - 14 * Math.max(0, t - .72) / .28;
+    const draw = (a, b) => figure(() => {
+      const part = seg.filter((p) => p[4] >= a && p[4] <= b);
+      // the fin along the back
+      part.forEach((p, i) => { if (i % 5 || p[4] < .06) return; const w = wid(p[4]) / 2, q = part[Math.min(part.length - 1, i + 6)], e = part[Math.max(0, i - 5)], h = w * 1.02; P(`M${q[0] - q[2] * w * .8} ${q[1] - q[3] * w * .8} L${e[0] - e[2] * (w + h)} ${e[1] - e[3] * (w + h)} L${p[0] - p[2] * w * .8} ${p[1] - p[3] * w * .8} Z`, '#a83218'); });
+      g.fillStyle = '#e0962c'; ribbon(part, wid, lin(0, 160, 0, 640, [[0, '#f6c558'], [.5, '#c9862a'], [1, '#6a3c12']]));
+      // the scales, row by row, then the pale belly and its plates
+      for (let i = 2; i < part.length; i += 3) { const p = part[i], w = wid(p[4]); for (let j = -3; j <= 1; j++) { const o = (j + (i / 3 % 2) * .5) * w * .145, x = p[0] + p[2] * o, y = p[1] + p[3] * o, r = w * .1; with_({ globalAlpha: .55, strokeStyle: '#5d300b', lineWidth: 1.1 }, () => { const t = Math.atan2(p[3], p[2]) - Math.PI / 2; g.beginPath(); g.arc(x, y, r, t - 1.5, t + 1.5); g.stroke(); }); } }
+      const belly = part.map((p) => { const w = wid(p[4]) * .34; return [p[0] + p[2] * w, p[1] + p[3] * w, p[2], p[3], p[4]]; });
+      ribbon(belly, (t) => wid(t) * .3, '#ffe9b4', { globalAlpha: .92 });
+      belly.forEach((p, i) => { if (i % 4) return; const w = wid(p[4]) * .15; S(`M${p[0] - p[2] * w} ${p[1] - p[3] * w} L${p[0] + p[2] * w} ${p[1] + p[3] * w}`, '#b07a30', 1.2); });
+      ribbon(part.map((p) => { const w = wid(p[4]) * .42; return [p[0] - p[2] * w, p[1] - p[3] * w, p[2], p[3], p[4]]; }), (t) => wid(t) * .1, '#fff0b8', { globalAlpha: .45 });
+    }, 7);
+    const claw = (x, y, s, r) => figure(() => { g.translate(x, y); g.rotate(r); g.scale(s, s); P('M-16 -24 C4 -30 24 -12 28 10 L14 26 L-4 20 C-10 6 -20 -4 -16 -24 Z', '#d08f2e'); for (const a of [-.7, -.15, .4, .95]) { g.save(); g.translate(18, 18); g.rotate(a); P('M-5 0 C-7 14 -4 24 2 32 C4 22 8 12 5 0 Z', '#d9992f'); P('M-3 25 C-3 36 2 44 10 48 C6 38 6 32 4 24 Z', '#fff4d6'); g.restore(); } }, 5);
+    draw(0, .36); cloud(120, 604, 1.3, '#ffe6ae', .65); mist(590, 50, '255,220,150', .35);
+    draw(.3, .68); claw(330, 512, 1.05, -.2); claw(104, 372, 1.05, .5); mist(420, 30, '255,225,160', .25); cloud(330, 420, 1.1, '#ffe6ae', .6);
+    draw(.62, 1);
+    // the head: turned to the right, its jaws open on the pearl
+    figure(() => {
+      g.translate(284, 186); g.rotate(-.1); g.scale(1.12, 1.12);
+      for (const [p, w] of [[[[-6, -4], [-44, -22], [-74, -16], [-104, -40]], 20], [[[-8, 8], [-48, 6], [-78, 20], [-110, 12]], 20], [[[-4, 18], [-36, 34], [-56, 56], [-88, 60]], 18], [[[4, 26], [-14, 50], [-24, 74], [-48, 90]], 14]]) ribbon(p, (t) => w * (1 - t) + 1, lin(-110, 0, 0, 0, [[0, '#ff9a4a'], [1, '#8a2412']]));
+      for (const o of [0, 16]) { ribbon([[-4 + o, -18], [-22 + o, -48], [-52 + o, -66], [-84 + o, -92]], (t) => 11 * (1 - t) + 1.4, lin(0, -92, 0, -18, [[0, '#fff6dc'], [1, '#a9702a']])); ribbon([[-34 + o, -56], [-36 + o, -76], [-48 + o, -92]], (t) => 6 * (1 - t) + 1, '#e8c98c'); }
+      P('M-14 -20 C6 -34 28 -30 42 -20 C56 -20 74 -18 88 -22 C98 -24 106 -14 104 -4 C104 2 98 6 90 6 L46 10 C34 14 26 22 14 28 C-6 30 -22 12 -22 -2 C-22 -10 -20 -16 -14 -20 Z', lin(0, -30, 0, 28, [[0, '#ffd878'], [1, '#b8701f']]));
+      P('M8 26 C24 20 36 18 46 22 C60 30 76 36 92 32 C88 44 70 50 52 44 C34 42 16 40 8 26 Z', lin(0, 18, 0, 48, [[0, '#c98428'], [1, '#7a4413']]));
+      P('M30 18 C46 12 70 10 92 7 L90 14 C74 24 54 24 40 24 Z', '#7c1712');
+      for (const [x, y, d] of [[90, 6, 1], [76, 8, 1], [62, 9, 1], [84, 32, -1], [68, 32, -1], [54, 27, -1]]) P(`M${x - 4} ${y} L${x} ${y + d * 11} L${x + 4} ${y} Z`, '#fffbe8');
+      P('M24 -24 C36 -34 50 -32 58 -22 C46 -22 36 -18 26 -14 Z', '#8a2f12'); P('M86 -20 C92 -28 102 -26 102 -18 Z', '#ffe08a'); S('M92 -10 q5 -3 8 1', '#5d300b', 2.4);
+      ribbon([[94, -4], [122, 6], [132, 34], [118, 62], [130, 88]], (t) => 4.4 * (1 - t) + .8, '#ffe39a'); ribbon([[86, 0], [104, 18], [104, 44], [88, 70], [92, 98]], (t) => 3.6 * (1 - t) + .8, '#ffd070');
+      for (const [x, l] of [[30, 26], [42, 32], [54, 28]]) ribbon([[x, 40], [x - 4, 40 + l * .6], [x - 14, 40 + l * 1.3]], (t) => 6 * (1 - t) + 1, '#ff9a4a');
+      with_({ shadowColor: '#fff2a0', shadowBlur: 12 }, () => { P('M32 -14 C38 -21 48 -20 53 -14 C46 -9 38 -9 32 -14 Z', '#fffbd0'); P('M32 -14 C38 -21 48 -20 53 -14 C46 -9 38 -9 32 -14 Z', '#fffbd0'); }); S('M44 -19 L43 -10', '#3a1405', 2.6);
+    }, 8);
+    motes(44, '255,215,120', 30);
+  },
+  // a ghost without a face, its lantern leading the lost souls
+  ghost() {
+    disc(210, 204, 104);
+    ridge(450, 90, '#4b3a80', 4, '#2a1e50'); mist(440, 80, '200,185,255', .5);
+    // dead trees and old graves
+    const tree = (x, s) => { const br = (x0, y0, a, l, w, d) => { const x1 = x0 + Math.cos(a) * l, y1 = y0 + Math.sin(a) * l; S(`M${x0} ${y0} Q${(x0 + x1) / 2 + (rnd() - .5) * l * .4} ${(y0 + y1) / 2} ${x1} ${y1}`, '#120b22', w); if (d) for (const k of [-1, 1]) br(x1, y1, a + k * (.3 + rnd() * .5), l * (.6 + rnd() * .2), w * .62, d - 1); }; br(x, 640, -Math.PI / 2 + s * .12, 170, 17, 5); };
+    tree(28, 1); tree(398, -1);
+    for (const [x, y, k] of [[96, 566, 1], [336, 574, 1.1], [140, 556, .6]]) P(`M${x - 17 * k} ${y + 40 * k} L${x - 17 * k} ${y - 12 * k} Q${x} ${y - 34 * k} ${x + 17 * k} ${y - 12 * k} L${x + 17 * k} ${y + 40 * k} Z`, '#160e2a');
+    figure(() => {
+      // the shroud: a long hooded robe that ends in smoke
+      const r = lin(0, 190, 0, 610, [[0, '#d8ccff'], [.28, '#8f79d2'], [.62, '#4a3788'], [.86, 'rgba(48,34,96,.6)'], [1, 'rgba(48,34,96,0)']]);
+      P('M208 176 C172 178 160 210 162 246 C150 266 138 292 134 330 C126 400 112 470 84 560 C100 552 108 556 112 574 C124 556 136 560 142 588 C154 564 168 566 176 604 C186 572 200 570 210 610 C220 574 236 570 246 598 C254 562 268 560 280 582 C284 556 296 552 316 566 C294 480 290 400 282 330 C278 292 266 266 254 246 C256 210 244 178 208 176 Z', r);
+      for (const d of ['M170 300 C160 390 150 470 132 560', 'M196 320 C192 410 186 500 178 580', 'M226 320 C232 410 236 500 244 576', 'M250 300 C260 390 268 470 284 556']) S(d, '#efe8ff', 1.6, { globalAlpha: .4 });
+      // the sleeves: one holds the lantern, one hangs
+      P('M250 268 C278 284 300 300 322 306 C330 312 328 322 318 324 C322 350 312 376 296 392 C292 366 276 340 256 326 Z', lin(250, 0, 330, 0, [[0, '#8f79d2'], [1, '#d8ccff']]));
+      P('M164 272 C146 296 132 326 124 362 C120 392 126 420 136 440 C146 414 160 392 172 372 Z', lin(0, 270, 0, 440, [[0, '#9a86da'], [1, 'rgba(90,68,160,.5)']]));
+      // the emptiness in the hood
+      P('M208 192 C184 194 176 216 178 240 C180 264 194 282 208 286 C222 282 238 264 240 240 C242 216 232 194 208 192 Z', '#07040f');
+      S('M208 192 C184 194 176 216 178 240 C180 264 194 282 208 286 C222 282 238 264 240 240 C242 216 232 194 208 192 Z', '#f3ecff', 2, { globalAlpha: .8 });
+      S('M206 290 C196 316 192 340 198 360 M210 290 C222 312 226 338 220 366', '#efe8ff', 3.4, { globalAlpha: .8 });
+      S('M318 312 L352 292', '#1a1030', 5);
+    }, 12);
+    with_({ shadowColor: '#9ff0ff', shadowBlur: 16 }, () => { for (let k = 0; k < 2; k++) { P('M188 236 C193 229 201 231 204 239 C198 243 192 242 188 236 Z', '#d8fbff'); P('M229 236 C224 229 216 231 213 239 C219 243 225 242 229 236 Z', '#d8fbff'); } });
+    S('M352 292 L352 322', '#1a1030', 2);
+    with_({ globalCompositeOperation: 'lighter' }, () => { g.fillStyle = rad(352, 352, 110, [[0, 'rgba(120,240,255,.75)'], [.3, 'rgba(90,190,255,.3)'], [1, 'rgba(90,190,255,0)']]); g.fillRect(240, 240, 180, 230); });
+    P('M334 328 C330 344 330 362 336 378 L368 378 C374 362 374 344 370 328 Z', rad(352, 354, 30, [[0, '#ffffff'], [.4, '#a6f6ff'], [1, '#3a86c8']])); P('M330 322 L374 322 L370 330 L334 330 Z M334 376 L370 376 L366 384 L338 384 Z', '#1a1030');
+    S('M343 330 C340 348 340 362 344 376 M361 330 C364 348 364 362 360 376', '#1f4a80', 1.4); S('M352 384 L352 408', '#8fe6ff', 2);
+    // will-o'-the-wisps
+    for (const [x, y, k] of [[84, 300, 1], [62, 420, .8], [120, 214, .6], [316, 180, .7], [372, 470, .9]]) { with_({ globalCompositeOperation: 'lighter' }, () => { g.fillStyle = rad(x, y, 46 * k, [[0, 'rgba(120,230,255,.6)'], [1, 'rgba(120,230,255,0)']]); g.fillRect(x - 50, y - 50, 100, 100); }); ribbon([[x, y + 8 * k], [x + 5 * k, y - 10 * k], [x - 4 * k, y - 26 * k], [x + 6 * k, y - 46 * k]], (t) => 17 * k * Math.pow(1 - t, .8) + .5, lin(0, y - 46 * k, 0, y + 10 * k, [[0, 'rgba(120,220,255,0)'], [.6, '#8feaff'], [1, '#ffffff']])); g.fillStyle = '#e9fdff'; g.beginPath(); g.arc(x, y + 7 * k, 8 * k, 0, TAU); g.fill(); }
+    mist(590, 70, '190,170,255', .45); motes(30, '190,175,255', 60);
+  },
+  // the backdrop of the window: dusk over the ink mountains, the ring of the six races behind the cards
+  back() {
+    g.fillStyle = rad(W / 2, 300, 900, [[0, '#4a2b62'], [.42, '#261539'], [1, '#0a0611']]); g.fillRect(0, 0, W, H);
+    with_({ globalCompositeOperation: 'lighter' }, () => { g.fillStyle = rad(W / 2, 250, 560, [[0, 'rgba(226,180,106,.30)'], [1, 'rgba(226,180,106,0)']]); g.fillRect(0, 0, W, H); });
+    for (const [r, a, d] of [[390, .3, []], [350, .22, [4, 12]], [268, .2, []]]) with_({ strokeStyle: '#e2b46a', lineWidth: 1.5, globalAlpha: a }, () => { g.setLineDash(d); g.beginPath(); g.arc(W / 2, 300, r, 0, TAU); g.stroke(); });
+    for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) { const p = (k) => [W / 2 + 390 * Math.cos(k * TAU / 6 - TAU / 4), 300 + 390 * Math.sin(k * TAU / 6 - TAU / 4)], a = p(i), b = p(j); S(`M${a}L${b}`, (i + j) % 2 ? '#d9667a' : '#e2b46a', 1, { globalAlpha: .15 }); }
+    ridge(650, 210, '#3a2150', 6, '#2a1838'); mist(640, 80, '190,140,200', .28); ridge(780, 200, '#24142f', 6, '#170d20'); mist(780, 60, '190,140,200', .2); ridge(925, 140, '#120a1a', 5, '#0a0611');
+    for (const [x, y, k] of [[110, 70, 1.2], [1490, 90, 1.2], [170, 860, 1], [1430, 866, 1]]) cloud(x, y, k, '#e2b46a', .32);
+    motes(70, '226,180,106', 0, H, .8);
+    // the frame: bronze lines, the corners turned as on old screens
+    for (const [d, w, a] of [[8, 3, .95], [15, 1, .6]]) with_({ strokeStyle: lin(0, 0, W, H, [[0, '#f6d592'], [.5, '#8a5d28'], [1, '#e2b46a']]), lineWidth: w, globalAlpha: a }, () => g.strokeRect(d, d, W - 2 * d, H - 2 * d));
+    for (const [x, y, sx, sy] of [[8, 8, 1, 1], [W - 8, 8, -1, 1], [8, H - 8, 1, -1], [W - 8, H - 8, -1, -1]]) with_({}, () => { g.translate(x, y); g.scale(sx, sy); S('M0 58 L22 58 L22 36 L36 36 L36 22 L58 22 L58 0 M10 46 L10 10 L46 10', '#e2b46a', 2.6); });
+  },
+};
+if (C) { g.fillStyle = lin(0, 0, 0, H * .85, [[0, C.sky[0]], [.5, C.sky[1]], [1, C.sky[2]]]); g.fillRect(0, 0, W, H); }
+DRAW[K]();
+// paper grain, dark edges, the foot of a card darker under its name
+const im = g.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 11; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(im, 0, 0);
+if (C) {
+  g.fillStyle = rad(W / 2, H * .45, H * .72, [[0, 'rgba(0,0,0,0)'], [.62, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.72)']]); g.fillRect(0, 0, W, H);
+  g.fillStyle = lin(0, H - 150, 0, H, [[0, 'rgba(0,0,0,0)'], [.6, 'rgba(0,0,0,.72)'], [1, 'rgba(0,0,0,.9)']]); g.fillRect(0, H - 150, W, 150);
+  // the seal of the race
+  with_({ shadowColor: 'rgba(0,0,0,.7)', shadowBlur: 8 }, () => { g.fillStyle = 'rgba(150,30,36,.94)'; g.beginPath(); g.roundRect(24, 24, 58, 58, 7); g.fill(); });
+  g.strokeStyle = 'rgba(255,236,206,.85)'; g.lineWidth = 2; g.beginPath(); g.roundRect(29, 29, 48, 48, 4); g.stroke();
+  g.fillStyle = '#fff3dc'; g.font = "700 40px KaiTi, STKaiti, SimSun, serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(C.glyph, 53, 55);
+}
+</script>
+</body>
+</html>

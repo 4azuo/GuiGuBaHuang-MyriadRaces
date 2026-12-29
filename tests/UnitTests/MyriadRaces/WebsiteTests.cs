@@ -105,6 +105,36 @@ namespace UnitTests.MyriadRaces
             Assert.IsNull(CharacterCode.Decode(new CharacterCode { SaveId = new string('c', 32) }.Encode()).Signatures, "an older mod sends none");
         }
 
+        [TestMethod, Description("The characters of the account (GET me/characters), and which one this save may replace")]
+        public void AccountCharacters_ReadAndReplace()
+        {
+            var list = AccountCharacters.Read(200, "{\"slots\":{\"used\":3,\"max\":2},\"characters\":[" +
+                "{\"id\":7,\"name\":\"Old\",\"race\":\"dragon\",\"grade\":3,\"phase\":2,\"year\":41,\"month\":5,\"verified\":true,\"lastSyncAt\":1767225600000,\"stopped\":false}," +
+                "{\"id\":8,\"name\":\"Mine\",\"race\":\"\",\"lastSyncAt\":null},{\"id\":9,\"name\":\"Late\",\"stopped\":true},{\"id\":\"../x\"}]}");
+            Assert.AreEqual(3, list.Items.Count, "an id that is not a number left out");
+            Assert.AreEqual(2, list.Max);
+            var old = list.Items[0];
+            Assert.IsTrue(old.Id == "7" && old.Name == "Old" && old.Race == "dragon" && old.Grade == 3 && old.Phase == 2 && old.Year == 41 && old.Month == 5 && old.Verified);
+            Assert.AreEqual(new System.DateTime(2026, 1, 1, 0, 0, 0, System.DateTimeKind.Utc), old.SyncedAt.Value.ToUniversalTime());
+            Assert.IsNull(list.Items[1].SyncedAt);
+            Assert.IsTrue(list.CanReplace(old, null), "a save not on the website takes the place of any");
+            Assert.IsTrue(list.CanReplace(old, "123"), "a save whose character is not in the account too");
+            Assert.IsFalse(list.CanReplace(old, "8"), "a save that syncs already replaces none");
+            Assert.IsFalse(list.CanReplace(old, "7"), "never itself");
+            Assert.IsTrue(list.CanReplace(old, "9"), "a save stopped (no slot left) may");
+            Assert.IsNull(AccountCharacters.Read(500, "{}"));
+            Assert.IsNull(AccountCharacters.Read(200, "<html>"));
+        }
+
+        [TestMethod, Description("The code tells whether the trainer of Taoist is on (never Verified); an older mod tells nothing")]
+        public void Code_Trainer()
+        {
+            CharacterCode Back(bool? on) => CharacterCode.Decode(new CharacterCode { SaveId = new string('c', 32), Trainer = on }.Encode());
+            Assert.AreEqual(true, Back(true).Trainer);
+            Assert.AreEqual(false, Back(false).Trainer, "off is sent too");
+            Assert.IsNull(Back(null).Trainer);
+        }
+
         [TestMethod, Description("The manifests the website asks: 64 hex each, kept once")]
         public void Answer_Manifests()
         {
