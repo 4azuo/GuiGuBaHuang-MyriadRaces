@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Situs"
 	},
 	{
-		"id": "-1300002026",
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Personam quotannis mitte"
-	},
-	{
-		"id": "-1300002027",
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Semel quoque anno ludi persona tua per se ad situm Fouru mittitur, sine nuntio (defectus nuntiatur). Cum accenditur, navigatrum aperitur ut rationem Fouru coniungas, si nondum coniuncta est."
-	},
-	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Leges mundi"

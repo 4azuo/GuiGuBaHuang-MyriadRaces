@@ -21,7 +21,9 @@ namespace MOD_tzPClH.Mod
     /// <summary>
     /// The character of this save on the website (phase 2, docs/MyriadRaces/04-Website-Sync.md): the save id, the progress
     /// journal (hash chain: born / linked, race, realm), the character code "MR1:" and the sync. The website window
-    /// (button of the character window): the character, copy the code, sync now. The account is the one linked in ModLib,
+    /// (button of the character window): the character, copy the code, sync now, the choice of the save. The player is asked
+    /// once per save whether its character is sent and with which account (SyncChoice): then it is sent by itself every
+    /// month, silently, only while that account is the one linked. The account is the one linked in ModLib,
     /// shared by the mods (ModLib WebAccount, declared in Helper/FouruWebsite.cs; calls as "tol/myriad-races").
     /// </summary>
     [Cache(ModConst.WEBSITE_EVENT, CacheType = CacheAttribute.CType.Local, WorkOn = CacheAttribute.WType.Local)]
@@ -61,36 +63,147 @@ namespace MOD_tzPClH.Mod
         /// <summary>The hash of the portrait the website took last (PngWriter.HashOf): a portrait is sent again only when it changed.</summary>
         public string PortraitHash { get; set; }
 
+        /// <summary>The looks (PortraitCapture.LookOf) of that portrait: nothing is drawn while they are the same.</summary>
+        public string PortraitLook { get; set; }
+
+        /// <summary>The player's answer for this save: SyncChoice.YES / NO (null: not asked yet).</summary>
+        public string Choice { get; set; }
+
+        /// <summary>The account chosen for this save (its username; null without a yes).</summary>
+        public string ChoiceUser { get; set; }
+
+        /// <summary>The account the website last took this character for (null: never, or before this was kept).</summary>
+        public string SyncedUser { get; set; }
+
+        /// <summary>The result of the last sync (WebsiteAnswer constants; null: none) and when (local time), for the window.</summary>
+        public string LastResult { get; set; }
+        public DateTime? LastResultAt { get; set; }
+        /// <summary>The characters the account may have, told by that result (WebsiteAnswer.Max).</summary>
+        public int LastMax { get; set; }
+
         /// <summary>The path of the portrait of a character (PUT, image/png).</summary>
         public const string PORTRAIT_PATH = "tol/v1/characters/{0}/portrait";
 
-        /// <summary>The last portrait: "sent", "same" (not changed), "none" (no looks, not read, too big), "http &lt;status&gt;" (tests, logs).</summary>
+        /// <summary>The last portrait: "sent", "same" (not changed), "paused" (refused a short time ago), "none" (no looks, not
+        /// read, too big), "http &lt;status&gt;" (tests, logs).</summary>
         [JsonIgnore] public static string LastPortrait { get; internal set; }
 
-        private class PortraitReply { public int Status; public string Hash; }
+        /// <summary>Seconds before each new try of a portrait that failed (no answer, a server error, not drawn).</summary>
+        private static readonly int[] PORTRAIT_RETRY_SECONDS = { 5, 20, 60 };
+
+        /// <summary>Minutes without a portrait after a refusal (4xx) or the last try.</summary>
+        public const int PORTRAIT_PAUSE_MINUTES = 10;
+
+        //a portrait being drawn, sent, or waiting for its next try (main thread; its reply comes from a thread)
+        private class PortraitJob
+        {
+            public WebsiteEvent Owner;
+            public string Id, User, Look, Hash;
+            public bool Force;
+            public byte[] Png;
+            public int Tries;
+            public DateTime Started = DateTime.UtcNow;
+            public DateTime? RetryAt;
+        }
+        private class PortraitReply { public PortraitJob Job; public int Status; public string Error; }
+        private static PortraitJob _portrait;
+        private static DateTime _portraitPausedUntil;
         private static volatile PortraitReply _portraitArrived;
 
         /// <summary>
-        /// After a sync the website answered with the id of the character: the portrait drawn and sent when it changed
-        /// (PUT on a thread; silent, a failure only logged). <paramref name="force"/>: sent even when the same (tests).
+        /// After a sync the website answered with the id of the character: the portrait drawn when the looks changed, and
+        /// sent when the image did (PUT on a thread; silent). A failure that may pass is tried again (PORTRAIT_RETRY_SECONDS),
+        /// a refusal is not; both logged. <paramref name="force"/>: sent even when the same (tests).
         /// </summary>
         public void SendPortrait(bool force = false)
         {
             if (string.IsNullOrEmpty(WebsiteId) || !FouruWebsite.Account.CanSync || g.world?.playerUnit == null) return;
-            var id = WebsiteId;
+            // one at a time (a job never answered, its frame timer lost, is given up after some minutes)
+            if (_portrait != null && ReferenceEquals(_portrait.Owner, this) && DateTime.UtcNow - _portrait.Started < TimeSpan.FromMinutes(5)) return;
+            if (!force && DateTime.UtcNow < _portraitPausedUntil) { LastPortrait = "paused"; return; }
+            var look = PortraitCapture.LookOf(g.world.playerUnit);
+            if (!force && look != null && look == PortraitLook && !string.IsNullOrEmpty(PortraitHash)) { LastPortrait = "same"; return; }
+            _portrait = new PortraitJob { Owner = this, Id = WebsiteId, User = FouruWebsite.Account.Username, Look = look, Force = force };
+            DrawPortrait(_portrait);
+        }
+
+        private void DrawPortrait(PortraitJob job)
+        {
             PortraitCapture.Capture(g.world.playerUnit, png =>
             {
-                if (png == null) { LastPortrait = "none"; return; }
-                var hash = PngWriter.HashOf(png);
-                if (!force && hash == PortraitHash) { LastPortrait = "same"; return; }
-                var path = string.Format(PORTRAIT_PATH, Uri.EscapeDataString(id));
-                Task.Run(() =>
+                if (!ReferenceEquals(_portrait, job)) return;
+                if (png == null) { PortraitFailed(job, "none", "not drawn", true); return; }
+                job.Hash = PngWriter.HashOf(png);
+                if (!job.Force && job.Hash == PortraitHash)
                 {
-                    var r = FouruWebsite.Account.CallBytes("PUT", path, png, "image/png", WEBSITE_CLIENT);
-                    _portraitArrived = new PortraitReply { Status = r.Status, Hash = hash };
-                });
+                    PortraitLook = job.Look;
+                    LastPortrait = "same";
+                    _portrait = null;
+                    return;
+                }
+                job.Png = png;
+                PutPortrait(job);
             });
         }
+
+        private static void PutPortrait(PortraitJob job)
+        {
+            var path = string.Format(PORTRAIT_PATH, Uri.EscapeDataString(job.Id));
+            Task.Run(() =>
+            {
+                var r = FouruWebsite.Account.CallBytes("PUT", path, job.Png, "image/png", WEBSITE_CLIENT);
+                var body = (r.Body ?? string.Empty).Replace("\r", " ").Replace("\n", " ");
+                _portraitArrived = new PortraitReply { Job = job, Status = r.Status, Error = body.Length > 160 ? body.Substring(0, 160) : body };
+            });
+        }
+
+        //a portrait that failed: again after a while, or given up (the next one after PORTRAIT_PAUSE_MINUTES)
+        private static void PortraitFailed(PortraitJob job, string result, string why, bool again)
+        {
+            if (again && job.Tries < PORTRAIT_RETRY_SECONDS.Length)
+            {
+                var wait = PORTRAIT_RETRY_SECONDS[job.Tries++];
+                job.RetryAt = DateTime.UtcNow.AddSeconds(wait);
+                DebugHelper.WriteLine($"MyriadRaces-Website: portrait {result} ({why}): try {job.Tries + 1} in {wait} s");
+                return;
+            }
+            _portrait = null;
+            _portraitPausedUntil = DateTime.UtcNow.AddMinutes(PORTRAIT_PAUSE_MINUTES);
+            LastPortrait = result;
+            DebugHelper.WriteLine($"MyriadRaces-Website: portrait {result} ({why}): given up for {PORTRAIT_PAUSE_MINUTES} min");
+        }
+
+        //every 200 ms: the reply of a portrait, the next try of one that failed
+        private void TickPortrait()
+        {
+            var p = _portraitArrived;
+            if (p != null)
+            {
+                _portraitArrived = null;
+                if (ReferenceEquals(p.Job, _portrait) && ReferenceEquals(p.Job.Owner, this))
+                {
+                    if (p.Status == 200)
+                    {
+                        PortraitHash = p.Job.Hash;
+                        PortraitLook = p.Job.Look;
+                        LastPortrait = "sent";
+                        _portrait = null;
+                        DebugHelper.WriteLine("MyriadRaces-Website: portrait sent");
+                    }
+                    else PortraitFailed(p.Job, "http " + p.Status, p.Status == 0 ? "no answer" : p.Error, SyncChoice.IsRetryable(p.Status));
+                }
+            }
+            var job = _portrait;
+            if (job?.RetryAt == null || DateTime.UtcNow < job.RetryAt.Value) return;
+            job.RetryAt = null;
+            // another save, or another account since: dropped
+            if (!ReferenceEquals(job.Owner, this) || LinkedUser == null || !SyncChoice.SameUser(LinkedUser, job.User)) { _portrait = null; return; }
+            if (job.Png == null) DrawPortrait(job);
+            else PutPortrait(job);
+        }
+
+        /// <summary>Tests, a sync the player started: no pause left from a refusal.</summary>
+        public static void ResetPortraitPause() => _portraitPausedUntil = DateTime.MinValue;
 
         //the state of the sync on its way (its icons asked after it)
         private static CharacterState _lastState;
@@ -108,9 +221,6 @@ namespace MOD_tzPClH.Mod
 
         /// <summary>The bosses of the game the player has killed (BattleUnitAttr ids): each written once in the journal.</summary>
         public List<int> BossesKilled { get; set; } = new List<int>();
-
-        /// <summary>The options of the website (ModConf/mr_options.json).</summary>
-        public static ModStts._Website Options => ModMain.ModObj?.ModSettings?.Website ?? new ModStts._Website();
 
         /// <summary>The last code made (tests, the copy button).</summary>
         [JsonIgnore] public static string LastCode { get; private set; }
@@ -141,35 +251,165 @@ namespace MOD_tzPClH.Mod
             if (string.IsNullOrEmpty(SaveId)) SaveId = Guid.NewGuid().ToString("N");
             var player = g.world?.playerUnit;
             if (player == null) return;
-            if (Journal.IsEmpty)
-            {
-                var isNew = (g.world.run?.roundMonth ?? 0) == 0;
-                Linked = isNew ? CharacterCode.LINKED_BIRTH : CharacterCode.LINKED_LATE;
-                LastRace = RaceEvent.GetRaceId(player) ?? string.Empty;
-                LastRealm = RealmOf(player);
-                LastRebirth = TaoistBridge.RebirthCount;
-                Add(isNew ? JournalEntry.BORN : JournalEntry.LINKED, isNew ? LastRace : LastRealm);
-                DebugHelper.WriteLine($"MyriadRaces-Website: journal started ({Linked}), save {SaveId}");
-            }
+            if (Journal.IsEmpty) StartJournal((g.world.run?.roundMonth ?? 0) == 0);
             // a rebirth of Taoist written at once (its grade back to 1), not at the end of the month
             TaoistBridge.RegisterRebirthCallback("MyriadRaces-Website", (count, grade) => Instance?.Track());
             Track();
+            // the choice of this save not made yet, or its account not the one linked now: the player is asked
+            var next = NextStep;
+            if (next != SyncChoice.Next.Nothing && next != SyncChoice.Next.Sync) QueueAsk();
         }
 
+        //a new journal: born (a new character) or linked (an older save, or a character the website has no more)
+        private void StartJournal(bool isNew)
+        {
+            var player = g.world.playerUnit;
+            Journal = new CharacterJournal();
+            Linked = isNew ? CharacterCode.LINKED_BIRTH : CharacterCode.LINKED_LATE;
+            LastRace = RaceEvent.GetRaceId(player) ?? string.Empty;
+            LastRealm = RealmOf(player);
+            LastRebirth = TaoistBridge.RebirthCount;
+            Add(isNew ? JournalEntry.BORN : JournalEntry.LINKED, isNew ? LastRace : LastRealm);
+            DebugHelper.WriteLine($"MyriadRaces-Website: journal started ({Linked}), save {SaveId}");
+        }
+
+        //the website has this character no more (deleted there): sent again as a new one, linked late
+        private void StartAgain()
+        {
+            StartJournal(false);
+            WebsiteId = Url = PortraitHash = PortraitLook = null;
+            Verified = false;
+        }
+
+        /// <summary>Every month: the changes written, then the character sent silently when the player chose so for this save and
+        /// the account chosen is the one linked (never a link from here: no browser opened by a month).</summary>
         public override void OnMonthly()
         {
             base.OnMonthly();
             Track();
+            AutoSync();
         }
 
-        /// <summary>Once a game year: the character sent silently when the player turned the yearly sync on and the account
-        /// is linked (never a link from here: no browser opened by a game year).</summary>
-        public override void OnYearly()
+        /// <summary>Seconds between two syncs of the game by itself at least (months passed quickly: the website takes 20 calls
+        /// a minute), and without one after it answered "too many". The journal goes with the next one.</summary>
+        public const int AUTO_SECONDS = 6, BUSY_SECONDS = 60;
+        private static DateTime _autoAfter;
+
+        /// <summary>Tests: the next month may sync at once.</summary>
+        public static void ResetAutoWait() => _autoAfter = DateTime.MinValue;
+
+        /// <summary>The account linked now (null: none).</summary>
+        [JsonIgnore] public static string LinkedUser => FouruWebsite.Account.IsLinked ? FouruWebsite.Account.Username : null;
+
+        /// <summary>What the player's answer for this save asks for now.</summary>
+        [JsonIgnore] public SyncChoice.Next NextStep => SyncChoice.Of(Choice, ChoiceUser, LinkedUser);
+
+        private void AutoSync()
         {
-            base.OnYearly();
-            if (!Options.YearlySync || !FouruWebsite.Account.CanSync) return;
-            if (Sync(true)) DebugHelper.WriteLine("MyriadRaces-Website: yearly sync");
+            var next = NextStep;
+            // another account linked during the game (another mod, the Websites window): asked once for that account
+            if (next == SyncChoice.Next.AskOther && !SyncChoice.SameUser(_askedFor, LinkedUser)) QueueAsk();
+            if (next != SyncChoice.Next.Sync || DateTime.UtcNow < _autoAfter) return;
+            if (!Sync(true)) return;
+            _autoAfter = DateTime.UtcNow.AddSeconds(AUTO_SECONDS);
+            DebugHelper.WriteLine("MyriadRaces-Website: monthly sync");
         }
+
+        // ------------------------------------------------------------------ the choice of the save
+
+        /// <summary>No question by itself (an autotest run: AutoTestEvent.OnRequestLoaded).</summary>
+        public static bool NoAsk { get; set; }
+
+        //a question waits for the map; the account linked when the last one was shown ("" none, null: not asked)
+        private bool _askQueued;
+        private string _askedFor;
+
+        /// <summary>The question once the map is quiet, after the race of a new character is chosen.
+        /// <paramref name="gone"/>: the website has the character no more.</summary>
+        private void QueueAsk(bool gone = false)
+        {
+            var account = FouruWebsite.Account;
+            if (NoAsk || _askQueued || !account.IsOpen || !account.SyncOn) return;
+            _askQueued = true;
+            ModDelayEvent.Instance.WhenMapIdle(this, () =>
+            {
+                _askQueued = false;
+                if (!ReferenceEquals(Instance, this)) return; // another save since
+                var next = NextStep;
+                if (gone || (next != SyncChoice.Next.Nothing && next != SyncChoice.Next.Sync)) Ask(gone);
+            }, () => ReferenceEquals(Instance, this) && !RaceEvent.NoChoiceWindow && RaceEvent.GetRaceId(g.world?.playerUnit) == null, 3000);
+        }
+
+        /// <summary>
+        /// Asks whether the character of this save is sent every month and with which account: the linked one, another one
+        /// (signed out, then linked in the browser: ModLib keeps one account for every mod of Fouru), or not at all.
+        /// </summary>
+        public void Ask(bool gone = false)
+        {
+            var linked = LinkedUser;
+            _askedFor = linked ?? string.Empty;
+            string text;
+            if (gone) text = GameTool.LS("mr_web_ask_gone");
+            else if (Choice == SyncChoice.YES && linked == null) text = LocalTextHelper.LSF("mr_web_ask_lost", ChoiceUser);
+            else if (Choice == SyncChoice.YES && !SyncChoice.SameUser(ChoiceUser, linked)) text = LocalTextHelper.LSF("mr_web_ask_other", ChoiceUser, linked);
+            else text = GameTool.LS("mr_web_ask");
+            text += "\n" + (linked == null ? GameTool.LS("mr_web_ask_note_link") : LocalTextHelper.LSF("mr_web_ask_note_other", linked));
+
+            var options = new List<string>();
+            var actions = new List<Action>();
+            void Option(string label, Action act) { options.Add(label); actions.Add(act); }
+            if (linked != null)
+            {
+                Option(LocalTextHelper.LSF("mr_web_ask_yes", linked), () =>
+                {
+                    // signed out, or changed, while the question was open
+                    if (!SyncChoice.SameUser(LinkedUser, linked)) { LinkAndSync(gone); return; }
+                    if (gone) StartAgain();
+                    Choose(SyncChoice.YES, linked);
+                    Sync(true);
+                });
+                Option(GameTool.LS("mr_web_ask_another"), () => { FouruWebsite.Account.SignOut(); LinkAndSync(gone); });
+            }
+            else Option(GameTool.LS("mr_web_ask_link"), () => LinkAndSync(gone));
+            Option(GameTool.LS("mr_web_ask_no"), () => Choose(SyncChoice.NO, null));
+            DramaHelper.OpenDrama1(text, options, x =>
+            {
+                var i = x.id % 10;
+                if (ReferenceEquals(Instance, this) && i >= 0 && i < actions.Count) actions[i]();
+            });
+        }
+
+        /// <summary>The answer of the player kept in the save.</summary>
+        public void Choose(string choice, string user)
+        {
+            Choice = choice;
+            ChoiceUser = choice == SyncChoice.YES ? user ?? string.Empty : null;
+            _told = null;
+            DebugHelper.WriteLine($"MyriadRaces-Website: this save: {choice}");
+        }
+
+        //the account linked in the browser (the player's own answer), then this save sent with it
+        private void LinkAndSync(bool gone)
+        {
+            FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
+            {
+                Next = CHARACTERS_PAGE,
+                TipWhenLinked = false,
+                OnLinked = user =>
+                {
+                    if (!ReferenceEquals(Instance, this)) return; // another save since: it asks for itself
+                    if (gone) StartAgain();
+                    Choose(SyncChoice.YES, user);
+                    Sync(true);
+                },
+                OnFailed = reason => Tell(LinkFailure(reason)),
+            });
+        }
+
+        //why the account was not linked
+        private static string LinkFailure(string reason) => reason == WebAccount.REASON_STOPPED
+            ? GameTool.LS("mr_web_cannot")
+            : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName());
 
         /// <summary>A boss of the game killed in a battle that counts (not a spar, the arena...): written once per boss.</summary>
         public override void OnBattleUnitDie(UnitDie e)
@@ -418,16 +658,25 @@ namespace MOD_tzPClH.Mod
         /// <summary>Myriad Races on the website (header X-Fouru-Mod: the website checks its permissions).</summary>
         public const string WEBSITE_CLIENT = "tol/myriad-races@" + ModConst.MYRIAD_RACES_VERSION;
 
-        //the sync on its way is silent (the yearly one): its success is not told, a failure is
+        //the sync on its way is silent (the monthly one): its success is not told, a failure once (not one that passes)
         private static bool _silent;
 
+        //the save and the account of the sync on its way: its answer is for them only
+        private static WebsiteEvent _syncOwner;
+        private static string _syncUser;
+
+        //the failure of the monthly syncs told last (null: none): the same one is not told every month
+        private string _told;
+
         /// <summary>Sends the code (a thread: the game is not held); the answer is applied by OnTimeUpdate200ms.
-        /// <paramref name="silent"/>: a success not told (the yearly sync).</summary>
+        /// <paramref name="silent"/>: a success not told (the monthly sync).</summary>
         public bool Sync(bool silent = false, bool withBag = true)
         {
             if (Syncing || !FouruWebsite.Account.CanSync) return false;
             _silent = silent;
             _withBag = withBag;
+            _syncOwner = this;
+            _syncUser = LinkedUser;
             var made = MakeCode(withBag);
             _lastState = made.State;
             var code = made.Encode();
@@ -449,56 +698,84 @@ namespace MOD_tzPClH.Mod
         {
             base.OnTimeUpdate200ms();
             IconUpload.Tick();
-            var p = _portraitArrived;
-            if (p != null)
-            {
-                _portraitArrived = null;
-                if (p.Status == 200) { PortraitHash = p.Hash; LastPortrait = "sent"; }
-                else LastPortrait = "http " + p.Status;
-                DebugHelper.WriteLine($"MyriadRaces-Website: portrait {LastPortrait}");
-            }
+            TickPortrait();
             if (_resync && !Syncing)
             {
                 _resync = false;
-                Sync(_silent, _withBag);
+                if (SameSync()) Sync(_silent, _withBag);
             }
             var a = _arrived;
             if (a == null) return;
             _arrived = null;
+            // another save (or this one loaded again) since: not its answer, the next sync sends the same entries again
+            if (!ReferenceEquals(_syncOwner, this)) { Syncing = false; return; }
             Apply(a);
         }
+
+        //the sync goes on (sent again at once): still this save and the account it started with
+        private bool SameSync() => ReferenceEquals(_syncOwner, this) && LinkedUser != null && SyncChoice.SameUser(_syncUser, LinkedUser);
 
         /// <summary>An answer applied (public: the tests give one). A journal gap is sent again once, at once.</summary>
         public void Apply(WebsiteAnswer a)
         {
             Syncing = false;
+            // no answer because the website signed the account out (the keys refused): said so
+            if (a.Result == WebsiteAnswer.UNREACHABLE && !FouruWebsite.Account.IsLinked) a.Result = WebsiteAnswer.TOKEN;
             LastAnswer = a;
+            LastResult = a.Result;
+            LastResultAt = DateTime.Now;
+            LastMax = a.Max;
+            var gone = SyncChoice.IsGone(a, Journal);
             var inStep = Journal.Apply(a);
             DebugHelper.WriteLine($"MyriadRaces-Website: answer {a.Result}{(a.Reason == null ? "" : " (" + a.Reason + ")")} (HTTP {a.Status}, acked {a.Acked}, in step {inStep})");
             if (a.Result == WebsiteAnswer.OK)
             {
                 Url = a.Url;
                 Verified = a.Verified;
+                SyncedUser = _syncUser;
+                _told = null;
                 if (!string.IsNullOrEmpty(a.Id)) WebsiteId = a.Id;
                 if (a.FactionGiven) SetFaction(a.Faction);
                 // manifests of signed mods the website does not know yet: sent, then the character again (told then)
                 if (a.Manifests.Count > 0 && SendManifests(a.Manifests)) return;
                 // a newer website (it gives the id): the portrait when it changed or the website has none (it keeps one a
-                // year), the icons it lacks; both of a Verified character only (the website refuses the others)
+                // year), the icons it lacks; an older website refuses them for a character not Verified (403: logged only)
                 if (a.Portrait == false) PortraitHash = null;
-                if (!string.IsNullOrEmpty(a.Id) && a.Verified)
+                if (!string.IsNullOrEmpty(a.Id))
                 {
+                    if (!_silent) { ResetPortraitPause(); IconUpload.Forget(); }
                     SendPortrait();
                     IconUpload.Start(_lastState, WEBSITE_CLIENT);
                 }
             }
-            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && Sync(_silent, _withBag)) return;
+            else if (gone)
+            {
+                // deleted on the website. Of the account before, and the player chose another one since: sent as a new
+                // character of that one; else the player is asked first (it may have been deleted on purpose)
+                if (!string.IsNullOrEmpty(SyncedUser) && !SyncChoice.SameUser(SyncedUser, _syncUser) && SameSync())
+                {
+                    StartAgain();
+                    if (Sync(_silent, _withBag)) return;
+                }
+                else if (!NoAsk)
+                {
+                    if (WindowOpen()) CloseWindow();
+                    QueueAsk(true);
+                    return;
+                }
+            }
+            else if (a.Result == WebsiteAnswer.JOURNAL_GAP && inStep && SameSync() && Sync(_silent, _withBag)) return;
             // an older website takes codes of 64 KiB only: sent again at once without the bag
-            else if (a.Result == WebsiteAnswer.INVALID_CODE && a.Reason == "too_big" && _withBag && Sync(_silent, false)) return;
-            if (a.Result == WebsiteAnswer.OK && _silent) return;
+            else if (a.Result == WebsiteAnswer.INVALID_CODE && a.Reason == "too_big" && _withBag && SameSync() && Sync(_silent, false)) return;
+            if (a.Result == WebsiteAnswer.BUSY) _autoAfter = DateTime.UtcNow.AddSeconds(BUSY_SECONDS);
+            if (_silent)
+            {
+                if (a.Result == WebsiteAnswer.OK || SyncChoice.IsQuiet(a.Result) || _told == a.Result) return;
+                _told = a.Result;
+            }
             var text = a.Result == WebsiteAnswer.OK
                 ? LocalTextHelper.LSF("mr_web_synced", GameTool.LS(a.Verified ? "mr_web_verified" : "mr_web_unverified"), a.Url ?? string.Empty)
-                : GameTool.LS(ErrorKey(a.Result));
+                : ErrorText(a.Result, a.Max);
             Tell(text);
         }
 
@@ -514,7 +791,11 @@ namespace MOD_tzPClH.Mod
             if (f != null) AchievementHelper.CheckAll();
         }
 
-        /// <summary>The text of a failed sync.</summary>
+        /// <summary>The text of a failed sync (<paramref name="max"/>: the characters the account may have).</summary>
+        public static string ErrorText(string result, int max) =>
+            result == WebsiteAnswer.TOO_MANY ? LocalTextHelper.LSF("mr_web_err_too_many", max) : GameTool.LS(ErrorKey(result));
+
+        /// <summary>The text key of a failed sync.</summary>
         public static string ErrorKey(string result)
         {
             switch (result)
@@ -538,8 +819,9 @@ namespace MOD_tzPClH.Mod
         public static UICustom2 Window { get; private set; }
 
         /// <summary>
-        /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page;
-        /// Copy the code, Sync now (not linked: the account linked straight in the browser first, WebAccount.RequireLink;
+        /// The website window of the character (in a game): save id, linked at birth or late, entries waiting, its page, the
+        /// account linked, the choice of the save, the last sync; Copy the code, Auto sync (the question again), Sync now (not
+        /// linked: the account linked straight in the browser first, WebAccount.RequireLink;
         /// no window describing the website, no "linked" notice, a failed link told).
         /// </summary>
         public static void OpenWindow()
@@ -575,7 +857,7 @@ namespace MOD_tzPClH.Mod
         /// <summary>The save id shortened for the window (its first 8 characters).</summary>
         public static string ShortId(string saveId) => string.IsNullOrEmpty(saveId) || saveId.Length <= 8 ? saveId ?? string.Empty : saveId.Substring(0, 8);
 
-        //a small window (UICustom2): the intro, the character, its page, the two buttons, one line of result under them
+        //a small window (UICustom2): the intro, the character, its page, the accounts, the three buttons, one line of result under them
         private static void BuildWindow(UICustom2 ui, WebsiteEvent me)
         {
             float left = ui.MinWidth + 10f, right = ui.MaxWidth - 10f, top = ui.MinHeight - 4f;
@@ -590,20 +872,26 @@ namespace MOD_tzPClH.Mod
                 return t;
             }
             var y = top;
-            Line(y, GameTool.LS("mr_web_intro"), 13, 66f);
-            y -= 70f;
+            Line(y, GameTool.LS("mr_web_intro"), 13, 50f);
+            y -= 52f;
             Line(y, LocalTextHelper.LSF("mr_web_character", ShortId(me.SaveId), GameTool.LS(me.Linked == CharacterCode.LINKED_BIRTH ? "mr_web_linked_birth" : "mr_web_linked_late"), me.Journal.Entries.Count), 13, 20f);
-            y -= 22f;
+            y -= 20f;
             if (!string.IsNullOrEmpty(me.Url))
             {
                 Line(y, LocalTextHelper.LSF("mr_web_page", me.Url, GameTool.LS(me.Verified ? "mr_web_verified" : "mr_web_unverified")), 13, 20f);
-                y -= 22f;
+                y -= 20f;
             }
             if (me.Faction != null)
             {
                 Line(y, LocalTextHelper.LSF("mr_web_faction", me.Faction.Name, me.Faction.Title ?? "-"), 13, 20f);
-                y -= 22f;
+                y -= 20f;
             }
+            var linked = LinkedUser;
+            Line(y, linked == null ? GameTool.LS("mr_web_account_none") : LocalTextHelper.LSF("mr_web_account", linked), 13, 20f);
+            y -= 20f;
+            Line(y, me.Choice == SyncChoice.YES ? LocalTextHelper.LSF("mr_web_choice_yes", me.ChoiceUser)
+                : GameTool.LS(me.Choice == SyncChoice.NO ? "mr_web_choice_no" : "mr_web_choice_none"), 13, 20f);
+            y -= 20f;
             y -= 20f;
             // the result of a button, one line under the buttons (replaced by the next one)
             UIItemText result = null;
@@ -614,14 +902,25 @@ namespace MOD_tzPClH.Mod
                 else result.Set(text);
             }
             _windowResult = Result;
+            // the last sync (the monthly ones tell nothing by themselves)
+            if (me.LastResult != null)
+                Result(LocalTextHelper.LSF("mr_web_last", me.LastResultAt?.ToString("yyyy-MM-dd HH:mm") ?? "-", me.LastResult == WebsiteAnswer.OK ? GameTool.LS("mr_web_last_ok") : ErrorText(me.LastResult, me.LastMax)));
             // the website not open yet (no address): said at once, no link, no call
             if (!FouruWebsite.Account.IsOpen)
                 Result(string.Format(GameTool.LS(WebAccount.TXT_ERR_NOT_OPEN), FouruWebsite.Account.DisplayName()));
-            var bw = Math.Min(150f, (width - 20f) / 2f);
-            ui.AddButton(cx - bw / 2f - 10f, y, () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); }, GameTool.LS("mr_web_copy"))
+            var bw = Math.Min(150f, (width - 20f) / 3f);
+            ui.AddButton(cx - bw - 10f, y, () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); }, GameTool.LS("mr_web_copy"))
                 .Size(bw, 32f).Align(TextAnchor.MiddleCenter);
-            ui.AddButton(cx + bw / 2f + 10f, y, () =>
+            ui.AddButton(cx, y, () =>
             {
+                if (!FouruWebsite.Account.IsOpen || !FouruWebsite.Account.SyncOn) { Result(GameTool.LS("mr_web_cannot")); return; }
+                CloseWindow();
+                me.Ask();
+            }, GameTool.LS("mr_web_change")).Size(bw, 32f).Align(TextAnchor.MiddleCenter);
+            ui.AddButton(cx + bw + 10f, y, () =>
+            {
+                // the save is another account's: asked, never sent to the wrong one
+                if (me.NextStep == SyncChoice.Next.AskOther) { CloseWindow(); me.Ask(); return; }
                 if (!FouruWebsite.Account.IsLinked)
                 {
                     // the account is needed only now: linked straight in the browser (no window of the game, ModLib 2.4.8),
@@ -635,9 +934,7 @@ namespace MOD_tzPClH.Mod
                         OnLinked = user => me.Sync(),
                         OnFailed = reason =>
                         {
-                            var text = reason == WebAccount.REASON_STOPPED
-                                ? GameTool.LS("mr_web_cannot")
-                                : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName());
+                            var text = LinkFailure(reason);
                             if (WindowOpen()) Result(text); else Tell(text);
                         },
                     });
@@ -648,34 +945,14 @@ namespace MOD_tzPClH.Mod
             }, GameTool.LS("mr_web_sync")).Size(bw, 32f).Align(TextAnchor.MiddleCenter);
         }
 
-        //the yearly sync option as last seen (null: not read yet): turned on by the player, the account is linked then
-        private static bool? _yearlySeen;
-
-        /// <summary>
-        /// Every second (UITitleScreenEvent, title screen and game): when the player has just turned the yearly sync on (S&amp;M
-        /// Configs) and the account is not linked, the account is linked straight in the browser (that is the player's own
-        /// action); once linked, nothing is told (in a game the character is sent at once, silently); a failed link is told
-        /// and the option stays on (turn it off and on to try again). Public: the tests call it.
-        /// </summary>
-        public static void WatchOptions()
+        //the website window and the character window under it closed (the question opens on the map)
+        private static void CloseWindow()
         {
-            var on = Options.YearlySync;
-            var was = _yearlySeen;
-            _yearlySeen = on;
-            if (was != false || !on || FouruWebsite.Account.IsLinked) return;
-            FouruWebsite.Account.RequireLink(new WebAccount.LinkRequest
-            {
-                Next = CHARACTERS_PAGE,
-                TipWhenLinked = false,
-                OnLinked = user => Instance?.Sync(true),
-                OnFailed = reason => Tell(reason == WebAccount.REASON_STOPPED
-                    ? GameTool.LS("mr_web_cannot")
-                    : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName())),
-            });
+            Window = null;
+            _windowResult = null;
+            g.ui.CloseUI(UIType.TextInfo);
+            g.ui.CloseUI(UIType.PlayerInfo);
         }
-
-        /// <summary>Tests: the option seen again from scratch (no link at the next WatchOptions).</summary>
-        public static void ResetOptionsWatch() => _yearlySeen = null;
 
         /// <summary>A message of the website (a result, a failed link or sync): in the website window when it is open, else
         /// in the game's text window.</summary>

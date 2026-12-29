@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Twoja postać na stronie Fouru: jej rasa, królestwo i dziennik postępów (nigdy plik zapisu). Jest wysyłana z twoim kontem Fouru: gdy pierwszy raz naciśniesz \"Synchronizuj teraz\", przeglądarka otworzy się, by je połączyć."
+		"en|ch|tc|kr": "Twoja postać na stronie Fouru: rasa, królestwo, dziennik postępów (nigdy plik zapisu). Dla każdego zapisu wybierasz, czy ma być wysyłany co miesiąc i z którego konta."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Ten zapis jest już postacią innego konta."
+		"en|ch|tc|kr": "Ten zapis jest już postacią innego konta. Najpierw usuń postać na stronie z tamtego konta albo połącz tamto konto ponownie."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Twoje konto ma już maksymalną liczbę postaci przechowywanych przez stronę (200): najpierw usuń jedną na stronie."
+		"en|ch|tc|kr": "Twoje konto ma już maksymalną liczbę postaci przechowywanych przez stronę ({0}): najpierw usuń jedną na stronie."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Nie należysz już do frakcji {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Połączone konto: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Brak połączonego konta"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Ten zapis: wysyłany co miesiąc jako {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Ten zapis: nie jest wysyłany sam"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Ten zapis: jeszcze nie wybrano"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Auto-sync"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Ostatnia synchronizacja {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "wysłano"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Wysyłać tę postać na stronę Fouru na koniec każdego miesiąca?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Ten zapis jest wysyłany na stronę Fouru jako {0}, ale teraz połączone jest konto {1}. Które konto?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Ten zapis jest wysyłany na stronę Fouru jako {0}, ale teraz żadne konto nie jest połączone. Połączyć ponownie?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Strona nie ma już tej postaci (usunięto ją tam). Wysłać ponownie jako nową? Będzie niezweryfikowana."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Otworzy się przeglądarka, by połączyć konto Fouru, wspólne dla wszystkich modów Fouru. Ten zapis pamięta odpowiedź; zmienisz ją przyciskiem strony w oknie postaci."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Inne konto: {0} zostanie wylogowane ze wszystkich modów Fouru, potem otworzy się przeglądarka, by połączyć drugie. Ten zapis pamięta odpowiedź; zmienisz ją przyciskiem strony w oknie postaci."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Tak, jako {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Tak, z innego konta"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Tak, połącz moje konto"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Nie, nie wysyłaj tego zapisu"
 	}
 ]

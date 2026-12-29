@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Votre personnage sur le site web de Fouru : race, royaume et journal de progression (jamais la sauvegarde). Envoyé avec votre compte Fouru : la première fois que vous appuyez sur « Synchroniser », votre navigateur s'ouvre pour le lier."
+		"en|ch|tc|kr": "Votre personnage sur le site web de Fouru : race, royaume, journal de progression (jamais la sauvegarde). Pour chaque sauvegarde, vous choisissez si elle est envoyée chaque mois et avec quel compte."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Cette sauvegarde est déjà le personnage d'un autre compte."
+		"en|ch|tc|kr": "Cette sauvegarde est déjà le personnage d'un autre compte. Supprimez d'abord le personnage sur le site avec ce compte, ou liez à nouveau ce compte."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Votre compte a le maximum de personnages que garde le site (200) : supprimez-en un sur le site d'abord."
+		"en|ch|tc|kr": "Votre compte a le maximum de personnages que garde le site ({0}) : supprimez-en un sur le site d'abord."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Vous n'êtes plus dans la faction {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Compte lié : {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Aucun compte lié"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Cette sauvegarde : envoyée chaque mois en tant que {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Cette sauvegarde : pas envoyée toute seule"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Cette sauvegarde : pas encore choisi"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Sync auto"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Dernière synchro {0} : {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "envoyé"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Envoyer ce personnage au site web de Fouru à la fin de chaque mois ?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Cette sauvegarde est envoyée au site web de Fouru en tant que {0}, mais le compte lié maintenant est {1}. Quel compte ?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Cette sauvegarde est envoyée au site web de Fouru en tant que {0}, mais aucun compte n'est lié maintenant. Le lier à nouveau ?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Le site n'a plus ce personnage (supprimé là-bas). L'envoyer à nouveau comme un nouveau personnage ? Il ne sera pas vérifié."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Votre navigateur s'ouvre pour lier votre compte Fouru, partagé par tous les mods de Fouru. Cette sauvegarde retient votre réponse ; changez-la avec le bouton du site dans la fenêtre du personnage."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Autre compte : {0} est déconnecté pour tous les mods de Fouru, puis votre navigateur s'ouvre pour lier l'autre. Cette sauvegarde retient votre réponse ; changez-la avec le bouton du site dans la fenêtre du personnage."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Oui, en tant que {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Oui, avec un autre compte"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Oui, lier mon compte"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Non, ne pas envoyer cette sauvegarde"
 	}
 ]

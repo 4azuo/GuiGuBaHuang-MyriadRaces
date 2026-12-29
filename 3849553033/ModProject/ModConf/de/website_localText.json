@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Dein Charakter auf der Fouru-Website: Rasse, Reich und Fortschrittsjournal (nie die Speicherdatei). Gesendet mit deinem Fouru-Konto: Beim ersten Klick auf „Jetzt abgleichen“ öffnet sich dein Browser, um es zu verknüpfen."
+		"en|ch|tc|kr": "Dein Charakter auf der Fouru-Website: Rasse, Reich, Fortschrittsjournal (nie der Spielstand). Für jeden Spielstand wählst du, ob er jeden Monat gesendet wird und mit welchem Konto."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Dieser Spielstand ist schon der Charakter eines anderen Kontos."
+		"en|ch|tc|kr": "Dieser Spielstand ist bereits der Charakter eines anderen Kontos. Lösche den Charakter zuerst mit jenem Konto auf der Website oder verknüpfe jenes Konto wieder."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Dein Konto hat die meisten Charaktere, die die Website speichert (200): entferne zuerst einen auf der Website."
+		"en|ch|tc|kr": "Dein Konto hat die meisten Charaktere, die die Website speichert ({0}): entferne zuerst einen auf der Website."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Du bist nicht mehr in der Fraktion {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Verknüpftes Konto: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Kein Konto verknüpft"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Dieser Spielstand: jeden Monat als {0} gesendet"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Dieser Spielstand: nicht automatisch gesendet"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Dieser Spielstand: noch nicht gewählt"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Auto-Sync"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Letzte Synchronisierung {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "gesendet"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Diesen Charakter am Ende jedes Monats an die Fouru-Website senden?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Dieser Spielstand wird als {0} an die Fouru-Website gesendet, aber jetzt ist das Konto {1} verknüpft. Welches Konto?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Dieser Spielstand wird als {0} an die Fouru-Website gesendet, aber jetzt ist kein Konto verknüpft. Wieder verknüpfen?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Die Website hat diesen Charakter nicht mehr (dort gelöscht). Als neuen Charakter erneut senden? Er wird nicht verifiziert sein."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Dein Browser öffnet sich, um dein Fouru-Konto zu verknüpfen, das alle Mods von Fouru nutzen. Dieser Spielstand merkt sich deine Antwort; ändern kannst du sie im Charakterfenster über den Website-Knopf."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Anderes Konto: {0} wird für alle Mods von Fouru abgemeldet, dann öffnet sich dein Browser, um das andere zu verknüpfen. Dieser Spielstand merkt sich deine Antwort; ändern kannst du sie im Charakterfenster über den Website-Knopf."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Ja, als {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Ja, mit einem anderen Konto"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Ja, mein Konto verknüpfen"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Nein, diesen Spielstand nicht senden"
 	}
 ]

@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Il tuo personaggio sul sito Fouru: razza, regno e diario dei progressi (mai il file di salvataggio). Viene inviato col tuo account Fouru: la prima volta che premi \"Sincronizza ora\", il browser si apre per collegarlo."
+		"en|ch|tc|kr": "Il tuo personaggio sul sito Fouru: razza, regno, diario dei progressi (mai il salvataggio). Per ogni salvataggio scegli se inviarlo ogni mese e con quale account."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Questo salvataggio è già il personaggio di un altro account."
+		"en|ch|tc|kr": "Questo salvataggio è già il personaggio di un altro account. Elimina prima il personaggio sul sito con quell'account, oppure ricollega quell'account."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Il tuo account ha il massimo di personaggi che il sito conserva (200): rimuovine prima uno sul sito."
+		"en|ch|tc|kr": "Il tuo account ha il massimo di personaggi che il sito conserva ({0}): rimuovine prima uno sul sito."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Non sei più nella fazione {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Account collegato: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Nessun account collegato"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Questo salvataggio: inviato ogni mese come {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Questo salvataggio: non inviato da solo"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Questo salvataggio: non ancora scelto"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Sync auto"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Ultima sincronizzazione {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "inviato"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Inviare questo personaggio al sito Fouru alla fine di ogni mese?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Questo salvataggio viene inviato al sito Fouru come {0}, ma ora è collegato l'account {1}. Quale account?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Questo salvataggio viene inviato al sito Fouru come {0}, ma ora nessun account è collegato. Ricollegarlo?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Il sito non ha più questo personaggio (eliminato lì). Inviarlo di nuovo come nuovo? Non sarà verificato."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Si apre il browser per collegare il tuo account Fouru, condiviso da tutte le mod di Fouru. Questo salvataggio ricorda la risposta; cambiala con il pulsante del sito nella finestra del personaggio."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Altro account: {0} viene disconnesso da tutte le mod di Fouru, poi si apre il browser per collegare l'altro. Questo salvataggio ricorda la risposta; cambiala con il pulsante del sito nella finestra del personaggio."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Sì, come {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Sì, con un altro account"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Sì, collega il mio account"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "No, non inviare questo salvataggio"
 	}
 ]

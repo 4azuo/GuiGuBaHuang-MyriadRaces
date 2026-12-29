@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-14T13:24:32",
+  "updatedAt": "2026-12-29T13:05:21",
   "counts": {
-    "OK": 12,
+    "OK": 11,
     "NG": 1,
-    "SKIP": 1,
+    "SKIP": 2,
     "NOT RUN": 0,
-    "-": 1
+    "-": 3
   },
   "scenarios": [
     {
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-14T13:24:32",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261214-132126",
+      "lastRun": "2026-12-29T13:05:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-130117",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -224,8 +224,8 @@
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
       "result": "OK",
-      "lastRun": "2026-12-14T13:12:17",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261214-130751",
+      "lastRun": "2026-12-29T13:05:21",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-130117",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -292,7 +292,13 @@
         "TG-07-61": "OK",
         "TG-07-62": "OK",
         "TG-07-63": "OK",
-        "TG-07-64": "OK"
+        "TG-07-64": "OK",
+        "TG-07-65": "OK",
+        "TG-07-66": "OK",
+        "TG-07-67": "OK",
+        "TG-07-68": "OK",
+        "TG-07-69": "OK",
+        "TG-07-70": "OK"
       }
     },
     {
@@ -300,38 +306,18 @@
       "kind": "auto",
       "feature": "Core",
       "title": "Myriad Races with its required mods only",
-      "result": "OK",
-      "lastRun": "2026-12-11T10:48:12",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261211-104155-s2",
+      "result": "SKIP",
+      "lastRun": "2026-12-29T13:00:11",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261229-125556",
       "tester": "autotest",
       "note": null,
-      "checks": {
-        "TG-08-01": "OK",
-        "TG-08-02": "OK",
-        "TG-08-03": "OK",
-        "TG-08-04": "OK",
-        "TG-08-05": "OK",
-        "TG-08-06": "OK",
-        "TG-08-07": "OK",
-        "TG-08-08": "OK",
-        "TG-08-09": "OK",
-        "TG-08-10": "OK",
-        "TG-08-11": "OK",
-        "TG-08-12": "OK",
-        "TG-08-13": "OK",
-        "TG-08-14": "OK",
-        "TG-08-15": "OK",
-        "TG-08-16": "OK",
-        "TG-08-17": "OK",
-        "TG-08-18": "OK",
-        "TG-08-19": "OK"
-      }
+      "checks": {}
     },
     {
       "id": "TG-09",
       "kind": "auto",
       "feature": "PolicyHelper",
-      "title": "Policies of the world applied at a world load (a test copy, no website)",
+      "title": "Policies of the world: online (a test copy, no website), off, offline (a vote of the NPCs)",
       "result": "OK",
       "lastRun": "2026-12-13T02:52:11",
       "evidence": "logs/test-viewer/index.html#tab=auto&run=20261213-023742-s3",
@@ -425,7 +411,7 @@
       "id": "TG-12",
       "kind": "auto",
       "feature": "RaceBloodlineEvent",
-      "title": "Bloodlines: awakening, devouring essences, impurity, race fortune, inheritance, code, window",
+      "title": "Bloodlines: awakening, traits, devouring essences, monster essences, impurity, race fortune, inheritance, code, window",
       "result": "OK",
       "lastRun": "2026-12-14T13:24:32",
       "evidence": "logs/test-viewer/index.html#tab=auto&run=20261214-132126",
@@ -483,10 +469,34 @@
       }
     },
     {
+      "id": "TG-13",
+      "kind": "auto",
+      "feature": "RaceFortuneEvent",
+      "title": "Race cohesion: kinslaying, Taoist, the yearly drift, fortune and births, the council of elders, mediation, kinslayers punished, report, window",
+      "result": "-",
+      "lastRun": null,
+      "evidence": null,
+      "tester": null,
+      "note": null,
+      "checks": {}
+    },
+    {
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",
-      "title": "Promotion pictures: Myriad Races 0.1",
+      "title": "Promotion pictures: Myriad Races 1.0",
+      "result": "-",
+      "lastRun": null,
+      "evidence": null,
+      "tester": null,
+      "note": null,
+      "checks": {}
+    },
+    {
+      "id": "TR-02",
+      "kind": "tool",
+      "feature": "Promo",
+      "title": "Promotion pictures: the options of Myriad Races in Taoist's S&M Configs",
       "result": "-",
       "lastRun": null,
       "evidence": null,

@@ -42,6 +42,8 @@ namespace MOD_tzPClH.Object
         public bool FactionGiven { get; set; }
         /// <summary>The manifests of signed mods the website asks for (SHA-256 of ModSignature.json): sent, then the code again.</summary>
         public List<string> Manifests { get; set; } = new List<string>();
+        /// <summary>The characters the account may have (409 too_many_characters; 200 when an older website does not say).</summary>
+        public int Max { get; set; } = 200;
         /// <summary>The HTTP status (0: no answer).</summary>
         public int Status { get; set; }
 
@@ -56,6 +58,7 @@ namespace MOD_tzPClH.Object
             a.Url = j?.Value<string>("url");
             a.Id = j?["id"]?.ToString();
             a.Verified = j?.Value<bool?>("verified") ?? false;
+            a.Max = j?.Value<int?>("max") ?? a.Max;
             a.Portrait = j?.Value<bool?>("portrait");
             var error = j?.Value<string>("error");
             a.Reason = j?.Value<string>("reason");

@@ -21,7 +21,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
     /// TG-07 (WebsiteEvent): the character of the save for the website - the save id and the journal (a hash chain), a
     /// breakthrough written, the code MR1 read back, copied, the website window of the character and the Fouru website
     /// window of ModLib (the address and the token, shared by the mods), a sync with a website of the test (a
-    /// local server: first a journal gap - sent again by itself -, then accepted: the entries acknowledged, the nonce kept).
+    /// local server: first a journal gap - sent again by itself -, then accepted: the entries acknowledged, the nonce kept),
+    /// the choice of the save (asked, kept, the monthly sync only with its account).
     /// </summary>
     public class TG07_Website : IScenarioDefinition
     {
@@ -221,36 +222,75 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                         $"one entry: kind boss, \"id|name\" ({e?.Kind} {e?.Value})");
                     ev.BossesKilled.Remove(999001);
                 })
-                .Step("yearly sync", c =>
+                .Step("the choice of the save", c =>
                 {
                     g.ui.CloseUI(UIType.TextInfo);
                     var ev = WebsiteEvent.Instance;
-                    var opt = WebsiteEvent.Options;
-                    c.Bag["yearly"] = opt.YearlySync;
-                    var site = new FakeSite(new[] { (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-year\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}") });
+                    c.Bag["choice"] = (ev.Choice, ev.ChoiceUser, ev.SyncedUser);
+                    var site = new FakeSite(new[] { (200, $"{{\"acked\":{ev.Journal.LastSeq},\"nonce\":\"n-month\",\"url\":\"http://127.0.0.1/tol/characters/test\",\"verified\":false}}") });
                     c.Bag["site2"] = site;
                     FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
-                    opt.YearlySync = false;
-                    ev.OnYearly();
-                    c.Assert(!WebsiteEvent.Syncing, "the option off: no sync at the new year");
-                    opt.YearlySync = true;
-                    WebsiteEvent.ResetOptionsWatch();
-                    WebsiteEvent.WatchOptions();
-                    WebsiteEvent.WatchOptions();
-                    c.AssertEqual(WebAccount.LinkState.Idle, FouruWebsite.Account.State, "turned on while linked: no link started");
-                    ev.OnYearly();
-                    c.Assert(WebsiteEvent.Syncing, "the option on and linked: the character sent at the new year");
+                    WebsiteEvent.ResetAutoWait();
+                    ev.Choose(null, null);
+                    ev.OnMonthly();
+                    c.Assert(!WebsiteEvent.Syncing, "no answer yet: no monthly sync");
+                    ev.Choose(SyncChoice.NO, null);
+                    ev.OnMonthly();
+                    c.Assert(!WebsiteEvent.Syncing, "answered no: no monthly sync");
+                    ev.Choose(SyncChoice.YES, "someone-else");
+                    ev.OnMonthly();
+                    c.Assert(!WebsiteEvent.Syncing, "another account linked than the save's: no monthly sync");
+                    ev.Ask();
+                }, 500)
+                .Wait("the question answered: yes", c =>
+                {
+                    if (DramaHelper.GetOpenDrama() == null) return false;
+                    if (!c.Bag.ContainsKey("askSnap"))
+                    {
+                        c.Snap("website-question");
+                        c.Bag["askSnap"] = DateTime.Now;
+                        return false;
+                    }
+                    // soon: the runner closes a drama left open 5 s
+                    if ((DateTime.Now - (DateTime)c.Bag["askSnap"]).TotalMilliseconds < 400) return false;
+                    return ChooseOption(LocalTextHelper.LSF("mr_web_ask_yes", "test"));
+                }, 20000, 200)
+                .Wait("the save kept the answer", c => WebsiteEvent.Instance.Choice == SyncChoice.YES && WebsiteEvent.Instance.ChoiceUser == "test", 10000)
+                .Wait("first sync answered", c => !WebsiteEvent.Syncing, 20000)
+                .Step("monthly sync", c =>
+                {
+                    var ev = WebsiteEvent.Instance;
+                    c.AssertEqual("n-month", ev.Journal.Nonce, "sent at once with the account chosen, its nonce kept");
+                    c.AssertEqual("test", ev.SyncedUser, "the account of the character kept");
+                    c.Assert(!g.ui.HasUI(UIType.TextInfo), "silent: no message for a sync that worked");
+                    // the website of the test has no answer left (HTTP 500): a failure that passes
+                    ev.OnMonthly();
+                    c.Assert(WebsiteEvent.Syncing, "answered yes, its account linked: sent at the end of the month");
                 })
-                .Wait("yearly answered", c => !WebsiteEvent.Syncing, 20000)
-                .Step("yearly synced", c =>
+                .Wait("monthly answered", c =>
+                {
+                    if (WebsiteEvent.Syncing) return false;
+                    // here, not in the next step: more than AUTO_SECONDS may pass between two steps
+                    WebsiteEvent.Instance.OnMonthly();
+                    c.Bag["syncedAgain"] = WebsiteEvent.Syncing;
+                    return true;
+                }, 5000, 200)
+                .Step("monthly synced", c =>
                 {
                     var site = (FakeSite)c.Bag["site2"];
                     int n;
                     lock (site.Requests) n = site.Requests.Count;
-                    c.AssertEqual(1, n, "one request to the website");
-                    c.AssertEqual(WebsiteAnswer.OK, WebsiteEvent.LastAnswer?.Result, "accepted");
-                    c.AssertEqual("n-year", WebsiteEvent.Instance.Journal.Nonce, "its nonce kept");
-                    c.Assert(!g.ui.HasUI(UIType.TextInfo), "silent: no message for a yearly sync that worked");
+                    c.AssertEqual(2, n, "one request a sync");
+                    c.AssertEqual(WebsiteAnswer.ERROR, WebsiteEvent.Instance.LastResult, "the failure kept for the window");
+                    c.Assert(!g.ui.HasUI(UIType.TextInfo), "no message for a failure that passes");
+                    c.Assert(!(bool)c.Bag["syncedAgain"], "a month passed at once after: left to the next one");
+                    WebsiteEvent.OpenWindow();
+                }, 1500)
+                .Step("the window with the choice", c =>
+                {
+                    c.Assert(WebsiteEvent.Window != null, "the website window is open");
+                    c.Snap("website-window-choice");
+                    g.ui.CloseUI(UIType.TextInfo);
                 })
                 .Step("the state of the character", c =>
                 {
@@ -266,7 +306,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     string body;
                     lock (site.Requests) body = site.Requests.FirstOrDefault().body;
                     var sent = CharacterCode.Decode(CodeOf(body));
-                    c.Assert(sent?.State != null && sent.State.Stats.Count == st.Stats.Count, "the yearly sync sent the state with the code");
+                    c.Assert(sent?.State != null && sent.State.Stats.Count == st.Stats.Count, "the sync sent the state with the code");
                 })
                 .Step("the portrait drawn", c =>
                 {
@@ -286,8 +326,12 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     var ev = WebsiteEvent.Instance;
                     c.Bag["webId"] = ev.WebsiteId;
                     c.Bag["portraitHash"] = ev.PortraitHash;
-                    ev.PortraitHash = null;
+                    c.Bag["portraitLook"] = ev.PortraitLook;
+                    ev.PortraitHash = ev.PortraitLook = null;
+                    WebsiteEvent.ResetPortraitPause();
+                    IconUpload.Forget();
                     WebsiteEvent.LastPortrait = null;
+                    var portraits = 0;
                     // the icons it lacks: the first item of the bag and the first skill of the state
                     var st = WebsiteEvent.StateOf(Player, true);
                     var item = st?.Bag.FirstOrDefault()?.Id ?? "0";
@@ -296,7 +340,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     var acked = ev.Journal.LastSeq;
                     var site = new FakeSite(path =>
                         path.EndsWith("/characters/sync") ? (200, $"{{\"id\":42,\"acked\":{acked},\"nonce\":\"n-portrait\",\"url\":\"http://127.0.0.1/tol/characters/view?id=42\",\"verified\":false}}")
-                        : path.EndsWith("/portrait") ? (200, "{\"url\":\"http://127.0.0.1/portraits/42.png\"}")
+                        : path.EndsWith("/portrait") ? (++portraits == 1 ? (503, "{\"error\":\"test\"}") : (200, "{\"url\":\"http://127.0.0.1/portraits/42.png\"}"))
                         : path.EndsWith("/icons/missing") ? (200, $"{{\"missing\":{{\"item\":[\"{item}\"],\"skill\":[\"{skill}\"],\"luck\":[]}}}}")
                         : path.EndsWith("/icons") ? (200, "{\"stored\":2,\"kept\":0,\"refused\":[]}")
                         : (404, "{}"));
@@ -305,7 +349,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     FouruWebsite.Account.SetTestSession($"http://127.0.0.1:{site.Port}/api/integrate/", "test-token");
                     c.Assert(ev.Sync(true), "a sync to a website that gives the id");
                 })
-                .Wait("portrait answered", c => WebsiteEvent.LastPortrait != null, 20000)
+                .Wait("portrait answered", c => WebsiteEvent.LastPortrait != null, 30000)
                 .Step("the portrait on the website", c =>
                 {
                     var site = (FakeSite)c.Bag["site3"];
@@ -313,7 +357,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     List<(string path, string auth, string body, string mod)> reqs;
                     lock (site.Requests) { raw = site.Raw.ToList(); reqs = site.Requests.ToList(); }
                     c.AssertEqual("42", WebsiteEvent.Instance.WebsiteId, "the id of the character kept");
-                    c.AssertEqual("sent", WebsiteEvent.LastPortrait, "the portrait sent");
+                    c.AssertEqual("sent", WebsiteEvent.LastPortrait, "the portrait sent, after a first try the website failed (HTTP 503)");
                     var put = Enumerable.Range(0, raw.Count).FirstOrDefault(k => reqs[k].path.EndsWith("/portrait"));
                     c.Assert(raw.Count >= 2 && raw[put].method == "PUT" && reqs[put].path == "/api/integrate/tol/v1/characters/42/portrait", $"PUT /api/integrate/tol/v1/characters/42/portrait ({string.Join(" | ", reqs.Select(x => x.path))})");
                     c.Assert(raw.Count >= 2 && raw[put].type == "image/png" && raw[put].length > 0 && raw[put].length <= PortraitCapture.MAX_BYTES, $"an image/png of {raw[put].length / 1024} KiB");
@@ -328,7 +372,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     int n;
                     lock (site.Requests) n = site.Requests.Count(x => x.path.EndsWith("/portrait"));
                     c.AssertEqual("same", WebsiteEvent.LastPortrait, "the same portrait not sent again");
-                    c.AssertEqual(1, n, "no new portrait request");
+                    c.AssertEqual(2, n, "no new portrait request");
                 })
                 .Wait("icons sent", c => IconUpload.Last != null, 15000)
                 .Step("the icons", c =>
@@ -360,7 +404,9 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     if (c.Bag.ContainsKey("webId")) WebsiteEvent.Instance.WebsiteId = (string)c.Bag["webId"];
                     if (c.Bag.ContainsKey("portraitHash")) WebsiteEvent.Instance.PortraitHash = (string)c.Bag["portraitHash"];
                     if (c.Bag.TryGetValue("site2", out var site2)) ((FakeSite)site2).Dispose();
-                    if (c.Bag.TryGetValue("yearly", out var yearly)) WebsiteEvent.Options.YearlySync = (bool)yearly;
+                    if (c.Bag.ContainsKey("portraitLook")) WebsiteEvent.Instance.PortraitLook = (string)c.Bag["portraitLook"];
+                    if (c.Bag.TryGetValue("choice", out var choice))
+                        (WebsiteEvent.Instance.Choice, WebsiteEvent.Instance.ChoiceUser, WebsiteEvent.Instance.SyncedUser) = ((string, string, string))choice;
                     FouruWebsite.Account.ClearTestSession();
                     if (c.Bag.TryGetValue("syncOn", out var on)) FouruWebsite.Account.SetSyncOn((bool)on);
                     g.ui.CloseUI(UIType.TextInfo);

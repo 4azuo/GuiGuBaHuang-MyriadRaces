@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Web sitesi"
 	},
 	{
-		"id": "-1300002026",
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Karakteri her yıl gönder"
-	},
-	{
-		"id": "-1300002027",
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Oyun içinde yılda bir kez karakterin kendiliğinden, mesajsız Fouru web sitesine gönderilir (bir hata bildirilir). Açmak, Fouru hesabın henüz bağlı değilse bağlaman için tarayıcını açar."
-	},
-	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Dünya politikaları"

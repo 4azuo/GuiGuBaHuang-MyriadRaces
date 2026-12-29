@@ -183,7 +183,7 @@
         "Open the account page of the Fouru website (ModLib WebAccount, from code)",
         "Sync to a local test server: journal gap, then accepted",
         "Write a boss killed in the journal, twice",
-        "The yearly sync: the option off then on (linked), a new game year"
+        "The choice of the save: none, no, yes with another account; the question answered yes; the monthly sync; the window"
       ],
       "expected": [
         "A 32-hex save id, a journal starting with born / linked, an unbroken chain",
@@ -192,7 +192,7 @@
         "The website window of the character has no button to the website's window; the account page has the state, link / change / sign out and the sync toggle",
         "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one",
         "One journal entry of kind boss, \"id|name\" ('|' of the name replaced); the same boss not written again",
-        "Off: no sync; turned on while linked: no link started; on and linked: one request at the new year, accepted, no message shown"
+        "No answer, no, another account linked: nothing sent; answered yes: the account kept in the save, sent at once, then at the end of the month, silently (a server error too); the window shows the account, the choice and the last result"
       ]
     },
     {

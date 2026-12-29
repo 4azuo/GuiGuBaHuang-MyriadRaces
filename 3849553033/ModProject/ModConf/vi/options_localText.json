@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Website"
 	},
 	{
-		"id": -1300002026,
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Gửi nhân vật mỗi năm"
-	},
-	{
-		"id": -1300002027,
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Mỗi năm trong game, nhân vật tự được gửi lên Fouru website mà không hiện thông báo (lỗi thì có báo). Khi bật, nếu chưa liên kết, trình duyệt sẽ mở để liên kết tài khoản Fouru."
-	},
-	{
 		"id": -1300002028,
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Quy tắc thế giới"

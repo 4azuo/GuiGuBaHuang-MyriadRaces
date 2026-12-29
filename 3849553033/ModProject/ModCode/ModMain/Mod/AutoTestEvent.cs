@@ -35,6 +35,7 @@ namespace MOD_tzPClH.Mod
             RaceEvent.NoChoiceWindow = true;
             RaceSocietyEvent.NoDrama = true;
             RaceBloodlineEvent.NoElder = true;
+            WebsiteEvent.NoAsk = true;
             if (_bugSplat == null) _bugSplat = new MockBugSplatServer();
             CrashReportHelper.ServerUrlOverride = _bugSplat.BaseUrl;
         }

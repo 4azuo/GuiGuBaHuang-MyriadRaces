@@ -67,9 +67,9 @@ tol/myriad-races@<version>`, `Authorization: Bearer <access token of the account
 | 200 with `"manifests": [sha256...]` | the manifests the website has not checked yet: sent (`POST tol/v1/signatures {manifests: [{Manifest: base64 of ModSignature.json, Signature: ModSignature.sig}]}`, each once a game session: `WebsiteEvent.SendManifests`), then the code again at once (the player told by that answer) |
 | 200 with `"faction": { "id", "name", "title"?, "races": [...], "members" }` or `"faction": null` (phase 3) | the faction of the character kept (`WebsiteEvent.Faction`), shown in the website and bloodline windows, a tip when it changed (joined, left, a new title), the achievement `faction`; no key `faction` (an older website): nothing changes. Name and title cut to 40 characters; cosmetic only, never power |
 | 409 `{ "error": "journal_gap", "acked": seq }` | sends again from `acked` + 1, once, at once (it keeps every entry not acknowledged; when the website lost entries the mod dropped already, the character cannot be synced any more: told) |
-| 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player |
+| 409 `{ "error": "save_taken" }` | the save is the character of another account: shown to the player (delete it with that account first) |
 | 400 `{ "error": "invalid_code", "reason": "..." }` (format: `prefix`, `unreadable`, `too_big`, `format`, `save_id`, `linked`, `text`, `race`, `realm`, `time`, `mods`, `journal`; checks: `chain`, `nonce`) | shown to the player, the reason in the log |
-| 409 `{ "error": "too_many_characters", "max": 200 }` | shown to the player (a character to remove on the website) |
+| 409 `{ "error": "too_many_characters", "max": n }` | shown to the player with `max`, the slots of the account (a character to remove on the website) |
 | 401 (account signed out: ModLib forgets its keys) / 403 `reason: client_scope` (no `characters:sync` for the mod) / 426 `client_outdated` / 429 (20 syncs a minute per account) | shown to the player |
 
 The website reads the code strictly: `SaveId` 32 lowercase hex, `Race` "" or one of the 6 ids, `Grade` 1..10, `Phase`
@@ -103,31 +103,59 @@ The call itself is `FouruWebsite.Account.PostJson("tol/v1/characters/sync", json
 (`WebsiteEvent.SYNC_PATH`, `WEBSITE_CLIENT`); a 401 that is not `token_expired` signs the account out in ModLib.
 
 The website window of Myriad Races: the button "Connect" of the player's character window (a small window) (the character: save id,
-linked at birth or late, entries waiting, its page; "Copy code", "Sync now"; a failed link is told in the game's text window, a
+linked at birth or late, entries waiting, its page, the account linked, the choice of the save, the last sync; "Copy code", "Auto sync", "Sync now"; a failed link is told in the game's text window, a
 successful one is not: the character is simply sent).
 
 ## Journal of the mod (`MR_WebsiteEvent`, saved with the save)
 
 `SaveId`, `Linked`, `Journal` (`Object/CharacterJournal.cs`: the entries not acknowledged, `Acked` / `AckedHash`, `Nonce`,
-`LastSeq` / `LastHash`), `LastRace` / `LastRealm`, `Url`, `Verified`. The first entry at the first load of the save
+`LastSeq` / `LastHash`), `LastRace` / `LastRealm`, `Url`, `Verified`, `Choice` / `ChoiceUser`, `SyncedUser`, `LastResult` / `LastResultAt`,
+`PortraitHash` / `PortraitLook`. The first entry at the first load of the save
 (`born` when the game month is the first one, otherwise `linked`); the race and the realm compared every month (and
 before a code is made): a change writes an entry.
 
-Sync: "Sync now" of the character's Website window (linked first in the browser when not linked yet), or **once a game
-year** by itself when the player turned on the option `Website.YearlySync` of S&M Configs (off by default): silent when
-it works, a failure told. Turning the option on links the account in the browser when it is not linked
-(`WebsiteEvent.WatchOptions`, every second, the player's own action); a game year never opens the browser. The
-character only goes from the game to the website: what comes back (`acked`, `nonce`, `url`, `verified`) changes no
+Sync: "Sync now" of the character's Website window (linked first in the browser when not linked yet), or by itself **at the
+end of every month** when the player chose so for this save.
+
+The choice of the save (`Choice` `yes` / `no`, `ChoiceUser`; `Object/SyncChoice.cs`): a save without an answer asks once the
+map is quiet after the load (a new character: after its race): yes with the account linked, yes with another account
+(signed out in ModLib, for every mod of Fouru, then linked in the browser), or no. The answer is kept in the save and
+changed with "Auto sync" of the Website window; "no" is not asked again.
+
+| Answer of the save | Account linked | At the load | Every month |
+|---|---|---|---|
+| none | any | asks | nothing |
+| no | any | nothing | nothing |
+| yes, A | A | nothing | sent silently |
+| yes, A | B | asks which one | nothing (asked once for B when it was linked during the game) |
+| yes, A | none | asks to link again | nothing |
+
+The browser is only opened by an answer of the player, never by a load or a month. Two monthly syncs are at least 6 s apart
+(`AUTO_SECONDS`), a minute after a 429 (`BUSY_SECONDS`); a month without a sync loses nothing, the journal goes with the next
+one. A failure that passes by itself (429, no answer, a server error) is not told; another one is told once, not every
+month. The Website window shows the account linked, the choice and the last result (`LastResult`, `LastResultAt`). The yearly
+report of the relations (`RelationHelper.Report`) follows the same choice.
+
+A character deleted on the website (400 `invalid_code` reason `nonce`, or `journal_gap` with `acked` 0, while the mod had
+entries acknowledged: `SyncChoice.IsGone`) can only start again: a new journal, `Linked` = `late` (Unverified). The player is
+asked first; not when it was the character of the account before (`SyncedUser`) and the player chose another account since.
+So a save moves to another account: delete the character with the old account, then choose the other one (before that the
+website answers `save_taken`).
+
+The character only goes from the game to the website: what comes back (`acked`, `nonce`, `url`, `verified`) changes no
 data of the character.
 
 Portrait: when a sync answer gives the `id` of the character (a newer website), the portrait is drawn (the game's portrait
 art, `Helper/PortraitCapture.cs`, cropped to the figure, PNG 256 x 320, 4:5, about 30 KiB, at most 128 KiB) and sent
 `PUT tol/v1/characters/{id}/portrait` (`image/png`, the same token, `WebAccount.CallBytes`) when its hash changed since the
 last one the website took (`PortraitHash` of the save), or when the answer says the website has none (`portrait: false`:
-it keeps a portrait a year, then deletes it). Silent: a failure is only logged.
+it keeps a portrait a year, then deletes it). Nothing is drawn while the looks are the same (`PortraitLook`,
+`PortraitCapture.LookOf`). Silent: no answer, 429, a server error or a portrait not drawn is tried again after 5, 20 and
+60 s, a refusal (another 4xx) is not; then nothing for 10 minutes. The log gives the status and the reason.
 
-The portrait and the icons are sent for a Verified character only (the answer's `verified`): the website refuses the
-others (`403 not_verified`, `not_yours`) and keeps an icon a month, a portrait a year; it asks for them again after.
+The portrait and the icons are sent for every character, Verified or not (an older website refuses them for one not
+Verified: `403 not_verified`, `not_yours`; logged only). The website keeps an icon a month, a portrait a year; it asks for them
+again after. An icon it has is not asked again in the same game session (`IconUpload`).
 
 Icons (one shared icon per game id for the whole website): after that sync, `POST tol/v1/icons/missing {item, skill,
 luck}` (the ids of the state's equipment and bag, skills; at most 2000) asks which ones it lacks, then the missing ones

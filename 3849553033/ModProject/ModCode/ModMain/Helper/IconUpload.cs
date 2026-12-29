@@ -19,6 +19,8 @@ namespace MOD_tzPClH.Helper
     /// draws for it, UIIconTool; a skill: SpriteTool.GetMartialPropIcon), PNG of 64 x 64 at most (12 KiB), sent by 50, at
     /// most MAX_BATCHES calls a sync (the website counts them against its limit of syncs; the rest goes with the next
     /// sync). The luck of the game has no icon (a coloured label): none sent. Silent; an older website (404): nothing.
+    /// The character is sent every month: an id the website has (or got) is not asked again in the same game session, and
+    /// after a refusal nothing is asked for PAUSE_MINUTES.
     /// </summary>
     public static class IconUpload
     {
@@ -35,9 +37,19 @@ namespace MOD_tzPClH.Helper
         /// <summary>The last upload: "none" (nothing missing), "sent &lt;n&gt;", "http &lt;status&gt;", "skipped" (tests, logs).</summary>
         public static string Last { get; internal set; }
 
-        private class Answer { public int Status; public Dictionary<string, List<string>> Missing; }
+        /// <summary>Minutes without a call after the website refused one (4xx).</summary>
+        public const int PAUSE_MINUTES = 10;
+        private static DateTime _pausedUntil;
+        //"kind:id" the website has, in this game session (main thread only)
+        private static readonly HashSet<string> _known = new HashSet<string>();
+
+        /// <summary>Everything asked again at the next sync (tests; a sync the player started).</summary>
+        public static void Forget() { _known.Clear(); _pausedUntil = DateTime.MinValue; }
+
+        private class Answer { public int Status; public Dictionary<string, List<string>> Asked, Missing; }
         private static volatile Answer _missingArrived;
-        private static volatile string _sentArrived;
+        private class Sent { public int Status; public string Text; public List<string> Keys; }
+        private static volatile Sent _sentArrived;
         private static string _modClient;
 
         /// <summary>The ids of a state to ask about: items (equipment and bag) and skills, valid ids only, once each.</summary>
@@ -56,7 +68,9 @@ namespace MOD_tzPClH.Helper
         {
             if (state == null || !FouruWebsite.Account.CanSync) return;
             _modClient = modClient;
+            if (DateTime.UtcNow < _pausedUntil) { Last = "paused"; return; }
             var ids = IdsOf(state);
+            foreach (var kind in ids.Keys.ToList()) ids[kind] = ids[kind].Where(x => !_known.Contains(kind + ":" + x)).ToList();
             if (ids["item"].Count + ids["skill"].Count == 0) { Last = "none"; return; }
             var json = JsonConvert.SerializeObject(ids);
             Task.Run(() =>
@@ -74,7 +88,7 @@ namespace MOD_tzPClH.Helper
                     }
                     catch (Exception) { missing = null; }
                 }
-                _missingArrived = new Answer { Status = r.Status, Missing = missing };
+                _missingArrived = new Answer { Status = r.Status, Asked = ids, Missing = missing };
             });
         }
 
@@ -85,8 +99,10 @@ namespace MOD_tzPClH.Helper
             if (sent != null)
             {
                 _sentArrived = null;
-                Last = sent;
-                DebugHelper.WriteLine($"MyriadRaces-Icons: {sent}");
+                Last = sent.Text;
+                foreach (var key in sent.Keys) _known.Add(key);
+                if (!SyncChoice.IsRetryable(sent.Status) && sent.Status != 200) _pausedUntil = DateTime.UtcNow.AddMinutes(PAUSE_MINUTES);
+                DebugHelper.WriteLine($"MyriadRaces-Icons: {sent.Text}");
             }
             var a = _missingArrived;
             if (a == null) return;
@@ -94,35 +110,48 @@ namespace MOD_tzPClH.Helper
             if (a.Status != 200 || a.Missing == null)
             {
                 Last = a.Status == 404 ? "skipped" : "http " + a.Status;
+                if (!SyncChoice.IsRetryable(a.Status)) _pausedUntil = DateTime.UtcNow.AddMinutes(PAUSE_MINUTES);
                 DebugHelper.WriteLine($"MyriadRaces-Icons: missing not asked ({Last})");
                 return;
             }
+            foreach (var kind in a.Asked.Keys)
+            {
+                var lacks = a.Missing.TryGetValue(kind, out var m) ? m : new List<string>();
+                foreach (var id in a.Asked[kind].Except(lacks)) _known.Add(kind + ":" + id);
+            }
             var icons = new List<object>();
+            var keys = new List<string>();
             foreach (var id in a.Missing["item"])
             {
                 if (icons.Count >= BATCH * MAX_BATCHES) break;
                 var png = int.TryParse(id, out var propId) ? ItemIcon(propId) : null;
-                if (png != null) icons.Add(new { Kind = "item", Id = id, Data = Convert.ToBase64String(png) });
+                // no icon to draw: not tried again every month
+                if (png == null) { _known.Add("item:" + id); continue; }
+                icons.Add(new { Kind = "item", Id = id, Data = Convert.ToBase64String(png) });
+                keys.Add("item:" + id);
             }
             foreach (var id in a.Missing["skill"])
             {
                 if (icons.Count >= BATCH * MAX_BATCHES) break;
                 var png = CharacterStateReader.LastSkillIcons.TryGetValue(id, out var sk) ? Png(SafeSprite(() => SpriteTool.GetMartialPropIcon(sk.BaseId, (MartialType)sk.Type, sk.Level))) : null;
-                if (png != null) icons.Add(new { Kind = "skill", Id = id, Data = Convert.ToBase64String(png) });
+                if (png == null) { _known.Add("skill:" + id); continue; }
+                icons.Add(new { Kind = "skill", Id = id, Data = Convert.ToBase64String(png) });
+                keys.Add("skill:" + id);
             }
             if (icons.Count == 0) { Last = "none"; return; }
             var batches = Enumerable.Range(0, (icons.Count + BATCH - 1) / BATCH).Select(k => icons.Skip(k * BATCH).Take(BATCH).ToList()).ToList();
             var modClient = _modClient;
             Task.Run(() =>
             {
-                int stored = 0, status = 200;
+                int stored = 0, status = 200, done = 0;
                 foreach (var batch in batches)
                 {
                     var r = FouruWebsite.Account.PostJson(ICONS_PATH, JsonConvert.SerializeObject(new { icons = batch }), modClient);
                     if (r.Status != 200) { status = r.Status; break; }
+                    done += batch.Count;
                     try { stored += (int?)JObject.Parse(r.Body)["stored"] ?? 0; } catch (Exception) { }
                 }
-                _sentArrived = status == 200 ? $"sent {stored} of {icons.Count}" : "http " + status;
+                _sentArrived = new Sent { Status = status, Text = status == 200 ? $"sent {stored} of {icons.Count}" : "http " + status, Keys = keys.Take(done).ToList() };
             });
         }
 

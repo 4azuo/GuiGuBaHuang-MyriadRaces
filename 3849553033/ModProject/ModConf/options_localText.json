@@ -208,22 +208,6 @@
 		"kr": "웹사이트"
 	},
 	{
-		"id": -1300002026,
-		"key": "mr_opt_yearly_sync",
-		"en": "Send the character every year",
-		"ch": "每年发送角色",
-		"tc": "每年傳送角色",
-		"kr": "매년 캐릭터 보내기"
-	},
-	{
-		"id": -1300002027,
-		"key": "mr_opt_yearly_sync_desc",
-		"en": "Once a game year your character is sent to the Fouru website by itself, without a message (a failure is told). Turning it on opens your browser to link your Fouru account if it is not linked yet.",
-		"ch": "每个游戏年自动把角色发送到 Fouru 网站，不显示消息（失败时会提示）。开启时若尚未链接，浏览器会打开以链接你的 Fouru 账号。",
-		"tc": "每個遊戲年自動把角色傳送到 Fouru 網站，不顯示訊息（失敗時會提示）。開啟時若尚未連結，瀏覽器會打開以連結你的 Fouru 帳號。",
-		"kr": "게임 시간으로 1년마다 캐릭터를 Fouru 웹사이트에 자동으로 보냅니다(메시지 없음, 실패 시 알림). 켤 때 아직 연결되지 않았다면 브라우저가 열려 Fouru 계정을 연결합니다."
-	},
-	{
 		"id": -1300002028,
 		"key": "mr_opt_policies",
 		"en": "World policies",

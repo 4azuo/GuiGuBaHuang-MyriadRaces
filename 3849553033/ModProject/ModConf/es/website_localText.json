@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Tu personaje en el sitio web de Fouru: raza, reino y diario de progreso (nunca el archivo de guardado). Se envía con tu cuenta de Fouru: la primera vez que pulses «Sincronizar ahora», tu navegador se abre para vincularla."
+		"en|ch|tc|kr": "Tu personaje en el sitio web de Fouru: raza, reino, diario de progreso (nunca la partida guardada). En cada partida eliges si se envía cada mes y con qué cuenta."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Esta partida ya es el personaje de otra cuenta."
+		"en|ch|tc|kr": "Esta partida ya es el personaje de otra cuenta. Elimina primero el personaje en el sitio web con esa cuenta, o vuelve a vincularla."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Tu cuenta tiene el máximo de personajes que guarda el sitio web (200): elimina uno en el sitio primero."
+		"en|ch|tc|kr": "Tu cuenta tiene el máximo de personajes que guarda el sitio web ({0}): elimina uno en el sitio primero."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Ya no perteneces a la facción {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Cuenta vinculada: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Ninguna cuenta vinculada"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Esta partida: se envía cada mes como {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Esta partida: no se envía sola"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Esta partida: sin elegir"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Auto sinc."
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Última sincronización {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "enviado"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "¿Enviar este personaje al sitio web de Fouru al final de cada mes?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Esta partida se envía al sitio web de Fouru como {0}, pero la cuenta vinculada ahora es {1}. ¿Qué cuenta?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Esta partida se envía al sitio web de Fouru como {0}, pero ahora no hay ninguna cuenta vinculada. ¿Vincularla de nuevo?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "El sitio web ya no tiene este personaje (eliminado allí). ¿Enviarlo de nuevo como uno nuevo? No estará verificado."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Tu navegador se abre para vincular tu cuenta de Fouru, compartida por todos los mods de Fouru. Esta partida recuerda tu respuesta; cámbiala con el botón del sitio web en la ventana del personaje."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Otra cuenta: se cierra la sesión de {0} en todos los mods de Fouru y tu navegador se abre para vincular la otra. Esta partida recuerda tu respuesta; cámbiala con el botón del sitio web en la ventana del personaje."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Sí, como {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Sí, con otra cuenta"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Sí, vincular mi cuenta"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "No, no enviar esta partida"
 	}
 ]

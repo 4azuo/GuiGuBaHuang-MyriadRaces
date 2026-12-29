@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Nhân vật của bạn trên Fouru website: chủng tộc, cảnh giới và nhật ký tu luyện (không bao giờ gửi file save). Được gửi bằng tài khoản Fouru của bạn: lần đầu bấm \"Đồng bộ ngay\", trình duyệt sẽ mở để liên kết."
+		"en|ch|tc|kr": "Nhân vật của bạn trên Fouru website: chủng tộc, cảnh giới, nhật ký tu luyện (không bao giờ gửi file save). Mỗi save chọn riêng: có gửi mỗi tháng hay không, và bằng tài khoản nào."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Save này đã là nhân vật của một tài khoản khác."
+		"en|ch|tc|kr": "Save này đã là nhân vật của một tài khoản khác. Hãy xóa nhân vật trên website bằng tài khoản đó trước, hoặc liên kết lại tài khoản đó."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Tài khoản của bạn đã đạt số nhân vật tối đa website lưu (200): hãy xóa bớt một nhân vật trên website trước."
+		"en|ch|tc|kr": "Tài khoản của bạn đã đạt số nhân vật tối đa website lưu ({0}): hãy xóa bớt một nhân vật trên website trước."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Bạn không còn thuộc thế lực {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Tài khoản đang liên kết: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Chưa liên kết tài khoản"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Save này: gửi mỗi tháng bằng {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Save này: không tự gửi"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Save này: chưa chọn"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Tự đồng bộ"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Lần đồng bộ cuối {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "đã gửi"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Gửi nhân vật này lên Fouru website vào cuối mỗi tháng?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Save này gửi lên Fouru website bằng {0}, nhưng tài khoản đang liên kết là {1}. Dùng tài khoản nào?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Save này gửi lên Fouru website bằng {0}, nhưng hiện chưa liên kết tài khoản nào. Liên kết lại?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Website không còn nhân vật này (đã bị xóa ở đó). Gửi lại thành nhân vật mới? Nhân vật sẽ là Chưa xác minh."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Trình duyệt sẽ mở để liên kết tài khoản Fouru, dùng chung cho mọi mod của Fouru. Save này nhớ lựa chọn của bạn; đổi lại bằng nút \"Kết nối\" trong cửa sổ nhân vật."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Tài khoản khác: {0} sẽ bị đăng xuất khỏi mọi mod của Fouru, rồi trình duyệt mở để liên kết tài khoản kia. Save này nhớ lựa chọn của bạn; đổi lại bằng nút \"Kết nối\" trong cửa sổ nhân vật."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Có, bằng {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Có, bằng tài khoản khác"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Có, liên kết tài khoản của tôi"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Không, đừng gửi save này"
 	}
 ]

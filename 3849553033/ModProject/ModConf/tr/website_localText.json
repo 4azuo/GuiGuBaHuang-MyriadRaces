@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Fouru web sitesindeki karakterin: ırkı, alemi ve ilerleme günlüğü (asla kayıt dosyası değil). Fouru hesabınla gönderilir: \"Şimdi eşitle\"ye ilk bastığında tarayıcın onu bağlamak için açılır."
+		"en|ch|tc|kr": "Fouru web sitesindeki karakterin: ırk, diyar, ilerleme günlüğü (asla kayıt dosyası değil). Her kayıt için her ay gönderilip gönderilmeyeceğini ve hangi hesapla gönderileceğini seçersin."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Bu kayıt zaten başka bir hesabın karakteri."
+		"en|ch|tc|kr": "Bu kayıt zaten başka bir hesabın karakteri. Önce o hesapla sitedeki karakteri sil ya da o hesabı yeniden bağla."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Hesabın web sitesinin tuttuğu en fazla karakter sayısına sahip (200): önce web sitesinden birini sil."
+		"en|ch|tc|kr": "Hesabın web sitesinin tuttuğu en fazla karakter sayısına sahip ({0}): önce web sitesinden birini sil."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Artık {0} hizbinde değilsin."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Bağlı hesap: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Bağlı hesap yok"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Bu kayıt: her ay {0} olarak gönderilir"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Bu kayıt: kendiliğinden gönderilmez"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Bu kayıt: henüz seçilmedi"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Oto. eşitle"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Son eşitleme {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "gönderildi"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Bu karakter her ayın sonunda Fouru web sitesine gönderilsin mi?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Bu kayıt Fouru web sitesine {0} olarak gönderiliyor, ama şu an bağlı hesap {1}. Hangi hesap?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Bu kayıt Fouru web sitesine {0} olarak gönderiliyor, ama şu an bağlı hesap yok. Yeniden bağlansın mı?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Bu karakter artık sitede yok (orada silinmiş). Yeni bir karakter olarak yeniden gönderilsin mi? Doğrulanmamış olacak."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Tarayıcın, Fouru'nun tüm modlarının ortak kullandığı Fouru hesabını bağlamak için açılır. Bu kayıt yanıtını hatırlar; karakter penceresindeki site düğmesiyle değiştirebilirsin."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Başka hesap: {0}, Fouru'nun tüm modlarında oturumu kapatır, sonra diğerini bağlamak için tarayıcın açılır. Bu kayıt yanıtını hatırlar; karakter penceresindeki site düğmesiyle değiştirebilirsin."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Evet, {0} olarak"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Evet, başka bir hesapla"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Evet, hesabımı bağla"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Hayır, bu kaydı gönderme"
 	}
 ]

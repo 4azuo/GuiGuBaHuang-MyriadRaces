@@ -22,7 +22,7 @@ Download (no account; at most once a day: title screen, game months; kept in `re
 
 `GET <ApiBase>/tol/v1/relations` → `{ "countedAt": 1797000000000, "worlds": 12, "relations": { "devil|human": { "value": -24.5, "worlds": 12 } } }`
 
-Report (once a game year, after the count; only when the player is signed in through ModLib, permission
+Report (once a game year, after the count; only when the player chose to send this save and is signed in through ModLib, permission
 `characters:sync`):
 
 `POST <ApiBase>/tol/v1/relations/report {saveId, year, relations: {"a|b": -100..100}}` → `200 {ok, pairs}`.

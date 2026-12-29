@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Persona tua in situ Fouru: gens, regnum et diarium progressus (numquam plica servata). Mittitur cum ratione tua Fouru: primum cum «Nunc synchroniza» premis, navigatrum aperitur ut eam coniungas."
+		"en|ch|tc|kr": "Persona tua in situ Fouru: genus, regnum, diarium progressus (numquam ludus servatus). In quoque ludo servato eligis num quoque mense mittatur et qua ratione."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Haec servatio iam persona alterius rationis est."
+		"en|ch|tc|kr": "Hic ludus servatus iam persona alterius rationis est. Prius illa ratione personam in situ dele, aut illam rationem iterum coniunge."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Ratio tua plurimas personas habet quas situs servat (200): primum unam in situ remove."
+		"en|ch|tc|kr": "Ratio tua plurimas personas habet quas situs servat ({0}): primum unam in situ remove."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Iam non es in factione {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Ratio coniuncta: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Nulla ratio coniuncta"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Hic ludus: quoque mense ut {0} mittitur"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Hic ludus: per se non mittitur"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Hic ludus: nondum electum"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Sync per se"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Ultima synchronizatio {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "missum"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Mittere hanc personam ad situm Fouru in fine cuiusque mensis?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Hic ludus ad situm Fouru ut {0} mittitur, sed ratio nunc coniuncta est {1}. Qua ratione?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Hic ludus ad situm Fouru ut {0} mittitur, sed nunc nulla ratio coniuncta est. Iterum coniungere?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Situs hanc personam non iam habet (ibi deleta). Iterum ut novam mittere? Non verificata erit."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Navigatrum aperitur ut rationem Fouru coniungas, omnibus modis Fouru communem. Hic ludus responsum tuum meminit; muta id per situs pulsabulum in fenestra personae."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Alia ratio: {0} ex omnibus modis Fouru exit, deinde navigatrum aperitur ut alteram coniungas. Hic ludus responsum tuum meminit; muta id per situs pulsabulum in fenestra personae."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Ita, ut {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Ita, alia ratione"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Ita, rationem meam coniunge"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Non, hunc ludum noli mittere"
 	}
 ]

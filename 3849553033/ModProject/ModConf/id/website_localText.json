@@ -12,7 +12,7 @@
 	{
 		"id": "-1300004004",
 		"key": "mr_web_intro",
-		"en|ch|tc|kr": "Karaktermu di situs Fouru: ras, ranah, dan jurnal kemajuannya (bukan file save). Karakter dikirim dengan akun Fouru-mu: saat pertama kali kamu menekan \"Sinkron sekarang\", browser terbuka untuk menautkannya."
+		"en|ch|tc|kr": "Karaktermu di situs Fouru: ras, ranah, jurnal kemajuan (tidak pernah file save). Tiap save punya pilihan sendiri: dikirim setiap bulan atau tidak, dan dengan akun mana."
 	},
 	{
 		"id": "-1300004010",
@@ -82,7 +82,7 @@
 	{
 		"id": "-1300004023",
 		"key": "mr_web_err_save_taken",
-		"en|ch|tc|kr": "Save ini sudah menjadi karakter akun lain."
+		"en|ch|tc|kr": "Save ini sudah menjadi karakter akun lain. Hapus dulu karakternya di situs dengan akun itu, atau tautkan lagi akun itu."
 	},
 	{
 		"id": "-1300004024",
@@ -107,7 +107,7 @@
 	{
 		"id": "-1300004028",
 		"key": "mr_web_err_too_many",
-		"en|ch|tc|kr": "Akunmu sudah memiliki jumlah karakter maksimum yang disimpan situs (200): hapus satu di situs terlebih dahulu."
+		"en|ch|tc|kr": "Akunmu sudah memiliki jumlah karakter maksimum yang disimpan situs ({0}): hapus satu di situs terlebih dahulu."
 	},
 	{
 		"id": "-1300004029",
@@ -153,5 +153,95 @@
 		"id": "-1300004039",
 		"key": "mr_web_faction_left",
 		"en|ch|tc|kr": "Kamu tidak lagi berada di faksi {0}."
+	},
+	{
+		"id": "-1300004040",
+		"key": "mr_web_account",
+		"en|ch|tc|kr": "Akun tertaut: {0}"
+	},
+	{
+		"id": "-1300004041",
+		"key": "mr_web_account_none",
+		"en|ch|tc|kr": "Tidak ada akun tertaut"
+	},
+	{
+		"id": "-1300004042",
+		"key": "mr_web_choice_yes",
+		"en|ch|tc|kr": "Save ini: dikirim setiap bulan sebagai {0}"
+	},
+	{
+		"id": "-1300004043",
+		"key": "mr_web_choice_no",
+		"en|ch|tc|kr": "Save ini: tidak dikirim otomatis"
+	},
+	{
+		"id": "-1300004044",
+		"key": "mr_web_choice_none",
+		"en|ch|tc|kr": "Save ini: belum dipilih"
+	},
+	{
+		"id": "-1300004045",
+		"key": "mr_web_change",
+		"en|ch|tc|kr": "Sinkron otomatis"
+	},
+	{
+		"id": "-1300004046",
+		"key": "mr_web_last",
+		"en|ch|tc|kr": "Sinkron terakhir {0}: {1}"
+	},
+	{
+		"id": "-1300004047",
+		"key": "mr_web_last_ok",
+		"en|ch|tc|kr": "terkirim"
+	},
+	{
+		"id": "-1300004048",
+		"key": "mr_web_ask",
+		"en|ch|tc|kr": "Kirim karakter ini ke situs Fouru di akhir setiap bulan?"
+	},
+	{
+		"id": "-1300004049",
+		"key": "mr_web_ask_other",
+		"en|ch|tc|kr": "Save ini dikirim ke situs Fouru sebagai {0}, tetapi akun yang tertaut sekarang adalah {1}. Akun yang mana?"
+	},
+	{
+		"id": "-1300004050",
+		"key": "mr_web_ask_lost",
+		"en|ch|tc|kr": "Save ini dikirim ke situs Fouru sebagai {0}, tetapi sekarang tidak ada akun yang tertaut. Tautkan lagi?"
+	},
+	{
+		"id": "-1300004051",
+		"key": "mr_web_ask_gone",
+		"en|ch|tc|kr": "Situs tidak lagi memiliki karakter ini (dihapus di sana). Kirim lagi sebagai karakter baru? Statusnya akan belum terverifikasi."
+	},
+	{
+		"id": "-1300004052",
+		"key": "mr_web_ask_note_link",
+		"en|ch|tc|kr": "Browser terbuka untuk menautkan akun Fouru-mu, dipakai bersama oleh semua mod Fouru. Save ini mengingat jawabanmu; ubah lewat tombol situs di jendela karakter."
+	},
+	{
+		"id": "-1300004053",
+		"key": "mr_web_ask_note_other",
+		"en|ch|tc|kr": "Akun lain: {0} dikeluarkan dari semua mod Fouru, lalu browser terbuka untuk menautkan akun lainnya. Save ini mengingat jawabanmu; ubah lewat tombol situs di jendela karakter."
+	},
+	{
+		"id": "-1300004054",
+		"key": "mr_web_ask_yes",
+		"en|ch|tc|kr": "Ya, sebagai {0}"
+	},
+	{
+		"id": "-1300004055",
+		"key": "mr_web_ask_another",
+		"en|ch|tc|kr": "Ya, dengan akun lain"
+	},
+	{
+		"id": "-1300004056",
+		"key": "mr_web_ask_link",
+		"en|ch|tc|kr": "Ya, tautkan akunku"
+	},
+	{
+		"id": "-1300004057",
+		"key": "mr_web_ask_no",
+		"en|ch|tc|kr": "Tidak, jangan kirim save ini"
 	}
 ]

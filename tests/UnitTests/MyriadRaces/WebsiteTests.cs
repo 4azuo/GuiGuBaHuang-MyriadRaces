@@ -129,6 +129,7 @@ namespace UnitTests.MyriadRaces
             Assert.AreEqual(WebsiteAnswer.OUTDATED, WebsiteAnswer.Read(426, "{\"error\":\"client_outdated\",\"minVersion\":\"0.2.0\"}").Result);
             Assert.AreEqual(WebsiteAnswer.BUSY, WebsiteAnswer.Read(429, "").Result);
             Assert.AreEqual(WebsiteAnswer.TOO_MANY, WebsiteAnswer.Read(409, "{\"error\":\"too_many_characters\",\"max\":200}").Result);
+            Assert.AreEqual(5, WebsiteAnswer.Read(409, "{\"error\":\"too_many_characters\",\"max\":5}").Max, "the slots of the account");
             Assert.AreEqual("chain", WebsiteAnswer.Read(400, "{\"error\":\"invalid_code\",\"reason\":\"chain\"}").Reason, "why the code was refused");
             Assert.AreEqual(WebsiteAnswer.UNREACHABLE, WebsiteAnswer.Read(0, null).Result);
             Assert.AreEqual(WebsiteAnswer.ERROR, WebsiteAnswer.Read(500, "<html>").Result);
@@ -165,6 +166,43 @@ namespace UnitTests.MyriadRaces
             var big = Journal(CharacterCode.MAX_ENTRIES + 20);
             Assert.AreEqual(CharacterCode.MAX_ENTRIES, big.Pending().Count);
             Assert.AreEqual(1, big.Pending()[0].Seq);
+        }
+
+        [TestMethod, Description("The choice of a save: asked once, sent only with the account chosen, never to another one")]
+        public void Choice_Next()
+        {
+            Assert.AreEqual(SyncChoice.Next.Ask, SyncChoice.Of(null, null, null));
+            Assert.AreEqual(SyncChoice.Next.Ask, SyncChoice.Of(null, null, "Fouru"));
+            Assert.AreEqual(SyncChoice.Next.Nothing, SyncChoice.Of(SyncChoice.NO, null, "Fouru"), "no is kept");
+            Assert.AreEqual(SyncChoice.Next.Nothing, SyncChoice.Of(SyncChoice.NO, null, null));
+            Assert.AreEqual(SyncChoice.Next.Sync, SyncChoice.Of(SyncChoice.YES, "Fouru", "fouru"));
+            Assert.AreEqual(SyncChoice.Next.AskOther, SyncChoice.Of(SyncChoice.YES, "Fouru", "Guest"));
+            Assert.AreEqual(SyncChoice.Next.AskLost, SyncChoice.Of(SyncChoice.YES, "Fouru", null));
+        }
+
+        [TestMethod, Description("The failures of the monthly sync: quiet when they pass by themselves; calls tried again: not a refusal")]
+        public void Choice_Failures()
+        {
+            foreach (var r in new[] { WebsiteAnswer.BUSY, WebsiteAnswer.UNREACHABLE, WebsiteAnswer.ERROR }) Assert.IsTrue(SyncChoice.IsQuiet(r), r);
+            foreach (var r in new[] { WebsiteAnswer.SAVE_TAKEN, WebsiteAnswer.TOKEN, WebsiteAnswer.TOO_MANY, WebsiteAnswer.OUTDATED }) Assert.IsFalse(SyncChoice.IsQuiet(r), r);
+            foreach (var s in new[] { 0, 429, 500, 503 }) Assert.IsTrue(SyncChoice.IsRetryable(s), s.ToString());
+            foreach (var s in new[] { 400, 403, 404, 413 }) Assert.IsFalse(SyncChoice.IsRetryable(s), s.ToString());
+        }
+
+        [TestMethod, Description("A character deleted on the website: known by its answer, not mistaken for another refusal")]
+        public void Choice_Gone()
+        {
+            var j = Journal(4);
+            var nonce = WebsiteAnswer.Read(400, "{\"error\":\"invalid_code\",\"reason\":\"nonce\"}");
+            var gap = WebsiteAnswer.Read(409, "{\"error\":\"journal_gap\",\"acked\":0}");
+            Assert.IsFalse(SyncChoice.IsGone(nonce, j), "never synced: not deleted");
+            Assert.IsFalse(SyncChoice.IsGone(gap, j), "never synced: not deleted");
+            j.Apply(WebsiteAnswer.Read(200, "{\"acked\":4,\"nonce\":\"n1\"}"));
+            Assert.IsTrue(SyncChoice.IsGone(nonce, j));
+            Assert.IsTrue(SyncChoice.IsGone(gap, j));
+            Assert.IsFalse(SyncChoice.IsGone(WebsiteAnswer.Read(409, "{\"error\":\"journal_gap\",\"acked\":2}"), j));
+            Assert.IsFalse(SyncChoice.IsGone(WebsiteAnswer.Read(400, "{\"error\":\"invalid_code\",\"reason\":\"chain\"}"), j));
+            Assert.IsFalse(SyncChoice.IsGone(WebsiteAnswer.Read(409, "{\"error\":\"save_taken\"}"), j));
         }
     }
 }

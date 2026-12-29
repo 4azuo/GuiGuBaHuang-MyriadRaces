@@ -17,7 +17,6 @@
 		"RelationWeight": 50
 	},
 	"Website": {
-		"YearlySync": false,
 		"PolicyMode": 0
 	}
 }

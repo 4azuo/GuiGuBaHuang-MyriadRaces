@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Situs"
 	},
 	{
-		"id": "-1300002026",
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Kirim karakter setiap tahun"
-	},
-	{
-		"id": "-1300002027",
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Sekali setahun dalam game, karaktermu dikirim otomatis ke situs Fouru tanpa pesan (kegagalan akan diberitahukan). Mengaktifkannya membuka browser untuk menautkan akun Fouru-mu jika belum ditautkan."
-	},
-	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Kebijakan dunia"

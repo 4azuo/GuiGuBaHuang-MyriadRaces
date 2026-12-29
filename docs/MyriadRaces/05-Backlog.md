@@ -95,8 +95,10 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - The website is online at `https://fpage.site` (2026-12-13: `FouruWebsite.API_BASE` = `https://fpage.site/api/integrate`;
   its policies and relations answer). To check in play: the first link in the browser (/link), a sync of a real
   character, the refresh of the keys after a day.
-- Done (2026-12-13): the bosses in the journal (kind `boss`, the first kill of each), the yearly sync (option
-  `Website.YearlySync`, off by default, linked in the browser when turned on). The website shows the `boss` entries on the
+- Done (2026-12-29): the choice of each save (sent every month or not, with which account) and the monthly sync, instead of
+  the yearly one (option `Website.YearlySync`, removed); the portrait and icons of characters not Verified, a failed portrait
+  tried again. They need the new server of fpage.site (before it: 403, logged only).
+- Done (2026-12-13): the bosses in the journal (kind `boss`, the first kill of each). The website shows the `boss` entries on the
   character page (FPage side).
 - Done (2026-12-13): the state of the character with its code (stones, age, sect, stats, luck, equipment, skills, bag),
   its portrait (PNG after a sync that gives the id) and the icons of its items and skills (once for the whole website).

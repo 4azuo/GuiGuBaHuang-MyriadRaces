@@ -26,6 +26,21 @@ namespace MOD_tzPClH.Helper
         /// <summary>Frames waited before the texture of the art is read.</summary>
         public const int WAIT_FRAMES = 10;
 
+        /// <summary>The looks of a unit as a short text (the parts of its art and their places; null: no looks): the portrait is
+        /// drawn again only when it changed.</summary>
+        public static string LookOf(WorldUnitBase w)
+        {
+            try
+            {
+                var m = w?.GetModelData();
+                if (m == null) return null;
+                return string.Join(",", m.sex, m.GetHat(), m.GetHair(), m.GetHairFront(), m.GetHead(), m.GetEyebrows(), m.GetEyes(), m.GetNose(), m.GetMouth(),
+                    m.GetBody(), m.GetBack(), m.GetForehead(), m.GetFaceFull(), m.GetFaceLeft(), m.GetFaceRight(),
+                    m.eyebrowsOffsetY, m.eyesOffsetY, m.noseOffsetY, m.mouthOffsetY);
+            }
+            catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Portrait: looks not read: {ex.Message}"); return null; }
+        }
+
         /// <summary>Draws the portrait of a unit and calls <paramref name="done"/> on the main thread with the PNG (null: no
         /// looks, or it could not be read).</summary>
         public static void Capture(WorldUnitBase w, Action<byte[]> done)

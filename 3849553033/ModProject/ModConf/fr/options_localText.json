@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Site web"
 	},
 	{
-		"id": "-1300002026",
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Envoyer le personnage chaque année"
-	},
-	{
-		"id": "-1300002027",
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Une fois par année de jeu, votre personnage est envoyé tout seul au site web de Fouru, sans message (un échec est signalé). L'activer ouvre votre navigateur pour lier votre compte Fouru s'il n'est pas encore lié."
-	},
-	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Politiques du monde"

@@ -130,16 +130,6 @@
 		"en|ch|tc|kr": "Strona"
 	},
 	{
-		"id": "-1300002026",
-		"key": "mr_opt_yearly_sync",
-		"en|ch|tc|kr": "Wysyłaj postać co roku"
-	},
-	{
-		"id": "-1300002027",
-		"key": "mr_opt_yearly_sync_desc",
-		"en|ch|tc|kr": "Raz na rok w grze twoja postać jest sama wysyłana na stronę Fouru, bez komunikatu (błąd zostanie zgłoszony). Włączenie otwiera przeglądarkę, by połączyć konto Fouru, jeśli nie jest jeszcze połączone."
-	},
-	{
 		"id": "-1300002028",
 		"key": "mr_opt_policies",
 		"en|ch|tc|kr": "Prawa świata"

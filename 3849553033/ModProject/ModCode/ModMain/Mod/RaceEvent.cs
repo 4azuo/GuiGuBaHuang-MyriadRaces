@@ -195,8 +195,8 @@ namespace MOD_tzPClH.Mod
         {
             base.OnYearly();
             CountRelations();
-            // the world's own relations to the website (signed in, the save synced as a character)
-            RelationHelper.Report(WebsiteEvent.Instance?.SaveId, RelationsYear, ReportedRelations());
+            // the world's own relations to the website (the player chose to send this save, its account linked)
+            if (WebsiteEvent.Instance?.NextStep == Object.SyncChoice.Next.Sync) RelationHelper.Report(WebsiteEvent.Instance?.SaveId, RelationsYear, ReportedRelations());
         }
 
         // ------------------------------------------------------------------ races of the units
