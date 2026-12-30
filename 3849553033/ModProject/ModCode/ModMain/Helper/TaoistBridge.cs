@@ -12,7 +12,7 @@ namespace MOD_tzPClH.Helper
     /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
     /// PregnantUntil; VERSION 3: TownMastersOf, RegisterPriceProvider, PriceMultiplier; VERSION 4:
     /// RegisterRaceRelationProvider; VERSION 5: RebirthCount, RebirthLevel, RegisterRebirthCallback; VERSION 8:
-    /// RegisterRaceCohesionProvider). The races give the special stats of Taoist's battle pipeline
+    /// RegisterRaceCohesionProvider; VERSION 9: the S&amp;M options in ProfileJson). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>

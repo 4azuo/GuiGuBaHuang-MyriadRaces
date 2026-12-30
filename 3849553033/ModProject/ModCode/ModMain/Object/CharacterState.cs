@@ -13,7 +13,7 @@ namespace MOD_tzPClH.Object
     public class CharacterState
     {
         public const int MAX_NAME = 40, MAX_DESC = 200, MAX_KEY = 24;
-        public const int MAX_STATS = 40, MAX_LUCK = 60, MAX_EQUIPMENT = 30, MAX_SKILLS = 80, MAX_BAG = 1000, MAX_SLOTS = 20, MAX_TAOIST = 40;
+        public const int MAX_STATS = 40, MAX_LUCK = 60, MAX_EQUIPMENT = 30, MAX_SKILLS = 80, MAX_BAG = 1000, MAX_SLOTS = 20, MAX_TAOIST = 40, MAX_OPTIONS = 150, MAX_OPTION_NAME = 80, MAX_CODE = 4096;
 
         public int? Stones { get; set; }
         public int? Age { get; set; }
@@ -30,12 +30,15 @@ namespace MOD_tzPClH.Object
         public TaoistProfile Taoist { get; set; }
 
         public class SectInfo { public string Name { get; set; } public string Position { get; set; } }
-        public class Stat { public string Key { get; set; } public string Name { get; set; } public int Value { get; set; } public int? Max { get; set; } }
+        /// <summary>A stat of the character window. Value: with every bonus in. Base: before the bonuses (of the maximum when
+        /// there is one: hp, mp...).</summary>
+        public class Stat { public string Key { get; set; } public string Name { get; set; } public int Value { get; set; } public int? Max { get; set; } public int? Base { get; set; } }
         public class LuckItem { public string Id { get; set; } public string Name { get; set; } public string Desc { get; set; } public int? Grade { get; set; } }
         public class Item { public string Id { get; set; } public string Name { get; set; } public string Slot { get; set; } public int? Grade { get; set; } public int? Level { get; set; } }
         /// <summary>A martial art learned. Slot: the slot it is equipped in (0 for the kinds of one slot, the index of a
-        /// heart-method slot); null: learned, not equipped.</summary>
-        public class Skill { public string Id { get; set; } public string Name { get; set; } public string Kind { get; set; } public int? Grade { get; set; } public int? Level { get; set; } public int? Slot { get; set; } }
+        /// heart-method slot); null: learned, not equipped. Code: the DOC1 code of an art forged with Dao of
+        /// Creation (null: another art), for the website to link it to the art library.</summary>
+        public class Skill { public string Code { get; set; } public string Id { get; set; } public string Name { get; set; } public string Kind { get; set; } public int? Grade { get; set; } public int? Level { get; set; } public int? Slot { get; set; } }
         public class BagItem { public string Id { get; set; } public string Name { get; set; } public int Count { get; set; } public int? Grade { get; set; } }
 
         /// <summary>
@@ -63,8 +66,11 @@ namespace MOD_tzPClH.Object
             public class FamilyInfo { public string Spouse { get; set; } public int Children { get; set; } public int Grown { get; set; } public string Clan { get; set; } public int ClanMembers { get; set; } }
             public class AssetsInfo { public int Houses { get; set; } public long Debt { get; set; } public int Team { get; set; } public bool TownMaster { get; set; } }
             /// <summary>The S&amp;M configs: the preset (-1 Default, 0..10 Level n, -2 Custom), its name in the player's language,
-            /// the score P of the save, its tier 0..5 and title.</summary>
-            public class SMInfo { public int Preset { get; set; } public string Name { get; set; } public int Score { get; set; } public int Tier { get; set; } public string Title { get; set; } }
+            /// the score P of the save, its tier 0..5 and title, every option (TaoistApi 9; null before it).</summary>
+            public class SMInfo { public int Preset { get; set; } public string Name { get; set; } public int Score { get; set; } public int Tier { get; set; } public string Title { get; set; } public List<SMOption> Options { get; set; } }
+            /// <summary>An option of the S&amp;M configs: its section, name, kind ("toggle" 0 / 1, "percent" 50 = +50 %, "number",
+            /// "choice": Text the item chosen), Changed: true when it is not the default (else null).</summary>
+            public class SMOption { public string Key { get; set; } public string Group { get; set; } public string Name { get; set; } public string Kind { get; set; } public double Value { get; set; } public string Text { get; set; } public bool? Changed { get; set; } }
 
             /// <summary>The profile of a JSON of TaoistApi 6 (null: none, or not readable).</summary>
             public static TaoistProfile Parse(string json)
@@ -83,7 +89,17 @@ namespace MOD_tzPClH.Object
                 Stats = (Stats ?? new List<TaoistStat>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_TAOIST).ToList();
                 foreach (var x in Stats) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); x.Unit = Cut(x.Unit, MAX_KEY); }
                 if (Family != null) { Family.Spouse = Cut(Family.Spouse, MAX_NAME); Family.Clan = Cut(Family.Clan, MAX_NAME); }
-                if (SM != null) { SM.Name = Cut(SM.Name, MAX_NAME); SM.Title = Cut(SM.Title, MAX_NAME); }
+                if (SM != null)
+                {
+                    SM.Name = Cut(SM.Name, MAX_NAME);
+                    SM.Title = Cut(SM.Title, MAX_NAME);
+                    SM.Options = SM.Options?.Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_OPTIONS).ToList();
+                    foreach (var x in SM.Options ?? new List<SMOption>())
+                    {
+                        x.Key = Cut(x.Key, MAX_KEY); x.Group = Cut(x.Group, MAX_NAME); x.Name = Cut(x.Name, MAX_OPTION_NAME);
+                        x.Kind = Cut(x.Kind, MAX_KEY); x.Text = Cut(x.Text, MAX_NAME);
+                    }
+                }
                 return this;
             }
         }
@@ -109,7 +125,7 @@ namespace MOD_tzPClH.Object
             Equipment = (Equipment ?? new List<Item>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id)).Take(MAX_EQUIPMENT).ToList();
             foreach (var x in Equipment) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Slot = Cut(x.Slot, MAX_KEY); }
             Skills = (Skills ?? new List<Skill>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id)).Take(MAX_SKILLS).ToList();
-            foreach (var x in Skills) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Kind = Cut(x.Kind, MAX_KEY); if (x.Slot < 0 || x.Slot > MAX_SLOTS) x.Slot = null; }
+            foreach (var x in Skills) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); x.Kind = Cut(x.Kind, MAX_KEY); if (x.Slot < 0 || x.Slot > MAX_SLOTS) x.Slot = null; if (x.Code?.Length > MAX_CODE) x.Code = null; }
             Taoist = Taoist?.Bounded();
             Bag = (Bag ?? new List<BagItem>()).Where(x => x != null && !string.IsNullOrEmpty(x.Id) && x.Count > 0).Take(MAX_BAG).ToList();
             foreach (var x in Bag) { x.Id = Cut(x.Id, MAX_NAME); x.Name = Cut(x.Name, MAX_NAME); }

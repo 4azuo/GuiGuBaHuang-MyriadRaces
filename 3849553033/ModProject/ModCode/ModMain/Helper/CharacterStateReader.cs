@@ -79,9 +79,9 @@ namespace MOD_tzPClH.Helper
             {
                 foreach (var st in STATS)
                 {
-                    var v = w.GetDynProperty(st.Value)?.value ?? 0;
-                    int? max = st.Max == null ? (int?)null : w.GetDynProperty(st.Max)?.value;
-                    s.Stats.Add(new CharacterState.Stat { Key = st.Key, Name = GameTool.LS(st.Text), Value = v, Max = max });
+                    var dyn = w.GetDynProperty(st.Value);
+                    var dynMax = st.Max == null ? null : w.GetDynProperty(st.Max);
+                    s.Stats.Add(new CharacterState.Stat { Key = st.Key, Name = GameTool.LS(st.Text), Value = dyn?.value ?? 0, Max = dynMax?.value, Base = (dynMax ?? dyn)?.baseValue });
                 }
             });
             Part("luck", () =>
@@ -125,6 +125,7 @@ namespace MOD_tzPClH.Helper
                         Level = info.level,
                         Slot = SlotOf(single, hearts, kv.Key),
                     });
+                        Code = DocBridge.BookCode(kv.Key),
                 }
             });
             Part("taoist", () => s.Taoist = CharacterState.TaoistProfile.Parse(TaoistBridge.ProfileJson(w.GetUnitId())));

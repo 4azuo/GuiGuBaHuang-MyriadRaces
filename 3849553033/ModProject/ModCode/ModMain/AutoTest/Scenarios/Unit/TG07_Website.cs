@@ -314,6 +314,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     if (!c.Assert(st != null, "the state is read")) return;
                     c.Info($"stones {st.Stones}, age {st.Age}/{st.Lifespan}, sect {st.Sect?.Name} {st.Sect?.Position}, stats {st.Stats.Count}, luck {st.Luck.Count}, equipment {st.Equipment.Count}, skills {st.Skills.Count}, bag {st.Bag.Count}");
                     c.Assert(st.Stones >= 0 && st.Age > 0 && st.Lifespan >= st.Age, "stones, age and lifespan");
+                    c.Assert(st.Stats.All(x => x.Base != null), "the base of every stat");
                     c.Assert(st.Stats.Count >= 20 && st.Stats.Any(x => x.Key == "hp" && x.Max > 0 && !string.IsNullOrEmpty(x.Name)), "the stats of the character window with their names");
                     c.Assert(st.Skills.Count > 0 && st.Skills.All(x => !string.IsNullOrEmpty(x.Name) && x.Kind != null), $"the skills with a name and a kind ({string.Join(", ", st.Skills.Take(4).Select(x => x.Name + " " + x.Kind))})");
                     c.Assert(st.HeartSlots > 0 && st.Skills.Any(x => x.Slot != null) && st.Skills.All(x => x.Slot == null || x.Slot < st.HeartSlots || x.Kind != "ability"), $"the heart-method slots ({st.HeartSlots}) and the slots of the equipped arts ({string.Join(", ", st.Skills.Where(x => x.Slot != null).Take(4).Select(x => x.Kind + " " + x.Slot))})");

@@ -65,6 +65,9 @@ namespace MOD_tzPClH.Helper
         /// <summary>The name of a forged martial art (null: not forged).</summary>
         public static string BookName(string soleId) => Call<string>("BookName", soleId);
 
+        /// <summary>The DOC1 code of the design of a forged martial art (DocApi 5; null: not forged, fused, or an older one).</summary>
+        public static string BookCode(string soleId) => ApiVersion >= 5 ? Call<string>("BookCode", soleId) : null;
+
         /// <summary>Dao Essence of a unit (0: not ready).</summary>
         public static float GetEssence(string unitId) => Call<float>("GetEssence", unitId);
 

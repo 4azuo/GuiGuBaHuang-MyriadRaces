@@ -32,6 +32,23 @@ namespace UnitTests.MyriadRaces
             Check.True(s.Bag.All(x => x.Count > 0) && s.Bag.Count <= CharacterState.MAX_BAG, "empty stacks dropped, 1000 at most");
         }
 
+        [TestMethod, Description("The S&M options of TaoistApi 9 read from its JSON and cut to their bounds, the base of a stat kept in the code; an older Taoist: no options")]
+        public void SMOptions_AndBase()
+        {
+            var json = "{\"SM\":{\"Preset\":3,\"Score\":10,\"Options\":[{\"Key\":\"smcfgs001\",\"Group\":\"Monster\",\"Name\":\"" + new string('n', 100)
+                + "\",\"Kind\":\"percent\",\"Value\":12.5,\"Changed\":true},{\"Name\":\"no key\"}]}}";
+            var s = new CharacterState { Taoist = CharacterState.TaoistProfile.Parse(json) };
+            s.Stats.Add(new CharacterState.Stat { Key = "attack", Name = "ATK", Value = 43, Base = 30 });
+            s.Bounded();
+            var back = CharacterCode.Decode(new CharacterCode { SaveId = "abc", Race = "human", Grade = 1, Phase = 1, State = s }.Encode()).State;
+            var o = back.Taoist.SM.Options.Single();
+            Check.Eq(CharacterState.MAX_OPTION_NAME, o.Name.Length, "name cut, the option without a key dropped");
+            Check.Eq(12.5, o.Value, "value");
+            Check.Eq(true, o.Changed.Value, "changed");
+            Check.Eq(30, back.Stats.Single().Base.Value, "base");
+            Check.Eq(null, CharacterState.TaoistProfile.Parse("{\"SM\":{\"Preset\":-1}}").Bounded().SM.Options, "an older Taoist: none");
+        }
+
         [TestMethod, Description("KindOf: the martial types of the game as the kinds of the website; GradeOf: 1..6 only")]
         public void Kinds_AndGrades()
         {
@@ -50,11 +67,15 @@ namespace UnitTests.MyriadRaces
         public void Code_WithState()
         {
             var c = new CharacterCode { SaveId = "abc", Race = "human", Grade = 1, Phase = 1, State = new CharacterState { Stones = 500 } };
-            c.State.Skills.Add(new CharacterState.Skill { Id = "1", Name = "Palm", Kind = "attack", Grade = 2, Level = 3 });
+            c.State.Skills.Add(new CharacterState.Skill { Id = "1", Name = "Palm", Kind = "attack", Grade = 2, Level = 3, Code = "DOC1:x" });
+            c.State.Skills.Add(new CharacterState.Skill { Id = "2", Name = "Long", Code = new string('c', 5000) });
+            c.State.Bounded();
             var back = CharacterCode.Decode(c.Encode());
             Check.True(back?.State != null, "state read back");
             Check.Eq(500, back.State.Stones.Value, "stones");
-            Check.Eq("Palm", back.State.Skills.Single().Name, "skill");
+            Check.Eq("Palm", back.State.Skills[0].Name, "skill");
+            Check.Eq("DOC1:x", back.State.Skills[0].Code, "the code of its design");
+            Check.Eq(null, back.State.Skills[1].Code, "a code too long left out, never cut");
             Check.Eq(256 * 1024, CharacterCode.MAX_JSON_BYTES, "the website's limit");
         }
 
