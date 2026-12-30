@@ -231,6 +231,12 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(e != null && e.Kind == JournalEntry.BOSS && e.Value == "999001|Test/Boss" && ev.Journal.Entries.Count == before + 1,
                         $"one entry: kind boss, \"id|name\" ({e?.Kind} {e?.Value})");
                     ev.BossesKilled.Remove(999001);
+                    var named = WebsiteEvent.BossName("", "battle_unit_name340171");
+                    c.Assert(named.Length > 0 && named != "battle_unit_name340171", $"a boss without a name of its own: the one of the game's table ({named})");
+                    c.Assert(ev.WriteDefeat("42"), "a defeat by a visitor written");
+                    c.Assert(!ev.WriteDefeat("x") && !ev.WriteDefeat(null), "not without the id of its character");
+                    var d = ev.Journal.Entries.LastOrDefault();
+                    c.Assert(d != null && d.Kind == JournalEntry.DEFEATED_BY && d.Value == "42" && ev.Journal.Entries.Count == before + 2, $"one entry: kind defeated_by, the id ({d?.Kind} {d?.Value})");
                 })
                 .Step("the choice of the save", c =>
                 {

@@ -76,6 +76,17 @@ namespace UnitTests.MyriadRaces
             Assert.AreEqual(CharacterCode.MAX_TEXT, CharacterCode.Cut(new string('x', 200)).Length);
         }
 
+        [TestMethod, Description("A defeat by a visitor is an entry of the chain, its value only the id of the character")]
+        public void Journal_DefeatedBy()
+        {
+            var j = new CharacterJournal();
+            j.Add(1, 1, JournalEntry.BORN, string.Empty);
+            j.Add(2, 3, JournalEntry.DEFEATED_BY, "42");
+            Assert.IsTrue(JournalEntry.IsChain(j.Entries, string.Empty));
+            StringAssert.Matches(j.Entries[1].Kind, new System.Text.RegularExpressions.Regex("^[a-z_]{1,24}$"), "a kind the website takes");
+            Assert.AreEqual("42", j.Entries[1].Value);
+        }
+
         [TestMethod, Description("The rebirth of Taoist and the checks of the signed mods go in the code: read back the same")]
         public void Code_RebirthAndSignatures()
         {

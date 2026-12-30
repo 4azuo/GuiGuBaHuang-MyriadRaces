@@ -101,6 +101,9 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(u.GetName().Contains("Visitor"), $"its name ({u.GetName()})");
                     CheckStats(c, u);
                     c.AssertEqual(string.Join(",", VisitorBuilder.LookOf(Player).Portrait), string.Join(",", VisitorBuilder.LookOf(u).Portrait), "the looks of the character");
+                    var gear = CharacterStateReader.Read(Model()).Equipment;
+                    c.Assert(gear.Count == Model().GetEquippedProps().Count(x => x?.propsItem != null) && gear.Where(x => x.Slot == "ring" || x.Slot == "mount" || x.Slot == "outfit").GroupBy(x => x.Slot).All(x => x.Count() == 1),
+                        $"each piece worn told once ({string.Join(", ", gear.Select(x => x.Slot + " " + x.Name))})");
                     var plain = Character(grade, 2, 1).State.Skills.Where(x => x.Slot != null && string.IsNullOrEmpty(x.Code)).ToList();
                     var known = CharacterStateReader.Read(u).Skills;
                     foreach (var s in plain)

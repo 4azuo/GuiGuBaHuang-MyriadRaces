@@ -418,14 +418,59 @@ namespace MOD_tzPClH.Mod
             ? GameTool.LS("mr_web_cannot")
             : string.Format(GameTool.LS(reason), FouruWebsite.Account.DisplayName());
 
-        /// <summary>A boss of the game killed in a battle that counts (not a spar, the arena...): written once per boss.</summary>
+        //the visitor that struck the player down in this battle (null: none)
+        private static string _defeatedBy;
+
+        public override void OnBattleStart(ETypeData e)
+        {
+            base.OnBattleStart(e);
+            _defeatedBy = null;
+        }
+
+        /// <summary>The battle lost, the player struck down by a visitor: written. Not when the player got up again and won.</summary>
+        public override void OnBattleEndHandler(BattleEndHandler e)
+        {
+            base.OnBattleEndHandler(e);
+            var by = _defeatedBy;
+            _defeatedBy = null;
+            if (by != null && !e.isWin) WriteDefeat(by);
+        }
+
+        /// <summary>A defeat of the player by a visitor (the id of its character on the website) written in the journal (true: written).</summary>
+        public bool WriteDefeat(string characterId)
+        {
+            if (Journal.IsEmpty || !long.TryParse(characterId, out var id) || id <= 0) return false;
+            Add(JournalEntry.DEFEATED_BY, id.ToString());
+            DebugHelper.WriteLine($"MyriadRaces-Website: defeated by the visitor {id}, written in the journal");
+            return true;
+        }
+
+        /// <summary>A boss of the game killed in a battle that counts (not a spar, the arena...): written once per boss. The player
+        /// struck down by a visitor: kept until the end of the battle.</summary>
         public override void OnBattleUnitDie(UnitDie e)
         {
             base.OnBattleUnitDie(e);
             var dead = e?.unit;
+            if (dead != null && dead.IsPlayer())
+            {
+                _defeatedBy = DungeonHelper.KillCounts(dead) ? VisitorEvent.Of(e.hitData?.attackUnit?.GetWorldUnit()?.GetUnitId())?.Id : null;
+                return;
+            }
             if (dead == null || !dead.IsBoss() || !DungeonHelper.KillCounts(dead) || g.world?.playerUnit == null) return;
             var monst = dead.data?.TryCast<UnitDataMonst>();
-            WriteBoss(monst?.unitAttrItem?.id ?? 0, GameTool.LS(dead.data?.name ?? string.Empty));
+            WriteBoss(monst?.unitAttrItem?.id ?? 0, BossName(dead.data?.name, monst?.unitAttrItem?.name));
+        }
+
+        /// <summary>The name of a boss: the one of its line in the game's table (BattleUnitAttr), else the one of its unit (some
+        /// bosses have none there). Public: the tests.</summary>
+        public static string BossName(string unitName, string attrName)
+        {
+            if (!string.IsNullOrWhiteSpace(attrName) && attrName != "0")
+            {
+                var name = GameTool.LS(attrName);
+                if (!string.IsNullOrWhiteSpace(name) && name != attrName) return name;
+            }
+            return string.IsNullOrWhiteSpace(unitName) ? string.Empty : GameTool.LS(unitName) ?? string.Empty;
         }
 
         /// <summary>A boss killed by the player written in the journal, the first time only (true: written). Public: the tests.</summary>

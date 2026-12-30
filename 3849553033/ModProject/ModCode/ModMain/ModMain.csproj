@@ -42,6 +42,7 @@
     <Compile Include="Helper\CharacterStateReader.cs" />
     <Compile Include="Helper\PortraitCapture.cs" />
     <Compile Include="Helper\IconUpload.cs" />
+    <Compile Include="Helper\MonsterCapture.cs" />
     <Compile Include="Helper\PolicyHelper.cs" />
     <Compile Include="Object\WorldPolicies.cs" />
     <Compile Include="Object\PolicyCatalogue.cs" />
@@ -102,12 +103,16 @@
     <Compile Include="AutoTest\Scenarios\Unit\TG12_Bloodlines.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG13_Cohesion.cs" />
     <Compile Include="AutoTest\Scenarios\Unit\TG14_Visitors.cs" />
+    <Compile Include="AutoTest\Scenarios\Unit\TG15_BattleStats.cs" />
     <Compile Include="Object\WorldVisitors.cs" />
+    <Compile Include="Object\BattleStats.cs" />
+    <Compile Include="Object\PixelBox.cs" />
     <Compile Include="Object\WebTraffic.cs" />
     <Compile Include="Helper\WebCalls.cs" />
     <Compile Include="Mod\WebsiteEvent.Data.cs" />
     <Compile Include="Helper\VisitorBuilder.cs" />
     <Compile Include="Mod\VisitorEvent.cs" />
+    <Compile Include="Mod\BattleStatsEvent.cs" />
     <Compile Include="Mod\WebsiteEvent.Visitors.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR01_Promo.cs" />
     <Compile Include="AutoTest\Scenarios\Tool\TR02_PromoTitle.cs" />

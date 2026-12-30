@@ -16,6 +16,7 @@
 	//website (phase 2)
 	"MR_WebsiteEvent": 3100,
 	"MR_VisitorEvent": 3200,
+	"MR_BattleStatsEvent": 3300,
 
 	//tools (loaded only while an autotest request exists)
 	"MR_AutoTestEvent": 9000

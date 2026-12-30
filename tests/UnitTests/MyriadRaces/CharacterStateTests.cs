@@ -49,6 +49,28 @@ namespace UnitTests.MyriadRaces
             Check.Eq(null, CharacterState.TaoistProfile.Parse("{\"SM\":{\"Preset\":-1}}").Bounded().SM.Options, "an older Taoist: none");
         }
 
+        [TestMethod, Description("The refine and expertise levels of TaoistApi 10 read from its JSON, cut to their bounds and kept in the code; an older Taoist: none")]
+        public void Gear_OfTaoist()
+        {
+            var json = "{\"s1\":{\"Refine\":{\"Level\":120,\"Exp\":5000,\"Next\":5100},\"Expert\":{\"Level\":3,\"Exp\":9},\"Adds\":["
+                + "{\"From\":\"slot\",\"Name\":\"" + new string('n', 60) + "\",\"Value\":1.25,\"Tier\":7},{\"From\":\"refine\",\"Value\":1}]}}";
+            var gear = CharacterState.GearInfo.Parse(json);
+            var s = new CharacterState();
+            s.Equipment.Add(new CharacterState.Item { Id = "1", Name = "Sword", Taoist = gear["s1"] });
+            s.Skills.Add(new CharacterState.Skill { Id = "2", Name = "Palm" });
+            s.Bounded();
+            var back = CharacterCode.Decode(new CharacterCode { SaveId = "abc", Race = "human", Grade = 1, Phase = 1, State = s }.Encode()).State;
+            var x = back.Equipment.Single().Taoist;
+            Check.Eq(120, x.Refine.Level, "refine level");
+            Check.Eq(3, x.Expert.Level, "expertise level");
+            Check.Eq(null, x.Expert.Next, "the last level: no next");
+            Check.Eq(CharacterState.MAX_NAME, x.Adds.Single().Name.Length, "name cut, the stat without a name dropped");
+            Check.Eq(1.25, x.Adds.Single().Value, "value");
+            Check.Eq(null, back.Skills.Single().Taoist, "nothing added: absent");
+            Check.Eq(0, CharacterState.GearInfo.Parse(null).Count, "an older Taoist: none");
+            Check.Eq(0, CharacterState.GearInfo.Parse("[1").Count, "not readable: none");
+        }
+
         [TestMethod, Description("KindOf: the martial types of the game as the kinds of the website; GradeOf: 1..6 only")]
         public void Kinds_AndGrades()
         {

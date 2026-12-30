@@ -182,7 +182,7 @@
         "Open the website window of the character",
         "Open the account page of the Fouru website (ModLib WebAccount, from code)",
         "Sync to a local test server: journal gap, then accepted",
-        "Write a boss killed in the journal, twice",
+        "Write a boss killed in the journal, twice; the name of a boss whose unit has none; a defeat by a visitor",
         "The choice of the save: none, no, yes with another account; the question answered yes; the monthly sync; the window",
         "An account without a free slot: its characters in the window, Replace on one, the confirmation"
       ],
@@ -192,7 +192,7 @@
         "The code read back has the save id, the race, the loaded mods and the chain; it is in the clipboard",
         "The website window of the character has no button to the website's window; the account page has the state, link / change / sign out and the sync toggle",
         "Two requests to /tol/api/v1/characters/sync with the Bearer token; the entries acknowledged, the nonce kept, the next entry chained to the acknowledged one",
-        "One journal entry of kind boss, \"id|name\" ('|' of the name replaced); the same boss not written again",
+        "One journal entry of kind boss, \"id|name\" ('|' of the name replaced); the same boss not written again; the name from the game's table; one entry of kind defeated_by, the id of the visitor's character",
         "No answer, no, another account linked: nothing sent; answered yes: the account kept in the save, sent at once, then at the end of the month, silently (a server error too); the window shows the account, the choice and the last result",
         "Nothing sent before the confirmation; then the sync refused for the slots, that character only deleted, the sync again; the list read again"
       ]
@@ -381,6 +381,28 @@
         "Off by default; nothing changed before the warning is confirmed; on, then off",
         "The Data page: what the next sync would send unpacked (save id shortened, bag, mods), a request and its answer as they came; the texts of the \"?\"",
         "The visitors gone from the world"
+      ]
+    },
+    {
+      "id": "TG-15",
+      "kind": "auto",
+      "feature": "BattleStatsEvent",
+      "title": "The battles counted, the pictures of the monsters",
+      "description": "The battles of the player for the page of the character on the website (docs/MyriadRaces/04-Website-Sync.md): the pictures of a sample of the monsters of the game filmed on the map (MonsterCapture; written in monsters\\ of the run, with the time each takes), then a battle against monsters: a hit given, a hit taken, MP spent and a kill, read back from the counters and from the state of the character.",
+      "preconditions": "Test save loaded (map screen)",
+      "steps": [
+        "Film the models of a sample of monsters",
+        "Enter a battle against monsters",
+        "A hit given, a hit taken, MP spent",
+        "Kill a monster",
+        "Win, go back to the map, read the state"
+      ],
+      "expected": [
+        "A picture for at least 8 models of 10, none for an unknown monster",
+        "The battle starts",
+        "Hits given and taken, the hardest hit, HP and MP lost counted",
+        "The monster counted with its name and kind",
+        "One battle, won; the totals, the damage of ModLib and the monster in the state; its picture asked to the website"
       ]
     },
     {

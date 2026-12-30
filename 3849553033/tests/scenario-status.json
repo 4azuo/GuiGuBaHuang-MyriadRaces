@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T14:52:27",
+  "updatedAt": "2026-12-30T23:21:51",
   "counts": {
-    "OK": 12,
-    "NG": 1,
-    "SKIP": 2,
+    "OK": 13,
+    "NG": 2,
+    "SKIP": 1,
     "NOT RUN": 0,
     "-": 3
   },
@@ -41,12 +41,27 @@
       "kind": "auto",
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
-      "result": "SKIP",
-      "lastRun": "2026-12-30T14:52:26",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
+      "result": "OK",
+      "lastRun": "2026-12-30T23:21:51",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-231708-s8",
       "tester": "autotest",
       "note": null,
-      "checks": {}
+      "checks": {
+        "TP-01-01": "OK",
+        "TP-01-02": "OK",
+        "TP-01-03": "OK",
+        "TP-01-04": "OK",
+        "TP-01-05": "OK",
+        "TP-01-06": "OK",
+        "TP-01-07": "OK",
+        "TP-01-08": "OK",
+        "TP-01-09": "OK",
+        "TP-01-10": "OK",
+        "TP-01-11": "OK",
+        "TP-01-12": "OK",
+        "TP-01-13": "OK",
+        "TP-01-14": "OK"
+      }
     },
     {
       "id": "TG-01",
@@ -229,8 +244,8 @@
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
       "result": "OK",
-      "lastRun": "2026-12-30T14:52:26",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
+      "lastRun": "2026-12-30T20:40:54",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-203450-s8",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -315,7 +330,12 @@
         "TG-07-79": "OK",
         "TG-07-80": "OK",
         "TG-07-81": "OK",
-        "TG-07-82": "OK"
+        "TG-07-82": "OK",
+        "TG-07-83": "OK",
+        "TG-07-84": "OK",
+        "TG-07-85": "OK",
+        "TG-07-86": "OK",
+        "TG-07-87": "OK"
       }
     },
     {
@@ -502,9 +522,9 @@
       "kind": "auto",
       "feature": "VisitorEvent",
       "title": "Visitors: a character of another player made as an NPC, brought up to date, the switch and its warning",
-      "result": "OK",
-      "lastRun": "2026-12-30T14:52:26",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
+      "result": "NG",
+      "lastRun": "2026-12-30T23:21:51",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-231708-s8",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -534,7 +554,7 @@
         "TG-14-24": "OK",
         "TG-14-25": "OK",
         "TG-14-26": "OK",
-        "TG-14-27": "OK",
+        "TG-14-27": "NG",
         "TG-14-28": "OK",
         "TG-14-29": "OK",
         "TG-14-30": "OK",
@@ -562,7 +582,34 @@
         "TG-14-52": "OK",
         "TG-14-53": "OK",
         "TG-14-54": "OK",
-        "TG-14-55": "OK"
+        "TG-14-55": "OK",
+        "TG-14-56": "OK"
+      }
+    },
+    {
+      "id": "TG-15",
+      "kind": "auto",
+      "feature": "BattleStatsEvent",
+      "title": "The battles counted, the pictures of the monsters",
+      "result": "OK",
+      "lastRun": "2026-12-30T21:00:01",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-205611-s8",
+      "tester": "autotest",
+      "note": null,
+      "checks": {
+        "TG-15-01": "OK",
+        "TG-15-02": "OK",
+        "TG-15-03": "OK",
+        "TG-15-04": "OK",
+        "TG-15-05": "OK",
+        "TG-15-06": "OK",
+        "TG-15-07": "OK",
+        "TG-15-08": "OK",
+        "TG-15-09": "OK",
+        "TG-15-10": "OK",
+        "TG-15-11": "OK",
+        "TG-15-12": "OK",
+        "TG-15-13": "OK"
       }
     },
     {

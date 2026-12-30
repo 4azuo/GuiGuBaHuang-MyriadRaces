@@ -98,10 +98,13 @@ namespace MOD_tzPClH.Helper
                     s.Luck.Add(new CharacterState.LuckItem { Id = id.ToString(), Name = GameTool.LS(conf.name), Desc = Text(conf.tips), Grade = CharacterState.GradeOf(conf.level) });
                 }
             });
+            var gear = new Dictionary<string, CharacterState.GearInfo>();
+            Part("gear", () => gear = CharacterState.GearInfo.Parse(TaoistBridge.GearJson(w.GetUnitId())));
             Part("equipment", () =>
             {
-                foreach (var p in w.GetEquippedItems().Where(x => x?.propsItem != null))
-                    s.Equipment.Add(new CharacterState.Item { Id = p.propsID.ToString(), Name = GameTool.LS(p.propsItem.name), Slot = SlotOf(p), Grade = CharacterState.GradeOf(p.propsInfoBase?.grade ?? 0), Level = p.propsInfoBase?.level });
+                // GetEquippedItems of ModLib tells the artifacts, the ring, the mount and the outfit twice: the slots read, a piece once
+                foreach (var p in w.GetEquippedProps().Where(x => x?.propsItem != null).GroupBy(x => x.soleID).Select(x => x.First()).OrderBy(x => Array.IndexOf(SLOTS, SlotOf(x))))
+                    s.Equipment.Add(new CharacterState.Item { Id = p.propsID.ToString(), Name = GameTool.LS(p.propsItem.name), Slot = SlotOf(p), Grade = CharacterState.GradeOf(p.propsInfoBase?.grade ?? 0), Level = p.propsInfoBase?.level, Taoist = GearOf(gear, p.soleID) });
             });
             Part("skills", () =>
             {
@@ -126,10 +129,13 @@ namespace MOD_tzPClH.Helper
                         Level = info.level,
                         Slot = SlotOf(single, hearts, kv.Key),
                         Code = DocBridge.BookCode(kv.Key),
+                        Taoist = GearOf(gear, martial.data?.soleID),
                     });
                 }
             });
             Part("taoist", () => s.Taoist = CharacterState.TaoistProfile.Parse(TaoistBridge.ProfileJson(w.GetUnitId())));
+            // the battles are counted for the player only
+            if (w.IsPlayer()) Part("battles", () => { s.Battle = BattleStatsEvent.Info(); s.Monsters = BattleStatsEvent.Instance?.Stats.MonsterList(); });
             Part("bag", () =>
             {
                 foreach (var grp in w.GetUnitProps().Where(x => x?.propsItem != null).GroupBy(x => x.propsID))
@@ -140,6 +146,10 @@ namespace MOD_tzPClH.Helper
             });
             return s.Bounded();
         }
+
+        //what Taoist adds to an item or an art (null: nothing, or a Taoist without TaoistApi 10)
+        private static CharacterState.GearInfo GearOf(Dictionary<string, CharacterState.GearInfo> gear, string soleId) =>
+            soleId != null && gear.TryGetValue(soleId, out var x) ? x : null;
 
         //a part of the state read on its own: a failure leaves it out
         private static void Part(string name, Action read)
@@ -160,6 +170,9 @@ namespace MOD_tzPClH.Helper
             var i = Array.IndexOf(hearts, soleId);
             return i < 0 ? (int?)null : i;
         }
+
+        //the order of the equipment on the website
+        private static readonly string[] SLOTS = { "artifact", "ring", "mount", "outfit", "prop" };
 
         //the slot of an equipped item for the website
         private static string SlotOf(DataProps.PropsData p)

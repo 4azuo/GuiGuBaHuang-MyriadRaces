@@ -154,6 +154,9 @@ namespace MOD_tzPClH.Object
         public const string REALM = "realm";
         /// <summary>The first kill of a boss of the game by the player: "&lt;BattleUnitAttr id&gt;|&lt;its name&gt;".</summary>
         public const string BOSS = "boss";
+        /// <summary>The player defeated by a visitor, the character of another player (VisitorEvent): the id of that character on
+        /// the website, which makes its name and its link from it.</summary>
+        public const string DEFEATED_BY = "defeated_by";
         /// <summary>An awakening of the player's bloodline (levels 3, 6, 9): "&lt;race&gt;|&lt;level&gt;".</summary>
         public const string BLOODLINE = "bloodline";
         /// <summary>A rebirth of the player (Taoist): "&lt;rebirth count&gt;|&lt;the grade before it&gt;"; the realm entry after it

@@ -12,7 +12,7 @@ namespace MOD_tzPClH.Helper
     /// GetStatBonus, GetStatBase, GetStat, InvalidateStats; VERSION 2: RegisterBirthProvider, RegisterChildCallback,
     /// PregnantUntil; VERSION 3: TownMastersOf, RegisterPriceProvider, PriceMultiplier; VERSION 4:
     /// RegisterRaceRelationProvider; VERSION 5: RebirthCount, RebirthLevel, RegisterRebirthCallback; VERSION 8:
-    /// RegisterRaceCohesionProvider; VERSION 9: the S&amp;M options in ProfileJson). The races give the special stats of Taoist's battle pipeline
+    /// RegisterRaceCohesionProvider; VERSION 9: the S&amp;M options in ProfileJson; VERSION 10: GearJson). The races give the special stats of Taoist's battle pipeline
     /// (nullify, evasion, block, super crit, life steal, mana shield, cooldowns...) through a provider. No reference to its
     /// assembly; every call is safe (false / 0 when Taoist is not loaded or older).
     /// </summary>
@@ -142,6 +142,10 @@ namespace MOD_tzPClH.Helper
         /// <summary>What Taoist adds to a unit, as JSON (TaoistApi 6: its paths, crafts, special stats, rebirths, family and
         /// assets; CharacterState.TaoistProfile reads it). Null: no TaoistApi 6, or not ready.</summary>
         public static string ProfileJson(string unitId) => ApiVersion >= 6 ? Call<string>("ProfileJson", unitId) : null;
+
+        /// <summary>The refine and expertise levels of the equipment and the arts of a unit and the stats they give, as JSON by
+        /// soleID (TaoistApi 10; CharacterState.GearInfo reads it). Null: no TaoistApi 10, or not ready.</summary>
+        public static string GearJson(string unitId) => ApiVersion >= 10 ? Call<string>("GearJson", unitId) : null;
 
         /// <summary>The cheat trainer of Taoist is on in this save (S&amp;M configs, copied when the save is made): its event
         /// (ModLib cache id "TrainerEvent") is loaded only then, in every version of Taoist. Not in TaoistApi.</summary>

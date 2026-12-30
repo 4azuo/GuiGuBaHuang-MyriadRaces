@@ -76,7 +76,7 @@ Decided 2026-12-30. Once a game year each living visitor is read again from the 
 | Bag, spirit stones, sect, family, houses, debt, rebirths, Taoist paths | no (nothing to rob, no link to a world it is not in) |
 
 Between two updates it is an ordinary NPC: it grows, joins a sect, can be befriended or killed. Nothing goes back to the website: what
-happens to it here never touches the character of its owner. Its info shows "Visitor: a character of <username>".
+happens to it here never touches the character of its owner (the journal of the *player* has a line when a visitor defeats them, `defeated_by`: 04-Website-Sync.md). Its info shows "Visitor: a character of <username>".
 
 ## In the game (mod)
 

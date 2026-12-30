@@ -18,7 +18,8 @@ namespace MOD_tzPClH.Helper
     /// asked which ids have no icon yet, the missing ones are drawn from the game's own sprites (an item: the icon the game
     /// draws for it, UIIconTool; a skill: SpriteTool.GetMartialPropIcon), PNG of 64 x 64 at most (12 KiB), sent by 50, at
     /// most MAX_BATCHES calls a sync (the website counts them against its limit of syncs; the rest goes with the next
-    /// sync). The luck of the game has no icon (a coloured label): none sent. Silent; an older website (404): nothing.
+    /// sync). A monster killed has no icon in the game: its model is filmed (MonsterCapture), one every 200 ms so the game is
+    /// not held, at most MAX_MONSTERS a sync, the rest with the next ones. The luck of the game has no icon (a coloured label): none sent. Silent; an older website (404): nothing.
     /// The character is sent every month: an id the website has (or got) is not asked again in the same game session, and
     /// after a refusal nothing is asked for PAUSE_MINUTES.
     /// </summary>
@@ -30,6 +31,8 @@ namespace MOD_tzPClH.Helper
         public const int ASK_MAX = 2000, BATCH = 50, MAX_BYTES = 12 * 1024;
         /// <summary>Calls of icons a sync makes at most.</summary>
         public const int MAX_BATCHES = 4;
+        /// <summary>Pictures of monsters made after a sync at most (one call).</summary>
+        public const int MAX_MONSTERS = 50;
         /// <summary>The sizes tried for an icon, the largest first.</summary>
         private static readonly int[] SIZES = { 64, 48, 32 };
         private static readonly Regex ID = new Regex("^[A-Za-z0-9_.:-]{1,40}$", RegexOptions.Compiled);
@@ -51,15 +54,20 @@ namespace MOD_tzPClH.Helper
         private class Sent { public int Status; public string Text; public List<string> Keys; }
         private static volatile Sent _sentArrived;
         private static string _modClient;
+        //the monsters still to film (their ids), the pictures made and not sent yet (main thread only)
+        private static readonly Queue<string> _toFilm = new Queue<string>();
+        private static readonly List<object> _films = new List<object>();
+        private static readonly List<string> _filmKeys = new List<string>();
 
-        /// <summary>The ids of a state to ask about: items (equipment and bag) and skills, valid ids only, once each.</summary>
+        /// <summary>The ids of a state to ask about: items (equipment and bag), skills and monsters, valid ids only, once each.</summary>
         public static Dictionary<string, List<string>> IdsOf(CharacterState s)
         {
             var items = (s?.Equipment ?? new List<CharacterState.Item>()).Select(x => x.Id)
                 .Concat((s?.Bag ?? new List<CharacterState.BagItem>()).Select(x => x.Id));
             var skills = (s?.Skills ?? new List<CharacterState.Skill>()).Select(x => x.Id);
+            var monsters = (s?.Monsters ?? new List<CharacterState.MonsterItem>()).Select(x => x.Id);
             List<string> Clean(IEnumerable<string> ids) => ids.Where(x => x != null && ID.IsMatch(x)).Distinct().Take(ASK_MAX).ToList();
-            return new Dictionary<string, List<string>> { ["item"] = Clean(items), ["skill"] = Clean(skills), ["luck"] = new List<string>() };
+            return new Dictionary<string, List<string>> { ["item"] = Clean(items), ["skill"] = Clean(skills), ["luck"] = new List<string>(), ["monster"] = Clean(monsters) };
         }
 
         /// <summary>After a sync that sent <paramref name="state"/>: the website asked which icons it lacks (on a thread; the
@@ -71,7 +79,7 @@ namespace MOD_tzPClH.Helper
             if (DateTime.UtcNow < _pausedUntil) { Last = "paused"; return; }
             var ids = IdsOf(state);
             foreach (var kind in ids.Keys.ToList()) ids[kind] = ids[kind].Where(x => !_known.Contains(kind + ":" + x)).ToList();
-            if (ids["item"].Count + ids["skill"].Count == 0) { Last = "none"; return; }
+            if (ids.Values.All(x => x.Count == 0)) { Last = "none"; return; }
             var json = JsonConvert.SerializeObject(ids);
             Task.Run(() =>
             {
@@ -83,7 +91,7 @@ namespace MOD_tzPClH.Helper
                     {
                         var m = JObject.Parse(r.Body)["missing"];
                         missing = new Dictionary<string, List<string>>();
-                        foreach (var kind in new[] { "item", "skill" })
+                        foreach (var kind in new[] { "item", "skill", "monster" })
                             missing[kind] = m?[kind]?.ToObject<List<string>>() ?? new List<string>();
                     }
                     catch (Exception) { missing = null; }
@@ -104,6 +112,7 @@ namespace MOD_tzPClH.Helper
                 if (!SyncChoice.IsRetryable(sent.Status) && sent.Status != 200) _pausedUntil = DateTime.UtcNow.AddMinutes(PAUSE_MINUTES);
                 DebugHelper.WriteLine($"MyriadRaces-Icons: {sent.Text}");
             }
+            FilmOne();
             var a = _missingArrived;
             if (a == null) return;
             _missingArrived = null;
@@ -138,7 +147,39 @@ namespace MOD_tzPClH.Helper
                 icons.Add(new { Kind = "skill", Id = id, Data = Convert.ToBase64String(png) });
                 keys.Add("skill:" + id);
             }
-            if (icons.Count == 0) { Last = "none"; return; }
+            _toFilm.Clear();
+            _films.Clear();
+            _filmKeys.Clear();
+            foreach (var id in a.Missing["monster"].Take(MAX_MONSTERS)) _toFilm.Enqueue(id);
+            if (icons.Count == 0) { Last = _toFilm.Count > 0 ? "filming" : "none"; return; }
+            Send(icons, keys);
+        }
+
+        //one monster filmed; the last one: all of them sent
+        private static void FilmOne()
+        {
+            if (_toFilm.Count == 0) return;
+            var id = _toFilm.Dequeue();
+            var png = int.TryParse(id, out var baseId) ? MonsterCapture.Png(baseId, MAX_BYTES) : null;
+            if (png == null)
+            {
+                _known.Add("monster:" + id);   // nothing to draw: not tried again every month
+                DebugHelper.WriteLine($"MyriadRaces-Icons: monster {id}: {MonsterCapture.LastError}");
+            }
+            else
+            {
+                _films.Add(new { Kind = "monster", Id = id, Data = Convert.ToBase64String(png) });
+                _filmKeys.Add("monster:" + id);
+            }
+            if (_toFilm.Count > 0 || _films.Count == 0) return;
+            Send(_films.ToList(), _filmKeys.ToList());
+            _films.Clear();
+            _filmKeys.Clear();
+        }
+
+        //the icons sent by BATCH on a thread; the result is read by Tick
+        private static void Send(List<object> icons, List<string> keys)
+        {
             var batches = Enumerable.Range(0, (icons.Count + BATCH - 1) / BATCH).Select(k => icons.Skip(k * BATCH).Take(BATCH).ToList()).ToList();
             var modClient = _modClient;
             Task.Run(() =>
