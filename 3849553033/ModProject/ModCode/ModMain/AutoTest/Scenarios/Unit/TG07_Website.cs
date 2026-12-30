@@ -103,6 +103,8 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.Assert(Regex.IsMatch(ev.SaveId ?? string.Empty, "^[0-9a-f]{32}$"), $"a save id ({ev.SaveId})");
                     c.Assert(ev.Linked == CharacterCode.LINKED_BIRTH || ev.Linked == CharacterCode.LINKED_LATE, $"linked at birth or late ({ev.Linked})");
                     c.Assert(!ev.Journal.IsEmpty, "the journal started");
+                    var file = CacheHelper.GetGameCacheFilePath(ev.ModId, ev.CacheId);
+                    c.Assert(System.IO.File.Exists(file) && System.IO.File.ReadAllText(file).Contains(ev.SaveId), "the save id is on disk before the first save of the game");
                     c.Assert(JournalEntry.IsChain(ev.Journal.Entries, ev.Journal.AckedHash), "the journal is an unbroken chain");
                     if (ev.Journal.Acked == 0 && ev.Journal.Entries.Count > 0)
                         c.AssertEqual(ev.Linked == CharacterCode.LINKED_BIRTH ? JournalEntry.BORN : JournalEntry.LINKED, ev.Journal.Entries[0].Kind, "the first entry");
@@ -131,6 +133,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     c.AssertEqual(ev.SaveId, back.SaveId, "save id");
                     c.AssertEqual(RaceEvent.GetRaceId(Player) ?? string.Empty, back.Race, "race");
                     c.Assert(back.Mods.Any(m => m.Id == "tzPClH"), "Myriad Races in the loaded mods");
+                    c.AssertEqual(MOD_tzPClH.Const.ModConst.MYRIAD_RACES_VERSION, back.Mods.First(m => m.Id == "tzPClH").Version, "its version is the one of the code, not of the last export");
                     c.Assert(JournalEntry.IsChain(back.Journal, ev.Journal.AckedHash), "the journal of the code is a chain");
                     c.Info($"code: {code.Encode().Length} chars, {back.Mods.Count} mods ({string.Join(", ", back.Mods.Select(m => m.Id + (m.Workshop.Length > 0 ? "/" + m.Workshop : "")))}), {back.Name}, {back.Grade}.{back.Phase}, {back.Year}/{back.Month}");
                     ev.CopyCode();

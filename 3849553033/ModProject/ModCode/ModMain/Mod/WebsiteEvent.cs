@@ -251,7 +251,14 @@ namespace MOD_tzPClH.Mod
             if (string.IsNullOrEmpty(SaveId)) SaveId = Guid.NewGuid().ToString("N");
             var player = g.world?.playerUnit;
             if (player == null) return;
-            if (Journal.IsEmpty) StartJournal((g.world.run?.roundMonth ?? 0) == 0);
+            if (Journal.IsEmpty)
+            {
+                StartJournal((g.world.run?.roundMonth ?? 0) == 0);
+                // the id on disk at once: a character sent, then the game left before its first save, had another id at the
+                // next load and was a second character on the website
+                try { CacheHelper.SaveGameCache(this); }
+                catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-Website: save id not written: {ex.Message}"); }
+            }
             // a rebirth of Taoist written at once (its grade back to 1), not at the end of the month
             TaoistBridge.RegisterRebirthCallback("MyriadRaces-Website", (count, grade) => Instance?.Track());
             Track();
@@ -627,7 +634,7 @@ namespace MOD_tzPClH.Mod
                 var workshop = string.Empty;
                 try { var m = WORKSHOP_ID.Match(AssemblyHelper.GetModPathRootFolderAssembly(mod.t1) ?? string.Empty); if (m.Success) workshop = m.Groups[1].Value; }
                 catch (Exception) { workshop = string.Empty; }
-                // its name and version: the project of the mod editor (ModProject.cache)
+                // its name and version: the project of the mod editor as last exported (ModExportData.cache)
                 string name = null, version = null;
                 try
                 {
@@ -636,6 +643,13 @@ namespace MOD_tzPClH.Mod
                     version = string.IsNullOrWhiteSpace(project?.ver) ? null : CharacterState.Cut(project.ver.Trim(), CharacterState.MAX_KEY);
                 }
                 catch (Exception) { name = version = null; }
+                // that export is not made again by a build: the version signed by the author, and ours, are the ones played
+                if (mod.t1 == Instance?.ModId) version = ModConst.MYRIAD_RACES_VERSION;
+                else
+                {
+                    var signed = ModSignatureHelper.Get(mod.t1)?.Manifest?.Version;
+                    if (!string.IsNullOrWhiteSpace(signed)) version = CharacterState.Cut(signed.Trim(), CharacterState.MAX_KEY);
+                }
                 rs.Add(new CharacterCode.ModRef { Id = mod.t1, Workshop = workshop, Name = name, Version = version });
             }
             return rs;
