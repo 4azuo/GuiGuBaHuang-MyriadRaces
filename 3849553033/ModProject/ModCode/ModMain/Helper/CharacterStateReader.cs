@@ -124,8 +124,8 @@ namespace MOD_tzPClH.Helper
                         Grade = CharacterState.GradeOf(info.grade),
                         Level = info.level,
                         Slot = SlotOf(single, hearts, kv.Key),
-                    });
                         Code = DocBridge.BookCode(kv.Key),
+                    });
                 }
             });
             Part("taoist", () => s.Taoist = CharacterState.TaoistProfile.Parse(TaoistBridge.ProfileJson(w.GetUnitId())));
