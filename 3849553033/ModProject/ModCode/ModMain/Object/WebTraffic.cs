@@ -149,11 +149,17 @@ namespace MOD_tzPClH.Object
             sb.Append(' ', depth * 2).Append(isObject ? '}' : ']');
         }
 
+        //the id of a save: with it, another account can take the place of the character of a guest on the website
+        private static bool IsSaveId(string name) => name.Replace("_", string.Empty).Equals("saveId", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>The id of a save as the Data page shows and copies it: its first characters (those the window shows).</summary>
+        public static string ShortId(string id) => string.IsNullOrEmpty(id) || id.Length <= 8 ? id : id.Substring(0, 8) + "...";
+
         private static JToken Open(JToken t)
         {
             if (t is JObject o)
             {
-                foreach (var p in o.Properties().ToList()) p.Value = Open(p.Value);
+                foreach (var p in o.Properties().ToList()) p.Value = IsSaveId(p.Name) && p.Value.Type == JTokenType.String ? new JValue(ShortId((string)p.Value)) : Open(p.Value);
                 return o;
             }
             if (t is JArray a)
@@ -163,7 +169,7 @@ namespace MOD_tzPClH.Object
             }
             if (t.Type != JTokenType.String) return t;
             var s = (string)t;
-            if (s.StartsWith(CharacterCode.PREFIX, StringComparison.Ordinal)) return Unpack(s) ?? t;
+            if (s.StartsWith(CharacterCode.PREFIX, StringComparison.Ordinal)) return Unpack(s) is JToken code ? Open(code) : t;
             return s.Length > LONG_TEXT ? new JValue($"({s.Length} characters)") : t;
         }
 

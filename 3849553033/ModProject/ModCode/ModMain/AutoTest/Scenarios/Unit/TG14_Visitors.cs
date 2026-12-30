@@ -191,7 +191,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 .Step("what a sync would send", c =>
                 {
                     var shown = WebsiteEvent.DataShown ?? string.Empty;
-                    c.Assert(shown.Contains(WebsiteEvent.Instance.SaveId) && shown.Contains("\"Bag\"") && shown.Contains("\"Mods\""), "the code unpacked: the save id, the bag, the mods");
+                    c.Assert(shown.Contains(WebTraffic.ShortId(WebsiteEvent.Instance.SaveId)) && !shown.Contains(WebsiteEvent.Instance.SaveId) && shown.Contains("\"Bag\"") && shown.Contains("\"Mods\""), "the code unpacked: the save id shortened, the bag, the mods");
                     c.Snap("data-next-sync");
                     c.Assert(WebsiteEvent.DataRows.Count(x => x.Item.text.Length > 0) >= 20, "the lines are there");
                     c.Assert(WebsiteEvent.DataScroll.ContentHeight > WebsiteEvent.DataScroll.Height, "longer than the panel: scrolled");

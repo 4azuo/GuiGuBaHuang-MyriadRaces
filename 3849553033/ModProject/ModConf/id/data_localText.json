@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Setiap permintaan Myriad Races ke situs web sejak game dimulai (40 terakhir), dengan isi aslinya: apa yang dikirim dan apa yang kembali. Tidak ada yang disembunyikan atau diringkas; hanya gambar yang ditampilkan sebagai ukuran.\n\n\"Yang akan dikirim sinkronisasi berikutnya\" hanya pratinjau, tidak mengirim apa pun.\n\nTidak ada di daftar: permintaan ModLib sendiri untuk menautkan akun dan laporan kesalahan. Kunci akunmu tidak pernah ditampilkan, jadi salinan halaman ini boleh dibagikan; di dalamnya ada id save-mu."
+		"en|ch|tc|kr": "Setiap permintaan Myriad Races ke situs web sejak game dimulai (40 terakhir), dengan isi aslinya: apa yang dikirim dan apa yang kembali. Tidak ada yang disembunyikan atau diringkas; hanya gambar yang ditampilkan sebagai ukuran dan id save-mu dipersingkat.\n\n\"Yang akan dikirim sinkronisasi berikutnya\" hanya pratinjau, tidak mengirim apa pun.\n\nTidak ada di daftar: permintaan ModLib sendiri untuk menautkan akun dan laporan kesalahan. Kunci akunmu tidak pernah ditampilkan. Id save-mu dipersingkat karena orang yang memilikinya bisa menghapus karakter situs milik tamu (pemain tanpa akun). \"-1300004016\" berisi id lengkapnya: jangan berikan kode itu kepada orang lain."
 	},
 	{
 		"id": "-1300011025",

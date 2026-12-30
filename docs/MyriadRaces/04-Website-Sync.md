@@ -186,7 +186,8 @@ no icon in the game (a coloured label): none sent. `Helper/IconUpload.cs`; silen
 The Connect window shows what the mod exchanges with the website, so that nobody has to take our word for it:
 
 - **Data** (`WebsiteEvent.Data.cs`): the last 40 requests since the game was started, each with its real content, sent and received, JSON
-  readable, the `MR1:` code unpacked, "Copy all". Only the pictures are shown by their size. In memory only (`Object/WebTraffic.cs`).
+  readable, the `MR1:` code unpacked, "Copy all". Only the pictures are shown by their size, and the id of the save is
+  shortened: with it another account can remove the character of a guest from the website ("Copy code" has it in full, the website needs it). In memory only (`Object/WebTraffic.cs`).
   "What the next sync would send" is made without sending anything, without an account too.
 - Every request of the mod goes through `Helper/WebCalls.cs` (as the player) or `PolicyHelper.Get` (no account), which keep it; a unit
   test (`WebTrafficTests.EveryCall_IsKept`) refuses any other. Not on the page, and said there: the requests of ModLib itself (link of the

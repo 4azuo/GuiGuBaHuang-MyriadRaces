@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Każde żądanie Myriad Races do witryny od uruchomienia gry (ostatnie 40) z prawdziwą treścią: co wysłano i co wróciło. Nic nie jest ukryte ani streszczone; tylko obrazy pokazano jako rozmiar.\n\n\"Co wysłałaby następna synchronizacja\" to podgląd: nic nie jest wysyłane.\n\nNie ma tu żądań samego ModLib: połączenia konta i raportów o błędach. Klucz konta nigdy nie jest pokazywany, więc kopię tej strony można udostępnić; zawiera ona id twojego zapisu."
+		"en|ch|tc|kr": "Każde żądanie Myriad Races do witryny od uruchomienia gry (ostatnie 40) z prawdziwą treścią: co wysłano i co wróciło. Nic nie jest ukryte ani streszczone; tylko obrazy pokazano jako rozmiar, a id twojego zapisu jest skrócone.\n\n\"Co wysłałaby następna synchronizacja\" to podgląd: nic nie jest wysyłane.\n\nNie ma tu żądań samego ModLib: połączenia konta i raportów o błędach. Klucz konta nigdy nie jest pokazywany. Id zapisu jest skrócone, bo kto je ma, mógłby usunąć z witryny postać osoby grającej bez konta. \"Kopiuj kod\" zawiera je w całości: nie dawaj tego kodu innym."
 	},
 	{
 		"id": "-1300011025",

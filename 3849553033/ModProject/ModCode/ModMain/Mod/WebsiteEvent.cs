@@ -277,7 +277,7 @@ namespace MOD_tzPClH.Mod
             LastRealm = RealmOf(player);
             LastRebirth = TaoistBridge.RebirthCount;
             Add(isNew ? JournalEntry.BORN : JournalEntry.LINKED, isNew ? LastRace : LastRealm);
-            DebugHelper.WriteLine($"MyriadRaces-Website: journal started ({Linked}), save {SaveId}");
+            DebugHelper.WriteLine($"MyriadRaces-Website: journal started ({Linked}), save {WebTraffic.ShortId(SaveId)}");
         }
 
         //the website has this character no more (deleted there): sent again as a new one, linked late

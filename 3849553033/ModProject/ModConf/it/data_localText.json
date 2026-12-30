@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Ogni richiesta di Myriad Races al sito da quando il gioco è stato avviato (le ultime 40), con il suo contenuto reale: cosa è stato inviato e cosa è tornato. Nulla è nascosto o riassunto; solo le immagini sono mostrate con la loro dimensione.\n\n\"Cosa invierebbe la prossima sincronizzazione\" è un'anteprima: non invia nulla.\n\nNon sono nell'elenco: le richieste di ModLib stesso, per collegare l'account e per le segnalazioni di errori. La chiave del tuo account non è mai mostrata, quindi una copia di questa pagina si può condividere; contiene l'id del tuo salvataggio."
+		"en|ch|tc|kr": "Ogni richiesta di Myriad Races al sito da quando il gioco è stato avviato (le ultime 40), con il suo contenuto reale: cosa è stato inviato e cosa è tornato. Nulla è nascosto o riassunto; solo le immagini sono mostrate con la loro dimensione e l'id del tuo salvataggio è abbreviato.\n\n\"Cosa invierebbe la prossima sincronizzazione\" è un'anteprima: non invia nulla.\n\nNon sono nell'elenco: le richieste di ModLib stesso, per collegare l'account e per le segnalazioni di errori. La chiave del tuo account non è mai mostrata. L'id del tuo salvataggio è abbreviato, perché chi lo possiede potrebbe eliminare il personaggio sul sito di un ospite (un giocatore senza account). \"Copia codice\" lo contiene per intero: non dare quel codice ad altri."
 	},
 	{
 		"id": "-1300011025",

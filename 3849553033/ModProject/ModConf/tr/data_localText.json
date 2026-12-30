@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Oyun başladığından beri Myriad Races'in siteye yaptığı her istek (son 40), gerçek içeriğiyle: ne gönderildi, ne geri geldi. Hiçbir şey gizlenmez veya özetlenmez; yalnızca resimler boyutuyla gösterilir.\n\n\"Sonraki eşitleme ne gönderirdi\" yalnızca önizlemedir, hiçbir şey gönderilmez.\n\nListede olmayanlar: hesabını bağlamak ve hata raporları için ModLib'in kendi istekleri. Hesap anahtarın asla gösterilmez, bu yüzden sayfanın kopyası paylaşılabilir; içinde kaydının kimliği vardır."
+		"en|ch|tc|kr": "Oyun başladığından beri Myriad Races'in siteye yaptığı her istek (son 40), gerçek içeriğiyle: ne gönderildi, ne geri geldi. Hiçbir şey gizlenmez veya özetlenmez; yalnızca resimler boyutuyla gösterilir ve kaydının kimliği kısaltılır.\n\n\"Sonraki eşitleme ne gönderirdi\" yalnızca önizlemedir, hiçbir şey gönderilmez.\n\nListede olmayanlar: hesabını bağlamak ve hata raporları için ModLib'in kendi istekleri. Hesap anahtarın asla gösterilmez. Kaydının kimliği kısaltılır, çünkü onu bilen biri hesabı olmayan bir oyuncunun sitedeki karakterini kaldırabilir. \"Kodu kopyala\" onu tam olarak içerir: bu kodu başkalarına verme."
 	},
 	{
 		"id": "-1300011025",

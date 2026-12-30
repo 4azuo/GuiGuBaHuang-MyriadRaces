@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Chaque requête de Myriad Races au site depuis le lancement du jeu (les 40 dernières), avec son contenu réel : ce qui a été envoyé et ce qui est revenu. Rien n'est caché ni résumé ; seules les images sont montrées par leur taille.\n\n« Ce que la prochaine synchro enverrait » est un aperçu : rien n'est envoyé.\n\nAbsentes de la liste : les requêtes de ModLib lui-même, pour lier votre compte et pour les rapports d'erreur. La clé de votre compte n'est jamais montrée, une copie de cette page peut donc être partagée ; elle contient l'identifiant de votre sauvegarde."
+		"en|ch|tc|kr": "Chaque requête de Myriad Races au site depuis le lancement du jeu (les 40 dernières), avec son contenu réel : ce qui a été envoyé et ce qui est revenu. Rien n'est caché ni résumé ; seules les images sont montrées par leur taille et l'identifiant de votre sauvegarde est abrégé.\n\n« Ce que la prochaine synchro enverrait » est un aperçu : rien n'est envoyé.\n\nAbsentes de la liste : les requêtes de ModLib lui-même, pour lier votre compte et pour les rapports d'erreur. La clé de votre compte n'est jamais montrée. L'identifiant de votre sauvegarde est abrégé, car celui qui l'a pourrait supprimer le personnage d'un invité (un joueur sans compte) sur le site. « Copier le code » le contient en entier : ne donnez pas ce code à d'autres."
 	},
 	{
 		"id": "-1300011025",

@@ -122,7 +122,7 @@
 	{
 		"id": "-1300011024",
 		"key": "mr_data_help",
-		"en|ch|tc|kr": "Jede Anfrage von Myriad Races an die Website seit dem Spielstart (die letzten 40) mit ihrem echten Inhalt: was gesendet wurde und was zurückkam. Nichts ist versteckt oder zusammengefasst, nur Bilder erscheinen als Größe.\n\n\"Was der nächste Sync senden würde\" ist nur eine Vorschau, es wird nichts gesendet.\n\nNicht in der Liste: die Anfragen von ModLib selbst für die Kontoverknüpfung und Fehlerberichte. Der Schlüssel deines Kontos wird nie gezeigt, eine Kopie dieser Seite kann also geteilt werden; sie enthält die ID deines Spielstands."
+		"en|ch|tc|kr": "Jede Anfrage von Myriad Races an die Website seit dem Spielstart (die letzten 40) mit ihrem echten Inhalt: was gesendet wurde und was zurückkam. Nichts ist versteckt oder zusammengefasst, nur Bilder erscheinen als Größe und die ID deines Spielstands gekürzt.\n\n\"Was der nächste Sync senden würde\" ist nur eine Vorschau, es wird nichts gesendet.\n\nNicht in der Liste: die Anfragen von ModLib selbst für die Kontoverknüpfung und Fehlerberichte. Der Schlüssel deines Kontos wird nie gezeigt. Die ID deines Spielstands ist gekürzt, denn wer sie hat, könnte den Website-Charakter eines Gasts (eines Spielers ohne Konto) entfernen. \"Code kopieren\" enthält sie vollständig: Gib diesen Code nicht weiter."
 	},
 	{
 		"id": "-1300011025",

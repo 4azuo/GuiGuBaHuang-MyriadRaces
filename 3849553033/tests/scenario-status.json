@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T13:15:39",
+  "updatedAt": "2026-12-30T14:52:27",
   "counts": {
     "OK": 12,
     "NG": 1,
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-30T13:15:38",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-131208",
+      "lastRun": "2026-12-30T14:52:26",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -229,8 +229,8 @@
       "feature": "WebsiteEvent",
       "title": "Website: save id, journal chain, code MR1, window, sync",
       "result": "OK",
-      "lastRun": "2026-12-30T11:56:44",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-115143",
+      "lastRun": "2026-12-30T14:52:26",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -503,8 +503,8 @@
       "feature": "VisitorEvent",
       "title": "Visitors: a character of another player made as an NPC, brought up to date, the switch and its warning",
       "result": "OK",
-      "lastRun": "2026-12-30T13:15:38",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-131208",
+      "lastRun": "2026-12-30T14:52:26",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-144705",
       "tester": "autotest",
       "note": null,
       "checks": {

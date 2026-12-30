@@ -14,10 +14,13 @@ namespace UnitTests.MyriadRaces
         [TestMethod, Description("A sync is shown unpacked: everything in the code, the save id and the bag too")]
         public void Code_Unpacked()
         {
-            var code = new CharacterCode { SaveId = "abc123", Name = "Lin", State = new CharacterState { Stones = 7 } };
+            var code = new CharacterCode { SaveId = "abc123def456abc123def456", Name = "Lin", State = new CharacterState { Stones = 7 } };
             code.State.Bag.Add(new CharacterState.BagItem { Id = "1", Name = "<color=red>Pill</color>", Count = 3 });
             var shown = WebTraffic.Readable(JsonConvert.SerializeObject(new { code = code.Encode() }));
-            foreach (var x in new[] { "\"SaveId\": \"abc123\"", "\"Stones\": 7", "<color=red>Pill</color>" }) Check.True(shown.Contains(x), x);
+            foreach (var x in new[] { "\"SaveId\": \"abc123de...\"", "\"Stones\": 7", "<color=red>Pill</color>" }) Check.True(shown.Contains(x), x);
+            Check.True(!shown.Contains("abc123def"), "the id of the save shortened: it must not be shared");
+            Check.True(!WebTraffic.Readable("{\"saveId\":\"abc123def456\",\"a\":[{\"save_id\":\"abc123def456\"}]}").Contains("abc123def"), "everywhere");
+            code.SaveId = WebTraffic.ShortId(code.SaveId);
             Check.True(shown.Split('\n').Any(l => l.Contains("\"Id\": \"1\"") && l.Contains("\"Count\": 3")), "an item on one line");
             Check.True(Newtonsoft.Json.Linq.JToken.DeepEquals(Newtonsoft.Json.Linq.JObject.Parse(shown)["code"], Newtonsoft.Json.Linq.JObject.Parse(JsonConvert.SerializeObject(code, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }))), "nothing left out: the same JSON");
             Check.True(!shown.Contains(CharacterCode.PREFIX), "not the packed code");

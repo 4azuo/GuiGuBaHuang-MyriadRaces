@@ -24,6 +24,10 @@ MOD_tzPClH.dll|network-socket
 # - ModLib.dll native-call (Windows DPAPI of WebAccount: the keys of the account encrypted) and process-start
 #   (WebsiteHelper.OpenUrl: http / https addresses only, in the default browser): reviewed in the allowlist of ModLib.
 MOD_tzPClH.dll|network-http
+# Reviewed 2026-12-30:
+# - WebTrafficTests.cs network-http: no request; the names of the web classes are in the pattern of the unit test EveryCall_IsKept, which
+#   refuses a web request of the mod that the Data page would not show.
+tests/UnitTests/MyriadRaces/WebTrafficTests.cs|network-http
 ModLib.dll|native-call
 ModLib.dll|process-start
 ModLib.dll|dynamic-code
