@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Dane"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Co jest wysyłane i odbierane"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Co wysłałaby następna synchronizacja"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Pokaż"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Nic nie wysłano ani nie odebrano od uruchomienia gry."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "wysłano {0}, odebrano {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "brak odpowiedzi"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Wysłane"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Odebrane"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(nic)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Kopiuj wszystko"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Skopiowano do schowka."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Wstecz"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Postać z tego zapisu"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Portret"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Ikony, których brakuje witrynie"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Podpisy modów"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Relacje ras"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Polityka świata"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Goście"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Postacie twojego konta"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Usunięta postać"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Inne"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "O tej stronie"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Każde żądanie Myriad Races do witryny od uruchomienia gry (ostatnie 40) z prawdziwą treścią: co wysłano i co wróciło. Nic nie jest ukryte ani streszczone; tylko obrazy pokazano jako rozmiar.\n\n\"Co wysłałaby następna synchronizacja\" to podgląd: nic nie jest wysyłane.\n\nNie ma tu żądań samego ModLib: połączenia konta i raportów o błędach. Klucz konta nigdy nie jest pokazywany, więc kopię tej strony można udostępnić; zawiera ona id twojego zapisu."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Jak działa synchronizacja"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "W jedną stronę: gra wysyła twoją postać do witryny. Nic w witrynie nie zmienia twojej postaci, przedmiotów ani zapisu. Odpowiedź zawiera tylko adres jej strony, znak weryfikacji, frakcję (dołączenie do niej w witrynie odblokowuje osiągnięcie z małą premią) i liczby, które utrzymują zgodność dziennika.\n\nTakże offline: bez konta i połączenia gra jest taka sama. Dziennik czeka w zapisie i idzie z następną synchronizacją.\n\nOprócz tego świat pobiera to, co wspólne dla wszystkich graczy, także bez konta: przegłosowaną politykę (można ją wyłączyć w S&M Configs) i typowe relacje ras. Goście przychodzą tylko, gdy ich włączysz.\n\n\"Dane\" pokazują wszystko, co wysłano i odebrano."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Kim jest gość"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Gość to zwykły NPC, który naśladuje postać zsynchronizowaną przez innego gracza: imię, wygląd, rasę, poziom, sztuki i ekwipunek. Ma ożywić twój świat.\n\nNikt nim nie gra: tamtego gracza nie ma w twojej grze, nie widzi twojego świata i nie może w nim działać. To, co się tu stanie (przyjaźń, walka, śmierć), nigdy nie wraca do witryny ani do tego gracza.\n\nJego siła odpowiada NPC z twojego świata."
+	}
+]

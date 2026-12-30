@@ -13,6 +13,7 @@
 | [MyriadRaces/08-Race-Conflicts.md](MyriadRaces/08-Race-Conflicts.md) | phase 1: feuds, wars and alliances between the races, the clashes of their NPCs, the ambush of the player, the towns |
 | [MyriadRaces/09-Achievements.md](MyriadRaces/09-Achievements.md) | phase 4: the achievements of Myriad Races in the shared window of ModLib, what they give |
 | [MyriadRaces/10-Bloodlines.md](MyriadRaces/10-Bloodlines.md) | how each race grows: the bloodline, devouring blood essence, inheritance, the race fortune, the cohesion of the races and their councils of elders; the faction of the website |
+| [MyriadRaces/11-Visitors.md](MyriadRaces/11-Visitors.md) | The visitors: Verified characters of other players as NPCs (who can come, the balance by the averages of the world, the threads, the contract with `FPage`) |
 | [Known-Issues.md](Known-Issues.md) | known bugs |
 | [../INSTALLATION.md](../INSTALLATION.md) | setup of a development machine |
 

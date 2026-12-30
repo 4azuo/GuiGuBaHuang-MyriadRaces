@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Goście"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Postacie"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Goście z innych światów"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Postacie innych graczy mogą tu zamieszkać jako NPC. Każda ma siłę NPC ze swojego poziomu w tym świecie i jest aktualizowana co rok gry (poziom, sztuki, ekwipunek)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Goście są zapisywani w tym zapisie na stałe. Późniejsze wyłączenie zatrzyma nowych gości i aktualizacje, ale nie usunie tych, którzy już są. Zachowaj kopię zapisu, aby móc wrócić."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Włączone w tym zapisie"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Wyłączone w tym zapisie"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Włącz"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Wyłącz"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Goście wymagają tych modów: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  postać gracza {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Przybył podróżnik z innego świata: {0}, postać gracza {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Gość: postać gracza {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Twoje zweryfikowane postacie też mogą odwiedzać inne światy: przełącznik jest na ich stronie w witrynie. Kopii zapisanej już u kogoś nie można wycofać."
+	}
+]

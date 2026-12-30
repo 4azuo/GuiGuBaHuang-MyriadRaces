@@ -15,7 +15,7 @@ namespace MOD_tzPClH.Mod
     ///   its page;
     /// - right: the characters of the account on the website (race, realm, date, last sync), each with a button to put this
     ///   save in its place, asked again before; no account linked: a button to link one, straight in the browser;
-    /// - under them: copy the code, auto sync (the question again), sync now, close.
+    /// - under them: copy the code, auto sync (the question again), sync now, the visitors (WebsiteEvent.Visitors), the data sent and received (WebsiteEvent.Data), close.
     /// </summary>
     public partial class WebsiteEvent
     {
@@ -44,6 +44,7 @@ namespace MOD_tzPClH.Mod
                 _page = 0;
                 _asked = null;
                 _result = null;
+                ShowCharacters();
                 Window = new UICustom1(GameTool.LS("mr_web_title"));
                 LoadCharacters();
                 Refresh();
@@ -100,7 +101,13 @@ namespace MOD_tzPClH.Mod
             d.Picture(-466f, 28f, 500f, 620f, null, d.Panel);
             d.Picture(261f, 28f, 910f, 620f, null, d.Panel);
             BuildSave(d, me);
-            if (LinkedUser == null) BuildLink(d);
+            VisitorsSwitch = VisitorsConfirm = null;
+            SyncHelp = Help(d, 216f, 420f, "mr_data_help_sync");
+            HelpBack = null;
+            if (_help != null) BuildHelp(d);
+            else if (_data) BuildData(d, me);
+            else if (_visitors && VisitorEvent.Instance != null) BuildVisitors(d);
+            else if (LinkedUser == null) BuildLink(d);
             else if (_asked != null) BuildAsk(d, me);
             else BuildList(d, me);
 
@@ -109,16 +116,18 @@ namespace MOD_tzPClH.Mod
             // the website not open yet (no address): said at once, no link, no call
             if (!FouruWebsite.Account.IsOpen) _result = string.Format(GameTool.LS(WebAccount.TXT_ERR_NOT_OPEN), FouruWebsite.Account.DisplayName());
             _resultText = d.Text(-700f, -290f, 1400f, 44f, _result ?? string.Empty, d.Gold, 16, FontStyle.Normal, TextAnchor.MiddleCenter);
-            const float y = -366f, w = 260f, h = 50f, step = 290f;
-            d.Button(-1.5f * step, y, w, h, GameTool.LS("mr_web_copy"), () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); });
-            d.Button(-0.5f * step, y, w, h, GameTool.LS("mr_web_change"), () =>
+            const float y = -366f, w = 226f, h = 50f, step = 243f;
+            d.Button(-2.5f * step, y, w, h, GameTool.LS("mr_web_copy"), () => { me.CopyCode(); Result(GameTool.LS("mr_web_copied")); });
+            d.Button(-1.5f * step, y, w, h, GameTool.LS("mr_web_change"), () =>
             {
                 if (!FouruWebsite.Account.IsOpen || !FouruWebsite.Account.SyncOn) { Result(GameTool.LS("mr_web_cannot")); return; }
                 CloseWindow();
                 me.Ask();
             });
-            d.Button(0.5f * step, y, w, h, GameTool.LS("mr_web_sync"), () => SyncNow(me));
-            CloseButton = d.Button(1.5f * step, y, w, h, GameTool.LS("mr_blood_w_close"), () => { Window = null; g.ui.CloseUI(UIType.TextInfoLong); });
+            d.Button(-0.5f * step, y, w, h, GameTool.LS("mr_web_sync"), () => SyncNow(me));
+            VisitorsButton = d.Button(0.5f * step, y, w, h, GameTool.LS(_visitors ? "mr_vis_back" : "mr_vis_btn"), ToggleVisitors);
+            DataButton = d.Button(1.5f * step, y, w, h, GameTool.LS(_data ? "mr_vis_back" : "mr_data_btn"), ToggleData);
+            CloseButton = d.Button(2.5f * step, y, w, h, GameTool.LS("mr_blood_w_close"), () => { Window = null; g.ui.CloseUI(UIType.TextInfoLong); });
         }
 
         //left: the character of this save

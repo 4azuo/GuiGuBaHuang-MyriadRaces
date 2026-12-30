@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Visitatori"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Personaggi"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Visitatori da altri mondi"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "I personaggi di altri giocatori possono venire a vivere qui come PNG. Ognuno ha la forza di un PNG del suo reame in questo mondo e viene aggiornato ogni anno di gioco (reame, arti, equipaggiamento)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "I visitatori vengono scritti in questo salvataggio per sempre. Disattivare in seguito ferma i nuovi visitatori e gli aggiornamenti, ma non rimuove quelli già presenti. Conserva una copia del salvataggio per poter tornare indietro."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Attivo in questo salvataggio"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Disattivo in questo salvataggio"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Attiva"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Disattiva"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "I visitatori richiedono queste mod: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  personaggio di {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "È arrivato un viaggiatore da un altro mondo: {0}, personaggio di {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Visitatore: personaggio di {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Anche i tuoi personaggi verificati possono visitare altri mondi: l'interruttore è nella loro pagina sul sito. Una copia già in un salvataggio altrui non può essere richiamata."
+	}
+]

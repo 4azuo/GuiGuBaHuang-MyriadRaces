@@ -106,3 +106,4 @@ Open work (no TODO notes in the code). Ideas and the roadmap: [00-Ideas.md](00-I
 - Done (2026-12-14): the awakenings of the bloodline in the journal (`bloodline`); in the code: the arts (names), the
   achievements, the bloodline, the race fortune. The faction of the character in the answer of a sync (phase 3, mod side):
   the website side (factions, seasons, titles) is FPage's. The upload / download of library arts is a feature of Dao of Creation (its repository, 2026-12-13).
+- The visitors ([11-Visitors.md](11-Visitors.md), 1.0.7): deploy `FPage` with the new terms, then set `VISITORS_OPEN` 14 days later or more; until then the switch of the game brings nobody. Open: the forged arts (`DOC1:` codes) and the bloodline of a visitor.

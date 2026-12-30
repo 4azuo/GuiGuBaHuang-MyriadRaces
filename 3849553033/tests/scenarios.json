@@ -360,6 +360,30 @@
       ]
     },
     {
+      "id": "TG-14",
+      "kind": "auto",
+      "feature": "VisitorEvent",
+      "title": "Visitors: a character of another player made as an NPC, brought up to date, the switch and its warning",
+      "description": "The visitors (docs/MyriadRaces/11-Visitors.md) without the website: the code of the player read back as the character of another player and given to VisitorEvent.StartWith, in a realm above the first one. The stats are the averages of the world times 0.8 to 1.5, the looks, race, arts and equipment those of the character. The year after: another realm, a piece of equipment lost here not given again. The Connect window: the warning before the switch is turned on. The visitors are removed at the end.",
+      "preconditions": "Test save loaded (map screen), NPCs above the first realm",
+      "steps": [
+        "Read the player's state as a character of another player",
+        "A visitor comes",
+        "The same character a year later, in another realm, without its first item",
+        "Open the Connect window, Visitors; turn on; the warning; confirm; turn off",
+        "The Data page and the \"?\" of the window",
+        "Put everything back"
+      ],
+      "expected": [
+        "The looks are in the state",
+        "One NPC more, in its realm; every stat within the band of the averages; name, race, looks and arts of the character; not in the averages; told",
+        "The new realm and its stats, the same factors; the lost piece not given again",
+        "Off by default; nothing changed before the warning is confirmed; on, then off",
+        "The Data page: what the next sync would send unpacked (save id, bag, mods), a request and its answer as they came; the texts of the \"?\"",
+        "The visitors gone from the world"
+      ]
+    },
+    {
       "id": "TR-01",
       "kind": "tool",
       "feature": "Promo",

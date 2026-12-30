@@ -151,7 +151,7 @@ namespace MOD_tzPClH.Mod
             var path = string.Format(PORTRAIT_PATH, Uri.EscapeDataString(job.Id));
             Task.Run(() =>
             {
-                var r = FouruWebsite.Account.CallBytes("PUT", path, job.Png, "image/png", WEBSITE_CLIENT);
+                var r = WebCalls.PutBytes(path, job.Png, "image/png");
                 var body = (r.Body ?? string.Empty).Replace("\r", " ").Replace("\n", " ");
                 _portraitArrived = new PortraitReply { Job = job, Status = r.Status, Error = body.Length > 160 ? body.Substring(0, 160) : body };
             });
@@ -586,7 +586,7 @@ namespace MOD_tzPClH.Mod
             DebugHelper.WriteLine($"MyriadRaces-Website: {list.Count} manifest(s) sent");
             Task.Run(() =>
             {
-                var r = FouruWebsite.Account.PostJson(MANIFESTS_PATH, json, WEBSITE_CLIENT);
+                var r = WebCalls.PostJson(MANIFESTS_PATH, json);
                 DebugHelper.WriteLine($"MyriadRaces-Website: manifests HTTP {r.Status}");
                 // synced again even when refused: the website asks the same ones again, not sent twice, so the answer is told
                 _resync = true;
@@ -701,7 +701,7 @@ namespace MOD_tzPClH.Mod
             var json = JsonConvert.SerializeObject(new { code });
             Task.Run(() =>
             {
-                var reply = FouruWebsite.Account.PostJson(SYNC_PATH, json, WEBSITE_CLIENT);
+                var reply = WebCalls.PostJson(SYNC_PATH, json);
                 _arrived = WebsiteAnswer.Read(reply.Status, reply.Body);
             });
             return true;

@@ -29,6 +29,18 @@ namespace MOD_tzPClH.Object
         /// <summary>What Taoist adds to the character (TaoistApi 6, TaoistBridge.ProfileJson); null: a Taoist without TaoistApi 6.</summary>
         public TaoistProfile Taoist { get; set; }
 
+        /// <summary>The looks of the character (null: not read), for its visits to other worlds (11-Visitors.md).</summary>
+        public LookInfo Look { get; set; }
+
+        /// <summary>The ids of the game: Portrait = sex, 4 offsets, 14 parts of the portrait; Model = sex and 5 parts of the
+        /// battle model (the order: VisitorBuilder.LookOf).</summary>
+        public class LookInfo
+        {
+            public const int PORTRAIT = 19, MODEL = 6;
+            public int[] Portrait { get; set; }
+            public int[] Model { get; set; }
+        }
+
         public class SectInfo { public string Name { get; set; } public string Position { get; set; } }
         /// <summary>A stat of the character window. Value: with every bonus in. Base: before the bonuses (of the maximum when
         /// there is one: hp, mp...).</summary>
@@ -117,6 +129,7 @@ namespace MOD_tzPClH.Object
             if (Age < 0) Age = null;
             if (Lifespan < 0) Lifespan = null;
             if (HeartSlots < 0 || HeartSlots > MAX_SLOTS) HeartSlots = null;
+            if (Look?.Portrait?.Length != LookInfo.PORTRAIT || Look.Model?.Length != LookInfo.MODEL) Look = null;
             if (Sect != null) { Sect.Name = Cut(Sect.Name, MAX_NAME); Sect.Position = Cut(Sect.Position, MAX_NAME); }
             Stats = (Stats ?? new List<Stat>()).Where(x => x != null && !string.IsNullOrEmpty(x.Key)).Take(MAX_STATS).ToList();
             foreach (var x in Stats) { x.Key = Cut(x.Key, MAX_KEY); x.Name = Cut(x.Name, MAX_NAME); }

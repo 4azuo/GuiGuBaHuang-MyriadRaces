@@ -50,7 +50,7 @@ namespace MOD_tzPClH.Mod
             var user = LinkedUser;
             Task.Run(() =>
             {
-                var r = FouruWebsite.Account.GetJson(MY_CHARACTERS_PATH, WEBSITE_CLIENT);
+                var r = WebCalls.GetJson(MY_CHARACTERS_PATH);
                 _listArrived = new ListReply { User = user, Status = r.Status, List = AccountCharacters.Read(r.Status, r.Body) };
             });
         }
@@ -94,7 +94,7 @@ namespace MOD_tzPClH.Mod
             var path = string.Format(CHARACTER_PATH, Uri.EscapeDataString(old.Id));
             Task.Run(() =>
             {
-                var r = FouruWebsite.Account.DeleteJson(path, WEBSITE_CLIENT);
+                var r = WebCalls.DeleteJson(path);
                 _deleted = new DeleteReply { Owner = this, Old = old, ThenSync = thenSync, Status = r.Status };
             });
         }

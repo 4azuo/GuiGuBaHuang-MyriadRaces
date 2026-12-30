@@ -88,7 +88,7 @@ namespace MOD_tzPClH.Helper
             {
                 try
                 {
-                    var reply = FouruWebsite.Account.PostJson(REPORT_PATH, json, Mod.WebsiteEvent.WEBSITE_CLIENT);
+                    var reply = WebCalls.PostJson(REPORT_PATH, json);
                     DebugHelper.WriteLine($"MyriadRaces-WebRelations: report of year {year}: HTTP {reply.Status}{(reply.Error == null ? "" : " " + reply.Error)}");
                 }
                 catch (Exception ex) { DebugHelper.WriteLine($"MyriadRaces-WebRelations: report not sent: {ex.Message}"); }

@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Visitantes"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Personajes"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Visitantes de otros mundos"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Personajes de otros jugadores pueden venir a vivir aquí como NPC. Cada uno tiene la fuerza de un NPC de su reino en este mundo y se actualiza cada año del juego (reino, artes, equipo)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Los visitantes se escriben en esta partida para siempre. Desactivarlo después detiene las nuevas visitas y actualizaciones, pero no elimina a los que ya están. Guarda una copia de la partida para poder volver atrás."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Activado en esta partida"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Desactivado en esta partida"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Activar"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Desactivar"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Los visitantes necesitan estos mods: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  personaje de {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Ha llegado un viajero de otro mundo: {0}, personaje de {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Visitante: personaje de {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Tus propios personajes verificados también pueden visitar otros mundos: su página en la web tiene el interruptor. Una copia que ya esté en otra partida no se puede recuperar."
+	}
+]

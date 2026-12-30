@@ -1,0 +1,16 @@
+[
+  {"id":-1300010000,"key":"mr_vis_btn","en":"Visitors","ch":"访客","tc":"訪客","kr":"방문자"},
+  {"id":-1300010001,"key":"mr_vis_back","en":"Characters","ch":"角色","tc":"角色","kr":"캐릭터"},
+  {"id":-1300010002,"key":"mr_vis_title","en":"Visitors from other worlds","ch":"来自其他世界的访客","tc":"來自其他世界的訪客","kr":"다른 세계에서 온 방문자"},
+  {"id":-1300010003,"key":"mr_vis_intro","en":"Characters of other players may come to live here as NPCs. Each has the strength of an NPC of its realm in this world, and is brought up to date every game year (realm, arts, equipment).","ch":"其他玩家的角色可能作为NPC来此生活。其实力与本世界同境界的NPC相当，并每个游戏年更新一次（境界、功法、装备）。","tc":"其他玩家的角色可能作為NPC來此生活。其實力與本世界同境界的NPC相當，並每個遊戲年更新一次（境界、功法、裝備）。","kr":"다른 플레이어의 캐릭터가 NPC로 찾아와 살 수 있습니다. 힘은 이 세계의 같은 경지 NPC 수준이며, 게임 1년마다 갱신됩니다(경지, 무공, 장비)."},
+  {"id":-1300010004,"key":"mr_vis_warn","en":"The visitors are written into this save for good. Turning this off later stops new visitors and updates, but does not remove those already here. To be able to go back, keep a copy of your save.","ch":"访客会永久写入此存档。之后关闭只会停止新访客与更新，不会移除已在此的访客。若想能够还原，请先备份存档。","tc":"訪客會永久寫入此存檔。之後關閉只會停止新訪客與更新，不會移除已在此的訪客。若想能夠還原，請先備份存檔。","kr":"방문자는 이 세이브에 영구히 기록됩니다. 나중에 꺼도 새 방문자와 갱신만 멈추며, 이미 온 방문자는 사라지지 않습니다. 되돌리려면 세이브를 미리 백업하세요."},
+  {"id":-1300010005,"key":"mr_vis_on","en":"On in this save","ch":"本存档已开启","tc":"本存檔已開啟","kr":"이 세이브에서 켜짐"},
+  {"id":-1300010006,"key":"mr_vis_off","en":"Off in this save","ch":"本存档已关闭","tc":"本存檔已關閉","kr":"이 세이브에서 꺼짐"},
+  {"id":-1300010007,"key":"mr_vis_turn_on","en":"Turn on","ch":"开启","tc":"開啟","kr":"켜기"},
+  {"id":-1300010008,"key":"mr_vis_turn_off","en":"Turn off","ch":"关闭","tc":"關閉","kr":"끄기"},
+  {"id":-1300010009,"key":"mr_vis_missing","en":"Visitors need these mods: {0}","ch":"访客功能需要这些模组：{0}","tc":"訪客功能需要這些模組：{0}","kr":"방문자 기능에 필요한 모드: {0}"},
+  {"id":-1300010010,"key":"mr_vis_row","en":"{0}  ·  {1}  ·  character of {2}","ch":"{0}  ·  {1}  ·  {2} 的角色","tc":"{0}  ·  {1}  ·  {2} 的角色","kr":"{0}  ·  {1}  ·  {2}의 캐릭터"},
+  {"id":-1300010011,"key":"mr_vis_arrived","en":"A traveller from another world has arrived: {0}, a character of {1}.","ch":"一位异界旅人到来：{0}，{1} 的角色。","tc":"一位異界旅人到來：{0}，{1} 的角色。","kr":"다른 세계의 여행자가 왔습니다: {0}, {1}의 캐릭터."},
+  {"id":-1300010012,"key":"mr_vis_info","en":"Visitor: a character of {0}","ch":"访客：{0} 的角色","tc":"訪客：{0} 的角色","kr":"방문자: {0}의 캐릭터"},
+  {"id":-1300010013,"key":"mr_vis_own","en":"Your own Verified characters may visit the worlds of other players too: their page on the website has the switch. A copy already in their save cannot be recalled.","ch":"你自己的已验证角色也可能前往其他玩家的世界：可在其网站页面关闭。已写入他人存档的副本无法收回。","tc":"你自己的已驗證角色也可能前往其他玩家的世界：可在其網站頁面關閉。已寫入他人存檔的副本無法收回。","kr":"인증된 내 캐릭터도 다른 플레이어의 세계를 방문할 수 있습니다. 웹사이트의 캐릭터 페이지에서 끌 수 있습니다. 이미 세이브에 복사된 것은 회수할 수 없습니다."}
+]

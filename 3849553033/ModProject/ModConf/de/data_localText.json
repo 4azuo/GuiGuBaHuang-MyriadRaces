@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Daten"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Was gesendet und empfangen wird"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Was der nächste Sync senden würde"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Ansehen"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Seit dem Spielstart nichts gesendet oder empfangen."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "gesendet {0}, empfangen {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "keine Antwort"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Gesendet"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Empfangen"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(nichts)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Alles kopieren"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "In die Zwischenablage kopiert."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Zurück"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Charakter dieses Spielstands"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Porträt"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Symbole, die der Website fehlen"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Signaturen der Mods"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Beziehungen der Rassen"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Politik der Welt"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Besucher"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Charaktere deines Kontos"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Ein Charakter gelöscht"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Anderes"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Über diese Seite"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Jede Anfrage von Myriad Races an die Website seit dem Spielstart (die letzten 40) mit ihrem echten Inhalt: was gesendet wurde und was zurückkam. Nichts ist versteckt oder zusammengefasst, nur Bilder erscheinen als Größe.\n\n\"Was der nächste Sync senden würde\" ist nur eine Vorschau, es wird nichts gesendet.\n\nNicht in der Liste: die Anfragen von ModLib selbst für die Kontoverknüpfung und Fehlerberichte. Der Schlüssel deines Kontos wird nie gezeigt, eine Kopie dieser Seite kann also geteilt werden; sie enthält die ID deines Spielstands."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "So funktioniert der Sync"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "Einseitig: Das Spiel sendet deinen Charakter an die Website. Nichts auf der Website ändert deinen Charakter, deine Gegenstände oder deinen Spielstand. Die Antwort enthält nur die Adresse seiner Seite, die Verifizierung, seine Fraktion (ein Beitritt auf der Website schaltet einen Erfolg mit kleinem Bonus frei) und die Zahlen, die das Journal abgleichen.\n\nAuch offline: Ohne Konto oder Verbindung spielt sich alles gleich. Das Journal wartet im Spielstand und geht mit dem nächsten Sync.\n\nUnabhängig vom Sync lädt die Welt auch ohne Konto, was alle Spieler teilen: die gewählte Politik (in S&M Configs abschaltbar) und die üblichen Beziehungen der Rassen. Besucher kommen nur, wenn du sie einschaltest.\n\n\"Daten\" zeigt alles Gesendete und Empfangene."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Was ein Besucher ist"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Ein Besucher ist ein gewöhnlicher NPC, der den synchronisierten Charakter eines anderen Spielers nachahmt: Name, Aussehen, Rasse, Reich, Künste und Ausrüstung. Er soll deine Welt lebendiger machen.\n\nNiemand spielt ihn: Der andere Spieler ist nicht in deinem Spiel, sieht deine Welt nicht und kann darin nicht handeln. Was ihm hier geschieht (Freundschaft, Kampf, Tod), geht nie an die Website oder diesen Spieler zurück.\n\nSeine Stärke entspricht den NPCs deiner eigenen Welt."
+	}
+]

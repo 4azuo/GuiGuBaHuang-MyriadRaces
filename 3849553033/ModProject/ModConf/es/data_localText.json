@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Datos"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Lo que se envía y se recibe"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Lo que enviaría la próxima sincronización"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Ver"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Nada enviado ni recibido desde que se inició el juego."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "enviado {0}, recibido {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "sin respuesta"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Enviado"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Recibido"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(nada)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Copiar todo"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Copiado al portapapeles."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Volver"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Personaje de esta partida"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Retrato"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Iconos que faltan en la web"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Firmas de los mods"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Relaciones de las razas"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Políticas del mundo"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Visitantes"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Personajes de tu cuenta"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Un personaje eliminado"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Otro"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Sobre esta página"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Cada petición de Myriad Races a la web desde que se inició el juego (las últimas 40), con su contenido real: lo que se envió y lo que volvió. Nada se oculta ni se resume; solo las imágenes se muestran por su tamaño.\n\n\"Lo que enviaría la próxima sincronización\" es una vista previa: no envía nada.\n\nNo están en la lista: las peticiones del propio ModLib para vincular la cuenta y los informes de errores. La clave de tu cuenta nunca se muestra, así que puedes compartir una copia de esta página; sí contiene el id de tu partida."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Cómo funciona la sincronización"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "En un solo sentido: el juego envía tu personaje a la web. Nada en la web cambia tu personaje, tus objetos ni tu partida. La respuesta solo trae la dirección de su página, su marca de verificado, su facción (unirse a una en la web desbloquea un logro con una pequeña bonificación) y los números que mantienen el diario al día.\n\nTambién sin conexión: sin cuenta ni internet el juego es el mismo. El diario espera en tu partida y va con la próxima sincronización.\n\nAparte de esto, el mundo descarga lo que comparten todos los jugadores, incluso sin cuenta: las políticas votadas (se desactivan en S&M Configs) y las relaciones habituales de las razas. Los visitantes solo vienen si los activas.\n\n\"Datos\" muestra todo lo enviado y recibido."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Qué es un visitante"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Un visitante es un NPC normal que imita un personaje sincronizado por otro jugador: nombre, aspecto, raza, reino, artes y equipo. Está ahí para dar más vida a tu mundo.\n\nNadie lo maneja: el otro jugador no está en tu juego, no ve tu mundo ni puede actuar en él. Lo que le ocurra aquí (amistad, combate, muerte) nunca vuelve a la web ni a ese jugador.\n\nSu fuerza es la de los NPC de tu propio mundo."
+	}
+]

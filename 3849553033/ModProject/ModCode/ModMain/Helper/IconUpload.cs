@@ -75,7 +75,7 @@ namespace MOD_tzPClH.Helper
             var json = JsonConvert.SerializeObject(ids);
             Task.Run(() =>
             {
-                var r = FouruWebsite.Account.PostJson(MISSING_PATH, json, modClient);
+                var r = WebCalls.PostJson(MISSING_PATH, json, modClient);
                 Dictionary<string, List<string>> missing = null;
                 if (r.Status == 200)
                 {
@@ -146,7 +146,7 @@ namespace MOD_tzPClH.Helper
                 int stored = 0, status = 200, done = 0;
                 foreach (var batch in batches)
                 {
-                    var r = FouruWebsite.Account.PostJson(ICONS_PATH, JsonConvert.SerializeObject(new { icons = batch }), modClient);
+                    var r = WebCalls.PostJson(ICONS_PATH, JsonConvert.SerializeObject(new { icons = batch }), modClient);
                     if (r.Status != 200) { status = r.Status; break; }
                     done += batch.Count;
                     try { stored += (int?)JObject.Parse(r.Body)["stored"] ?? 0; } catch (Exception) { }

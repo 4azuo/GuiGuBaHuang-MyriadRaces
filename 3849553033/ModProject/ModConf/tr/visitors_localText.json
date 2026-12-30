@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Ziyaretçiler"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Karakterler"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Başka dünyalardan ziyaretçiler"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Diğer oyuncuların karakterleri buraya NPC olarak yaşamaya gelebilir. Her biri bu dünyada kendi âleminden bir NPC kadar güçlüdür ve her oyun yılında güncellenir (âlem, sanatlar, ekipman)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Ziyaretçiler bu kayda kalıcı olarak yazılır. Sonradan kapatmak yeni ziyaretçileri ve güncellemeleri durdurur, ancak gelmiş olanları silmez. Geri dönebilmek için kaydının bir kopyasını sakla."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Bu kayıtta açık"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Bu kayıtta kapalı"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Aç"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Kapat"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Ziyaretçiler için şu modlar gerekli: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  {2} adlı oyuncunun karakteri"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Başka bir dünyadan bir gezgin geldi: {0}, {1} adlı oyuncunun karakteri."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Ziyaretçi: {0} adlı oyuncunun karakteri"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Kendi doğrulanmış karakterlerin de başka dünyaları ziyaret edebilir: anahtarı web sitesindeki sayfalarındadır. Başkasının kaydına girmiş bir kopya geri alınamaz."
+	}
+]

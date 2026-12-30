@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Veriler"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Gönderilen ve alınanlar"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Sonraki eşitleme ne gönderirdi"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Gör"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Oyun başladığından beri hiçbir şey gönderilmedi veya alınmadı."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "gönderilen {0}, alınan {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "yanıt yok"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Gönderilen"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Alınan"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(hiçbir şey)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Tümünü kopyala"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Panoya kopyalandı."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Geri"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Bu kaydın karakteri"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Portre"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Sitede eksik simgeler"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Modların imzaları"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Irkların ilişkileri"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Dünyanın politikaları"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Ziyaretçiler"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Hesabının karakterleri"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Silinen karakter"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Diğer"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Bu sayfa hakkında"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Oyun başladığından beri Myriad Races'in siteye yaptığı her istek (son 40), gerçek içeriğiyle: ne gönderildi, ne geri geldi. Hiçbir şey gizlenmez veya özetlenmez; yalnızca resimler boyutuyla gösterilir.\n\n\"Sonraki eşitleme ne gönderirdi\" yalnızca önizlemedir, hiçbir şey gönderilmez.\n\nListede olmayanlar: hesabını bağlamak ve hata raporları için ModLib'in kendi istekleri. Hesap anahtarın asla gösterilmez, bu yüzden sayfanın kopyası paylaşılabilir; içinde kaydının kimliği vardır."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Eşitleme nasıl çalışır"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "Tek yönlü: oyun karakterini siteye gönderir. Sitedeki hiçbir şey karakterini, eşyalarını veya kaydını değiştirmez. Yanıtta yalnızca sayfasının adresi, doğrulama işareti, hizbi (sitede birine katılmak küçük bir bonusu olan bir başarım açar) ve günlüğü uyumlu tutan sayılar bulunur.\n\nÇevrimdışı da çalışır: hesap veya bağlantı olmadan oyun aynıdır. Günlük kaydında bekler ve sonraki eşitlemeyle gider.\n\nBunun dışında dünya, hesap olmasa bile tüm oyuncuların paylaştıklarını indirir: oylanan politikalar (S&M Configs'te kapatılabilir) ve ırkların olağan ilişkileri. Ziyaretçiler yalnızca sen açarsan gelir.\n\n\"Veriler\" gönderilen ve alınan her şeyi gösterir."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Ziyaretçi nedir"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Ziyaretçi, başka bir oyuncunun eşitlediği karakteri taklit eden sıradan bir NPC'dir: adı, görünüşü, ırkı, âlemi, sanatları ve ekipmanı. Dünyanı daha canlı kılmak için vardır.\n\nOnu kimse oynamaz: diğer oyuncu senin oyununda değildir, dünyanı görmez ve orada bir şey yapamaz. Burada başına gelenler (dostluk, dövüş, ölüm) asla siteye veya o oyuncuya geri dönmez.\n\nGücü kendi dünyandaki NPC'ler kadardır."
+	}
+]

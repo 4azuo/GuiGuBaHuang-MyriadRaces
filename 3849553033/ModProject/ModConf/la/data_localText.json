@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Data"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Quae mittuntur et accipiuntur"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Quae proxima synchronizatio mitteret"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Vide"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Nihil missum aut acceptum ex quo ludus coepit."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "missa {0}, accepta {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "nullum responsum"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Missa"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Accepta"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(nihil)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Omnia exscribe"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "In tabulam exscriptum."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Redi"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Persona huius ludi"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Imago"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Icones quae situi desunt"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Signa modorum"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Rationes generum"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Leges mundi"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Hospites"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Personae rationis tuae"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Persona deleta"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Alia"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "De hac pagina"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Omnes petitiones Myriad Races ad situm ex quo ludus coepit (ultimae 40), cum vero contentu: quid missum, quid redditum sit. Nihil celatur aut contrahitur; solae imagines magnitudine monstrantur.\n\n\"Quae proxima synchronizatio mitteret\" tantum monstratur: nihil mittitur.\n\nIn indice non sunt petitiones ipsius ModLib, ad rationem coniungendam et errores nuntiandos. Clavis rationis tuae numquam monstratur, ergo exemplar huius paginae communicari potest; numerum ludi servati continet."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Quomodo synchronizatio fiat"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "Una via: ludus personam tuam ad situm mittit. Nihil in situ personam, res, ludum servatum mutat. Responsum tantum habet locum paginae, signum probationis, factionem (si in situ alicui adiungeris, res gesta cum parvo praemio aperitur) et numeros qui diarium congruum servant.\n\nEtiam sine rete: sine ratione aut conexu ludus idem est. Diarium in ludo servato manet et cum proxima synchronizatione mittitur.\n\nPraeterea mundus ea accipit quae omnibus lusoribus communia sunt, etiam sine ratione: leges suffragiis latas (in S&M Configs exstingui possunt) et solitas rationes generum. Hospites veniunt tantum si accendis.\n\n\"Data\" omnia missa et accepta monstrat."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Quid sit hospes"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Hospes est NPC communis qui personam ab alio lusore missam imitatur: nomen, speciem, genus, regnum, artes, arma. Adest ut mundus tuus vividior sit.\n\nNemo eum agit: alter lusor in ludo tuo non est, mundum tuum non videt, nihil in eo facere potest. Quae ei hic accidunt (amicitia, pugna, mors) numquam ad situm aut lusorem redeunt.\n\nVires eius sunt NPC mundi tui."
+	}
+]

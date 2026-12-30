@@ -211,6 +211,23 @@ namespace MOD_tzPClH.Helper
         /// <summary>One GET as the client of ModLib (null: no answer, or not 200).</summary>
         internal static string Get(string url, string clientHeader)
         {
+            // kept for the Data page of the Connect window, an error too
+            var path = url.StartsWith(FouruWebsite.Account.BaseUrl(), StringComparison.OrdinalIgnoreCase) ? url.Substring(FouruWebsite.Account.BaseUrl().Length).TrimStart('/') : url;
+            try
+            {
+                var body = Read(url, clientHeader, out var status);
+                WebTraffic.Add("GET", path, null, status, body);
+                return status == 200 ? body : null;
+            }
+            catch (WebException ex)
+            {
+                WebTraffic.Add("GET", path, null, (int)((ex.Response as HttpWebResponse)?.StatusCode ?? 0), null);
+                throw;
+            }
+        }
+
+        private static string Read(string url, string clientHeader, out int status)
+        {
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             var req = (HttpWebRequest)WebRequest.Create(url);
             req.Method = "GET";
@@ -218,7 +235,10 @@ namespace MOD_tzPClH.Helper
             req.Headers["X-Fouru-Client"] = clientHeader;
             using (var res = (HttpWebResponse)req.GetResponse())
             using (var reader = new StreamReader(res.GetResponseStream(), Encoding.UTF8))
-                return res.StatusCode == HttpStatusCode.OK ? reader.ReadToEnd() : null;
+            {
+                status = (int)res.StatusCode;
+                return reader.ReadToEnd();
+            }
         }
     }
 }

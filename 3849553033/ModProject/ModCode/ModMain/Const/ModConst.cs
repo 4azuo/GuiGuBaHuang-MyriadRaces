@@ -6,7 +6,7 @@ namespace MOD_tzPClH.Const
     public static class ModConst
     {
         /// <summary>Version of the mod (release tag MyriadRaces-&lt;version&gt;, title screen button, autotest reports).</summary>
-        public const string MYRIAD_RACES_VERSION = "1.0.6";
+        public const string MYRIAD_RACES_VERSION = "1.0.7";
         /// <summary>Lowest ModLib version this mod is built for (warning on the title screen when older).</summary>
         public const string MODLIB_REQUIRED_VERSION = "2.4.14";
         /// <summary>Lowest version of Dao of Creation this mod needs: the one shown in the warning of the title screen
@@ -34,6 +34,7 @@ namespace MOD_tzPClH.Const
         public const string RACE_FORTUNE_EVENT = "MR_RaceFortuneEvent";
         public const string RACE_BLOODLINE_EVENT = "MR_RaceBloodlineEvent";
         public const string WEBSITE_EVENT = "MR_WebsiteEvent";
+        public const string VISITOR_EVENT = "MR_VisitorEvent";
         public const string POLICY_EVENT = "MR_PolicyEvent";
     }
 }

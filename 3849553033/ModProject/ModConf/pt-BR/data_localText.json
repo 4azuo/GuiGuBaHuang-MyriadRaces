@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Dados"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "O que é enviado e recebido"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "O que a próxima sincronização enviaria"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Ver"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Nada enviado nem recebido desde que o jogo foi iniciado."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "enviado {0}, recebido {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "sem resposta"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Enviado"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Recebido"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(nada)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Copiar tudo"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Copiado para a área de transferência."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Voltar"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Personagem deste save"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Retrato"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Ícones que faltam no site"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Assinaturas dos mods"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Relações das raças"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Políticas do mundo"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Visitantes"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Personagens da sua conta"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Um personagem excluído"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Outro"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Sobre esta página"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Cada pedido do Myriad Races ao site desde que o jogo foi iniciado (os últimos 40), com o conteúdo real: o que foi enviado e o que voltou. Nada é escondido nem resumido; só as imagens aparecem pelo tamanho.\n\n\"O que a próxima sincronização enviaria\" é uma prévia: nada é enviado.\n\nNão estão na lista: os pedidos do próprio ModLib, para vincular sua conta e para os relatórios de erro. A chave da sua conta nunca é mostrada, então uma cópia desta página pode ser compartilhada; ela contém o id do seu save."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Como funciona a sincronização"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "Mão única: o jogo envia seu personagem ao site. Nada no site muda seu personagem, seus itens ou seu save. A resposta traz só o endereço da página, a marca de verificado, a facção (entrar em uma no site desbloqueia uma conquista com um pequeno bônus) e os números que mantêm o diário em dia.\n\nTambém offline: sem conta ou conexão o jogo é o mesmo. O diário espera no save e vai na próxima sincronização.\n\nÀ parte disso, o mundo baixa o que todos os jogadores compartilham, mesmo sem conta: as políticas votadas (desligáveis no S&M Configs) e as relações habituais das raças. Os visitantes só vêm se você ligar.\n\n\"Dados\" mostra tudo o que foi enviado e recebido."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "O que é um visitante"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Um visitante é um NPC comum que imita um personagem sincronizado por outro jogador: nome, aparência, raça, reino, artes e equipamento. Ele está ali para deixar seu mundo mais vivo.\n\nNinguém o controla: o outro jogador não está no seu jogo, não vê seu mundo e não pode agir nele. O que acontece com ele aqui (amizade, luta, morte) nunca volta ao site nem a esse jogador.\n\nSua força é a dos NPCs do seu próprio mundo."
+	}
+]

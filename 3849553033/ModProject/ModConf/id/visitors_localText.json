@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Pengunjung"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Karakter"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Pengunjung dari dunia lain"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Karakter pemain lain dapat datang dan hidup di sini sebagai NPC. Kekuatannya setara NPC di ranah yang sama di dunia ini, dan diperbarui setiap tahun permainan (ranah, jurus, perlengkapan)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Pengunjung ditulis permanen ke save ini. Mematikannya nanti hanya menghentikan pengunjung baru dan pembaruan, tidak menghapus yang sudah ada. Simpan salinan save agar bisa kembali."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Aktif di save ini"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Nonaktif di save ini"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Aktifkan"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Nonaktifkan"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Pengunjung membutuhkan mod ini: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  karakter milik {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Seorang pengelana dari dunia lain telah tiba: {0}, karakter milik {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Pengunjung: karakter milik {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Karakter Verified milikmu juga dapat mengunjungi dunia pemain lain: sakelarnya ada di halamannya di situs web. Salinan yang sudah ada di save mereka tidak dapat ditarik kembali."
+	}
+]

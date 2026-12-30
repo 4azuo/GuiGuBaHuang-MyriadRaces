@@ -1,0 +1,11 @@
+{
+	"BandMin": 0.8,
+	"BandMax": 1.5,
+	"PerYear": 2,
+	"MaxLiving": 10,
+	"MinPeers": 5,
+	"TrimShare": 0.05,
+	"TrimFrom": 20,
+	"SliceMs": 2,
+	"MinMinutes": 10
+}

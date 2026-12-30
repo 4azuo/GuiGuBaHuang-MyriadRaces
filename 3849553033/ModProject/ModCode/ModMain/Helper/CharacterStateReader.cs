@@ -68,6 +68,7 @@ namespace MOD_tzPClH.Helper
                 s.Age = w.GetProperty<int>(UnitPropertyEnum.Age) / 12;
                 s.Lifespan = w.GetProperty<int>(UnitPropertyEnum.Life) / 12;
             });
+            Part("looks", () => s.Look = VisitorBuilder.LookOf(w));
             Part("sect", () =>
             {
                 var school = RaceSocietyEvent.SchoolOf(w);

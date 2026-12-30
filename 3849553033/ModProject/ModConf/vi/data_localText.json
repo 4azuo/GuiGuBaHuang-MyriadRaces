@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Dữ liệu"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Dữ liệu gửi và nhận"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Lần đồng bộ tới sẽ gửi gì"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Xem"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Chưa gửi hay nhận gì từ khi mở game."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "gửi {0}, nhận {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "không có trả lời"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Đã gửi"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Đã nhận"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(không có gì)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Chép tất cả"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Đã chép vào clipboard."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Quay lại"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Nhân vật của save này"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Ảnh chân dung"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Icon website còn thiếu"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Chữ ký của các mod"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Quan hệ giữa các tộc"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Chính sách của thế giới"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Khách"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Các nhân vật của tài khoản"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Xóa một nhân vật"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Khác"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Về trang này"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Mọi yêu cầu Myriad Races gửi tới website từ khi mở game (40 lần gần nhất), với nội dung thật: đã gửi gì và nhận lại gì. Không giấu hay tóm tắt gì, riêng hình ảnh chỉ hiện dung lượng.\n\n\"Lần đồng bộ tới sẽ gửi gì\" chỉ để xem trước, không gửi đi.\n\nKhông có trong danh sách: các yêu cầu của chính ModLib, để liên kết tài khoản và gửi báo cáo lỗi. Khóa tài khoản không bao giờ hiện ra, nên bản chép của trang này chia sẻ được; trong đó có mã của save."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Đồng bộ hoạt động thế nào"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "Một chiều: game gửi nhân vật của bạn lên website. Trừ một thành tựu (bên dưới), không gì trên website thay đổi nhân vật, vật phẩm hay save của bạn. Câu trả lời chỉ có địa chỉ trang, dấu Verified, phe của nhân vật (vào phe trên website sẽ mở một thành tựu và phần thưởng nhỏ của nó) và các con số để nhật ký khớp nhau.\n\nOffline vẫn chơi được: không có tài khoản hay mạng thì game vẫn y như cũ. Nhật ký chờ trong save và gửi ở lần đồng bộ sau.\n\nNgoài đồng bộ, thế giới tải về những gì mọi người chơi dùng chung, kể cả khi không có tài khoản: chính sách đã bầu (tắt được trong S&M Configs) và quan hệ thường thấy giữa các tộc. Khách chỉ đến nếu bạn bật.\n\nMục \"Dữ liệu\" cho xem mọi thứ đã gửi và nhận."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Khách là gì"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Khách là một NPC bình thường, mô phỏng lại nhân vật mà người chơi khác đã đồng bộ: tên, ngoại hình, chủng tộc, cảnh giới, công pháp và trang bị. Mục đích là để thế giới của bạn sống động hơn.\n\nKhông ai điều khiển khách: người chơi kia không ở trong game của bạn, không thấy và không tác động được gì. Những gì xảy ra với khách ở đây (kết giao, giao đấu, chết) không bao giờ gửi về website hay tới người chơi đó.\n\nSức mạnh của khách ngang với NPC trong thế giới của bạn."
+	}
+]

@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Visiteurs"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Personnages"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Visiteurs d'autres mondes"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Des personnages d'autres joueurs peuvent venir vivre ici comme PNJ. Chacun a la force d'un PNJ de son royaume dans ce monde et est mis à jour chaque année de jeu (royaume, arts, équipement)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Les visiteurs sont inscrits dans cette sauvegarde pour de bon. Désactiver plus tard arrête les nouveaux visiteurs et les mises à jour, mais ne retire pas ceux déjà présents. Gardez une copie de la sauvegarde pour pouvoir revenir en arrière."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Activé dans cette sauvegarde"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Désactivé dans cette sauvegarde"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Activer"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Désactiver"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Les visiteurs ont besoin de ces mods : {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  personnage de {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Un voyageur d'un autre monde est arrivé : {0}, un personnage de {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Visiteur : personnage de {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Vos propres personnages vérifiés peuvent aussi visiter d'autres mondes : l'option est sur leur page du site. Une copie déjà dans une sauvegarde ne peut pas être rappelée."
+	}
+]

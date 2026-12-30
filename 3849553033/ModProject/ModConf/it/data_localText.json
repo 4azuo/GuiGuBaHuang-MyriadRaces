@@ -1,0 +1,147 @@
+[
+	{
+		"id": "-1300011000",
+		"key": "mr_data_btn",
+		"en|ch|tc|kr": "Dati"
+	},
+	{
+		"id": "-1300011001",
+		"key": "mr_data_title",
+		"en|ch|tc|kr": "Cosa viene inviato e ricevuto"
+	},
+	{
+		"id": "-1300011002",
+		"key": "mr_data_next",
+		"en|ch|tc|kr": "Cosa invierebbe la prossima sincronizzazione"
+	},
+	{
+		"id": "-1300011003",
+		"key": "mr_data_view",
+		"en|ch|tc|kr": "Vedi"
+	},
+	{
+		"id": "-1300011004",
+		"key": "mr_data_none",
+		"en|ch|tc|kr": "Nulla inviato o ricevuto da quando il gioco è stato avviato."
+	},
+	{
+		"id": "-1300011005",
+		"key": "mr_data_sizes",
+		"en|ch|tc|kr": "inviati {0}, ricevuti {1}"
+	},
+	{
+		"id": "-1300011006",
+		"key": "mr_data_failed",
+		"en|ch|tc|kr": "nessuna risposta"
+	},
+	{
+		"id": "-1300011007",
+		"key": "mr_data_sent",
+		"en|ch|tc|kr": "Inviato"
+	},
+	{
+		"id": "-1300011008",
+		"key": "mr_data_got",
+		"en|ch|tc|kr": "Ricevuto"
+	},
+	{
+		"id": "-1300011009",
+		"key": "mr_data_empty",
+		"en|ch|tc|kr": "(niente)"
+	},
+	{
+		"id": "-1300011010",
+		"key": "mr_data_copy",
+		"en|ch|tc|kr": "Copia tutto"
+	},
+	{
+		"id": "-1300011011",
+		"key": "mr_data_copied",
+		"en|ch|tc|kr": "Copiato negli appunti."
+	},
+	{
+		"id": "-1300011012",
+		"key": "mr_data_back",
+		"en|ch|tc|kr": "Indietro"
+	},
+	{
+		"id": "-1300011013",
+		"key": "mr_data_k_character",
+		"en|ch|tc|kr": "Personaggio di questo salvataggio"
+	},
+	{
+		"id": "-1300011014",
+		"key": "mr_data_k_portrait",
+		"en|ch|tc|kr": "Ritratto"
+	},
+	{
+		"id": "-1300011015",
+		"key": "mr_data_k_icons",
+		"en|ch|tc|kr": "Icone che mancano al sito"
+	},
+	{
+		"id": "-1300011016",
+		"key": "mr_data_k_signatures",
+		"en|ch|tc|kr": "Firme delle mod"
+	},
+	{
+		"id": "-1300011017",
+		"key": "mr_data_k_relations",
+		"en|ch|tc|kr": "Relazioni delle razze"
+	},
+	{
+		"id": "-1300011018",
+		"key": "mr_data_k_policies",
+		"en|ch|tc|kr": "Politiche del mondo"
+	},
+	{
+		"id": "-1300011019",
+		"key": "mr_data_k_visitors",
+		"en|ch|tc|kr": "Visitatori"
+	},
+	{
+		"id": "-1300011020",
+		"key": "mr_data_k_list",
+		"en|ch|tc|kr": "Personaggi del tuo account"
+	},
+	{
+		"id": "-1300011021",
+		"key": "mr_data_k_delete",
+		"en|ch|tc|kr": "Un personaggio eliminato"
+	},
+	{
+		"id": "-1300011022",
+		"key": "mr_data_k_other",
+		"en|ch|tc|kr": "Altro"
+	},
+	{
+		"id": "-1300011023",
+		"key": "mr_data_help_t",
+		"en|ch|tc|kr": "Questa pagina"
+	},
+	{
+		"id": "-1300011024",
+		"key": "mr_data_help",
+		"en|ch|tc|kr": "Ogni richiesta di Myriad Races al sito da quando il gioco è stato avviato (le ultime 40), con il suo contenuto reale: cosa è stato inviato e cosa è tornato. Nulla è nascosto o riassunto; solo le immagini sono mostrate con la loro dimensione.\n\n\"Cosa invierebbe la prossima sincronizzazione\" è un'anteprima: non invia nulla.\n\nNon sono nell'elenco: le richieste di ModLib stesso, per collegare l'account e per le segnalazioni di errori. La chiave del tuo account non è mai mostrata, quindi una copia di questa pagina si può condividere; contiene l'id del tuo salvataggio."
+	},
+	{
+		"id": "-1300011025",
+		"key": "mr_data_help_sync_t",
+		"en|ch|tc|kr": "Come funziona la sincronizzazione"
+	},
+	{
+		"id": "-1300011026",
+		"key": "mr_data_help_sync",
+		"en|ch|tc|kr": "A senso unico: il gioco invia il tuo personaggio al sito. Nulla sul sito cambia il tuo personaggio, i tuoi oggetti o il salvataggio. La risposta contiene solo l'indirizzo della sua pagina, il segno Verificato, la fazione (entrarne in una sul sito sblocca un obiettivo con un piccolo bonus) e i numeri che tengono allineato il diario.\n\nAnche offline: senza account o connessione il gioco è lo stesso. Il diario aspetta nel salvataggio e parte con la prossima sincronizzazione.\n\nA parte questo, il mondo scarica ciò che tutti i giocatori condividono, anche senza account: le politiche votate (disattivabili in S&M Configs) e le relazioni abituali delle razze. I visitatori vengono solo se li attivi.\n\n\"Dati\" mostra tutto ciò che è inviato e ricevuto."
+	},
+	{
+		"id": "-1300011027",
+		"key": "mr_data_help_vis_t",
+		"en|ch|tc|kr": "Che cos'è un visitatore"
+	},
+	{
+		"id": "-1300011028",
+		"key": "mr_data_help_vis",
+		"en|ch|tc|kr": "Un visitatore è un normale PNG che imita un personaggio sincronizzato da un altro giocatore: nome, aspetto, razza, regno, arti ed equipaggiamento. Serve a rendere più vivo il tuo mondo.\n\nNessuno lo gioca: l'altro giocatore non è nella tua partita, non vede il tuo mondo e non può agirvi. Ciò che gli accade qui (amicizia, scontri, morte) non torna mai al sito né a quel giocatore.\n\nLa sua forza è quella dei PNG del tuo mondo."
+	}
+]

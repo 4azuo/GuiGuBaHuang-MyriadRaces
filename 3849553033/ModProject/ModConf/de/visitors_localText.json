@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Besucher"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Charaktere"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Besucher aus anderen Welten"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Charaktere anderer Spieler können als NPCs hierher kommen. Jeder ist so stark wie ein NPC seines Reichs in dieser Welt und wird jedes Spieljahr aktualisiert (Reich, Künste, Ausrüstung)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Die Besucher werden dauerhaft in diesen Spielstand geschrieben. Späteres Ausschalten stoppt neue Besucher und Aktualisierungen, entfernt aber keine vorhandenen. Sichere vorher deinen Spielstand, um zurückkehren zu können."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "In diesem Spielstand an"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "In diesem Spielstand aus"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Einschalten"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Ausschalten"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Besucher benötigen diese Mods: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  Charakter von {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Ein Reisender aus einer anderen Welt ist da: {0}, ein Charakter von {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Besucher: Charakter von {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Auch deine eigenen verifizierten Charaktere können andere Welten besuchen: Der Schalter ist auf ihrer Seite der Website. Eine Kopie in einem fremden Spielstand kann nicht zurückgeholt werden."
+	}
+]

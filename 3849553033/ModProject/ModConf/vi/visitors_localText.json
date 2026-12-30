@@ -1,0 +1,72 @@
+[
+	{
+		"id": "-1300010000",
+		"key": "mr_vis_btn",
+		"en|ch|tc|kr": "Khách"
+	},
+	{
+		"id": "-1300010001",
+		"key": "mr_vis_back",
+		"en|ch|tc|kr": "Nhân vật"
+	},
+	{
+		"id": "-1300010002",
+		"key": "mr_vis_title",
+		"en|ch|tc|kr": "Khách từ thế giới khác"
+	},
+	{
+		"id": "-1300010003",
+		"key": "mr_vis_intro",
+		"en|ch|tc|kr": "Nhân vật của người chơi khác có thể đến đây sống như NPC. Sức mạnh ngang NPC cùng cảnh giới của thế giới này, và được cập nhật mỗi năm trong game (cảnh giới, công pháp, trang bị)."
+	},
+	{
+		"id": "-1300010004",
+		"key": "mr_vis_warn",
+		"en|ch|tc|kr": "Khách được ghi vĩnh viễn vào save này. Tắt đi sau này chỉ dừng khách mới và việc cập nhật, không xóa những người đã đến. Muốn quay lại được, hãy sao lưu save trước."
+	},
+	{
+		"id": "-1300010005",
+		"key": "mr_vis_on",
+		"en|ch|tc|kr": "Đang bật ở save này"
+	},
+	{
+		"id": "-1300010006",
+		"key": "mr_vis_off",
+		"en|ch|tc|kr": "Đang tắt ở save này"
+	},
+	{
+		"id": "-1300010007",
+		"key": "mr_vis_turn_on",
+		"en|ch|tc|kr": "Bật"
+	},
+	{
+		"id": "-1300010008",
+		"key": "mr_vis_turn_off",
+		"en|ch|tc|kr": "Tắt"
+	},
+	{
+		"id": "-1300010009",
+		"key": "mr_vis_missing",
+		"en|ch|tc|kr": "Tính năng khách cần các mod: {0}"
+	},
+	{
+		"id": "-1300010010",
+		"key": "mr_vis_row",
+		"en|ch|tc|kr": "{0}  ·  {1}  ·  nhân vật của {2}"
+	},
+	{
+		"id": "-1300010011",
+		"key": "mr_vis_arrived",
+		"en|ch|tc|kr": "Một lữ khách từ thế giới khác vừa đến: {0}, nhân vật của {1}."
+	},
+	{
+		"id": "-1300010012",
+		"key": "mr_vis_info",
+		"en|ch|tc|kr": "Khách: nhân vật của {0}"
+	},
+	{
+		"id": "-1300010013",
+		"key": "mr_vis_own",
+		"en|ch|tc|kr": "Nhân vật Verified của bạn cũng có thể đến thế giới của người chơi khác: tắt được trên trang của nhân vật ở website. Bản sao đã nằm trong save của họ thì không thu hồi được."
+	}
+]
