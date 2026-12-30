@@ -32,6 +32,8 @@ namespace UnitTests.MyriadRaces
             Check.True(WebTraffic.Readable("{\"at\":\"2026-12-30T10:00:00Z\"}").Contains("2026-12-30T10:00:00Z"), "a date as it came");
             var lines = WebTraffic.Lines("ab\r\n" + new string('x', 250), 100);
             Check.True(lines.All(x => x.Length <= 100) && lines.Sum(x => x.Count(c => c == 'x')) == 250, "wrapped");
+            var wide = WebTraffic.Lines(new string('\u9B3C', 120), 100);
+            Check.True(wide.All(x => x.Count(c => c == '\u9B3C') <= 50) && wide.Sum(x => x.Count(c => c == '\u9B3C')) == 120, "Chinese: two for one, none lost");
         }
 
         [TestMethod, Description("The last requests, the newest first, at most MAX; the kind by the path; an image by its size")]

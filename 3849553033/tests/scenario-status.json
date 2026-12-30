@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:16:54",
+  "updatedAt": "2026-12-30T13:15:39",
   "counts": {
     "OK": 12,
     "NG": 1,
@@ -42,8 +42,8 @@
       "feature": "Pre-test (new character)",
       "title": "Create a new character (Common, Sparse NPCs, intro dismissed)",
       "result": "SKIP",
-      "lastRun": "2026-12-30T12:16:54",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121344",
+      "lastRun": "2026-12-30T13:15:38",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-131208",
       "tester": "autotest",
       "note": null,
       "checks": {}
@@ -503,8 +503,8 @@
       "feature": "VisitorEvent",
       "title": "Visitors: a character of another player made as an NPC, brought up to date, the switch and its warning",
       "result": "OK",
-      "lastRun": "2026-12-30T12:16:54",
-      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-121344",
+      "lastRun": "2026-12-30T13:15:38",
+      "evidence": "logs/test-viewer/index.html#tab=auto&run=20261230-131208",
       "tester": "autotest",
       "note": null,
       "checks": {
@@ -554,7 +554,15 @@
         "TG-14-44": "OK",
         "TG-14-45": "OK",
         "TG-14-46": "OK",
-        "TG-14-47": "OK"
+        "TG-14-47": "OK",
+        "TG-14-48": "OK",
+        "TG-14-49": "OK",
+        "TG-14-50": "OK",
+        "TG-14-51": "OK",
+        "TG-14-52": "OK",
+        "TG-14-53": "OK",
+        "TG-14-54": "OK",
+        "TG-14-55": "OK"
       }
     },
     {

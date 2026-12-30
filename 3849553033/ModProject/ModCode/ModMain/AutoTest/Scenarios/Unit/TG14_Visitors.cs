@@ -193,6 +193,7 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                     var shown = WebsiteEvent.DataShown ?? string.Empty;
                     c.Assert(shown.Contains(WebsiteEvent.Instance.SaveId) && shown.Contains("\"Bag\"") && shown.Contains("\"Mods\""), "the code unpacked: the save id, the bag, the mods");
                     c.Snap("data-next-sync");
+                    c.Assert(WebsiteEvent.DataRows.Count(x => x.Item.text.Length > 0) >= 20, "the lines are there");
                     c.Assert(WebsiteEvent.DataScroll.ContentHeight > WebsiteEvent.DataScroll.Height, "longer than the panel: scrolled");
                     WebsiteEvent.DataScroll.Scroll.verticalNormalizedPosition = 0f;
                 }, 1000)
@@ -200,11 +201,19 @@ namespace MOD_tzPClH.AutoTest.Scenarios.Unit
                 {
                     c.Snap("data-next-sync-end");
                     c.Assert(WebsiteEvent.DataScroll.ScrolledShare > 0.99f, "at the end");
+                    // the lines in view: those of the end of the content, in their order, none over another
+                    var rows = WebsiteEvent.DataRows.Where(x => x.Item.text.Length > 0).ToList();
+                    var all = WebTraffic.Lines(WebsiteEvent.DataShown, WebsiteEvent.CONTENT_WIDTH);
+                    c.Assert(rows.Count >= 20, $"the lines are still there after a second ({rows.Count})");
+                    c.Assert(rows.Select(x => x.Item.text).SequenceEqual(all.Skip(all.Count - rows.Count)), "the last lines, in order");
+                    var ys = rows.Select(x => x.Item.rectTransform.anchoredPosition.y).ToList();
+                    c.Assert(ys.Zip(ys.Skip(1), (a, b) => a - b).All(x => x >= rows[0].Item.rectTransform.rect.height - 0.1f), "no line over another");
                     WebsiteEvent.DataCopy.Item.onClick.Invoke();
                 }, 1500)
                 .Step("still at the end", c =>
                 {
                     c.Assert(WebsiteEvent.DataScroll.ScrolledShare > 0.99f, $"the place kept after a copy ({WebsiteEvent.DataScroll.ScrolledShare:0.00})");
+                    c.Assert(WebsiteEvent.DataRows.Count(x => x.Item.text.Length > 0) >= 20, "the lines are there after a copy");
                 }, 500)
                 .Step("the characters again", c =>
                 {

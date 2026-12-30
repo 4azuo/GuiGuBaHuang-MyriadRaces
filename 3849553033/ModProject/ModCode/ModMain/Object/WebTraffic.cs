@@ -179,21 +179,31 @@ namespace MOD_tzPClH.Object
             catch (Exception) { return null; }
         }
 
-        /// <summary>A text in lines of at most <paramref name="width"/> characters, a longer one going on under itself.</summary>
+        /// <summary>A text in lines of at most <paramref name="width"/> characters (a Chinese, Japanese or Korean one counts for
+        /// two), a longer one going on under itself.</summary>
         public static List<string> Lines(string text, int width)
         {
             var rs = new List<string>();
             foreach (var line in (text ?? string.Empty).Replace("\r", string.Empty).Split('\n'))
             {
                 var rest = line;
-                while (rest.Length > width)
+                for (var cut = CutAt(rest, width); cut < rest.Length; cut = CutAt(rest, width))
                 {
-                    rs.Add(rest.Substring(0, width));
-                    rest = "    " + rest.Substring(width);
+                    rs.Add(rest.Substring(0, cut));
+                    rest = "    " + rest.Substring(cut);
                 }
                 rs.Add(rest);
             }
             return rs;
+        }
+
+        //the characters of a text that fit in the width
+        private static int CutAt(string s, int width)
+        {
+            var w = 0;
+            for (var i = 0; i < s.Length; i++)
+                if ((w += s[i] >= 0x1100 ? 2 : 1) > width) return i > 0 && char.IsLowSurrogate(s[i]) ? i - 1 : i;
+            return s.Length;
         }
 
         /// <summary>A size as people read it.</summary>

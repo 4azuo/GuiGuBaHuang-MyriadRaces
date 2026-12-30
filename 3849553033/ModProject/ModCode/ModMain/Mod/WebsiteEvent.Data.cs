@@ -17,8 +17,12 @@ namespace MOD_tzPClH.Mod
     /// </summary>
     public partial class WebsiteEvent
     {
-        /// <summary>Characters a line of a content; lines of one text item (a text of the game holds about 16000 characters).</summary>
-        public const int CONTENT_WIDTH = 130, CONTENT_LINES = 24;
+        /// <summary>Characters a line of a content (a Chinese one: two); the font of a line.</summary>
+        public const int CONTENT_WIDTH = 130, LINE_FONT = 14;
+        /// <summary>Height of the scrolled content, of one line, its width.</summary>
+        private const float CONTENT_H = 508f, LINE_H = 20f, LINE_W = 846f;
+        /// <summary>The lines in view: one text item a line (items of several lines ran over each other), moved as it scrolls.</summary>
+        public static List<UIItemText> DataRows { get; } = new List<UIItemText>();
 
         private static bool _data;               // the page is shown
         private static WebTraffic.Call _call;    // the request shown (null: the list)
@@ -134,20 +138,19 @@ namespace MOD_tzPClH.Mod
             DataShown = $"{c.Method} {c.Path}\n{(string.IsNullOrEmpty(body) ? GameTool.LS("mr_data_empty") : body)}";
             var lines = WebTraffic.Lines(DataShown, CONTENT_WIDTH);
             d.Text(-174f, 326f, 700f, 30f, next ? GameTool.LS("mr_data_next") : GameTool.LS(WebTraffic.TextOf(c.Kind)) + $"  \u00B7  {c.At:HH:mm:ss}", d.Gold, 20, FontStyle.Bold);
-            var scroll = Scrolled(d, 288f, 508f, 0f);
-            var at = 0f;
-            for (var i = 0; i < lines.Count; i += CONTENT_LINES)
+            var scroll = Scrolled(d, 288f, CONTENT_H, lines.Count * LINE_H + 8f);
+            KeepPlace(scroll, _contentAt, v => { _contentAt = v; ShowLines(d, scroll, lines); });
+            DataRows.Clear();
+            for (var i = 0; i < (int)(CONTENT_H / LINE_H) + 2; i++)
             {
-                var t = d.Text(0f, 0f, 846f, 20f, string.Join("\n", lines.Skip(i).Take(CONTENT_LINES)), d.Ivory, 14);
+                var row = d.Text(0f, 0f, LINE_W, LINE_H, string.Empty, d.Ivory, LINE_FONT, FontStyle.Normal, TextAnchor.MiddleLeft);
                 // the texts as they are: a colour tag in a name is shown, not applied
-                t.Item.supportRichText = false;
-                var h = t.Item.preferredHeight / d.K;
-                t.Item.rectTransform.sizeDelta = new Vector2(846f * d.K, h * d.K);
-                Put(d, scroll, t, -10f, at + h / 2f);
-                at += h;
+                row.Item.supportRichText = false;
+                row.Item.horizontalOverflow = HorizontalWrapMode.Overflow;
+                Put(d, scroll, row, -10f, 0f);
+                DataRows.Add(row);
             }
-            scroll.ContentHeight = (at + 8f) * d.K;
-            KeepPlace(scroll, _contentAt, v => _contentAt = v);
+            ShowLines(d, scroll, lines);
             const float y = -256f;
             if (!next)
             {
@@ -157,6 +160,26 @@ namespace MOD_tzPClH.Mod
             var all = DataShown;
             DataCopy = d.Button(420f, y, 170f, 40f, GameTool.LS("mr_data_copy"), () => { GUIUtility.systemCopyBuffer = all; Result(GameTool.LS("mr_data_copied")); }, 16);
             d.Button(605f, y, 170f, 40f, GameTool.LS("mr_data_back"), () => { _call = null; _redraw = true; }, 16);
+        }
+
+        //the lines in view put in the items, each at its own place: the length of the content does not matter
+        private static void ShowLines(DuskScreen d, UIItemScroll s, List<string> lines)
+        {
+            var first = Math.Max(0, (int)(s.Content.anchoredPosition.y / (LINE_H * d.K)));
+            for (var i = 0; i < DataRows.Count; i++)
+            {
+                var n = first + i;
+                var item = DataRows[i].Item;
+                var line = n < lines.Count ? lines[n] : string.Empty;
+                s.Move(DataRows[i], -10f * d.K, (n + 0.5f) * LINE_H * d.K);
+                if (item.text == line) continue;
+                item.fontSize = Mathf.RoundToInt(LINE_FONT * d.K);
+                // by the item: the window writes its own text back every refresh
+                DataRows[i].Set(line);
+                // a line of wide letters: smaller, nothing cut at the edge
+                var wide = item.preferredWidth / (LINE_W * d.K);
+                if (wide > 1f) item.fontSize = Math.Max(6, (int)(item.fontSize / wide));
+            }
         }
 
         //a scrolled area as wide as the panel, by its top; its thumb light on the dark panel
